@@ -181,3 +181,18 @@ SaveData.register_conversion(:muia_1_29_mape_tolte) do
     end
   end
 end
+
+# 1.54: la mama no dà più la MAPA DE MUIA, e la vose "Mapa" nel menu de pausa
+# lassa el posto a "Salva File". Chi la gaveva za, no la ga più nela saccoccia.
+SaveData.register_conversion(:muia_1_54_via_la_mapa) do
+  game_version "1.54"
+  display_title "1.54: via la mapa de Muia"
+  to_all do |save_data|
+    begin
+      bag = save_data[:bag]
+      bag.remove_all(:TOWNMAP) if bag && GameData::Item.exists?(:TOWNMAP) && bag.has?(:TOWNMAP)
+    rescue StandardError
+      # se no riessi, la mapa resta: no fa mal a nissun
+    end
+  end
+end

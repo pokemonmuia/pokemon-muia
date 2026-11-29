@@ -377,20 +377,17 @@ module MuiaTest
       verifica($game_switches[88], "finale visto")
     end
 
-    passo("mama e mapa") do
-      $stats.blacked_out_count = 1
-      vai(3, 7, 5, 8)
-      if $game_map.events[1095]
-        MuiaStoria.mama_mapa
-      else
-        log("  NO evento mama")
-      end
-      verifica($bag.has?(:TOWNMAP), "mapa in borsa")
-      begin
-        scene = PokemonRegionMap_Scene.new(-1, false)
-        log("  regione mapa: #{GameData::TownMap.get(0).name rescue '?'}")
-      rescue Exception => e
-        log("  mapa: #{e.message}")
+    passo("Salva File (riassunto)") do
+      # 1.54: la mama no dà più la mapa
+      verifica(!MuiaStoria.mapa_da_dar?, "mama senza mapa")
+      r = Marshal.load(Marshal.dump(MuiaFile.riassunto))
+      verifica(r["mapa"] == $game_map.map_id && r["x"] == $game_player.x, "posto nel riassunto")
+      verifica(r["squadra"].length == $player.party.length, "squadra nel riassunto")
+      $player.party.each do |p|
+        q = MuiaFile.pokemon_fora(MuiaFile.pokemon_in(p))
+        uguale = q && q.species == p.species && q.level == p.level && q.nature == p.nature &&
+                 q.moves.map(&:id) == p.moves.map(&:id) && q.iv == p.iv && q.name == p.name
+        verifica(uguale, "Pokemon #{p.species} uguale dopo el file")
       end
     end
 

@@ -38,7 +38,7 @@ Location = Castel de Muia (Map114). In ordine: Nerina, Capitan Ugo, Nona Gigia e
 Location = Molo dei Bersaglieri (Map022): el CONTROLOR del Delfin Verde. Prima el te ricorda l'ordinanza; dopo el sindaco te pol partir: saludi de Dei ian, Tubo e Pochibori, el viagio verso Trieste, "FIN". Se pol continuar a zogar e rivedar el finale.
 
 ### ROBE DE CONTORNO
-- Mapa de Muia: la mama la dà la prima volta che te va KO (Map003).
+- Mapa de Muia: tolta (1.54), la mama no la dà più: tuti sa come che xe fata Muia.
 - Case: 34 porte se verzi (interni Map123-127, chi che te trovi dipendi dala porta), le altre xe serade con frasi a caso. Lista in `Plugins/Muia Storia/005_Porte.rb`.
 - Bar: Tendarossa (42: 26,2), Jimmy (42: 18,2), Santa Lucia (113: 11,11), Bar de Zuppo. Venditori de pokemon (anca leggendari), MT/MN, scambi. `006_Bar.rb`.
 - Variabili e interuttori dela storia: var 27 trama, 29 lote con Tubo, 30 porta de casa, 31 bar; switch 81-88 (vedi `001_Base.rb`).

@@ -298,28 +298,14 @@ module MuiaStoria
     aggiorna
   end
 
-  #-----------------------------------------------------------------------------
-  # La mama te dà la mapa dopo la prima volta che te va KO
-  #-----------------------------------------------------------------------------
+  # 1.54: tolta la scena de la mama che dava la MAPA DE MUIA dopo el primo KO
+  # (no serviva e la ocupava un posto nel menu de pausa)
   def self.mapa_da_dar?
-    return false if $game_switches[SW_MAPA]
-    return false if !$stats || $stats.blacked_out_count <= 0
-    return true
+    return false
   end
 
   def self.mama_mapa
-    evento = ev(1095)
-    if !mapa_da_dar?
-      evento&.erase
-      return
-    end
-    dì("MAMA", _INTL("Oh, povero cocolo, te son tornà a casa tuto pesto!"))
-    dì("MAMA", _INTL("Te ga girà per Muia senza saver dove che te ndavi, vero? Te son proprio fio de to pare."))
-    dì("MAMA", _INTL("Ciol, questa xe la MAPA DE MUIA. Cussì no te te perdi più tra le cali."))
-    pbReceiveItem(:TOWNMAP)
-    dì("MAMA", _INTL("La trovi nela borsa, tra le robe importanti. E magna qualcossa, che te son tuto ossi!"))
-    $game_switches[SW_MAPA] = true
-    evento&.erase
+    ev(1095)&.erase
   end
 
   #-----------------------------------------------------------------------------

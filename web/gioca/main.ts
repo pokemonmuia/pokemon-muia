@@ -703,9 +703,15 @@ const percorsoValido = (p: unknown): p is string =>
   !p.includes("\0") &&
   p.split("/").every((x) => x.length > 0 && x !== "." && x !== "..");
 
+// File de "Salva File" (plugin Muia File): no se scrive gnente adesso, el
+// zogo lo domanda appena el parti (vedi ponte.ts, "chiedifile") e el decidi
+// lu se doprar el salvataggio intiero o, se el xe massa vecio, el riassunto.
+const FILE_FORMATO = "pokemon-muia-file";
+let fileDaCaricare: Uint8Array | null = null;
+
 const importaSalvataggi = async (file: File) => {
   if (file.size > COPIA_MAX_BYTE) {
-    saveMsg("Sto file xe massa grando per esser una copia de salvataggi.", true);
+    saveMsg("Sto file xe massa grando per esser un salvataggio.", true);
     return;
   }
   let dati: any;
@@ -714,6 +720,23 @@ const importaSalvataggi = async (file: File) => {
   } catch (err) {
     dati = null;
   }
+  if (dati !== null && dati.formato === FILE_FORMATO) {
+    if (typeof dati.dati !== "string" || dati.dati.length === 0) {
+      saveMsg("Sto file de salvataggio xe rovinà.", true);
+      return;
+    }
+    try {
+      fileDaCaricare = b64InBytes(dati.dati);
+    } catch (err) {
+      saveMsg("Sto file de salvataggio xe rovinà.", true);
+      return;
+    }
+    const chi = typeof dati.nome === "string" && dati.nome !== "" ? dati.nome : "?";
+    const dove = typeof dati.luogo === "string" && dati.luogo !== "" ? ", " + dati.luogo : "";
+    const ver = typeof dati.gioco === "string" ? " (v" + dati.gioco + dove + ")" : "";
+    saveMsg("File de " + chi + ver + " pronto. Adesso premi Gioca: el zogo te lo verzi.");
+    return;
+  }
   if (
     dati === null ||
     dati.formato !== COPIA_FORMATO ||
@@ -721,7 +744,7 @@ const importaSalvataggi = async (file: File) => {
     dati.file.length === 0 ||
     !dati.file.every((v: any) => percorsoValido(v?.percorso) && typeof v?.dati === "string")
   ) {
-    saveMsg("Sto file no xe una copia de salvataggi de Pokémon Muia.", true);
+    saveMsg("Sto file no xe un salvataggio de Pokémon Muia.", true);
     return;
   }
   const esistenti = await elencaSalvataggi();
@@ -783,6 +806,7 @@ if (saveToolsEl !== null) {
   });
   if (opfs === null) {
     saveToolsEl.querySelector(".row")?.setAttribute("hidden", "");
+    btnImport.setAttribute("hidden", "");
   }
 }
 
@@ -796,6 +820,10 @@ if (startButton !== null) {
   }
   await new Promise<void>((resolve) => {
     const go = (ev: Event) => {
+      // "Carica salvataggio" e el so messagio xe dentro la schermata: no i fa partir el zogo
+      if ((ev.target as HTMLElement | null)?.closest?.("#save-import, #save-msg")) {
+        return;
+      }
       ev.preventDefault();
       startButton.removeEventListener("click", go);
       document.removeEventListener("keydown", onKey);
@@ -803,7 +831,7 @@ if (startButton !== null) {
     };
     const onKey = (ev: KeyboardEvent) => {
       // Invio/Spazio su un bottone delle copie non deve far partire il gioco
-      if ((ev.target as HTMLElement | null)?.closest?.("#save-tools")) {
+      if ((ev.target as HTMLElement | null)?.closest?.("#save-tools, #save-import")) {
         return;
       }
       if (ev.key === "Enter" || ev.key === " " || ev.key === "c") {
@@ -1195,6 +1223,11 @@ if (opfs !== null && opfs !== undefined) {
     urlWebSocket: (sicuro ? "wss://" : "ws://") + host + "/ws",
     urlSveglia: (sicuro ? "https://" : "http://") + host + "/",
     log: (...args) => console.log(...args),
+    fileDaCaricare: () => {
+      const f = fileDaCaricare;
+      fileDaCaricare = null;
+      return f;
+    },
   });
 }
 

@@ -20,6 +20,12 @@
 //   muia_tasti_<sigla>_<n>.bin  zogo -> pagina : verzi la finestra dei tasti
 //   muia_tastiris_<sigla>_<n>.bin pagina -> zogo : "ok" o "telefono"
 //   muia_mappa_<sigla>_<n>.bin  zogo -> pagina : "1" libero sulla mapa, "0" no
+//
+// Anca (plugin "Muia File", "Salva File" nel menu de pausa):
+//   muia_file_<sigla>_<n>.bin       zogo -> pagina : chiave \n nome file \n JSON
+//   muia_fileris_<sigla>_<n>.bin    pagina -> zogo : "ok", "scaricà", "anula", "erore\n..."
+//   muia_chiedifile_<sigla>_<n>.bin zogo -> pagina : ghe xe un file da caricar?
+//   muia_ripris_<sigla>_<n>.bin     pagina -> zogo : "no" o "si\n" + dati
 
 type CartellaOpfs = any; // FileSystemDirectoryHandle (tipi non sempre presenti)
 
@@ -35,6 +41,8 @@ export interface OpzioniPonte {
   /** Secondi massimi par conetarse (default 150) */
   attesaMaxS?: number;
   log?: (...args: unknown[]) => void;
+  /** File de salvataggio caricà nela pagina "Gioca" (dati già decodificai), da dar al zogo una volta */
+  fileDaCaricare?: () => Uint8Array | null;
 }
 
 const FINE = new TextEncoder().encode("MUIA");
@@ -511,6 +519,207 @@ const esciDalGioco = () => {
   }, 300);
 };
 
+// ---- Salva File -----------------------------------------------------------
+// Chrome/Edge (PC e Android): la prima volta el zogador sceglie dove meter el
+// file; la "maniglia" del file resta in IndexedDB (una par zogador) e dopo el
+// file se riscrive da solo. Firefox/Safari no lo permette: se scarica una
+// copia nova ogni volta.
+const DB_FILE = "muia-salva-file";
+const apriDbFile = (): Promise<IDBDatabase> =>
+  new Promise((resolve, reject) => {
+    const r = indexedDB.open(DB_FILE, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("maniglie");
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+const dbFile = async <T>(modo: IDBTransactionMode, azione: (st: IDBObjectStore) => IDBRequest): Promise<T> => {
+  const db = await apriDbFile();
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      const req = azione(db.transaction("maniglie", modo).objectStore("maniglie"));
+      req.onsuccess = () => resolve(req.result as T);
+      req.onerror = () => reject(req.error);
+    });
+  } finally {
+    db.close();
+  }
+};
+const leggiManiglia = (chiave: string) =>
+  dbFile<any>("readonly", (st) => st.get(chiave)).catch(() => undefined);
+const salvaManiglia = (chiave: string, h: any) =>
+  dbFile<unknown>("readwrite", (st) => st.put(h, chiave)).catch(() => undefined);
+
+// Finestra con un messagio e do botoni. "azione" parti dentro el clic (serve
+// al browser par lassar sceglier el file). Torna el resultato o null (Anula).
+const mostraDomanda = <T>(
+  titolo: string,
+  testo: string,
+  siTesto: string,
+  azione: () => Promise<T>,
+): Promise<T | null> =>
+  new Promise((resolve) => {
+    finestraAperta = true;
+    const { fondo, panel } = creaFinestra(titolo);
+    const nota = document.createElement("p");
+    nota.className = "muia-nota";
+    nota.textContent = testo;
+    const righe = document.createElement("div");
+    righe.className = "muia-righe";
+    const anula = bottone("Anula");
+    const si = bottone(siTesto, "submit");
+    righe.append(anula, si);
+    panel.append(nota, righe);
+    let finio = false;
+    const fine = (v: T | null) => {
+      if (finio) {
+        return;
+      }
+      finio = true;
+      sblocca();
+      fondo.remove();
+      finestraAperta = false;
+      resolve(v);
+    };
+    const vai = () => {
+      si.disabled = anula.disabled = true;
+      azione().then(fine, () => fine(null));
+    };
+    const sblocca = bloccaTasti((ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        vai();
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        fine(null);
+      }
+    });
+    panel.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      vai();
+    });
+    anula.addEventListener("click", () => fine(null));
+    setTimeout(() => si.focus(), 50);
+  });
+
+const scriviManiglia = async (h: any, testo: string) => {
+  const w = await h.createWritable();
+  await w.write(new Blob([testo], { type: "application/json" }));
+  await w.close();
+};
+
+const scaricaFile = (nome: string, testo: string) => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([testo], { type: "application/json" }));
+  link.download = nome;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+};
+
+const salvaSuFile = async (chiave: string, nome: string, testo: string): Promise<string> => {
+  const picker = (window as any).showSaveFilePicker;
+  if (typeof picker !== "function" || window.self !== window.top) {
+    // Firefox, Safari, iPhone: se scarica (la prima volta se spiega)
+    const visto = "muia-salva-file-visto:" + chiave;
+    let primaVolta = true;
+    try {
+      primaVolta = localStorage.getItem(visto) === null;
+    } catch (err) {
+      // gnente
+    }
+    if (primaVolta) {
+      const ok = await mostraDomanda(
+        "Salva File",
+        "Sto browser no lassa al zogo aggiornar sempre el stesso file: ogni volta " +
+          "che te fa Salva File se scarica una copia nova (" + nome + "). " +
+          "Tien sempre quela più nova: la te servi par caricar el zogo se te " +
+          "cancelli i dati del sito o se te cambi telefono.",
+        "Scarica",
+        async () => {
+          scaricaFile(nome, testo);
+          return true;
+        },
+      );
+      if (ok === null) {
+        return "anula";
+      }
+      try {
+        localStorage.setItem(visto, "1");
+      } catch (err) {
+        // gnente
+      }
+      return "scaricà";
+    }
+    scaricaFile(nome, testo);
+    return "scaricà";
+  }
+  const scegli = async () => {
+    const h = await picker({
+      suggestedName: nome,
+      types: [{ description: "Salvataggio Pokémon Muia", accept: { "application/json": [".json"] } }],
+    });
+    await scriviManiglia(h, testo);
+    await salvaManiglia(chiave, h);
+    return "ok";
+  };
+  const h = await leggiManiglia(chiave);
+  if (h === undefined) {
+    const esito = await mostraDomanda(
+      "Salva File",
+      "Scegli dove meter el file de salvataggio. Te lo domando solo sta volta: " +
+        "dopo el zogo lo aggiorna da solo ogni volta che te fa Salva File.",
+      "Scegli",
+      scegli,
+    );
+    return esito ?? "anula";
+  }
+  const scrivi = async () => {
+    try {
+      await scriviManiglia(h, testo);
+      return "ok";
+    } catch (err) {
+      if ((err as DOMException)?.name === "NotFoundError") {
+        return "perso"; // file spostà o cancelà
+      }
+      throw err;
+    }
+  };
+  let permesso = "prompt";
+  try {
+    permesso = await h.queryPermission({ mode: "readwrite" });
+  } catch (err) {
+    // gnente
+  }
+  let esito: string | null;
+  if (permesso === "granted") {
+    esito = await scrivi();
+  } else {
+    // Dopo aver riaverto la pagina el browser domanda de novo el permesso
+    esito = await mostraDomanda(
+      "Salva File",
+      "Posso aggiornar el file " + (h.name ?? nome) + "?",
+      "Aggiorna",
+      async () => {
+        if ((await h.requestPermission({ mode: "readwrite" })) !== "granted") {
+          return "anula";
+        }
+        return scrivi();
+      },
+    );
+  }
+  if (esito === "perso") {
+    const nuovo = await mostraDomanda(
+      "Salva File",
+      "No trovo più el file de prima (spostà o cancelà?). Scegli de novo dove meterlo.",
+      "Scegli",
+      scegli,
+    );
+    return nuovo ?? "anula";
+  }
+  return esito ?? "anula";
+};
+
 export const avviaPonte = (opz: OpzioniPonte) => {
   const log = opz.log ?? (() => {});
   // 1.50: sul telefono 25 ms (con 12 la pagina lexeva la cartela 80 volte al
@@ -683,7 +892,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     }
     for (const c of candidate) {
       for await (const [nome] of c.entries()) {
-        if (/^muia_(ctl|txt|esci|tasti|mappa)_/.test(nome)) {
+        if (/^muia_(ctl|txt|esci|tasti|mappa|file|chiedifile)_/.test(nome)) {
           return c;
         }
       }
@@ -719,7 +928,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     nomi.sort();
     const adesso = Date.now();
     for (const nome of nomi) {
-      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa)_([^_]+)_(\d+)\.bin$/.exec(nome);
+      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|ripris)_([^_]+)_(\d+)\.bin$/.exec(nome);
       if (m === null) {
         continue;
       }
@@ -737,6 +946,42 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         }
         await cartella.removeEntry(nome).catch(() => {});
         mappaLibera = new TextDecoder().decode(dati) !== "0";
+        continue;
+      }
+      if (tipo === "file") {
+        if (finestraAperta) {
+          continue;
+        }
+        const dati = await leggi(nome);
+        if (dati === null) {
+          continue;
+        }
+        await cartella.removeEntry(nome).catch(() => {});
+        const testo = new TextDecoder().decode(dati);
+        const a = testo.indexOf("\n");
+        const b = testo.indexOf("\n", a + 1);
+        const dir = cartella;
+        void salvaSuFile(testo.slice(0, a), testo.slice(a + 1, b), testo.slice(b + 1))
+          .catch((err) => {
+            log("ponte: Salva File", err);
+            return "erore\n" + ((err as Error)?.message ?? String(err));
+          })
+          .then((esito) => scriviIn(dir, `${PREFISSO}fileris_${sigla}_${numero}.bin`, esito));
+        continue;
+      }
+      if (tipo === "chiedifile") {
+        await cartella.removeEntry(nome).catch(() => {});
+        const daCaricar = opz.fileDaCaricare?.() ?? null;
+        const risposta = `${PREFISSO}ripris_${sigla}_${numero}.bin`;
+        if (daCaricar === null) {
+          await scriviIn(cartella, risposta, "no");
+        } else {
+          const testa = new TextEncoder().encode("si\n");
+          const tutto = new Uint8Array(testa.length + daCaricar.length);
+          tutto.set(testa, 0);
+          tutto.set(daCaricar, testa.length);
+          await scrivi(risposta, tutto).catch((err) => log("ponte: file da caricar", err));
+        }
         continue;
       }
       if (tipo === "tasti") {
