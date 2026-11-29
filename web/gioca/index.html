@@ -257,6 +257,51 @@
         max-width: 420px;
         line-height: 1.5;
       }
+      /* "Carica salvataggio": sotto Gioca, ben visibile ma meno importante */
+      #start-button .carica {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: -4px;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #fff;
+        background: rgba(10, 30, 60, 0.78);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        padding: 9px 22px 9px 16px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+        cursor: pointer;
+        text-shadow: 0 1px 0 #000;
+      }
+      #start-button .carica .cartela {
+        font-size: 18px;
+      }
+      #start-button .carica:hover,
+      #start-button .carica:focus-visible {
+        background: rgba(42, 91, 168, 0.9);
+        outline: none;
+      }
+      #start-button .carica:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      #start-button .carica:disabled {
+        opacity: 0.5;
+      }
+      #start-button #save-msg {
+        max-width: 420px;
+        margin-top: -8px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        text-shadow: 0 1px 0 #000, 0 0 6px #000;
+      }
+      #start-button #save-msg:empty {
+        display: none;
+      }
       /* Copia dei salvataggi (solo nella schermata "Gioca") */
       #save-tools {
         display: none;
@@ -580,24 +625,26 @@
     </div>
     <div id="status" style="display: none"></div>
 
-    <button id="start-button" class="center" type="button">
+    <div id="start-button" class="center" role="button" tabindex="0">
       <span class="play"><span class="ball"></span>Gioca</span>
+      <button id="save-import" class="carica" type="button">
+        <span class="cartela" aria-hidden="true">📂</span>Carica salvataggio
+      </button>
+      <div id="save-msg" role="status"></div>
       <span class="hint only-desktop">
         Frecce per muoverti · Z o Spazio = A · X = B · Esc menu · D menu rapido · I tasti si cambiano in "Conza el zogo" → Tasti
       </span>
       <span class="hint only-touch">Se zoga in verticale o in orizzontale</span>
-    </button>
+    </div>
 
     <div id="save-tools">
-      <div id="save-msg" role="status"></div>
       <div class="row">
         <button id="save-export" type="button">Salva una copia dei salvataggi</button>
-        <button id="save-import" type="button">Carica salvataggio</button>
       </div>
       <div class="note">
         I salvataggi resta in sto browser. Nel zogo, <b>Salva File</b> te fa
-        anca un file tuo: con <b>Carica salvataggio</b> te lo rimeti se te
-        cancelli i dati del sito o se te cambi telefono o computer.
+        anca un file tuo: con <b>Carica salvataggio</b> (sotto Gioca) te lo
+        rimeti se te cancelli i dati del sito o se te cambi telefono o computer.
       </div>
       <input id="save-file" type="file" accept=".json,application/json" hidden />
     </div>

@@ -370,17 +370,22 @@ module MuiaFile
     Dir.glob(SaveData::FILE_PATH + ".muia_prova.v*.bak").each { |f| File.delete(f) rescue nil }
   end
 
-  # Ciama prima del menu iniziale. Se ghe xe un file, lo mete al posto del
-  # salvataggio; se el salvataggio intiero no va, tien el riassunto per dopo.
+  # Ciama prima del menu iniziale (browser): se la pagina ga un file, lo dopra
   def ripristina
     @riassunto = nil
     dati = chiedi_ripristino
     return if !dati.is_a?(Hash)
+    usa_dati(dati, _INTL("File caricà! Sceglì Continua par zogar."))
+  end
+
+  # Mete i dati del file al posto del salvataggio. Se el salvataggio intiero no
+  # va, tien el riassunto per dopo. Torna :caricà, :riassunto o nil.
+  def usa_dati(dati, messagio_ok)
     r = dati["riassunto"].is_a?(Hash) ? dati["riassunto"] : {}
     nome = r["nome"] || "?"
     if SaveData.exists?
-      return if !pbConfirmMessage(
-        _INTL("Te ga caricà el file de {1}. Lo dopro al posto del salvataggio de sto browser?", nome)
+      return nil if !pbConfirmMessage(
+        _INTL("Te ga caricà el file de {1}. Lo dopro al posto del salvataggio che ghe xe adesso?", nome)
       )
     end
     prova_file = SaveData::FILE_PATH + ".muia_prova"
@@ -390,17 +395,98 @@ module MuiaFile
       end
       File.binwrite(SaveData::FILE_PATH, File.binread(prova_file))
       File.delete(prova_file) rescue nil
-      pbMessage(_INTL("File caricà! Sceglì Continua par zogar."))
-      return
+      pbMessage(messagio_ok)
+      return :caricà
     end
     File.delete(prova_file) rescue nil
     if r["squadra"].is_a?(Array)
       pbMessage(_INTL("El salvataggio xe de una versione massa diversa del zogo.") + "\1")
       pbMessage(_INTL("Te riporto dove che te iera, coi tui Pokémon. Ricordite de salvar!"))
       @riassunto = r
-    else
-      pbMessage(_INTL("Sto file no se pol verzer."))
+      return :riassunto
     end
+    pbMessage(_INTL("Sto file no se pol verzer."))
+    return nil
+  end
+
+  #-----------------------------------------------------------------------------
+  # "Carica File" nel menu iniziale (solo Game.exe): cerca i file de Salva File
+  # nela cartela dei salvataggi, in quela del zogo e in Download/Desktop/Documenti
+  #-----------------------------------------------------------------------------
+  def cartele_file
+    dirs = [cartela, "."]
+    casa = ENV["USERPROFILE"] || ENV["HOME"]
+    if casa
+      ["Downloads", "Download", "Desktop", "Scrivania", "Documents", "Documenti"].each do |d|
+        dirs.push(File.join(casa, d))
+      end
+    end
+    return dirs.select { |d| File.directory?(d) rescue false }.uniq
+  end
+
+  def json_campo(testo, chiave)
+    m = testo.match(/"#{Regexp.escape(chiave)}"\s*:\s*"((?:[^"\\]|\\.)*)"/m)
+    return nil if !m
+    return m[1].gsub(/\\(u[0-9a-fA-F]{4}|.)/m) do
+      c = Regexp.last_match(1)
+      case c
+      when "n" then "\n"
+      when "t" then "\t"
+      when "r" then "\r"
+      when "b", "f" then ""
+      else c.start_with?("u") && c.length == 5 ? [c[1..].hex].pack("U") : c
+      end
+    end
+  end
+
+  # [percorso, nome, luogo, data] dei file trovai, el più novo per primo
+  def file_trovai
+    trovai = []
+    cartele_file.each do |d|
+      (Dir.glob(File.join(d, "pokemon-muia*.json")) rescue []).each do |f|
+        next if File.size(f) > 200 * 1024 * 1024
+        testa = File.open(f, "rb") { |io| io.read(4096) }.to_s.force_encoding("UTF-8")
+        next unless testa.include?(FORMATO)
+        trovai.push([f, json_campo(testa, "nome") || "?", json_campo(testa, "luogo") || "",
+                     File.mtime(f)])
+      end
+    end
+    return trovai.uniq { |t| File.expand_path(t[0]) }.sort_by { |t| -t[3].to_f }.first(12)
+  rescue StandardError
+    return []
+  end
+
+  def leggi_file(percorso)
+    testo = File.binread(percorso).force_encoding("UTF-8")
+    return nil if !testo.include?(FORMATO)
+    b64 = json_campo(testo, "dati")
+    return nil if b64.nil? || b64.empty?
+    return Marshal.load(b64.unpack1("m"))
+  rescue StandardError
+    return nil
+  end
+
+  # Torna true se el menu iniziale va rifato (file caricà)
+  def carica_file
+    trovai = file_trovai
+    if trovai.empty?
+      pbMessage(_INTL("No go trovà nissun file de salvataggio (pokemon-muia-....json).") + "\1")
+      pbMessage(_INTL("Meti el file in Download, sul Desktop, in Documenti o nela cartela del zogo e riprova."))
+      return false
+    end
+    voci = trovai.map do |_f, nome, luogo, data|
+      t = data.strftime("%d/%m %H:%M")
+      luogo.empty? ? "#{nome} (#{t})" : "#{nome}, #{luogo} (#{t})"
+    end
+    voci.push(_INTL("Indrio"))
+    scelta = pbMessage(_INTL("Quale file vol caricar?"), voci, voci.length)
+    return false if scelta < 0 || scelta >= trovai.length
+    dati = leggi_file(trovai[scelta][0])
+    if !dati.is_a?(Hash)
+      pbMessage(_INTL("Sto file no se pol verzer."))
+      return false
+    end
+    return !usa_dati(dati, _INTL("File caricà!")).nil?
   end
 
   def riassunto_pendente
@@ -538,6 +624,42 @@ class PokemonLoadScreen
   def pbStartLoadScreen
     r = MuiaFile.riassunto_pendente
     return MuiaFile.avvia_da_riassunto(r) if r
-    return muia_file_pbStartLoadScreen
+    rifar = catch(:muia_file_caricà) do
+      muia_file_pbStartLoadScreen
+      false
+    end
+    return if !rifar
+    # File caricà da "Carica File": se riverzi el menu col salvataggio novo
+    # (o se riparti dal riassunto)
+    @scene.pbEndScene rescue nil
+    r = MuiaFile.riassunto_pendente
+    return MuiaFile.avvia_da_riassunto(r) if r
+    PokemonLoadScreen.new(PokemonLoad_Scene.new).pbStartLoadScreen
+  end
+end
+
+# "Carica File" (solo Game.exe), subito prima de "Esci dal gioco"
+class PokemonLoad_Scene
+  alias muia_file_pbStartScene pbStartScene unless method_defined?(:muia_file_pbStartScene)
+  alias muia_file_pbChoose pbChoose unless method_defined?(:muia_file_pbChoose)
+
+  def pbStartScene(commands, *args)
+    @muia_carica = nil
+    if !MuiaFile.web?
+      esci = commands.index(_INTL("Quit Game")) || commands.length
+      commands.insert(esci, _INTL("Carica File"))
+      @muia_carica = esci
+    end
+    return muia_file_pbStartScene(commands, *args)
+  end
+
+  def pbChoose(commands)
+    loop do
+      ret = muia_file_pbChoose(commands)
+      return ret if @muia_carica.nil?
+      return (ret > @muia_carica ? ret - 1 : ret) if ret != @muia_carica
+      pbPlayDecisionSE rescue nil
+      throw(:muia_file_caricà, true) if MuiaFile.carica_file
+    end
   end
 end

@@ -806,6 +806,7 @@ if (saveToolsEl !== null) {
   });
   if (opfs === null) {
     saveToolsEl.querySelector(".row")?.setAttribute("hidden", "");
+    btnImport.setAttribute("hidden", "");
   }
 }
 
@@ -819,6 +820,10 @@ if (startButton !== null) {
   }
   await new Promise<void>((resolve) => {
     const go = (ev: Event) => {
+      // "Carica salvataggio" e el so messagio xe dentro la schermata: no i fa partir el zogo
+      if ((ev.target as HTMLElement | null)?.closest?.("#save-import, #save-msg")) {
+        return;
+      }
       ev.preventDefault();
       startButton.removeEventListener("click", go);
       document.removeEventListener("keydown", onKey);
@@ -826,7 +831,7 @@ if (startButton !== null) {
     };
     const onKey = (ev: KeyboardEvent) => {
       // Invio/Spazio su un bottone delle copie non deve far partire il gioco
-      if ((ev.target as HTMLElement | null)?.closest?.("#save-tools")) {
+      if ((ev.target as HTMLElement | null)?.closest?.("#save-tools, #save-import")) {
         return;
       }
       if (ev.key === "Enter" || ev.key === " " || ev.key === "c") {
