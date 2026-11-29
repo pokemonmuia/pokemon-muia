@@ -28,10 +28,8 @@ module MuiaStoria
     when MAPA_MOLO
       metti(map, evento(1085, 64, 13, [{ gfx: "trainer_SAILOR", dir: 8, cmd: "MuiaStoria.controlor" }],
                         "Controlor del Delfin Verde"))
-    when MAPA_CASA
-      if mapa_da_dar?
-        metti(map, evento(1095, 0, 0, [{ trig: 3, cmd: "MuiaStoria.mama_mapa" }]))
-      end
+    # 1.54: la mama no dà più la mapa (tuti sa come che xe fata Muia).
+    # L'evento 1095 e lo switch 87 (SW_MAPA) resta liberi: no riusarli.
     end
     if imboscada_da_far(map_id)
       metti(map, evento(1090, 0, 0, [{ trig: 3, through: true, cmd: "MuiaStoria.imboscada" }], "Tubo (imboscada)"))
