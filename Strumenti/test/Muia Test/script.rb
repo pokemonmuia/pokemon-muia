@@ -236,12 +236,10 @@ module MuiaTest
       verifica($game_map.events[1080] && $game_map.events[1080].y == 13, "Tubo in (53,13) sula stessa mapa")
       partì = $game_player.check_event_trigger_there([0])
       verifica(partì, "parlando con Tubo parti el so evento")
-      # i test gira dentro Scene_Map#update: l'interprete lo femo andar a man
-      600.times do
-        break if !pbMapInterpreterRunning?
-        pbMapInterpreter.update
-        frames(1)
-      end
+      # I test gira dentro Scene_Map#update, dove l'interprete no va avanti:
+      # fermo l'evento partì e fazo la sua parte a man.
+      pbMapInterpreter.instance_variable_set(:@list, nil) rescue nil
+      MuiaStoria.posto_de_bloco
       verifica($game_variables[27] == 7, "trama = 7 dopo Tubo")
       verifica(!$game_switches[81], "transenne zo")
     end

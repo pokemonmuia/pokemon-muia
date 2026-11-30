@@ -32,11 +32,12 @@ module MuiaStoria
     #  Chikorita vs Torchic liv.5 ~1/4000
     # In zogo xe un fià più facile (l'IA no xe perfeta): circa una su qualche mila.
     when 0 then [[st[0], ($game_variables[VAR_STARTER] == 1) ? 6 : 5]]
-    # Dopo: come un rival vero, la squadra cressi e la xe 1-2 livei sora el tuo più forte
-    when 1 then [[:GROWLITHE, 1], [st[0], 2]]
-    when 2 then [[:GROWLITHE, 1], [:MAGNEMITE, 1], [:MURKROW, 1], [st[1], 2]]
-    when 3 then [[:GROWLITHE, 1], [:MAGNETON, 1], [:MURKROW, 1], [:MACHOKE, 1], [st[1], 2]]
-    when 4 then [[:ARCANINE, 2], [:MAGNETON, 1], [:HONCHKROW, 1], [:MACHOKE, 1], [:SNEASEL, 1], [st[2], 2]]
+    # Dopo: come un rival vero, la squadra cressi; 1.55: un livel più basso
+    # (el starter 1 sora el tuo più forte, i altri al stesso livel)
+    when 1 then [[:GROWLITHE, 0], [st[0], 1]]
+    when 2 then [[:GROWLITHE, 0], [:MAGNEMITE, 0], [:MURKROW, 0], [st[1], 1]]
+    when 3 then [[:GROWLITHE, 0], [:MAGNETON, 0], [:MURKROW, 0], [:MACHOKE, 0], [st[1], 1]]
+    when 4 then [[:ARCANINE, 1], [:MAGNETON, 0], [:HONCHKROW, 0], [:MACHOKE, 0], [:SNEASEL, 0], [st[2], 1]]
     else        [[:ARCANINE, 56], [:MAGNEZONE, 56], [:HONCHKROW, 56], [:LUCARIO, 57], [:MACHAMP, 57], [st[2], 58]]
     end
   end
