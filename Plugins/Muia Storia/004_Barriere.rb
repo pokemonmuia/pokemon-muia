@@ -86,7 +86,7 @@ module MuiaStoria
     [1063, 0, 21, "trainer_ROCKER", true],     [1064, 0, 22, "trainer_BIKER", false],
     [1065, 0, 34, "trainer_TWINS", false],     [1066, 0, 35, "trainer_LASS", false]
   ]
-  RIONE_SQUADRA = [[:ZIGZAGOON, -4], [:POOCHYENA, -3], [:SCRAGGY, -2]]   # 1.55: un livel più basso
+  RIONE_SQUADRA = [[:ZIGZAGOON, -3], [:POOCHYENA, -2], [:SCRAGGY, -1]]
 
   def self.mulo_rion(capo)
     if !capo

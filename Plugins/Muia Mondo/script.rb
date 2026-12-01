@@ -39,9 +39,8 @@ module MuiaMondo
   # I livei NO i xe fissi: ogni pokemon xe tra 4 soto e 2 sora el to più forte
   # (vedi LIVEL_SOTO/LIVEL_SORA), e se el livel xe alto el vien za evolù.
   # Un alenador compar solo quando la storia xe rivada al punto giusto.
-  # 1.55: un livel più basso (prima -4..+2)
-  LIVEL_SOTO = 5
-  LIVEL_SORA = 1
+  LIVEL_SOTO = 4
+  LIVEL_SORA = 2
   ALENADORI = [
     # --- Centro storico, dopo la prima lota con Tubo ---
     [957, 76, 10, 7, :YOUNGSTER, "Mulo Kevin", [:RATTATA, :ZIGZAGOON],
