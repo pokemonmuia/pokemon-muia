@@ -970,6 +970,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         continue;
       }
       if (tipo === "chiedifile") {
+        avvioFinoA = 0; // risposto: se torna al ritmo de riposo
         await cartella.removeEntry(nome).catch(() => {});
         const daCaricar = opz.fileDaCaricare?.() ?? null;
         const risposta = `${PREFISSO}ripris_${sigla}_${numero}.bin`;
@@ -1099,12 +1100,18 @@ export const avviaPonte = (opz: OpzioniPonte) => {
   // consumar batteria; durante la partìa ogni "intervallo" (12 ms).
   // Sul PC un poco più spesso, par saver subito se Esc verzi el menu o torna indrio
   const RIPOSO_MS = soloTouch() ? 500 : 150;
+  // 1.56: all'avvio el zogo domanda subito "ghe xe un file da caricar?" e el
+  // speta la risposta: fin che no la ga (al massimo 2 minuti) se controla
+  // ogni "intervallo", cussì el zogo parti subito.
+  let avvioFinoA = Date.now() + 120000;
   let ultimoGiro = 0;
   const timer = setInterval(async () => {
     if (occupato) {
       return;
     }
-    if (sessione === null && Date.now() - ultimoGiro < RIPOSO_MS) {
+    // (fin che no se ga trovà la cartela del zogo, ogni 100 ms: no se rallenta l'avvio)
+    const riposo = Date.now() < avvioFinoA ? (cartella === null ? 100 : 0) : RIPOSO_MS;
+    if (sessione === null && Date.now() - ultimoGiro < riposo) {
       return;
     }
     occupato = true;

@@ -328,15 +328,72 @@ module MuiaFile
   #-----------------------------------------------------------------------------
   # Carica: la pagina ga un file? (solo browser, prima del menu iniziale)
   #-----------------------------------------------------------------------------
+  # Intanto che se speta la pagina: una Poké Ball che rotola e una frase (1.56)
+  FRASI_ATESA = [
+    _INTL("Varo se te ga un salvataggio…"),
+    _INTL("Cerco el Libreto in scarsela…"),
+    _INTL("Un atimo, che finisso el caffè…")
+  ]
+
+  def atesa_crea
+    vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
+    vp.z = 99_999
+    balla = Sprite.new(vp)
+    balla.bitmap = Bitmap.new("Graphics/Items/POKEBALL") rescue Bitmap.new(32, 32)
+    balla.ox = balla.bitmap.width / 2
+    balla.oy = balla.bitmap.height / 2
+    balla.y = Graphics.height / 2 - 8
+    testo = Sprite.new(vp)
+    testo.bitmap = Bitmap.new(Graphics.width, 40)
+    pbSetSystemFont(testo.bitmap) rescue nil
+    testo.y = Graphics.height / 2 + 24
+    frase = FRASI_ATESA.sample
+    pbDrawTextPositions(testo.bitmap, [[frase, Graphics.width / 2, 8, :center,
+                                        Color.new(248, 248, 248), Color.new(64, 64, 64)]]) rescue nil
+    return [vp, balla, testo]
+  rescue StandardError
+    return nil
+  end
+
+  def atesa_aggiorna(atesa, t)
+    return if !atesa
+    balla = atesa[1]
+    larg = Graphics.width + 64
+    balla.x = ((t * 140) % larg) - 32         # rotola da sinistra a destra
+    balla.angle = -(t * 140 * 360 / (Math::PI * 32)) % 360
+  end
+
+  def atesa_chiudi(atesa)
+    return if !atesa
+    atesa[1].bitmap&.dispose
+    atesa[2].bitmap&.dispose
+    atesa.each(&:dispose)
+  rescue StandardError
+    nil
+  end
+
   def chiedi_ripristino
     return nil unless web?
     sigla = nova_sigla
     richiesta = scrivi("chiedifile", sigla, "?")
     t0 = Time.now
     risposta = "muia_ripris_#{sigla}_00000001.bin"
+    atesa = nil
+    begin
+      chiedi_ripristino_ciclo(richiesta, risposta, t0) do |t|
+        atesa ||= atesa_crea if t > 0.4       # se xe svelto no se vedi gnente
+        atesa_aggiorna(atesa, t)
+      end
+    ensure
+      atesa_chiudi(atesa)
+    end
+  end
+
+  def chiedi_ripristino_ciclo(richiesta, risposta, t0)
     loop do
       Graphics.update
       Input.update
+      yield Time.now - t0
       if File.exist?(File.join(cartela, richiesta))
         if Time.now - t0 > ATTESA_PAGINA
           File.delete(File.join(cartela, richiesta)) rescue nil
