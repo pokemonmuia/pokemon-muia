@@ -133,7 +133,7 @@ module MuiaStoria
 
   def self.mama_scarpe
     mama = ev(1011)
-    pbMessage(_INTL("???: Cocoloooo! Speta, speta!"))
+    pbMessage(_INTL("???: Ciao Picio! Speta, speta!"))
     if mama
       mama.moveto(*MAMA_INGRESSO)
       grafica(mama, "NPC 28", 2)
@@ -152,7 +152,7 @@ module MuiaStoria
     $player.has_running_shoes = true
     pbMessage(_INTL("Tien premù el tasto B (o X sula tastiera) mentre te camini per corer."))
     dì("MAMA", _INTL("Bon, mi torno a casa in Cul de Nave. Se va su de qua, per Calle Parini: varda dove che vado, cussì te impari la strada!"))
-    dì("MAMA", _INTL("Se te servi qualcossa, la porta xe sempre verta. Ciao cocolo!"))
+    dì("MAMA", _INTL("Se te servi qualcossa, la porta xe sempre verta. Ciao Picio!"))
     if mama
       camina(mama, *MAMA_INGRESSO, corri: true)   # e la scampa via de corsa
       mama.erase

@@ -172,6 +172,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **01122026** **Lote**: tasti in alto **BIAVA | POKéMON**, soto **SACCOCCIA | SCAMPA**. **Gnente più disobedienza**: i tui pokemon ubidissi sempre, anca se i xe alti de livel e te ga pochi bolli. **Avversari un livel più bassi**: alenadori de strada (da 5 soto a 1 sora el tuo più forte, prima da 4 soto a 2 sora), Tubo (el starter 1 sora, i altri al tuo livel) e i muli de Santa Lucia. Versione 1.55.
 - **02122026** **Avvio più svelto**: prima del menu iniziale el zogo domanda ala pagina se te ga caricà un file de salvataggio; desso la pagina ghe risponde subito (prima la podeva far spetar fin mezo secondo e più). Se la risposta tarda, in mezo al schermo **rotola una Poké Ball** con una frase ("Varo se te ga un salvataggio…", "Cerco el Libreto in scarsela…", "Un atimo, che finisso el caffè…"). Versione 1.56.
 - **02122026** **Livei dei alenadori come prima** (quei dela 1.53): la disobedienza resta tolta, i pokemon te ubidissi sempre a qualsiasi livel, anca con zero bolli. Versione 1.57.
+- **02122026** **Alenadori in palestra**: come nei zoghi veri, prima de ogni capopalestra ghe xe do alenadori dela so compagnia del Carneval (16 in tuto, coi pokemon del tipo dela compagnia e un fià più bassi del capo). I te vedi de lontan e i vien a sfidarte; per rivar al capo se ga de passar davanti a tuti e do. La mama desso te ciama **"Ciao Picio!"**. Versione 1.58.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.ù
