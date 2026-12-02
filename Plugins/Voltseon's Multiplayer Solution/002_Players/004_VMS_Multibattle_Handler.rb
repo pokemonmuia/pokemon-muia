@@ -448,7 +448,7 @@ module VMS
 
       # Temporarily replace local party with selected 3 Pokémon
       old_party = $player.party
-      $player.party = new_party
+      $player.party = VMS.muia_livel50(new_party)   # Muia 1.69: tuti al 50
 
       VMS.log("MB: Starting battle. lobby=#{lobby_id} team=#{my_team} slot=#{my_slot}")
       $game_temp.vms[:mb_in_battle] = true
@@ -518,6 +518,8 @@ module VMS
         parties[global_idx] = VMS.muia_squadra_oggetti(st[4])
       end
     end
+    # Muia 1.69: tuti al 50, su tuti e 4 i zogadori
+    parties.each_key { |g| parties[g] = VMS.muia_livel50(parties[g]) }
     return parties
   end
 

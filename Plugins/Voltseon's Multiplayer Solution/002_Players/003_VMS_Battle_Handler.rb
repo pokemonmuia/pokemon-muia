@@ -58,10 +58,10 @@ module VMS
       end
 
       old_party = $player.party
-      $player.party = new_party if new_party
+      $player.party = VMS.muia_livel50(new_party) if new_party   # Muia 1.69: tuti al 50
 
       trainer = NPCTrainer.new(player.name, player.trainer_type, 0)
-      trainer.party = filtered_opponent_party
+      trainer.party = VMS.muia_livel50(filtered_opponent_party)   # Muia 1.69: tuti al 50
 
       srand($game_temp.vms[:seed])
 
