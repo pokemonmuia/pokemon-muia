@@ -238,8 +238,6 @@ module MuiaFile
 
   def contenuto_file
     dati = { "salvataggio" => File.binread(SaveData::FILE_PATH), "riassunto" => riassunto }
-    # firma anti-modifica (Muia Anticheat): chi cambia el file a man la rompe
-    prova { dati["firma"] = MuiaAnticheat.firma(dati["salvataggio"], dati["riassunto"]) } if defined?(MuiaAnticheat)
     b64 = [Marshal.dump(dati)].pack("m0")
     luogo = prova { pbGetMapNameFromId($game_map.map_id) } || ""
     campi = [
@@ -442,11 +440,6 @@ module MuiaFile
   def usa_dati(dati, messagio_ok)
     r = dati["riassunto"].is_a?(Hash) ? dati["riassunto"] : {}
     nome = r["nome"] || "?"
-    if defined?(MuiaAnticheat) && !MuiaAnticheat.firma_ok?(dati)
-      pbMessage(_INTL("Sindaco Pochibori: Ehi! Sto file xe sta tocà a man: la firma no torna. No lo posso caricar.") + "\1")
-      pbMessage(_INTL("Usa el file che te ga fato el zogo, e no ciaparte scorciatoie!"))
-      return nil
-    end
     if SaveData.exists?
       return nil if !pbConfirmMessage(
         _INTL("Te ga caricà el file de {1}. Lo dopro al posto del salvataggio che ghe xe adesso?", nome)
