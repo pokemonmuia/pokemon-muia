@@ -69,6 +69,9 @@ module MuiaStoria
     # Muia Mondo: solo i alenadori de strada (no la Lega)
     return if id >= 900 && !(defined?(MuiaMondo::ALENADORI) && MuiaMondo::ALENADORI.any? { |a| a[0] == id })
     vitorie[[$game_map.map_id, id]] = adesso
+    # 1.63: el alenador te dà el so numero (Pokégear, Telefono)
+    tr = alenadori.first
+    MuiaPokegear.offri_numero($game_map.map_id, id, tr.trainer_type, tr.name) if defined?(MuiaPokegear) && tr
   end
 
   # Ogni volta che se riva in una mapa: i alenadori batui da più de 24 ore torna

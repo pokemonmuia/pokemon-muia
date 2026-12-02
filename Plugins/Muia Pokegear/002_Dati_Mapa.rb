@@ -1,0 +1,51 @@
+# Generà da Strumenti/mapa_mondo (no modificar a man: rifà el file).
+module MuiaPokegear
+  MAPA_PX = 8
+  MAPA_LARGHEZZA = 1888
+  MAPA_ALTEZZA = 2640
+  # id => [x, y, larghezza, altezza (in casele), nome]
+  MAPE_MONDO = {
+    22 => [106, 290, 90, 20, "Molo dei Bersaglieri"],
+    32 => [93, 169, 31, 15, "Via Dante Alighieri"],
+    42 => [93, 184, 58, 26, "Piazza Marconi"],
+    43 => [106, 230, 45, 20, "Mandracchio_2"],
+    48 => [86, 230, 20, 80, "Solo_Molo"],
+    76 => [93, 210, 58, 20, "Mandracchio"],
+    77 => [106, 250, 45, 40, "Circolo della Vela"],
+    78 => [86, 310, 60, 20, "Punta Molo C.Colombo"],
+    79 => [151, 230, 45, 60, "Circolo della Vela_2"],
+    81 => [13, 210, 80, 20, "Caliterna"],
+    82 => [13, 184, 59, 26, "Caliterna (P)"],
+    83 => [72, 184, 21, 26, "Vecchio Squero"],
+    84 => [72, 169, 21, 15, "Via Dante Alighieri (Volto)"],
+    85 => [22, 154, 50, 30, "Piazza Della Repubblica"],
+    86 => [34, 139, 38, 15, "Via Roma"],
+    87 => [72, 149, 20, 20, "Cul de Nave"],
+    88 => [12, 134, 22, 20, "Coppa Rotatoria"],
+    89 => [92, 149, 32, 20, "Calli: Bernardis / Parini"],
+    90 => [124, 169, 27, 15, "Calle Parini (Bassa)"],
+    91 => [124, 149, 27, 20, "Calle Parini (Alta)"],
+    92 => [72, 134, 55, 15, "Via Roma_2"],
+    93 => [127, 134, 24, 15, "Salita delle Mura / Via della Torre"],
+    94 => [34, 116, 38, 23, "Ricreatorio F. Penso"],
+    95 => [72, 104, 20, 30, "Via G. Mazzini / Parco giochi"],
+    96 => [92, 104, 26, 30, "Giardinetti D'Europa"],
+    97 => [118, 89, 33, 45, "Via Gabriele D'Annunzio"],
+    98 => [72, 89, 46, 15, "Via S. Giovanni"],
+    99 => [52, 89, 20, 27, "Via S. Giovanni_2"],
+    100 => [32, 101, 20, 15, "Via Singolo"],
+    101 => [32, 83, 20, 18, "Via S. Giovanni_3"],
+    102 => [2, 101, 30, 15, "Piazzale Foschiatti"],
+    103 => [2, 116, 32, 18, "Piazzale Curriel"],
+    104 => [0, 51, 32, 50, "Via Mazzarei"],
+    105 => [32, 51, 20, 32, "Via Mazzarei_2"],
+    106 => [72, 36, 20, 53, "Viale XXV Aprile_1"],
+    107 => [52, 51, 20, 38, "Via S. Giovanni_4"],
+    108 => [0, 36, 72, 15, "Via Bembo"],
+    109 => [92, 36, 26, 53, "Via Borgolauro"],
+    110 => [118, 36, 33, 53, "Via Gabriele D'annunzio"],
+    113 => [151, 169, 36, 41, "Piazza Santa Lucia"],
+    128 => [196, 230, 40, 40, "Porto San Rocco"],
+    129 => [118, 0, 33, 36, "Muggia Vecia"],
+  }
+end
