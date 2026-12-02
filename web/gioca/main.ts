@@ -709,6 +709,31 @@ const percorsoValido = (p: unknown): p is string =>
 const FILE_FORMATO = "pokemon-muia-file";
 let fileDaCaricare: Uint8Array | null = null;
 
+// "Carica salvataggio" dal menu del zogo (1.60): lexe un file de Salva File
+// e torna i dati per el zogo, o un messagio se no va.
+const leggiFileSalvataggio = async (file: File): Promise<Uint8Array | string> => {
+  if (file.size > COPIA_MAX_BYTE) {
+    return "Sto file xe massa grando per esser un salvataggio.";
+  }
+  let dati: any;
+  try {
+    dati = JSON.parse(await file.text());
+  } catch (err) {
+    return "Sto file no xe un salvataggio de Pokémon Muia.";
+  }
+  if (dati?.formato === COPIA_FORMATO) {
+    return "Sto xe un backup completo dei salvataggi: caricalo dala pagina iniziale (prima de Gioca).";
+  }
+  if (dati?.formato !== FILE_FORMATO || typeof dati.dati !== "string" || dati.dati.length === 0) {
+    return "Sto file no xe un salvataggio de Pokémon Muia.";
+  }
+  try {
+    return b64InBytes(dati.dati);
+  } catch (err) {
+    return "Sto file de salvataggio xe rovinà.";
+  }
+};
+
 const importaSalvataggi = async (file: File) => {
   if (file.size > COPIA_MAX_BYTE) {
     saveMsg("Sto file xe massa grando per esser un salvataggio.", true);
@@ -1228,6 +1253,7 @@ if (opfs !== null && opfs !== undefined) {
       fileDaCaricare = null;
       return f;
     },
+    leggiFileSalvataggio: leggiFileSalvataggio,
   });
 }
 

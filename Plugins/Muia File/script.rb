@@ -546,6 +546,38 @@ module MuiaFile
     return !usa_dati(dati, _INTL("File caricà!")).nil?
   end
 
+  # "Carica salvataggio" nel menu iniziale del browser (1.60): la pagina verzi
+  # una finestra per sceglier el file (anca de un altro telefono/computer)
+  def carica_web
+    sigla = nova_sigla
+    richiesta = scrivi("sceglifile", sigla, "?")
+    risposta = "muia_ripris_#{sigla}_00000001.bin"
+    t0 = Time.now
+    loop do
+      Graphics.update
+      Input.update
+      if File.exist?(File.join(cartela, richiesta))
+        next if Time.now - t0 <= ATTESA_PAGINA
+        File.delete(File.join(cartela, richiesta)) rescue nil
+        pbMessage(_INTL("La pagina no risponde. Ricarighela e riprova, o carica el file dala pagina iniziale."))
+        return false
+      end
+      dati = leggi(risposta)
+      next if dati.nil?
+      return false unless dati.start_with?("si\n".b)
+      h = (Marshal.load(dati[3..]) rescue nil)
+      if !h.is_a?(Hash)
+        pbMessage(_INTL("Sto file no se pol verzer."))
+        return false
+      end
+      return !usa_dati(h, _INTL("File caricà! Sceglì Continua par zogar.")).nil?
+    end
+  rescue StandardError => e
+    echoln("Muia File: Carica salvataggio: #{e.message}") rescue nil
+    pbMessage(_INTL("Sto file no se pol verzer."))
+    return false
+  end
+
   def riassunto_pendente
     return @riassunto
   end
@@ -695,18 +727,16 @@ class PokemonLoadScreen
   end
 end
 
-# "Carica File" (solo Game.exe), subito prima de "Esci dal gioco"
+# "Carica salvataggio" subito soto "Nuova partita" (Game.exe e browser)
 class PokemonLoad_Scene
   alias muia_file_pbStartScene pbStartScene unless method_defined?(:muia_file_pbStartScene)
   alias muia_file_pbChoose pbChoose unless method_defined?(:muia_file_pbChoose)
 
   def pbStartScene(commands, *args)
-    @muia_carica = nil
-    if !MuiaFile.web?
-      esci = commands.index(_INTL("Quit Game")) || commands.length
-      commands.insert(esci, _INTL("Carica File"))
-      @muia_carica = esci
-    end
+    nova = commands.index(_INTL("New Game"))
+    posto = nova ? nova + 1 : (commands.index(_INTL("Quit Game")) || commands.length)
+    commands.insert(posto, _INTL("Carica salvataggio"))
+    @muia_carica = posto
     return muia_file_pbStartScene(commands, *args)
   end
 
@@ -716,7 +746,8 @@ class PokemonLoad_Scene
       return ret if @muia_carica.nil?
       return (ret > @muia_carica ? ret - 1 : ret) if ret != @muia_carica
       pbPlayDecisionSE rescue nil
-      throw(:muia_file_caricà, true) if MuiaFile.carica_file
+      caricà = MuiaFile.web? ? MuiaFile.carica_web : MuiaFile.carica_file
+      throw(:muia_file_caricà, true) if caricà
     end
   end
 end

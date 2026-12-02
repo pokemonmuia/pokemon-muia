@@ -26,6 +26,8 @@
 //   muia_fileris_<sigla>_<n>.bin    pagina -> zogo : "ok", "scaricà", "anula", "erore\n..."
 //   muia_chiedifile_<sigla>_<n>.bin zogo -> pagina : ghe xe un file da caricar?
 //   muia_ripris_<sigla>_<n>.bin     pagina -> zogo : "no" o "si\n" + dati
+//   muia_sceglifile_<sigla>_<n>.bin zogo -> pagina : "Carica salvataggio" nel menu: la pagina
+//                                    fa sceglier un file e la risponde con muia_ripris_ (1.60)
 
 type CartellaOpfs = any; // FileSystemDirectoryHandle (tipi non sempre presenti)
 
@@ -43,6 +45,8 @@ export interface OpzioniPonte {
   log?: (...args: unknown[]) => void;
   /** File de salvataggio caricà nela pagina "Gioca" (dati già decodificai), da dar al zogo una volta */
   fileDaCaricare?: () => Uint8Array | null;
+  /** Lexe un file de "Salva File" sielto dal zogador: dati per el zogo, o un messagio de eror */
+  leggiFileSalvataggio?: (f: File) => Promise<Uint8Array | string>;
 }
 
 const FINE = new TextEncoder().encode("MUIA");
@@ -601,6 +605,56 @@ const mostraDomanda = <T>(
     setTimeout(() => si.focus(), 50);
   });
 
+// "Carica salvataggio" dal menu del zogo (1.60): finestra con un boton che
+// verzi la scelta del file (el browser la lassa verzer solo dentro un clic).
+const sceltaFile = (): Promise<File | null> =>
+  new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.style.display = "none";
+    document.body.appendChild(input);
+    let fatto = false;
+    const fine = (f: File | null) => {
+      if (fatto) {
+        return;
+      }
+      fatto = true;
+      input.remove();
+      resolve(f);
+    };
+    input.addEventListener("change", () => fine(input.files?.[0] ?? null));
+    input.addEventListener("cancel", () => fine(null));
+    input.click();
+  });
+
+const scegliFileSalvataggio = async (
+  leggi?: (f: File) => Promise<Uint8Array | string>,
+): Promise<Uint8Array | null> => {
+  if (!leggi) {
+    return null;
+  }
+  let nota =
+    "Sceglì el file che te ga salvà con «Salva File» (pokemon-muia-….json), " +
+    "anca se el vien de un altro telefono o computer.";
+  for (;;) {
+    const esito = await mostraDomanda("Carica salvataggio", nota, "Sceglì el file", async () => {
+      const f = await sceltaFile();
+      if (f === null) {
+        return null;
+      }
+      return await leggi(f);
+    });
+    if (esito === null) {
+      return null;
+    }
+    if (typeof esito !== "string") {
+      return esito;
+    }
+    nota = esito + " Prova con un altro file, o Anula.";
+  }
+};
+
 const scriviManiglia = async (h: any, testo: string) => {
   const w = await h.createWritable();
   await w.write(new Blob([testo], { type: "application/json" }));
@@ -733,11 +787,11 @@ export const avviaPonte = (opz: OpzioniPonte) => {
   const ricordaCreato = (nome: string) => creati.set(nome, Date.now());
 
   // Risposta della pagina al zogo (testo, tasti): un file che finisse con "MUIA"
-  const scriviIn = async (dir: CartellaOpfs, nome: string, testo: string) => {
+  const scriviIn = async (dir: CartellaOpfs, nome: string, testo: string | Uint8Array) => {
     try {
       const fh = await dir.getFileHandle(nome, { create: true });
       const w = await fh.createWritable();
-      const corpo = new TextEncoder().encode(testo);
+      const corpo = typeof testo === "string" ? new TextEncoder().encode(testo) : testo;
       const tutto = new Uint8Array(corpo.length + FINE.length);
       tutto.set(corpo, 0);
       tutto.set(FINE, corpo.length);
@@ -892,7 +946,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     }
     for (const c of candidate) {
       for await (const [nome] of c.entries()) {
-        if (/^muia_(ctl|txt|esci|tasti|mappa|file|chiedifile)_/.test(nome)) {
+        if (/^muia_(ctl|txt|esci|tasti|mappa|file|chiedifile|sceglifile)_/.test(nome)) {
           return c;
         }
       }
@@ -928,7 +982,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     nomi.sort();
     const adesso = Date.now();
     for (const nome of nomi) {
-      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|ripris)_([^_]+)_(\d+)\.bin$/.exec(nome);
+      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|sceglifile|ripris)_([^_]+)_(\d+)\.bin$/.exec(nome);
       if (m === null) {
         continue;
       }
@@ -967,6 +1021,31 @@ export const avviaPonte = (opz: OpzioniPonte) => {
             return "erore\n" + ((err as Error)?.message ?? String(err));
           })
           .then((esito) => scriviIn(dir, `${PREFISSO}fileris_${sigla}_${numero}.bin`, esito));
+        continue;
+      }
+      if (tipo === "sceglifile") {
+        if (finestraAperta) {
+          continue;
+        }
+        await cartella.removeEntry(nome).catch(() => {});
+        const dir = cartella;
+        const risposta = `${PREFISSO}ripris_${sigla}_${numero}.bin`;
+        void scegliFileSalvataggio(opz.leggiFileSalvataggio)
+          .catch((err) => {
+            log("ponte: Carica salvataggio", err);
+            return null;
+          })
+          .then(async (dati) => {
+            if (dati === null) {
+              await scriviIn(dir, risposta, "no");
+              return;
+            }
+            const testa = new TextEncoder().encode("si\n");
+            const tutto = new Uint8Array(testa.length + dati.length);
+            tutto.set(testa, 0);
+            tutto.set(dati, testa.length);
+            await scriviIn(dir, risposta, tutto);
+          });
         continue;
       }
       if (tipo === "chiedifile") {
