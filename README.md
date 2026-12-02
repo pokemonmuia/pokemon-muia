@@ -183,6 +183,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
   - **Jukebox**: quel de sempre.
 - **02122026** **Livei dei alenadori**: anca i alenadori dele mape, quei in palestra e i **capipalestra** sta nel stesso limite dei alenadori de strada: el pokemon più forte dela so squadra xe tra 4 livei soto e 2 sora el tuo più forte (la squadra se sposta tuta insieme e, se serve, i pokemon xe za evolui). Super 4, sindaco e Tubo resta come i xe. Versione 1.63.
 - Quando le mape cambia (buchi tapai, mape nove), la mapa del Pokégear se rifà con: `ruby Strumenti/mapa_mondo/esporta.rb > /tmp/mondo.json && python3 Strumenti/mapa_mondo/disegna.py /tmp/mondo.json && ruby Strumenti/compila_plugin.rb` (o domandè a Claude).
+- **02122026** **Alenadori in palestra**: i sui pokemon desso segue el tuo livel come i alenadori de strada (ognun tra 4 soto e 2 sora el tuo pokemon più forte, e se serve i xe za evolui), no più livei fissi. Versione 1.65.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.ù

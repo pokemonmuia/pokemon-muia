@@ -119,11 +119,10 @@ module MuiaStoria
     pbNoticePlayer(evento) if evento && $game_player
     dì(nome.upcase, _INTL(prima))
     alenador = NPCTrainer.new(nome, tipo)
-    squadra.each { |specie, livel| alenador.party.push(fa_pokemon(specie, livel, alenador)) }
-    # 1.63: stesso limite dei alenadori de strada (vedi Muia Pokegear)
-    if defined?(MuiaPokegear)
-      MuiaPokegear.sposta_squadra(alenador.party, livel_max - MuiaPokegear::LIVEL_SOTO, livel_max + MuiaPokegear::LIVEL_SORA)
-    end
+    # 1.65: livei come i alenadori de strada (MuiaMondo.squadra_scalada: ogni
+    # pokemon tra 4 soto e 2 sora el tuo più forte), no più fissi
+    specie = squadra.map { |sp, _livel| sp }
+    MuiaMondo.squadra_scalada(specie).each { |sp, livel| alenador.party.push(fa_pokemon(sp, livel, alenador)) }
     alenador.lose_text = _INTL(dopo)
     if TrainerBattle.start(alenador)
       $game_self_switches[[MAPA_PALESTRA, id, "A"]] = true
