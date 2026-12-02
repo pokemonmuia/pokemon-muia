@@ -9,7 +9,7 @@
 # Scambia. Par i salvataggi veci la conversion xe in Muia Aggiornamenti.
 #===============================================================================
 class PokemonSystem
-  alias muia_stile_initialize initialize unless method_defined?(:muia_stile_initialize)
+  alias muia_stile_initialize initialize unless private_method_defined?(:muia_stile_initialize)
 
   def initialize
     muia_stile_initialize
