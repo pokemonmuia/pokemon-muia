@@ -212,7 +212,7 @@ SaveData.register_conversion(:muia_1_71_stile_fisso) do
 end
 
 #===============================================================================
-# 1.74: la versione nel menu de pausa, in alto a destra soto le voci del menu
+# 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================
 class PokemonPauseMenu_Scene
   alias muia_ver_pbShowCommands pbShowCommands unless method_defined?(:muia_ver_pbShowCommands)
@@ -231,9 +231,8 @@ class PokemonPauseMenu_Scene
     cmd = @sprites["cmdwindow"]
     cmd.commands = commands
     cmd.resizeToFit(commands)
-    win.x = Graphics.width - win.width
-    win.y = cmd.height
-    win.y = Graphics.height - win.height if win.y + win.height > Graphics.height
+    win.x = 0   # in alto a sinistra (el menu xe a destra)
+    win.y = 0
     win.visible = true
   rescue StandardError
     # se no riessi, el menu resta come prima

@@ -193,6 +193,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **02122026** **Pokémon speciali nel'erba**: ogni zogador, dopo un tot de Pokémon selvadeghi visti (el primo tra 40 e 70, dopo uno ogni 120-180), trova de sicuro un Pokémon **special**: metà dele volte **shiny**, metà **raro** (Dratini, Larvitar, Eevee, Scyther, Lapras, i starter e altri de quei dificili da trovar). Resta anca la fortuna normale (1 shiny su 4096). Conta solo erba, acqua e ami, no i eventi. Versione 1.73.
 - **02122026** **Versione nel menu**: quando te verzi el menu de pausa, in alto a destra (soto le voci del menu) ghe xe scrito **Versione 1.xx**, cussì se sa sempre che version che se zoga. Versione 1.74.
 - **02122026** **Ami par pescar**: MAURETTO al Mandracchio, dopo che te ghe parli, te regala la **Cana Vecia**. Sui moli ghe xe do marinai: **Marinaio Tonin** in Molo dei Bersaglieri te dà la **Cana Bona** (con 3 bolli) e **Capitan Bortolo** in Punta Molo C. Colombo el **Super Amo** (con 6 bolli). Più bon xe l'amo, più rari xe i pessi che abbocca, e col Super Amo xe molto più facile tirar su un **Magikarp shiny**. Versione 1.75.
+- **02122026** **Versione nel menu in alto a sinistra**: la scrita **Versione 1.xx** del menu de pausa desso la xe in alto a sinistra. Versione 1.76.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
