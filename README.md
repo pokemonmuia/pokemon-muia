@@ -188,6 +188,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **02122026** **PC dei Pokémon a casa**: in casa dela mama, al **pianteren** vicin ala finestra, ghe xe un PC par i Pokémon (quel dei strumenti resta de sora).
 - **02122026** **Lote online tuti al 50**: in ogni lota online (anca a quatro) tuti i Pokémon sielti, i tui e quei del'avversario, va in campo al **livel 50** e coi PS pieni, cussì la lota xe sempre giusta. Se dopra una copia: dopo la lota i to Pokémon resta come i iera. Versione 1.69.
 - **02122026** **Anticheat, convocazion vera**: ala terza volta el Sindaco no te parla più al telefono e basta: el zogo te porta **in Comun, davanti al Sindaco** (con la dissolvenza), e xe là che el te ciol i Pokémon. Prima i dialoghi partiva ma te restavi dove che te iera. Versione 1.70.
+- **02122026** **Stile lota Fisso de base**: quando el Pokémon del'avversario va KO, el zogo no te domanda più se te vol cambiar Pokémon prima che el mandi fora el prossimo: te lo cambi dopo, come nei zoghi veri (alenadori, palestre, capipalestra; online za iera cussì). Chi vol la domanda come prima: **Opzioni > Stile lotta > Scambia**. Anca i salvataggi veci parti da Fisso. Versione 1.71.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

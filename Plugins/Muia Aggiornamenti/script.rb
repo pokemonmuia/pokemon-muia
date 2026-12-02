@@ -196,3 +196,17 @@ SaveData.register_conversion(:muia_1_54_via_la_mapa) do
     end
   end
 end
+
+# 1.71: stile lota "Fisso" de base (vedi Muia Storia/015_Stile_Lota.rb). Una
+# volta sola, sui salvataggi veci: chi vol "Scambia" la torna a meter in Opzioni.
+SaveData.register_conversion(:muia_1_71_stile_fisso) do
+  game_version "1.71"
+  display_title "1.71: stile lota Fisso"
+  to_value :pokemon_system do |opzioni|
+    begin
+      opzioni.battlestyle = 1
+    rescue StandardError
+      # se no riessi, resta come che el iera
+    end
+  end
+end
