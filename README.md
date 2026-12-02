@@ -194,6 +194,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **02122026** **Versione nel menu**: quando te verzi el menu de pausa, in alto a destra (soto le voci del menu) ghe xe scrito **Versione 1.xx**, cussì se sa sempre che version che se zoga. Versione 1.74.
 - **02122026** **Ami par pescar**: MAURETTO al Mandracchio, dopo che te ghe parli, te regala la **Cana Vecia**. Sui moli ghe xe do marinai: **Marinaio Tonin** in Molo dei Bersaglieri te dà la **Cana Bona** (con 3 bolli) e **Capitan Bortolo** in Punta Molo C. Colombo el **Super Amo** (con 6 bolli). Più bon xe l'amo, più rari xe i pessi che abbocca, e col Super Amo xe molto più facile tirar su un **Magikarp shiny**. Versione 1.75.
 - **02122026** **Versione nel menu in alto a sinistra**: la scrita **Versione 1.xx** del menu de pausa desso la xe in alto a sinistra. Versione 1.76.
+- **02122026** **Copie e branchi nel'erba**: dopo la prima cattura e dopo el Libreto dela Siora Ornella, nel'erba un incontro su quatro xe una **copia** de Pokémon selvadeghi (lota dopia) e ogni tanto (4 su 100) salta fora un **branco de 3 Pokémon uguali** (lota tripla). Serve almeno do Pokémon in forma. La Poké Ball se pol tirar quando ghe ne resta uno solo. I livei xe quei de sempre. Versione 1.77.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
