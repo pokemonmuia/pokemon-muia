@@ -210,3 +210,47 @@ SaveData.register_conversion(:muia_1_71_stile_fisso) do
     end
   end
 end
+
+#===============================================================================
+# 1.74: la versione nel menu de pausa, in alto a destra soto le voci del menu
+#===============================================================================
+class PokemonPauseMenu_Scene
+  alias muia_ver_pbShowCommands pbShowCommands unless method_defined?(:muia_ver_pbShowCommands)
+  alias muia_ver_pbShowMenu pbShowMenu unless method_defined?(:muia_ver_pbShowMenu)
+  alias muia_ver_pbHideMenu pbHideMenu unless method_defined?(:muia_ver_pbHideMenu)
+
+  def muia_mostra_versione(commands)
+    return if !@sprites || !@viewport
+    testo = _INTL("Versione {1}", MuiaAggiornamenti.versione)
+    if !@sprites["muia_versione"]
+      @sprites["muia_versione"] = Window_UnformattedTextPokemon.newWithSize("", 0, 0, 32, 32, @viewport)
+    end
+    win = @sprites["muia_versione"]
+    win.resizeToFit(testo, Graphics.width)
+    win.text = testo
+    cmd = @sprites["cmdwindow"]
+    cmd.commands = commands
+    cmd.resizeToFit(commands)
+    win.x = Graphics.width - win.width
+    win.y = cmd.height
+    win.y = Graphics.height - win.height if win.y + win.height > Graphics.height
+    win.visible = true
+  rescue StandardError
+    # se no riessi, el menu resta come prima
+  end
+
+  def pbShowCommands(commands)
+    muia_mostra_versione(commands)
+    return muia_ver_pbShowCommands(commands)
+  end
+
+  def pbShowMenu
+    muia_ver_pbShowMenu
+    @sprites["muia_versione"].visible = true if @sprites && @sprites["muia_versione"]
+  end
+
+  def pbHideMenu
+    muia_ver_pbHideMenu
+    @sprites["muia_versione"].visible = false if @sprites && @sprites["muia_versione"]
+  end
+end
