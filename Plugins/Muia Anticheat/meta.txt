@@ -1,4 +1,0 @@
-Name         = Muia Anticheat
-Version      = 2.0
-Essentials   = 21.1
-Credits      = Pokemon Muia
