@@ -67,57 +67,118 @@ module MuiaStatistiche
   end
 
   #-----------------------------------------------------------------------------
-  # Finestrela dopo la cattura
+  # Finestrela dopo la cattura ("scheda"): el Pokémon a sinistra, natura soto,
+  # a destra la tabela con Valor (statistiche), IV ed EV
   #-----------------------------------------------------------------------------
+  SCHEDA_X = 16
+  SCHEDA_Y = 36
+  SCHEDA_W = 480
+  SCHEDA_H = 312
+
   def finestrela(pk)
     return if !pk || pk.egg?
-    w = 400
-    h = 322
     vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
     vp.z = 99_999
-    x = (Graphics.width - w) / 2
-    y = (Graphics.height - h) / 2
-    fondo = Window_UnformattedTextPokemon.newWithSize("", x, y, w, h, vp)
-    testo = BitmapSprite.new(w, h, vp)
-    testo.x = x
-    testo.y = y
-    testo.z = fondo.z + 1
-    bmp = testo.bitmap
-    pbSetSystemFont(bmp)
-    b  = Color.new(64, 64, 64)
-    sh = Color.new(176, 176, 176)
-    su = Color.new(136, 96, 72)     # la natura alza
-    zo = Color.new(64, 120, 152)    # la natura sbassa
-    cambi = {}
-    pk.nature_for_stats.stat_changes.each { |st, v| cambi[st] = (v > 0 ? su : zo) } rescue nil
-    tp = []
-    tp.push([_INTL("{1} Lv. {2}", pk.name, pk.level), 20, 14, :left, b, sh])
-    tp.push([_INTL("Natura: {1}", pk.nature.name), 20, 44, :left, b, sh])
-    tp.push([_INTL("Valor"), 230, 78, :right, b, sh])
-    tp.push([_INTL("IV"), 300, 78, :right, b, sh])
-    tp.push([_INTL("EV"), 370, 78, :right, b, sh])
-    STAT.each_with_index do |s, i|
-      yy = 106 + (i * 28)
-      tp.push([nomi[i], 20, yy, :left, cambi[s] || b, sh])
-      tp.push([valor(pk, s).to_s, 230, yy, :right, b, sh])
-      tp.push([iv(pk, s).to_s, 300, yy, :right, colore_iv(iv(pk, s)), sh])
-      tp.push([ev(pk, s).to_s, 370, yy, :right, b, sh])
-    end
-    t = total_iv(pk)
-    tp.push([_INTL("IV: {1}/186, {2}", t, giudizio_total(t)), 20, 280, :left, b, sh])
-    pbDrawTextPositions(bmp, tp)
+    x = (Graphics.width - SCHEDA_W) / 2
+    y = (Graphics.height - SCHEDA_H) / 2
+    fondo = BitmapSprite.new(Graphics.width, Graphics.height, vp)
+    disegna_scheda(fondo.bitmap, pk, x, y)
+    sprite = PokemonSprite.new(vp)
+    sprite.setOffset(PictureOrigin::CENTER)
+    sprite.setPokemonBitmap(pk)
+    sprite.x = x + 89
+    sprite.y = y + 131
+    adata_al_quadro(sprite, 148)
+    sprite.z = fondo.z + 1
     pbSEPlay("GUI menu open") rescue nil
     loop do
       Graphics.update
       Input.update
-      fondo.update
+      sprite.update
       break if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
     end
     pbPlayDecisionSE rescue nil
   ensure
-    testo&.dispose
+    sprite&.dispose
     fondo&.dispose
     vp&.dispose
+  end
+
+  # I Pokémon grandi (Lugia...) vien rimpicolidi par star nel quadro: se varda
+  # dove che xe el disegno vero (pixel no trasparenti) e se lo centra
+  def adata_al_quadro(sprite, lato)
+    bm = sprite.bitmap
+    return if !bm
+    x0 = bm.width
+    y0 = bm.height
+    x1 = -1
+    y1 = -1
+    (0...bm.height).step(2) do |yy|
+      (0...bm.width).step(2) do |xx|
+        next if bm.get_pixel(xx, yy).alpha == 0
+        x0 = xx if xx < x0
+        x1 = xx if xx > x1
+        y0 = yy if yy < y0
+        y1 = yy if yy > y1
+      end
+    end
+    return if x1 < 0
+    lw = x1 - x0 + 2
+    lh = y1 - y0 + 2
+    zoom = [1.0, lato.to_f / [lw, lh].max].min
+    sprite.zoom_x = zoom
+    sprite.zoom_y = zoom
+    sprite.ox = (x0 + x1) / 2
+    sprite.oy = (y0 + y1) / 2
+  rescue StandardError
+  end
+
+  def disegna_scheda(bmp, pk, x, y)
+    w = SCHEDA_W
+    h = SCHEDA_H
+    bianco = Color.new(248, 248, 248)
+    ombra  = Color.new(104, 104, 104)
+    b  = Color.new(64, 64, 64)
+    sh = Color.new(176, 176, 176)
+    su = Color.new(136, 96, 72)
+    zo = Color.new(64, 120, 152)
+    # Cornise, fondo e bara in alto
+    bmp.fill_rect(x, y, w, h, Color.new(64, 64, 64))
+    bmp.fill_rect(x + 4, y + 4, w - 8, h - 8, Color.new(224, 232, 232))
+    bmp.fill_rect(x + 4, y + 4, w - 8, 40, Color.new(240, 128, 72))
+    bmp.fill_rect(x + 4, y + 44, w - 8, 2, Color.new(176, 72, 40))
+    # Quadro del Pokémon
+    bmp.fill_rect(x + 10, y + 52, 158, 158, Color.new(136, 152, 168))
+    bmp.fill_rect(x + 13, y + 55, 152, 152, bianco)
+    pbSetSystemFont(bmp)
+    cambi = {}
+    begin
+      pk.nature_for_stats.stat_changes.each { |st, v| cambi[st] = (v > 0 ? su : zo) }
+    rescue StandardError
+    end
+    tp = []
+    tp.push([_INTL("CIAPÀ! {1} Lv. {2}", pk.name, pk.level), x + 14, y + 10, :left, bianco, ombra])
+    tp.push([_INTL("Natura"), x + 14, y + 218, :left, b, sh])
+    tp.push([pk.nature.name, x + 14, y + 248, :left, su, sh])
+    # Tabela
+    tx = x + 176
+    tp.push([_INTL("Valor"), x + 340, y + 48, :right, b, sh])
+    tp.push([_INTL("IV"), x + 404, y + 48, :right, b, sh])
+    tp.push([_INTL("EV"), x + 464, y + 48, :right, b, sh])
+    STAT.each_with_index do |st, i|
+      yy = y + 78 + (i * 30)
+      scuro = i.even? ? Color.new(120, 136, 152) : Color.new(136, 152, 168)
+      ciaro = i.even? ? Color.new(200, 208, 216) : Color.new(224, 232, 232)
+      bmp.fill_rect(tx, yy, 120, 28, scuro)
+      bmp.fill_rect(tx + 120, yy, w - 308, 28, ciaro)
+      tp.push([nomi[i], tx + 8, yy - 1, :left, bianco, cambi[st] || ombra])
+      tp.push([valor(pk, st).to_s, x + 340, yy - 1, :right, b, sh])
+      tp.push([iv(pk, st).to_s, x + 404, yy - 1, :right, colore_iv(iv(pk, st)), sh])
+      tp.push([ev(pk, st).to_s, x + 464, yy - 1, :right, b, sh])
+    end
+    t = total_iv(pk)
+    tp.push([_INTL("IV {1}/186, {2}", t, giudizio_total(t)), tx, y + 262, :left, b, sh])
+    pbDrawTextPositions(bmp, tp)
   end
 end
 
