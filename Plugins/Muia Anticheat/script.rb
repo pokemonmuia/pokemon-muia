@@ -1,13 +1,23 @@
 #===============================================================================
-# Muia - Anticheat (versione 3): el Sindaco Pochibori te telefona
+# Muia - Anticheat (versione 4): el Sindaco Pochibori te telefona, la mama te
+# dà un consiglio, e ala terza el Sindaco te convoca in Comun
 #
 # Apena el zogador xe in mapa dopo Continua (e libero: gnente messagi, menu o
-# eventi in corso), el zogo varda se i Pokémon, la saccoccia e el tempo de zogo
-# ga senso. Se i conti no torna, el Sindaco te ciama sul Pokégear e te lo disi.
+# eventi in corso), el zogo varda se la SQUADRA e la saccoccia ga senso
+# (el PC no se controla: i Pokémon massa forti se pol lassar là).
 #
-# Tuto resta in memoria: NO se scrivi file, NO se tocca la letura o la scritura
-# dei salvataggi, NO se rimeti indrio gnente. La telefonata riva una volta par
-# partìa caricada (finché el salvataggio resta sospeto).
+#   1a volta: telefonata del Sindaco, e subito dopo la mama: "meti i Pokémon
+#             massa forti nel PC fin che i altri no ghe riva".
+#   2a volta: el Sindaco xe rabià: "xe l'ultima volta".
+#   3a volta: el Sindaco te convoca in Comun, te ciol tuti i Pokémon, el zogo
+#             salva e torna al titolo. Da quel momento quel salvataggio no se
+#             pol più doprar: resta solo Nova partida.
+# Se un controlo va ben (te ga ascoltà la mama) el conto torna a zero.
+#
+# El conto sta drento el salvataggio ($PokemonGlobal), come el resto dela
+# partìa: NO se scrivi file a parte, NO se toca la letura dei salvataggi.
+# L'unico salvataggio che se fa xe ala terza volta, con Game.save (el stesso
+# che dopra el scambio online).
 #
 # Xe un deterente, no una seradura: el codice xe pubblico.
 #===============================================================================
@@ -16,6 +26,8 @@ module MuiaAnticheat
   # livel massa alto par el tempo de zogo = 2, più de una Master Ball = 1.
   # Se el total riva a PUNTI_MASSIMI el salvataggio xe segnalà.
   PUNTI_MASSIMI = 3
+  # Ala telefonata numero CIAMADE_MASSIME el Sindaco te convoca in Comun
+  CIAMADE_MASSIME = 3
 
   # Livel massimo credibile = LIVEL_BASE + LIVEL_PAR_BOLLO * bolli
   LIVEL_BASE      = 25
@@ -34,27 +46,32 @@ module MuiaAnticheat
   module_function
 
   #-----------------------------------------------------------------------------
-  # Controlo dei dati: torna [punti, motivi]
+  # Livei massimi credibili par i bolli e par el tempo de zogo
   #-----------------------------------------------------------------------------
-  def valuta(player, storage, bag, stats)
-    punti = 0
-    motivi = []
+  def massimi(player, stats)
     bolli = 0
     bolli = player.badge_count if player.respond_to?(:badge_count)
     minuti = 0.0
     minuti = stats.instance_variable_get(:@play_time).to_f / 60.0 if stats
-    massimo_bolli = LIVEL_BASE + LIVEL_PAR_BOLLO * bolli
-    massimo_tempo = LIVEL_PAR_TEMPO_BASE + (minuti * LIVEL_AL_MINUTO)
+    return [LIVEL_BASE + LIVEL_PAR_BOLLO * bolli,
+            LIVEL_PAR_TEMPO_BASE + (minuti * LIVEL_AL_MINUTO), bolli, minuti]
+  end
+
+  # El livel fin al qual la squadra no se fa notar (quel che disi la mama)
+  def livel_permesso(player, stats)
+    mb, mt, _b, _m = massimi(player, stats)
+    return [mb, mt].max.floor
+  end
+
+  #-----------------------------------------------------------------------------
+  # Controlo dei dati: torna [punti, motivi]. Se varda solo la squadra.
+  #-----------------------------------------------------------------------------
+  def valuta(player, bag, stats)
+    punti = 0
+    motivi = []
+    massimo_bolli, massimo_tempo, bolli, minuti = massimi(player, stats)
     pokemon = []
     pokemon.concat(player.party) if player && player.party.is_a?(Array)
-    if storage
-      storage.maxBoxes.times do |b|
-        storage.maxPokemon(b).times do |i|
-          pk = storage[b, i]
-          pokemon.push(pk) if pk
-        end
-      end
-    end
     if player && player.party.is_a?(Array) && player.party.length > Settings::MAX_PARTY_SIZE
       punti += 3
       motivi.push("squadra massa granda")
@@ -124,7 +141,7 @@ module MuiaAnticheat
 
   # Torna [sospeto?, motivi] par i dati che ghe xe in memoria (partìa in corso)
   def sospeto_ora?
-    punti, motivi = valuta($player, $PokemonStorage, $bag, $stats)
+    punti, motivi = valuta($player, $bag, $stats)
     return [punti >= PUNTI_MASSIMI, motivi]
   rescue StandardError, SystemStackError
     return [false, []]
@@ -135,6 +152,7 @@ module MuiaAnticheat
   #-----------------------------------------------------------------------------
   def tick
     return if !$scene.is_a?(Scene_Map) || !$player || !$game_temp || !$game_system || !$stats
+    return if !$PokemonGlobal
     if @player_id != $player.object_id      # partìa nova o appena caricà
       @player_id = $player.object_id
       @frame = 0
@@ -145,10 +163,26 @@ module MuiaAnticheat
     return if @frame < FRAME_ATESA
     return if !libero?
     @fatto = true
+    if $PokemonGlobal.muia_anticheat_bandio
+      salvataggio_bandio
+      return
+    end
     sospeto, motivi = sospeto_ora?
-    return if !sospeto
-    echoln("Muia Anticheat: segnalato #{motivi.inspect}")
-    telefonata
+    if !sospeto
+      $PokemonGlobal.muia_anticheat_ciamade = 0
+      return
+    end
+    $PokemonGlobal.muia_anticheat_ciamade += 1
+    n = $PokemonGlobal.muia_anticheat_ciamade
+    echoln("Muia Anticheat: segnalato (#{n}) #{motivi.inspect}")
+    if n >= CIAMADE_MASSIME
+      convocazion
+    elsif n == CIAMADE_MASSIME - 1
+      telefonata_ultima
+    else
+      telefonata
+      telefonata_mama
+    end
   rescue StandardError, SystemStackError
     @fatto = true
   end
@@ -160,16 +194,104 @@ module MuiaAnticheat
     return true
   end
 
-  # Telefonata del Sindaco
-  def telefonata
-    nome = $player.name
+  #-----------------------------------------------------------------------------
+  # Telefonade
+  #-----------------------------------------------------------------------------
+  def drin
     pbSEPlay("Exclaim") rescue nil
     pbMessage(_INTL("Te sona el Pokégear..."))
     pbMessage(_INTL("Drin... drin...\\wtnp[20]"))
+  end
+
+  # 1a volta: el Sindaco
+  def telefonata
+    nome = $player.name
+    drin
     pbMessage(_INTL("Sindaco Pochibori: Pronto, {1}? So el Sindaco. Sentì ben.", nome) + "\1")
     pbMessage(_INTL("Go l'impression che i tui Pokémon sia diventà forti massa in svelto. Sercando in giro, go capìo che qualchedun ga messo le man dove no se dovea.") + "\1")
     pbMessage(_INTL("Par stavolta lasso star, ma tegno d'ocio. I Pokémon cresse con la fadiga, no con le scorciatoie, {1}!", nome))
     pbMessage(_INTL("Clic."))
+  end
+
+  # 1a volta, subito dopo: la mama
+  def telefonata_mama
+    livel = livel_permesso($player, $stats)
+    drin
+    pbMessage(_INTL("MAMA: Picio! Go sentì tuto, el Sindaco ciacola forte, se lo sentiva fin in cusina!") + "\1")
+    pbMessage(_INTL("MAMA: Scoltime ben: va in un Centro Pokémon e meti nel PC i Pokémon massa forti, e anca quei un fià strani.") + "\1")
+    pbMessage(_INTL("MAMA: Se no i xe in squadra, el Sindaco no se ne incorzi. Lassili là e no sta doprarli.") + "\1")
+    pbMessage(_INTL("MAMA: Par desso tien in squadra solo Pokémon fin al livel {1}. Più medaie che te ciapi e più che te zoghi, più alto el diventa.", livel) + "\1")
+    pbMessage(_INTL("MAMA: Quando i altri ghe riva, te li pol ripiar. Ma se el Sindaco te ciama de novo, xe guai. Ciao Picio!"))
+    pbMessage(_INTL("Clic."))
+  end
+
+  # 2a volta: el Sindaco xe rabià
+  def telefonata_ultima
+    nome = $player.name
+    drin
+    pbMessage(_INTL("Sindaco Pochibori: {1}! Ancora? Te gavevo dito che tegnivo d'ocio!", nome) + "\1")
+    pbMessage(_INTL("I tui Pokémon xe ancora massa forti par quel che te ga fato. No xe roba onesta.") + "\1")
+    pbMessage(_INTL("Questa xe l'ULTIMA volta che te lo digo. Se te ciapo de novo, te convoco in Comun e te ciolo tuto.") + "\1")
+    pbMessage(_INTL("Scolta tu mare, {1}: PC, e zogar onesto.", nome))
+    pbMessage(_INTL("Clic."))
+  end
+
+  # 3a volta: convocazion in Comun, via i Pokémon, salva e torna al titolo
+  def convocazion
+    nome = $player.name
+    drin
+    pbMessage(_INTL("Sindaco Pochibori: {1}. Te convoco in Comun. SUBITO.", nome))
+    pbFadeOutIn { } rescue nil
+    pbMessage(_INTL("Comun de Muja. Ufficio del Sindaco.") + "\1")
+    pbMessage(_INTL("Sindaco Pochibori: Tre volte, {1}. Tre volte te go avisà.", nome) + "\1")
+    pbMessage(_INTL("Par ordinanza del Sindaco, tuti i tui Pokémon resta qua in Comun. Quei in squadra e quei nel PC.") + "\1")
+    ciol_tuto
+    pbMessage(_INTL("{1} ga consegnà tuti i Pokémon al Comun.", nome) + "\1")
+    pbMessage(_INTL("Sindaco Pochibori: Spero par ti che te gabi fato una copia del zogo prima de meterghe le man.") + "\1")
+    pbMessage(_INTL("Questo salvataggio xe serà. Se te vol zogar a Muja, te tocarà ripartir da capo, col Delfin Verde. Ciao!"))
+    $PokemonGlobal.muia_anticheat_bandio = true
+    salvo = false
+    begin
+      salvo = Game.save
+    rescue StandardError
+      salvo = false
+    end
+    echoln("Muia Anticheat: salvataggio bandio (salvà: #{salvo})")
+    torna_al_titolo
+  end
+
+  # Continua su un salvataggio za serà
+  def salvataggio_bandio
+    pbMessage(_INTL("Comun de Muja: questo salvataggio xe stà serà par ordinanza del Sindaco.") + "\1")
+    pbMessage(_INTL("Te ga provà massa volte a zogar con un salvataggio cambià. No se pol più continuar.") + "\1")
+    pbMessage(_INTL("L'unica xe ripartir da zero: sielzi Nova partida."))
+    torna_al_titolo
+  end
+
+  def ciol_tuto
+    $player.party.clear if $player.party.is_a?(Array)
+    st = $PokemonStorage
+    return if !st
+    st.maxBoxes.times do |b|
+      st.maxPokemon(b).times { |i| st[b, i] = nil }
+    end
+  rescue StandardError
+  end
+
+  def torna_al_titolo
+    @player_id = nil
+    pbBGMFade(1.0) rescue nil
+    $scene = pbCallTitle
+  end
+end
+
+class PokemonGlobalMetadata
+  attr_accessor :muia_anticheat_bandio
+  attr_writer   :muia_anticheat_ciamade
+
+  def muia_anticheat_ciamade
+    @muia_anticheat_ciamade = 0 if !@muia_anticheat_ciamade.is_a?(Integer)
+    return @muia_anticheat_ciamade
   end
 end
 
