@@ -1,5 +1,5 @@
 #===============================================================================
-# Muia: lote online che no se pianta (1.59)
+# Muia: lote online che no se pianta (1.59, strumenti 1.61)
 #
 # Ogni zogador calcola la lota per conto suo e i do resta uguai solo se i tira
 # fora i stessi numeri a caso, nel stesso ordine. Tre robe le podeva far
@@ -68,6 +68,15 @@ class Battle
       end
     end
     return ret
+  end
+
+  # In lota online i strumenti no se consuma (vedi pbConsumeItemInBag in
+  # 003_VMS_Battle_Handler): alora gnanca no se torna indrio quei no doperai,
+  # se no se ciapava strumenti gratis (e l'avversario no ga una borsa).
+  alias muia_sinc_pbReturnUnusedItemToBag pbReturnUnusedItemToBag unless method_defined?(:muia_sinc_pbReturnUnusedItemToBag)
+  def pbReturnUnusedItemToBag(item, idxBattler)
+    return if muia_lota_online?
+    muia_sinc_pbReturnUnusedItemToBag(item, idxBattler)
   end
 
   alias muia_sinc_pbEndOfBattle pbEndOfBattle unless method_defined?(:muia_sinc_pbEndOfBattle)

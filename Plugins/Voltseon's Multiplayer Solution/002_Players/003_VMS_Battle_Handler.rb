@@ -109,7 +109,9 @@ class Battle
   def pbCommandPhaseLoop(isPlayer)
     @vms_random_calls = 0 if isPlayer # Reset counter for the new turn
     vms_pbCommandPhaseLoop(isPlayer)
-    if VMS.is_connected? && isPlayer && !VMS.multibattle_active?
+    # Muia 1.61: no VMS.is_connected? (con la latenza el podeva esser falso un
+    # atimo e la mossa no partiva mai: i do zogadori se spetava per sempre)
+    if muia_lota_online? && isPlayer && !VMS.multibattle_active?
       is_single = $game_temp.vms[:battle_type] != :double
       battler_indices = is_single ? [0] : [0, 2]
       picks = []
@@ -118,7 +120,9 @@ class Battle
         if choice.nil?
           picks << nil
         else
-          picks << [choice[0], choice[1], nil, choice[3], choice[4]]
+          # Muia 1.61: per i strumenti serve anca a quale pokemon (choice[2]):
+          # prima el partiva vodo e l'altro zogo se rompeva
+          picks << [choice[0], choice[1], (choice[0] == :UseItem ? choice[2] : nil), choice[3], choice[4]]
         end
       end
 
@@ -179,11 +183,11 @@ class Battle
     end
 
     # --- Multibattle branch: each player controls only battler 0 (local layout) ---
-    if VMS.is_connected? && isPlayer && VMS.multibattle_active?
+    if muia_lota_online? && isPlayer && VMS.multibattle_active?
       choice = @choices[0]
       raw_target = choice ? choice[3] : nil
       global_target = VMS.mb_local_to_global_target(raw_target)
-      pick = choice ? [choice[0], choice[1], nil, choice[3], global_target] : nil
+      pick = choice ? [choice[0], choice[1], (choice[0] == :UseItem ? choice[2] : nil), choice[3], global_target] : nil
       mega = false; z_move = false; dyna = false; tera = false
       begin
         owner = pbGetOwnerIndexFromBattlerIndex(0)
@@ -201,13 +205,13 @@ class Battle
   def pbConsumeItemInBag(item, idxBattler)
     return if !item
     return if !GameData::Item.get(item).consumed_after_use?
-    return if VMS.is_connected? && (@battleAI.is_a?(Battle::VMS_AI) || @battleAI.is_a?(Battle::VMS_Multibattle_AI))
+    return if muia_lota_online?
     vms_pbConsumeItemInBag(item, idxBattler)
   end
 
   alias vms_pbItemMenu pbItemMenu unless method_defined?(:vms_pbItemMenu)
   def pbItemMenu(idxBattler, firstAction)
-    is_vms = VMS.is_connected? && (@battleAI.is_a?(Battle::VMS_AI) || @battleAI.is_a?(Battle::VMS_Multibattle_AI))
+    is_vms = muia_lota_online?
     @internalBattle = true if is_vms
     ret = vms_pbItemMenu(idxBattler, firstAction)
     @internalBattle = false if is_vms
@@ -317,7 +321,17 @@ class Battle
                 @battle.pbRegisterSwitch(idxBattler, player.state[3][picks_idx][1])
                 return
               when :UseItem
-                @battle.pbRegisterItem(idxBattler, player.state[3][picks_idx][1], player.state[3][picks_idx][2], player.state[3][picks_idx][3])
+                strumento = player.state[3][picks_idx][1]
+                bersaglio = player.state[3][picks_idx][2]
+                # Muia 1.61: un vecio zogo podeva mandar el bersaglio vodo
+                bersaglio = -1 if bersaglio.nil?
+                # Strumenti "su un lotador" (uso 5) i ga l'indice del lotador visto
+                # dal'altra parte: el sò 0 xe el nostro 1 (0<->1, 2<->3)
+                if bersaglio.is_a?(Integer) && bersaglio >= 0 &&
+                   (GameData::Item.get(strumento).battle_use == 5 rescue false)
+                  bersaglio ^= 1
+                end
+                @battle.pbRegisterItem(idxBattler, strumento, bersaglio, player.state[3][picks_idx][3])
                 return
               when :UseMove
                 target = player.state[3][picks_idx][3]
