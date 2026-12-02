@@ -1,8 +1,8 @@
 #===============================================================================
 # Muia - IV ed EV dei Pokémon (1.72)
 #
-# 1. Sommario del Pokémon, pagina dele statistiche: A (Z o Spazio) cambia
-#    vista: Statistiche -> IV -> EV -> Statistiche.
+# 1. Sommario del Pokémon: do pagine nove dopo le statistiche, IV (rosse) e
+#    EV (blu), fate come la pagina dele statistiche.
 # 2. Apena te ciapi un Pokémon, prima del soranome, vien fora una finestrela
 #    con natura, statistiche, IV ed EV. Se la pol tirar via in
 #    Opzioni > Info cattura.
@@ -156,68 +156,145 @@ module Battle::CatchAndStoreMixin
 end
 
 #-------------------------------------------------------------------------------
-# Sommario: A sula pagina dele statistiche cambia vista
+# Sommario: do pagine nove dopo le statistiche, IV (rosso) e EV (blu), fate
+# tale e quale ala pagina dele statistiche. Ordine con sinistra/destra:
+# Info, Memo, Statistiche, IV, EV, Mosse, Nastri.
 #-------------------------------------------------------------------------------
 class PokemonSummary_Scene
-  alias muia_stat_drawPageThree drawPageThree unless method_defined?(:muia_stat_drawPageThree)
-  alias muia_stat_pbOptions pbOptions unless method_defined?(:muia_stat_pbOptions)
+  MUIA_PAGINA_IV = 6
+  MUIA_PAGINA_EV = 7
+  MUIA_ORDINE = [1, 2, 3, MUIA_PAGINA_IV, MUIA_PAGINA_EV, 4, 5]
 
-  def pbOptions
-    if @page == 3
-      @muia_vista = ((@muia_vista || 0) + 1) % 3
-      return true
+  alias muia_stat_drawPage drawPage unless method_defined?(:muia_stat_drawPage)
+  alias muia_stat_drawPageThree drawPageThree unless method_defined?(:muia_stat_drawPageThree)
+
+  def drawPage(page)
+    if ![MUIA_PAGINA_IV, MUIA_PAGINA_EV].include?(page) || @pokemon.egg?
+      @muia_pagina = nil
+      return muia_stat_drawPage(page)
     end
-    return muia_stat_pbOptions
+    @muia_pagina = page
+    begin
+      muia_stat_drawPage(3)   # tuto come la pagina dele statistiche...
+    ensure
+      @muia_pagina = nil
+    end
+    # ...ma col so fondo e el so titolo
+    iv = (page == MUIA_PAGINA_IV)
+    @sprites["background"].setBitmap(iv ? "Graphics/UI/Summary/bg_iv" : "Graphics/UI/Summary/bg_ev")
+    overlay = @sprites["overlay"].bitmap
+    overlay.fill_rect(0, 14, 224, 44, Color.new(0, 0, 0, 0))
+    titolo = iv ? _INTL("VALORI IV") : _INTL("VALORI EV")
+    pbDrawTextPositions(overlay, [[titolo, 26, 22, :left, Color.new(248, 248, 248), Color.new(104, 104, 104)]])
   end
 
   def drawPageThree
-    vista = @muia_vista || 0
-    return muia_stat_drawPageThree if vista == 0
+    return muia_stat_drawPageThree if !@muia_pagina
+    iv = (@muia_pagina == MUIA_PAGINA_IV)
     overlay = @sprites["overlay"].bitmap
     base   = Color.new(248, 248, 248)
     shadow = Color.new(104, 104, 104)
     vb = Color.new(64, 64, 64)
     vs = Color.new(176, 176, 176)
     pk = @pokemon
-    nomi = MuiaStatistiche.nomi
+    # Come nele statistiche: el color dei nomi mostra cossa che la natura alza/sbassa
+    statshadows = {}
+    GameData::Stat.each_main { |st| statshadows[st.id] = shadow }
+    if !pk.shadowPokemon? || pk.heartStage <= 3
+      pk.nature_for_stats.stat_changes.each do |change|
+        statshadows[change[0]] = Color.new(136, 96, 72) if change[1] > 0
+        statshadows[change[0]] = Color.new(64, 120, 152) if change[1] < 0
+      end
+    end
+    nomi  = MuiaStatistiche.nomi
+    stat  = MuiaStatistiche::STAT
     righe = [82, 126, 158, 190, 222, 254]
     textpos = []
-    MuiaStatistiche::STAT.each_with_index do |s, i|
+    stat.each_with_index do |st, i|
       if i == 0
-        textpos.push([nomi[i], 292, righe[i], :center, base, shadow])
+        textpos.push([nomi[i], 292, righe[i], :center, base, statshadows[st]])
       else
-        textpos.push([nomi[i], 248, righe[i], :left, base, shadow])
+        textpos.push([nomi[i], 248, righe[i], :left, base, statshadows[st]])
       end
-      if vista == 1
-        v = MuiaStatistiche.iv(pk, s)
-        textpos.push([v.to_s, 462, righe[i], :right, MuiaStatistiche.colore_iv(v), vs])
+      if iv
+        v = MuiaStatistiche.iv(pk, st)
+        textpos.push([v.to_s, 456, righe[i], :right, MuiaStatistiche.colore_iv(v), vs])
       else
-        textpos.push([MuiaStatistiche.ev(pk, s).to_s, 462, righe[i], :right, vb, vs])
+        textpos.push([MuiaStatistiche.ev(pk, st).to_s, 456, righe[i], :right, vb, vs])
       end
     end
-    if vista == 1
+    if iv
       t = MuiaStatistiche.total_iv(pk)
-      textpos.push([_INTL("IV"), 224, 290, :left, base, shadow])
+      textpos.push([_INTL("Totale"), 224, 290, :left, base, shadow])
       textpos.push([_INTL("{1}/186", t), 362, 290, :left, vb, vs])
-      drawTextEx(overlay, 224, 322, 282, 2,
-                 _INTL("{1}. Rosso 31, verde otimo, blu scarso.", MuiaStatistiche.giudizio_total(t)), vb, vs)
+      descr = _INTL("{1}. Rosso 31, verde 26-30, blu 0-10.", MuiaStatistiche.giudizio_total(t))
     else
       t = MuiaStatistiche.total_ev(pk)
-      textpos.push([_INTL("EV"), 224, 290, :left, base, shadow])
+      textpos.push([_INTL("Totale"), 224, 290, :left, base, shadow])
       textpos.push([_INTL("{1}/510", t), 362, 290, :left, vb, vs])
-      drawTextEx(overlay, 224, 322, 282, 2,
-                 _INTL("Punti ciapai lotando (max 252 par statistica). A: torna."), vb, vs)
+      descr = _INTL("Punti ciapai lotando: max 252 par statistica.")
     end
     pbDrawTextPositions(overlay, textpos)
-    # Bara dei PS come nela vista normal
-    if pk.hp > 0
-      w = pk.hp * 96 / pk.totalhp.to_f
-      w = 1 if w < 1
-      w = ((w / 2).round) * 2
-      zona = 0
-      zona = 1 if pk.hp <= (pk.totalhp / 2).floor
-      zona = 2 if pk.hp <= (pk.totalhp / 4).floor
-      pbDrawImagePositions(overlay, [["Graphics/UI/Summary/overlay_hp", 360, 110, 0, zona * 6, w, 6]])
+    drawTextEx(overlay, 224, 322, 282, 2, descr, vb, vs)
+  end
+
+  # Come quel de Essentials, ma sinistra/destra segue MUIA_ORDINE (7 pagine)
+  def pbScene
+    @pokemon.play_cry
+    loop do
+      Graphics.update
+      Input.update
+      pbUpdate
+      dorefresh = false
+      if Input.trigger?(Input::ACTION)
+        pbSEStop
+        @pokemon.play_cry
+      elsif Input.trigger?(Input::BACK)
+        pbPlayCloseMenuSE
+        break
+      elsif Input.trigger?(Input::USE)
+        if @page == 4
+          pbPlayDecisionSE
+          pbMoveSelection
+          dorefresh = true
+        elsif @page == 5
+          pbPlayDecisionSE
+          pbRibbonSelection
+          dorefresh = true
+        elsif !@inbattle
+          pbPlayDecisionSE
+          dorefresh = pbOptions
+        end
+      elsif Input.trigger?(Input::UP) && @partyindex > 0
+        oldindex = @partyindex
+        pbGoToPrevious
+        if @partyindex != oldindex
+          pbChangePokemon
+          @ribbonOffset = 0
+          dorefresh = true
+        end
+      elsif Input.trigger?(Input::DOWN) && @partyindex < @party.length - 1
+        oldindex = @partyindex
+        pbGoToNext
+        if @partyindex != oldindex
+          pbChangePokemon
+          @ribbonOffset = 0
+          dorefresh = true
+        end
+      elsif (Input.trigger?(Input::LEFT) || Input.trigger?(Input::RIGHT)) && !@pokemon.egg?
+        oldpage = @page
+        pos = MUIA_ORDINE.index(@page) || 0
+        pos += Input.trigger?(Input::LEFT) ? -1 : 1
+        pos = pos.clamp(0, MUIA_ORDINE.length - 1)
+        @page = MUIA_ORDINE[pos]
+        if @page != oldpage   # Move to next page
+          pbSEPlay("GUI summary change page")
+          @ribbonOffset = 0
+          dorefresh = true
+        end
+      end
+      drawPage(@page) if dorefresh
     end
+    return @partyindex
   end
 end
