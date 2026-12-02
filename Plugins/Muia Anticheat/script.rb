@@ -42,6 +42,12 @@ module MuiaAnticheat
   @player_id = nil   # el zogador de la partìa za controlada
   @frame     = 0
   @fatto     = false
+  @convoca   = false   # 3a volta: spetemo de esser in Comun davanti al Sindaco
+
+  # Dove che te porta la convocazion: Comun de Muja (dentro), davanti al Sindaco
+  COMUN_MAPA = 4
+  COMUN_X    = 6
+  COMUN_Y    = 4
 
   module_function
 
@@ -157,6 +163,13 @@ module MuiaAnticheat
       @player_id = $player.object_id
       @frame = 0
       @fatto = false
+      @convoca = false
+    end
+    if @convoca
+      return if $game_map.map_id != COMUN_MAPA || !libero?
+      @convoca = false
+      in_comun
+      return
     end
     return if @fatto
     @frame += 1
@@ -241,7 +254,24 @@ module MuiaAnticheat
     nome = $player.name
     drin
     pbMessage(_INTL("Sindaco Pochibori: {1}. Te convoco in Comun. SUBITO.", nome))
-    pbFadeOutIn { } rescue nil
+    pbMessage(_INTL("Clic."))
+    # Se va in Comun (con la dissolvenza); el resto lo fa in_comun, apena se riva
+    @convoca = true
+    pbSEPlay("Door exit") rescue nil
+    $game_temp.player_transferring  = true
+    $game_temp.player_new_map_id    = COMUN_MAPA
+    $game_temp.player_new_x         = COMUN_X
+    $game_temp.player_new_y         = COMUN_Y
+    $game_temp.player_new_direction = 8
+    Graphics.freeze
+    $game_temp.transition_processing = true
+    $game_temp.transition_name       = ""
+  end
+
+  # 3a volta, in Comun davanti al Sindaco: via i Pokémon, salva e torna al titolo
+  def in_comun
+    nome = $player.name
+    $game_player.turn_up rescue nil
     pbMessage(_INTL("Comun de Muja. Ufficio del Sindaco.") + "\1")
     pbMessage(_INTL("Sindaco Pochibori: Tre volte, {1}. Tre volte te go avisà.", nome) + "\1")
     pbMessage(_INTL("Par ordinanza del Sindaco, tuti i tui Pokémon resta qua in Comun. Quei in squadra e quei nel PC.") + "\1")

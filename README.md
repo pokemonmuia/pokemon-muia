@@ -187,6 +187,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **02122026** **Anticheat, tre avisi**: desso el zogo varda solo la **squadra** (e la saccoccia), no el PC. **1a volta**: el Sindaco Pochibori te ciama come prima e subito dopo te ciama la **mama**: *"meti nel PC i Pokémon massa forti"*, e la te disi fin a che livel te pol tegnerli in squadra (el cresse con le medaie e col tempo de zogo). **2a volta**: el Sindaco xe rabià, xe l'ultima. **3a volta de fila**: el te convoca in **Comun**, el te ciol tuti i Pokémon (squadra e PC), el zogo salva e torna al titolo; quel salvataggio xe serà e resta solo *Nuova partita*. Se te ascolti la mama el conto torna a zero. Gnente file a parte: el conto sta drento el salvataggio.
 - **02122026** **PC dei Pokémon a casa**: in casa dela mama, al **pianteren** vicin ala finestra, ghe xe un PC par i Pokémon (quel dei strumenti resta de sora).
 - **02122026** **Lote online tuti al 50**: in ogni lota online (anca a quatro) tuti i Pokémon sielti, i tui e quei del'avversario, va in campo al **livel 50** e coi PS pieni, cussì la lota xe sempre giusta. Se dopra una copia: dopo la lota i to Pokémon resta come i iera. Versione 1.69.
+- **02122026** **Anticheat, convocazion vera**: ala terza volta el Sindaco no te parla più al telefono e basta: el zogo te porta **in Comun, davanti al Sindaco** (con la dissolvenza), e xe là che el te ciol i Pokémon. Prima i dialoghi partiva ma te restavi dove che te iera. Versione 1.70.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
