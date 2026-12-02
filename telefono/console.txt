@@ -1,0 +1,17 @@
+PAGEERROR Reloading once to make coi-serviceworker.js less flaky
+Failed to load resource: the server responded with a status of 404 (Not Found)
+ISOLATA true
+BARRA Carico il gioco… 100% (129 / 129 MB)
+SFONDO dopo 90s: {"canvas":3,"display":""}
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+=== AVVIO PIANTÀ: ricarico la pagina ===
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+BARRA Carico il gioco… 100% (129 / 129 MB)
+=== SECONDO AVVIO (ricarica la pagina) ===
+SECONDO AVVIO durà 300s
+SFONDO al secondo avvio: {"canvas":3,"display":""}
