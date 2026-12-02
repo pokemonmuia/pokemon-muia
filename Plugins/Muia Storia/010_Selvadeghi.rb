@@ -140,6 +140,11 @@ module MuiaStoria
 
   def self.cambia_selvadego(encounter)
     return if !encounter || !encounter[0]
+    # Coi ami la rarità dipendi dal'amo (018_Pesca.rb)
+    if defined?(MuiaPesca) && (amo = MuiaPesca.canna)
+      MuiaPesca.pesca(encounter, amo)
+      return
+    end
     livel = encounter[1] || 5
     if rand(PROB_LEGGENDARIO) == 0
       sp = LEGGENDARI_SELVADEGHI.select { |s| GameData::Species.exists?(s) }.sample

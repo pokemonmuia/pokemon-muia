@@ -269,7 +269,12 @@ module MuiaStoria
       return
     end
     return if !GameData::Item.exists?(ogeto)
-    if pbReceiveItem(ogeto, quanti || 1)
+    ricevu = if defined?(MuiaPesca) && MuiaPesca::CANE.include?(ogeto)
+               MuiaPesca.dona(ogeto)
+             else
+               pbReceiveItem(ogeto, quanti || 1)
+             end
+    if ricevu
       dato[:regali][chiave_regalo] = true
     end
   end
