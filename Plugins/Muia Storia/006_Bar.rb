@@ -218,13 +218,60 @@ module MuiaStoria
   #-----------------------------------------------------------------------------
   # Scambi de pokemon
   #-----------------------------------------------------------------------------
+  # 1.84: el scambista domanda solo Pokémon che el zogador ga za visto (o
+  # che el ga), cussì el sa dove andarli a ciapar. Se no ghe ne xe gnancora,
+  # el domanda un de quei che se trova a Muia e el ghe dixi dove.
+  def self.scambi_validi
+    return SCAMBI.select { |a, b| GameData::Species.exists?(a) && GameData::Species.exists?(b) }
+  end
+
+  def self.specie_vista?(sp)
+    return false if !$player
+    return $player.seen?(sp) || $player.owned?(sp)
+  rescue StandardError
+    return false
+  end
+
+  # Mape (nomi) dove se trova una specie nele tabele del zogo
+  def self.dove_se_trova(sp)
+    nomi = []
+    GameData::Encounter.each_of_version($PokemonGlobal&.encounter_version || 0) do |enc|
+      next if !enc.types.values.any? { |lista| lista.any? { |e| e[1] == sp } }
+      nome = (pbGetMapNameFromId(enc.map) rescue nil)
+      nomi << nome if nome && !nome.empty? && !nomi.include?(nome)
+    end
+    return nomi
+  rescue StandardError
+    return []
+  end
+
+  def self.scegli_scambio(escludi = nil)
+    tuti = scambi_validi.reject { |a, _b| a == escludi }
+    tuti = scambi_validi if tuti.empty?
+    visti = tuti.select { |a, _b| specie_vista?(a) }
+    return visti.sample if !visti.empty?
+    a_muia = tuti.select { |a, _b| !dove_se_trova(a).empty? }
+    return (a_muia.empty? ? tuti : a_muia).sample
+  end
+
   def self.scambio(banco)
     d = dati_bar
-    d[banco] ||= SCAMBI.select { |a, b| GameData::Species.exists?(a) && GameData::Species.exists?(b) }.sample
+    # Offerta vecia con un Pokémon mai visto: se ghe ne xe de visti, la cambia
+    if d[banco].is_a?(Array) && !specie_vista?(d[banco][0]) &&
+       scambi_validi.any? { |a, _b| specie_vista?(a) }
+      d[banco] = nil
+    end
+    d[banco] = scegli_scambio if !d[banco].is_a?(Array) || !GameData::Species.exists?(d[banco][0])
     vol, dà = d[banco]
     nome_vol = GameData::Species.get(vol).name
     nome_dà  = GameData::Species.get(dà).name
     dì("SCAMBISTA", _INTL("Ciò, mi colecciono pokemon de Muia. Me manca un {1}.", nome_vol))
+    if !specie_vista?(vol)
+      dove = dove_se_trova(vol).first(3)
+      if !dove.empty?
+        dì("SCAMBISTA", _INTL("Se trova qua in giro: {1}.", dove.join(", ")))
+      end
+    end
     dì("SCAMBISTA", _INTL("Se te me lo dà, te dago el mio {1}. Lo go portà da lontan!", nome_dà))
     return if !pbConfirmMessage(_INTL("Te fa el scambio?"))
     pbChoosePokemonForTrade(1, 3, vol)
@@ -235,7 +282,6 @@ module MuiaStoria
     end
     pbStartTrade(indice, dà, nome_dà, _INTL("Scambista"), 0)
     dì("SCAMBISTA", _INTL("Grazie mile! Desso go voia de un altro pokemon..."))
-    altri = SCAMBI.reject { |a, _b| a == vol }.select { |a, b| GameData::Species.exists?(a) && GameData::Species.exists?(b) }
-    d[banco] = altri.sample
+    d[banco] = scegli_scambio(vol)
   end
 end

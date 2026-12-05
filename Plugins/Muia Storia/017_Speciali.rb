@@ -30,6 +30,8 @@ module MuiaSpeciali
   def specie_rara(specie_de_prima, livel)
     acqua = MuiaStoria.selvadego_acqua?(specie_de_prima)
     lista = acqua ? MuiaStoria::SELVADEGHI_ACQUA : MuiaStoria::SELVADEGHI_TERA
+    # coi ami, solo pessi (1.84)
+    lista = MuiaStoria::SELVADEGHI_PESCA if defined?(MuiaPesca) && MuiaPesca.canna
     rare = lista.select do |s|
       d = GameData::Species.try_get(s)
       d && d.catch_rate <= CATCH_RATE_RARO && !MuiaStoria::LEGGENDARI_SELVADEGHI.include?(s)

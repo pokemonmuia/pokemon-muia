@@ -113,6 +113,13 @@ module MuiaStoria
     :SURSKIT, :CARVANHA, :WAILMER, :BARBOACH, :CORPHISH, :FEEBAS, :SPHEAL, :CLAMPERL,
     :RELICANTH, :LUVDISC, :PIPLUP, :BUIZEL, :SHELLOS, :FINNEON, :MANTYKE
   ]
+  # 1.84: coi ami se ciapa solo pessi e bestie de mar (no uceli come Wingull,
+  # no Pokémon de tipo Volante, no quei che sta fora del'acqua)
+  SELVADEGHI_PESCA = [
+    :POLIWAG, :TENTACOOL, :SHELLDER, :KRABBY, :HORSEA, :GOLDEEN, :STARYU, :MAGIKARP,
+    :OMANYTE, :KABUTO, :CHINCHOU, :QWILFISH, :CORSOLA, :REMORAID, :CARVANHA, :WAILMER,
+    :BARBOACH, :CORPHISH, :FEEBAS, :CLAMPERL, :RELICANTH, :LUVDISC, :SHELLOS, :FINNEON
+  ]
   # Leggendari e mitici (1 su 5000)
   LEGGENDARI_SELVADEGHI = [
     :ARTICUNO, :ZAPDOS, :MOLTRES, :MEWTWO, :MEW, :RAIKOU, :ENTEI, :SUICUNE,

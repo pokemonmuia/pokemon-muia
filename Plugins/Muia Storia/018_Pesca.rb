@@ -58,7 +58,7 @@ module MuiaPesca
     regole = PESCA[amo]
     return if !regole || !encounter || !encounter[0]
     return if rand(100) >= regole[:cambio]
-    lista = MuiaStoria::SELVADEGHI_ACQUA.select do |s|
+    lista = MuiaStoria::SELVADEGHI_PESCA.select do |s|
       d = GameData::Species.try_get(s)
       d && d.catch_rate >= regole[:catch_min] && !MuiaStoria::LEGGENDARI_SELVADEGHI.include?(s)
     end
