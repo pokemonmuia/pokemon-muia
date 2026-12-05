@@ -328,29 +328,41 @@ module MuiaFile
   #-----------------------------------------------------------------------------
   # Carica: la pagina ga un file? (solo browser, prima del menu iniziale)
   #-----------------------------------------------------------------------------
-  # Intanto che se speta la pagina: una Poké Ball che rotola e una frase (1.56)
+  # Intanto che se speta la pagina: una Poké Ball che gira in mezo al schermo
+  # e una frase che cambia ogni secondo e mezo (1.82; prima la rotolava)
   FRASI_ATESA = [
     _INTL("Varo se te ga un salvataggio…"),
     _INTL("Cerco el Libreto in scarsela…"),
-    _INTL("Un atimo, che finisso el caffè…")
+    _INTL("Un atimo, che finisso el caffè…"),
+    _INTL("Conto i Pokémon nela squadra…"),
+    _INTL("Sveio el professor…"),
+    _INTL("Quasi pronto…")
   ]
+  FRASE_OGNI = 1.5            # secondi
+  ATESA_MOSTRA = 0.3          # se xe più svelto, no se vedi gnente
+  ATESA_MAX = 8               # dopo, se va avanti lo stesso (la pagina no risponde)
 
   def atesa_crea
     vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
     vp.z = 99_999
+    fondo = Sprite.new(vp)
+    fondo.bitmap = Bitmap.new(Graphics.width, Graphics.height)
+    fondo.bitmap.fill_rect(0, 0, Graphics.width, Graphics.height, Color.new(0, 0, 0))
     balla = Sprite.new(vp)
     balla.bitmap = Bitmap.new("Graphics/Items/POKEBALL") rescue Bitmap.new(32, 32)
     balla.ox = balla.bitmap.width / 2
     balla.oy = balla.bitmap.height / 2
-    balla.y = Graphics.height / 2 - 8
+    balla.x = Graphics.width / 2
+    balla.y = Graphics.height / 2 - 16
+    balla.zoom_x = balla.zoom_y = 1.5
     testo = Sprite.new(vp)
     testo.bitmap = Bitmap.new(Graphics.width, 40)
     pbSetSystemFont(testo.bitmap) rescue nil
     testo.y = Graphics.height / 2 + 24
-    frase = FRASI_ATESA.sample
-    pbDrawTextPositions(testo.bitmap, [[frase, Graphics.width / 2, 8, :center,
-                                        Color.new(248, 248, 248), Color.new(64, 64, 64)]]) rescue nil
-    return [vp, balla, testo]
+    atesa = [vp, balla, testo, fondo]
+    @atesa_frase = nil
+    @atesa_ordine = FRASI_ATESA.each_index.to_a.shuffle
+    return atesa
   rescue StandardError
     return nil
   end
@@ -358,30 +370,55 @@ module MuiaFile
   def atesa_aggiorna(atesa, t)
     return if !atesa
     balla = atesa[1]
-    larg = Graphics.width + 64
-    balla.x = ((t * 140) % larg) - 32         # rotola da sinistra a destra
-    balla.angle = -(t * 140 * 360 / (Math::PI * 32)) % 360
+    balla.angle = -(t * 360) % 360                       # un giro al secondo
+    balla.y = Graphics.height / 2 - 16 - (Math.sin(t * 6).abs * 6).round   # un saltin
+    n = (t / FRASE_OGNI).floor
+    return if n == @atesa_frase
+    @atesa_frase = n
+    frase = FRASI_ATESA[@atesa_ordine[n % @atesa_ordine.length]]
+    bmp = atesa[2].bitmap
+    bmp.clear
+    pbDrawTextPositions(bmp, [[frase, Graphics.width / 2, 8, :center,
+                               Color.new(248, 248, 248), Color.new(64, 64, 64)]]) rescue nil
   end
 
   def atesa_chiudi(atesa)
     return if !atesa
     atesa[1].bitmap&.dispose
     atesa[2].bitmap&.dispose
-    atesa.each(&:dispose)
+    atesa[3].bitmap&.dispose
+    atesa[1..].each(&:dispose)
+    atesa[0].dispose
   rescue StandardError
     nil
   end
 
+  # 1.82: la domanda "ghe xe un file da caricar?" parti subito al'avvio del
+  # zogo (intanto che va i titoli e el video), no più dopo el titolo: quando
+  # el zogador riva al menu la risposta xe za pronta e no se speta gnente.
+  def chiedi_presto
+    return unless web?
+    sigla = nova_sigla
+    @presto = [scrivi("chiedifile", sigla, "?"), "muia_ripris_#{sigla}_00000001.bin"]
+  rescue StandardError
+    @presto = nil
+  end
+
   def chiedi_ripristino
     return nil unless web?
-    sigla = nova_sigla
-    richiesta = scrivi("chiedifile", sigla, "?")
+    if @presto
+      richiesta, risposta = @presto
+      @presto = nil
+    else
+      sigla = nova_sigla
+      richiesta = scrivi("chiedifile", sigla, "?")
+      risposta = "muia_ripris_#{sigla}_00000001.bin"
+    end
     t0 = Time.now
-    risposta = "muia_ripris_#{sigla}_00000001.bin"
     atesa = nil
     begin
       chiedi_ripristino_ciclo(richiesta, risposta, t0) do |t|
-        atesa ||= atesa_crea if t > 0.4       # se xe svelto no se vedi gnente
+        atesa ||= atesa_crea if t > ATESA_MOSTRA
         atesa_aggiorna(atesa, t)
       end
     ensure
@@ -390,11 +427,17 @@ module MuiaFile
   end
 
   def chiedi_ripristino_ciclo(richiesta, risposta, t0)
+    primo = true
     loop do
-      Graphics.update
-      Input.update
-      yield Time.now - t0
+      # La risposta pol esser za rivada: se la xe là, gnanca un fotograma de atesa
+      unless primo
+        Graphics.update
+        Input.update
+        yield Time.now - t0
+      end
+      primo = false
       if File.exist?(File.join(cartela, richiesta))
+        # la pagina no ga gnancora ciolto la domanda
         if Time.now - t0 > ATTESA_PAGINA
           File.delete(File.join(cartela, richiesta)) rescue nil
           return nil
@@ -402,7 +445,11 @@ module MuiaFile
         next
       end
       dati = leggi(risposta)
-      next if dati.nil?
+      if dati.nil?
+        # ciolta ma senza risposta: no se resta qua par sempre
+        return nil if Time.now - t0 > ATESA_MAX
+        next
+      end
       return nil unless dati.start_with?("si\n".b)
       return Marshal.load(dati[3..])
     end
@@ -751,3 +798,6 @@ class PokemonLoad_Scene
     end
   end
 end
+
+# Al'avvio (browser): se domanda subito ala pagina se la ga un file da caricar
+MuiaFile.chiedi_presto

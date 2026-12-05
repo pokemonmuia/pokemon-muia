@@ -203,6 +203,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **05122026** **Bara de caricamento drento el zogo in alto**: quela del avvio (schermo nero dopo **Gioca**, prima dei titoli) resta in basso; quele dopo (*Nuova partita*, *Continua*, cambio de mapa) desso xe **in alto e mezo trasparente**, cussì no le copri imagini e scrite del zogo. Versione 1.80.
 
 - **05122026** **Bara de caricamento sul telefono in basso**: sul **computer** la bara drento el zogo resta **in alto** (cussì se pol lezer e caminar intanto che la finissi); sul **telefono** la torna **in basso** come nel caricamento dela pagina, sora i tasti ma senza disturbar i tochi. Sempre mezo trasparente. Versione 1.81.
+- **05122026** **Menu iniziale più svelto**: dopo el titolo el zogo no speta più de domandar ala pagina se ghe xe un file de salvataggio da caricar: la domanda parti za al'avvio, intanto che va el video, e quando te rivi al menu la risposta xe pronta, cussì **Nuova partita** / **Continua** vien fora subito. Se una volta tanto ghe vol de più, in mezo al schermo **la Poké Ball gira** e **la frase cambia ogni secondo e mezo**; e se la pagina no risponde, dopo 8 secondi el zogo va avanti lo stesso (prima podeva restar fermo par sempre). Versione 1.82.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

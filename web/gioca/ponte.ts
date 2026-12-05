@@ -64,6 +64,9 @@ const IN_MAX_CODA = 40; // messagi dal server in attesa de scritura: oltre, i ve
 // o do; più i resta, più la cartela xe granda e più el zogo fadiga a lexerla
 // (1.25: prima 6000, con 15 messagi al secondo i iera un centinaio).
 const VITA_FILE_IN_MS = 2000;
+// 1.82: el zogo domanda "ghe xe un file da caricar?" za al'avvio e el lexe la
+// risposta solo dopo el titolo (anca un minuto dopo): quela resta de più.
+const VITA_RIPRIS_MS = 10 * 60 * 1000;
 
 const finisceConFine = (dati: Uint8Array): boolean => {
   if (dati.length < FINE.length) {
@@ -1203,7 +1206,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         if (nato === undefined) {
           // de una sessione precedente (pagina ricaricà): subito via
           await cartella.removeEntry(nome).catch(() => {});
-        } else if (adesso - nato > VITA_FILE_IN_MS) {
+        } else if (adesso - nato > (tipo === "ripris" ? VITA_RIPRIS_MS : VITA_FILE_IN_MS)) {
           await cartella.removeEntry(nome).catch(() => {});
           creati.delete(nome);
         }
