@@ -11,8 +11,8 @@
 #     ga visto, colorada con una Poké Ball picia se te lo ga ciapà
 # 1.85: ghe xe TUTI quei che pol saltar fora: quei dela tabela dela mapa
 # (PBS/encounters.txt), i "foresti" dela zona (Muia Storia/010_Selvadeghi.rb)
-# o dei ami (018_Pesca.rb), e l'ultima pagina coi leggendari (1 su 5000),
-# con le percentuali vere.
+# o dei ami (018_Pesca.rb), con le percentuali vere. I leggendari (1 su
+# 5000) no se mostra: i xe una sorpresa (1.86).
 #===============================================================================
 module MuiaZona
   # [nome, tipi de incontro]
@@ -45,19 +45,27 @@ module MuiaZona
 
   # [[nome modo, [[specie, percentual], ...]], ...] solo i modi che ghe xe.
   # 1.85: le percentuali xe quele vere: tabela dela mapa + i "foresti" dela
-  # zona (Muia Storia/010_Selvadeghi.rb) o dei ami (018_Pesca.rb), e in fondo
-  # la pagina dei leggendari.
+  # zona (Muia Storia/010_Selvadeghi.rb) o dei ami (018_Pesca.rb). I
+  # leggendari no (sorpresa).
   def pagine(map_id)
     enc = GameData::Encounter.get(map_id, versione) rescue nil
     return [] if !enc
     ret = []
-    leggendari = false
     MODI.each do |nome, tipi|
       tab = Hash.new(0)
       somma = 0
       tipo_usa = nil
       tipi.each do |t|
         lista = enc.types[t]
+        # 1.86: coi ami, dove la mapa no ga la so tabela se dopra quela del'amo
+        # de soto, come nel zogo (Super Amo -> Cana Bona -> Cana Vecia)
+        if !lista && defined?(MuiaPesca)
+          r = MuiaPesca::RISERVA[t]
+          while r && !lista
+            lista = enc.types[r]
+            r = MuiaPesca::RISERVA[r]
+          end
+        end
         next if !lista
         lista.each do |e|
           tab[e[1]] += e[0]
@@ -70,15 +78,9 @@ module MuiaZona
       prob = Hash.new(0.0)
       tab.each { |sp, p| prob[sp] += p.to_f / somma }
       prob = misto(prob, map_id, tipo_usa)
-      leggendari = true if !tipo_usa.to_s.end_with?("Rod")
       specie = prob.map { |sp, p| [sp, p * 100] }.select { |_sp, p| p > 0 }
       specie.sort_by! { |sp, p| [-p, GameData::Species.get(sp).name] }
       ret << [nome, specie]
-    end
-    if leggendari
-      leg = MuiaStoria::LEGGENDARI_SELVADEGHI.select { |sp| GameData::Species.exists?(sp) }
-      p = 100.0 / MuiaStoria::PROB_LEGGENDARIO / [leg.length, 1].max
-      ret << [_INTL("Leggendari"), leg.map { |sp| [sp, p] }] if !leg.empty?
     end
     return ret
   end
@@ -121,8 +123,7 @@ module MuiaZona
     return [_INTL("Comun"),       Color.new(120, 216, 120)] if perc >= 10
     return [_INTL("Poco comun"),  Color.new(232, 216, 96)]  if perc >= 3
     return [_INTL("Raro"),        Color.new(240, 152, 72)]  if perc >= 0.5
-    return [_INTL("Rarissimo"),   Color.new(240, 96, 96)]   if perc >= 0.01
-    return [_INTL("Leggendario"), Color.new(208, 128, 248)]
+    return [_INTL("Rarissimo"),   Color.new(240, 96, 96)]
   end
 
   def testo_perc(perc)
