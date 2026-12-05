@@ -1117,7 +1117,8 @@ const aggiornaCaricamento = () => {
     }
     caricamento.visibile = true;
   }
-  if (motorePartio) {
+  // avvio (schermo nero prima dei titoli): in basso; dopo, in alto
+  if (motorePartio && caricamento.fase !== "avvio") {
     barEl?.classList.add("in-zogo");
   }
   if (crashMostrado) {

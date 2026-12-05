@@ -90,20 +90,15 @@
         pointer-events: none;
         text-align: center;
       }
-      /* Bara drento el zogo (1.79): in mezo al schermo del zogo, sora i tasti */
+      /* Bara drento el zogo (1.80): in alto e mezo trasparente, cussì no
+         la copri imagini e scrite del zogo. Quela del avvio (schermo nero
+         prima dei titoli) resta in basso come nel caricamento dela pagina. */
       #bar.in-zogo {
         bottom: auto;
-        top: 50%;
-        transform: translate(-50%, -50%);
+        top: max(10px, env(safe-area-inset-top));
+        padding-top: 44px;
         z-index: 6;
-        padding: 46px 14px 10px;
-        background: rgba(0, 0, 0, 0.55);
-        border-radius: 10px;
-      }
-      @media (orientation: portrait) {
-        body.touch #bar.in-zogo {
-          top: calc(var(--alto-zogo, 75vw) / 2);
-        }
+        opacity: 0.5;
       }
       #bar-track {
         position: relative;
