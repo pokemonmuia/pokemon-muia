@@ -202,5 +202,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 
 - **05122026** **Bara de caricamento drento el zogo in alto**: quela del avvio (schermo nero dopo **Gioca**, prima dei titoli) resta in basso; quele dopo (*Nuova partita*, *Continua*, cambio de mapa) desso xe **in alto e mezo trasparente**, cussì no le copri imagini e scrite del zogo. Versione 1.80.
 
+- **05122026** **Bara de caricamento sul telefono in basso**: sul **computer** la bara drento el zogo resta **in alto** (cussì se pol lezer e caminar intanto che la finissi); sul **telefono** la torna **in basso** come nel caricamento dela pagina, sora i tasti ma senza disturbar i tochi. Sempre mezo trasparente. Versione 1.81.
+
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

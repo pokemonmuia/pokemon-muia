@@ -90,7 +90,7 @@
         pointer-events: none;
         text-align: center;
       }
-      /* Bara drento el zogo (1.80): in alto e mezo trasparente, cussì no
+      /* Bara drento el zogo (1.80): sul computer in alto e mezo trasparente, cussì no
          la copri imagini e scrite del zogo. Quela del avvio (schermo nero
          prima dei titoli) resta in basso come nel caricamento dela pagina. */
       #bar.in-zogo {
@@ -99,6 +99,13 @@
         padding-top: 44px;
         z-index: 6;
         opacity: 0.5;
+      }
+      /* Sul telefono (1.81) la resta in basso, come nel caricamento: sora i
+         tasti, ma no la ciapa i tochi (pointer-events: none) */
+      body.touch #bar.in-zogo {
+        top: auto;
+        bottom: 12%;
+        padding-top: 0;
       }
       #bar-track {
         position: relative;
