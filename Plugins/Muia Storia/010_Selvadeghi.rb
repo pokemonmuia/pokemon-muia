@@ -128,6 +128,53 @@ module MuiaStoria
     :DIALGA, :PALKIA, :HEATRAN, :REGIGIGAS, :GIRATINA, :CRESSELIA, :PHIONE, :MANAPHY,
     :DARKRAI, :SHAYMIN, :ARCEUS
   ]
+  #-----------------------------------------------------------------------------
+  # 1.85: ogni zona ga i so Pokémon "foresti". Prima el 35% dele volte saltava
+  # fora uno a caso de TUTI; desso el vien dala lista dela zona, fata coi
+  # tipi che ghe sta ben (al mar uceli e bestie de spiagia, in centro quei de
+  # cità, nel verde erba e insetti, al castel fantasmi e sassi...).
+  # Nel'erba resta 65 su 100 quei dela tabela dela mapa (PBS/encounters.txt).
+  # De note se zonta Spetro e Buio. Le mape no nominade dopra tuta la lista.
+  #-----------------------------------------------------------------------------
+  TEMI_ZONA = {
+    :mar     => [:FLYING, :GROUND],                          # uceli, sabia, sassi
+    :zentro  => [:NORMAL, :DARK, :ELECTRIC],                 # cani, gati, ratti, lampioni
+    :verde   => [:GRASS, :BUG, :FAIRY],                      # fiori, insetti, fate
+    :storico => [:GHOST, :ROCK, :STEEL, :DRAGON, :FIGHTING]  # fantasmi e muri vecii
+  }
+  TEMI_NOTE = [:GHOST, :DARK]
+  ZONE = {
+    # al mar
+    79 => :mar, 81 => :mar, 83 => :mar, 87 => :mar, 128 => :mar,
+    # piaze e vie del centro
+    42 => :zentro, 85 => :zentro, 86 => :zentro, 89 => :zentro, 91 => :zentro,
+    92 => :zentro, 93 => :zentro, 97 => :zentro, 106 => :zentro, 110 => :zentro,
+    # parchi, giardini e la colina
+    95 => :verde, 96 => :verde, 98 => :verde, 99 => :verde, 101 => :verde,
+    103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,
+    109 => :verde,
+    # Castel e Muia Vecia
+    114 => :storico, 129 => :storico
+  }
+
+  # Lista dei foresti par 'sta mapa e 'sto tipo de incontro
+  def self.foresti(map_id, enc_type)
+    tipo = enc_type.to_s
+    return SELVADEGHI_ACQUA if tipo.start_with?("Water")
+    return SELVADEGHI_PESCA if tipo.end_with?("Rod")
+    tema = ZONE[map_id]
+    return SELVADEGHI_TERA if !tema
+    tipi = TEMI_ZONA[tema]
+    tipi += TEMI_NOTE if tipo.include?("Night")
+    @foresti_cache ||= {}
+    chiave = [tema, tipo.include?("Night")]
+    @foresti_cache[chiave] ||= SELVADEGHI_TERA.select do |sp|
+      d = GameData::Species.try_get(sp)
+      d && !(d.types & tipi).empty?
+    end
+    return @foresti_cache[chiave]
+  end
+
   def self.pesca_pesada(lista)
     pesi = lista.map { |sp| d = GameData::Species.try_get(sp); d ? [d.catch_rate, 3].max : 0 }
     tot = pesi.sum
@@ -162,7 +209,12 @@ module MuiaStoria
       end
     end
     return if rand(100) >= PROB_RANDOM
-    lista = selvadego_acqua?(encounter[0]) ? SELVADEGHI_ACQUA : SELVADEGHI_TERA
+    tipo_inc = $game_temp&.encounter_type
+    lista = if tipo_inc
+              foresti($game_map&.map_id, tipo_inc)
+            else
+              selvadego_acqua?(encounter[0]) ? SELVADEGHI_ACQUA : SELVADEGHI_TERA
+            end
     sp = pesca_pesada(lista.select { |s| GameData::Species.exists?(s) })
     return if !sp
     encounter[0] = specie_per_livel(sp, livel)

@@ -9,9 +9,10 @@
 #     scrita Comun / Poco comun / Raro / Rarissimo e la percentual
 #   - miniatura grisa e "?????" se no te lo ga mai visto, colorada se te lo
 #     ga visto, colorada con una Poké Ball picia se te lo ga ciapà
-# Le specie xe quele dele tabele (PBS/encounters.txt). Ogni tanto salta fora
-# anca un Pokémon foresto a caso (Muia Storia/010_Selvadeghi.rb): lo disi la
-# riga in fondo.
+# 1.85: ghe xe TUTI quei che pol saltar fora: quei dela tabela dela mapa
+# (PBS/encounters.txt), i "foresti" dela zona (Muia Storia/010_Selvadeghi.rb)
+# o dei ami (018_Pesca.rb), e l'ultima pagina coi leggendari (1 su 5000),
+# con le percentuali vere.
 #===============================================================================
 module MuiaZona
   # [nome, tipi de incontro]
@@ -42,36 +43,93 @@ module MuiaZona
     return $PokemonGlobal&.encounter_version || 0
   end
 
-  # [[nome modo, [[specie, percentual], ...]], ...] solo i modi che ghe xe
+  # [[nome modo, [[specie, percentual], ...]], ...] solo i modi che ghe xe.
+  # 1.85: le percentuali xe quele vere: tabela dela mapa + i "foresti" dela
+  # zona (Muia Storia/010_Selvadeghi.rb) o dei ami (018_Pesca.rb), e in fondo
+  # la pagina dei leggendari.
   def pagine(map_id)
     enc = GameData::Encounter.get(map_id, versione) rescue nil
     return [] if !enc
     ret = []
+    leggendari = false
     MODI.each do |nome, tipi|
-      tot = Hash.new(0)
+      tab = Hash.new(0)
       somma = 0
+      tipo_usa = nil
       tipi.each do |t|
         lista = enc.types[t]
         next if !lista
         lista.each do |e|
-          tot[e[1]] += e[0]
+          tab[e[1]] += e[0]
           somma += e[0]
         end
+        tipo_usa = t
         break if somma > 0   # Mattina/Giorno: basta la prima tabela che ghe xe
       end
       next if somma <= 0
-      specie = tot.map { |sp, p| [sp, (p * 100.0 / somma).round] }
+      prob = Hash.new(0.0)
+      tab.each { |sp, p| prob[sp] += p.to_f / somma }
+      prob = misto(prob, map_id, tipo_usa)
+      leggendari = true if !tipo_usa.to_s.end_with?("Rod")
+      specie = prob.map { |sp, p| [sp, p * 100] }.select { |_sp, p| p > 0 }
       specie.sort_by! { |sp, p| [-p, GameData::Species.get(sp).name] }
       ret << [nome, specie]
+    end
+    if leggendari
+      leg = MuiaStoria::LEGGENDARI_SELVADEGHI.select { |sp| GameData::Species.exists?(sp) }
+      p = 100.0 / MuiaStoria::PROB_LEGGENDARIO / [leg.length, 1].max
+      ret << [_INTL("Leggendari"), leg.map { |sp| [sp, p] }] if !leg.empty?
     end
     return ret
   end
 
+  # Zonta ala tabela i Pokémon foresti, con la stessa probabilità del zogo
+  def misto(tab, map_id, tipo)
+    pesca = tipo.to_s.end_with?("Rod")
+    if pesca
+      regole = defined?(MuiaPesca) ? MuiaPesca::PESCA[tipo] : nil
+      return tab if !regole
+      resto = 1.0                         # coi ami no salta fora leggendari
+      c = regole[:cambio] / 100.0
+      lista = MuiaStoria::SELVADEGHI_PESCA.select do |sp|
+        d = GameData::Species.try_get(sp)
+        d && d.catch_rate >= regole[:catch_min] && !MuiaStoria::LEGGENDARI_SELVADEGHI.include?(sp)
+      end
+      pesi = lista.map do |sp|
+        cr = GameData::Species.get(sp).catch_rate
+        case regole[:peso]
+        when :comuni then [cr, 3].max
+        when :rari   then [256 - cr, 3].max
+        else              10
+        end
+      end
+    else
+      resto = 1.0 - (1.0 / MuiaStoria::PROB_LEGGENDARIO)   # el leggendario vien prima
+      c = MuiaStoria::PROB_RANDOM / 100.0
+      lista = MuiaStoria.foresti(map_id, tipo).select { |sp| GameData::Species.exists?(sp) }
+      pesi = lista.map { |sp| [GameData::Species.get(sp).catch_rate, 3].max }
+    end
+    tot = pesi.sum.to_f
+    c = 0.0 if tot <= 0
+    ret = Hash.new(0.0)
+    tab.each { |sp, p| ret[sp] += resto * (1 - c) * p }
+    lista.each_with_index { |sp, i| ret[sp] += resto * c * pesi[i] / tot } if tot > 0
+    return ret
+  end
+
   def rarita(perc)
-    return [_INTL("Comun"),      Color.new(120, 216, 120)] if perc >= 30
-    return [_INTL("Poco comun"), Color.new(232, 216, 96)]  if perc >= 15
-    return [_INTL("Raro"),       Color.new(240, 152, 72)]  if perc >= 6
-    return [_INTL("Rarissimo"),  Color.new(240, 96, 96)]
+    return [_INTL("Comun"),       Color.new(120, 216, 120)] if perc >= 10
+    return [_INTL("Poco comun"),  Color.new(232, 216, 96)]  if perc >= 3
+    return [_INTL("Raro"),        Color.new(240, 152, 72)]  if perc >= 0.5
+    return [_INTL("Rarissimo"),   Color.new(240, 96, 96)]   if perc >= 0.01
+    return [_INTL("Leggendario"), Color.new(208, 128, 248)]
+  end
+
+  def testo_perc(perc)
+    return "#{perc.round}%" if perc >= 1
+    return "#{format('%.1f', perc).sub('.', ',')}%" if perc >= 0.1
+    return _INTL("1 su {1}", (100.0 / perc).round.to_s.reverse.scan(/\d{1,3}/).join(".").reverse) if perc > 0
+    return "?"
   end
 
   def visto?(sp)
@@ -179,16 +237,12 @@ class MuiaZona_Scene
       nome_sp = visto ? GameData::Species.get(sp).name : "?????"
       rar, col = MuiaZona.rarita(perc)
       testi << [nome_sp, cx + 80, cy + 8, :left, visto ? BIANCO : Color.new(168, 168, 176), OMBRA]
-      testi << ["#{rar} #{perc}%", cx + 80, cy + 36, :left, col, OMBRA]
+      testi << ["#{rar} #{MuiaZona.testo_perc(perc)}", cx + 80, cy + 36, :left, col, OMBRA]
     end
     righe_tot = (specie.length + COLONE - 1) / COLONE
     aiuto = (@pagine.length > 1) ? _INTL("Sinistra/Destra: cambia") : ""
     aiuto += (aiuto.empty? ? "" : " · ") + _INTL("Su/Zo: altri") if righe_tot > RIGHE
     aiuto += (aiuto.empty? ? "" : " · ") + _INTL("B: sera")
-    if righe_tot < RIGHE
-      testi << [_INTL("E ogni tanto salta fora un Pokémon foresto a caso."),
-                Graphics.width / 2, CIMA + (righe_tot * CELA_H) + 12, :center, Color.new(168, 184, 200), OMBRA]
-    end
     testi << [aiuto, 12, Graphics.height - 30, :left, Color.new(248, 232, 128), OMBRA]
     pbDrawTextPositions(b, testi)
   end
