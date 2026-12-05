@@ -146,6 +146,7 @@ jobs:
             echo "VITE_CORE_WASM_PATH=./mkxp-z_libretro.wasm"
             echo "VITE_GAME_NAME=Pokémon Muia"
             echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
+            echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)"
           } >> .env
           # Pagina e script nostri (web/gioca): caricamento in memoria,
           # schermata di avvio, tasti touch e invito a girare il telefono.

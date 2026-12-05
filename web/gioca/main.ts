@@ -118,6 +118,7 @@ const setBar = (fraction: number, label: string) => {
 const hideBar = () => {
   if (barEl !== null) {
     barEl.style.display = "none";
+    barEl.classList.remove("in-zogo");
   }
 };
 setBar(0, "Preparazione…");
@@ -915,6 +916,8 @@ const fractionAt = (i: number) => (i === 0 ? 0 : STAGES[i - 1][1]);
 const nextFraction = (i: number) => (i < STAGES.length ? STAGES[i][1] : 1);
 
 let booted = false;
+// true solo quando el motor xe partì davvero (showError mete booted ma no questo)
+let motorePartio = false;
 const bootTimer = setInterval(() => {
   if (booted) {
     return;
@@ -957,6 +960,7 @@ const markBooted = () => {
     return;
   }
   booted = true;
+  motorePartio = true;
   clearInterval(bootTimer);
   measured[stage] = (performance.now() - stageStart) / 1000;
   while (measured.length < DEFAULT_DURATIONS.length) {
@@ -968,8 +972,14 @@ const markBooted = () => {
   } catch {
     // niente
   }
-  setBar(1, "Pronto! 100%");
-  setTimeout(hideBar, 1200);
+  if (caricamento === null) {
+    setBar(1, "Pronto! 100%");
+    setTimeout(() => {
+      if (caricamento === null) {
+        hideBar();
+      }
+    }, 1200);
+  }
   nascondiSplash();
 };
 
@@ -1007,6 +1017,10 @@ for (const method of ["log", "info", "warn", "error"] as const) {
         // Emscripten lo scrive appena prima di rilanciare l'errore del worker
         showError(text.replace(/^.*worker sent an error!? ?/i, "worker: ").slice(0, 200));
       }
+    } else if (/Game threw an exception|Aborted\(|out of memory|worker sent an error/i.test(args.map((a) => String(a)).join(" "))) {
+      // dopo l'avvio: el motor se ga fermà
+      const text = args.map((a) => String(a)).join(" ");
+      setTimeout(() => erorDopoAvvio(text.replace(/^.*\] ?/, "").slice(0, 600)), 0);
     }
     original(...args);
   };
@@ -1064,6 +1078,271 @@ window.addEventListener("unhandledrejection", (ev) => {
     showError(testo);
   }
 });
+
+// ---------------------------------------------------------------------------
+// Bara de caricamento anca drento el zogo (1.79): avvio, Nuova partita prima
+// del professor, Continua, cambio de mapa. El zogo dixi quando el taca e
+// quando el xe de novo fluido (plugin Muia Caricamento, via ponte); la bara
+// col Wingull va avanti stimando el tempo (l'ultima volta su sto dispositivo).
+// Se dura poco no se vedi gnente.
+// ---------------------------------------------------------------------------
+const FASI: Record<string, { frase: string; secondi: number; ritardo: number; da: number }> = {
+  avvio: { frase: "Verzo el zogo…", secondi: 8, ritardo: 0, da: 0.9 },
+  nova: { frase: "Preparo la partida nova…", secondi: 6, ritardo: 500, da: 0 },
+  continua: { frase: "Carico el salvataggio…", secondi: 6, ritardo: 500, da: 0 },
+  mapa: { frase: "Cambio posto…", secondi: 3, ritardo: 700, da: 0 },
+};
+let caricamento: { fase: string; t0: number; visibile: boolean } | null = null;
+let timerCaricamento: ReturnType<typeof setInterval> | null = null;
+const tempiFasi = (): Record<string, number> => {
+  try {
+    return JSON.parse(localStorage.getItem("muia-fasi") ?? "{}") ?? {};
+  } catch {
+    return {};
+  }
+};
+const aggiornaCaricamento = () => {
+  if (caricamento === null) {
+    return;
+  }
+  // fin che la pagina no ga finì el so caricamento, la bara xe sua
+  if (!booted) {
+    return;
+  }
+  const fase = FASI[caricamento.fase] ?? FASI.mapa;
+  const ms = performance.now() - caricamento.t0;
+  if (!caricamento.visibile) {
+    if (ms < fase.ritardo || crashMostrado) {
+      return;
+    }
+    caricamento.visibile = true;
+  }
+  if (motorePartio) {
+    barEl?.classList.add("in-zogo");
+  }
+  if (crashMostrado) {
+    hideBar();
+    return;
+  }
+  const d = Math.max(1, (tempiFasi()[caricamento.fase] ?? fase.secondi) * 1.1);
+  const t = ms / 1000;
+  const f = fase.da + (1 - fase.da) * 0.97 * (1 - Math.exp((-1.6 * t) / d));
+  let frase = fase.frase;
+  if (t > Math.max(60, d * 6)) {
+    frase = "Xe tanto che no se movi gnente: se la bara xe ferma, ricarica la pagina…";
+  } else if (t > d * 3) {
+    frase = "Ghe vol più del solito, ma el zogo xe drio: speta un atimo…";
+  }
+  setBar(f, frase + " " + Math.floor(f * 100) + "%");
+};
+const caricamentoGioco = (fase: string | null) => {
+  if (fase !== null) {
+    if (caricamento === null || caricamento.fase !== fase) {
+      caricamento = { fase, t0: performance.now(), visibile: false };
+    }
+    if (timerCaricamento === null) {
+      timerCaricamento = setInterval(aggiornaCaricamento, 150);
+    }
+    aggiornaCaricamento();
+    return;
+  }
+  if (caricamento === null) {
+    return;
+  }
+  const finito = caricamento;
+  caricamento = null;
+  if (timerCaricamento !== null) {
+    clearInterval(timerCaricamento);
+    timerCaricamento = null;
+  }
+  // tempo vero (senza i 3/4 de secondo de controlo), per la prossima stima
+  const secondi = Math.max(0.5, (performance.now() - finito.t0) / 1000 - 0.75);
+  try {
+    const tempi = tempiFasi();
+    const prima = tempi[finito.fase];
+    tempi[finito.fase] = typeof prima === "number" ? prima * 0.5 + secondi * 0.5 : secondi;
+    localStorage.setItem("muia-fasi", JSON.stringify(tempi));
+  } catch {
+    // niente
+  }
+  if (finito.visibile && !crashMostrado) {
+    setBar(1, "Fato! 100%");
+    setTimeout(() => {
+      if (caricamento === null) {
+        hideBar();
+      }
+    }, 400);
+  } else if (booted && !crashMostrado) {
+    hideBar();
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Finestra "Qualcossa no va" (1.79): quando el zogo se rompi dopo l'avvio,
+// invece del schermo fermo se dixi el motivo e cossa far.
+//  - "tuo": problema del browser/telefono/rete -> ricarica, sera schede...
+//  - "nostro": eror nel zogo -> manda el messagio a chi fa el zogo
+// ---------------------------------------------------------------------------
+type ChiDeveFar = "tuo" | "nostro";
+interface Crash {
+  titolo: string;
+  spiega: string;
+  chi: ChiDeveFar;
+  dettagli?: string;
+  grave?: boolean;
+}
+let crashMostrado = false;
+const versioneZogo = (): string => String(import.meta.env.VITE_VERSIONE ?? "");
+const mostraCrash = (c: Crash) => {
+  // un eror grave copre uno leger; uno leger no copre niente
+  const vecchio = document.getElementById("muia-crash");
+  if (vecchio !== null) {
+    if (!c.grave || vecchio.dataset.grave === "1") {
+      return;
+    }
+    vecchio.remove();
+  }
+  crashMostrado = true;
+  if (!document.getElementById("muia-crash-css")) {
+    const css = document.createElement("style");
+    css.id = "muia-crash-css";
+    css.textContent = `
+#muia-crash { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center;
+  justify-content: center; background: rgba(16,16,24,.72); padding: 16px; box-sizing: border-box;
+  font-family: system-ui, sans-serif; }
+#muia-crash .box { background: #f8f8f0; color: #303038; border: 4px solid #e83820; border-radius: 12px;
+  max-width: 520px; width: 100%; max-height: 90vh; overflow: auto; padding: 18px 18px 14px; box-sizing: border-box; }
+#muia-crash h2 { margin: 0 0 8px; font-size: 1.2rem; color: #e83820; }
+#muia-crash p { margin: 0 0 10px; line-height: 1.4; }
+#muia-crash .chi { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 99px; margin-bottom: 10px; color: #fff; }
+#muia-crash .chi.tuo { background: #2878d0; } #muia-crash .chi.nostro { background: #e83820; }
+#muia-crash pre { white-space: pre-wrap; word-break: break-word; font-size: .72rem; background: #e8e8e0;
+  padding: 8px; border-radius: 6px; max-height: 30vh; overflow: auto; margin: 0 0 12px; }
+#muia-crash .bottoni { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#muia-crash button { font: inherit; font-weight: 700; padding: 10px 14px; border-radius: 8px;
+  border: 2px solid #303038; background: #fff; color: #303038; cursor: pointer; }
+#muia-crash button.primo { background: #e83820; border-color: #e83820; color: #fff; }`;
+    document.head.appendChild(css);
+  }
+  const fondo = document.createElement("div");
+  fondo.id = "muia-crash";
+  fondo.dataset.grave = c.grave ? "1" : "0";
+  const box = document.createElement("div");
+  box.className = "box";
+  const chi = document.createElement("span");
+  chi.className = "chi " + c.chi;
+  chi.textContent = c.chi === "tuo"
+    ? "Problema del browser o dela rete: se sistema da ti"
+    : "Problema del zogo: ghe pensa chi fa el zogo";
+  const h = document.createElement("h2");
+  h.textContent = c.titolo;
+  const p = document.createElement("p");
+  p.textContent = c.spiega;
+  box.append(h, chi, p);
+  const info = [
+    c.dettagli ?? "",
+    `Versione: ${versioneZogo() || "?"} · ${navigator.userAgent}`,
+    `Ora: ${new Date().toLocaleString("it-IT")}`,
+  ].filter((x) => x !== "").join("\n\n");
+  const pre = document.createElement("pre");
+  pre.textContent = info;
+  box.appendChild(pre);
+  const bottoni = document.createElement("div");
+  bottoni.className = "bottoni";
+  const copia = document.createElement("button");
+  copia.textContent = "Copia el messagio";
+  copia.addEventListener("click", () => {
+    const testo = `${c.titolo}\n${c.spiega}\n\n${info}`;
+    void navigator.clipboard?.writeText(testo).then(
+      () => (copia.textContent = "Copià!"),
+      () => (copia.textContent = "No se pol copiar: fa una foto"),
+    );
+  });
+  bottoni.appendChild(copia);
+  if (!c.grave) {
+    const avanti = document.createElement("button");
+    avanti.textContent = "Va avanti";
+    avanti.addEventListener("click", () => fondo.remove());
+    bottoni.appendChild(avanti);
+  }
+  const ricarica = document.createElement("button");
+  ricarica.className = "primo";
+  ricarica.textContent = "Ricarica la pagina";
+  ricarica.addEventListener("click", () => location.reload());
+  bottoni.appendChild(ricarica);
+  box.appendChild(bottoni);
+  fondo.appendChild(box);
+  document.body.appendChild(fondo);
+};
+
+// Da un testo de eror del motor/browser a una spiegazion
+const spiegaErore = (testo: string, grave: boolean): Crash => {
+  if (/out of memory|Cannot enlarge memory|OOM|RangeError: (Array buffer|WebAssembly\.Memory)/i.test(testo)) {
+    return {
+      titolo: "El telefono (o el computer) xe restà senza memoria",
+      spiega: "Sera le altre schede e app, dopo ricarica la pagina. Te ripartirà dal ultimo salvataggio.",
+      chi: "tuo", dettagli: testo, grave: true,
+    };
+  }
+  if (/Failed to fetch|NetworkError|network|Load failed|ERR_|offline/i.test(testo)) {
+    return {
+      titolo: "Un toco del zogo no se ga scaricà",
+      spiega: "Probabilmente la rete ga tremà un atimo. Controla la conession e ricarica la pagina.",
+      chi: "tuo", dettagli: testo, grave,
+    };
+  }
+  if (/No such file|not found|ENOENT/i.test(testo)) {
+    return {
+      titolo: "Manca un file del zogo",
+      spiega: "Ricarica la pagina: se el problema torna nel stesso posto, manda sto messagio a chi fa el zogo.",
+      chi: "nostro", dettagli: testo, grave,
+    };
+  }
+  return {
+    titolo: grave ? "El zogo se ga fermà" : "El zogo ga avù un eror",
+    spiega: grave
+      ? "Ricarica la pagina: te ripartirà dal ultimo salvataggio. Se torna a capitar nel stesso posto, manda sto messagio a chi fa el zogo."
+      : "Te pol andar avanti, ma se qualcossa no va ricarica la pagina. Manda sto messagio a chi fa el zogo, cussì i lo sistema.",
+    chi: "nostro", dettagli: testo, grave,
+  };
+};
+
+// Erori dopo l'avvio: dal motor (console), dal browser e dal zogo (ponte)
+const erorDopoAvvio = (testo: string) => {
+  if (!motorePartio || /ResizeObserver|wake ?lock/i.test(testo)) {
+    return;
+  }
+  mostraCrash(spiegaErore(testo, true));
+};
+window.addEventListener("error", (ev) => {
+  erorDopoAvvio(testoErrore(ev.error, String(ev.message || ev.error)));
+});
+window.addEventListener("unhandledrejection", (ev) => {
+  const testo = testoErrore(ev.reason);
+  // promesse rifiutade de poco conto (permessi, clipboard...) no ferma el zogo
+  if (/AbortError|NotAllowedError|wake ?lock/i.test(testo)) {
+    return;
+  }
+  if (motorePartio) {
+    console.warn("[muia] promessa rifiutada:", testo);
+  }
+});
+window.addEventListener("offline", () => {
+  if (motorePartio && !crashMostrado) {
+    mostraAviso("Senza rete: el zogo va avanti, ma lote online e aggiornamenti no funziona fin che no torna.");
+  }
+});
+const mostraAviso = (testo: string) => {
+  const el = document.createElement("div");
+  el.textContent = testo;
+  el.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99998;" +
+    "background:#303038;color:#fff;padding:10px 14px;border-radius:8px;font:14px system-ui,sans-serif;" +
+    "max-width:90vw;box-shadow:0 2px 8px rgba(0,0,0,.4)";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+};
+
 // Se dopo 4 minuti non è arrivato nulla, lo dico invece di lasciare il nero
 setTimeout(() => {
   if (!booted) {
@@ -1254,6 +1533,16 @@ if (opfs !== null && opfs !== undefined) {
       return f;
     },
     leggiFileSalvataggio: leggiFileSalvataggio,
+    caricamento: caricamentoGioco,
+    erore: (e) => {
+      const dettagli = `${e.tipo} (mapa ${e.mapa}, versione ${e.versione})\n${e.messagio}`;
+      const c = spiegaErore(dettagli, e.grave);
+      // un eror del zogo xe sempre "nostro", anca se el testo parla de file
+      if (!/memoria/.test(c.titolo)) {
+        c.chi = "nostro";
+      }
+      mostraCrash(c);
+    },
   });
 }
 

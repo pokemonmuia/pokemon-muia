@@ -28,6 +28,10 @@
 //   muia_ripris_<sigla>_<n>.bin     pagina -> zogo : "no" o "si\n" + dati
 //   muia_sceglifile_<sigla>_<n>.bin zogo -> pagina : "Carica salvataggio" nel menu: la pagina
 //                                    fa sceglier un file e la risponde con muia_ripris_ (1.60)
+//   muia_eror_<sigla>_<n>.bin       zogo -> pagina : grave(0/1) \n tipo \n versione \n mapa \n messagio
+//                                    el zogo ga avù un eror: la pagina lo mostra (Muia Erori, 1.79)
+//   muia_carica_<sigla>_<n>.bin     zogo -> pagina : "1\n<fase>" taca a caricar, "0" finì: la pagina
+//                                    mostra la bara de caricamento (Muia Caricamento, 1.79)
 
 type CartellaOpfs = any; // FileSystemDirectoryHandle (tipi non sempre presenti)
 
@@ -47,6 +51,10 @@ export interface OpzioniPonte {
   fileDaCaricare?: () => Uint8Array | null;
   /** Lexe un file de "Salva File" sielto dal zogador: dati per el zogo, o un messagio de eror */
   leggiFileSalvataggio?: (f: File) => Promise<Uint8Array | string>;
+  /** El zogo ga avù un eror (Muia Erori): grave = el zogo se ferma */
+  erore?: (e: { grave: boolean; tipo: string; versione: string; mapa: string; messagio: string }) => void;
+  /** El zogo taca a caricar (fase) o el ga finì (null) (Muia Caricamento) */
+  caricamento?: (fase: string | null) => void;
 }
 
 const FINE = new TextEncoder().encode("MUIA");
@@ -946,7 +954,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     }
     for (const c of candidate) {
       for await (const [nome] of c.entries()) {
-        if (/^muia_(ctl|txt|esci|tasti|mappa|file|chiedifile|sceglifile)_/.test(nome)) {
+        if (/^muia_(ctl|txt|esci|tasti|mappa|file|chiedifile|sceglifile|eror|carica)_/.test(nome)) {
           return c;
         }
       }
@@ -982,7 +990,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     nomi.sort();
     const adesso = Date.now();
     for (const nome of nomi) {
-      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|sceglifile|ripris)_([^_]+)_(\d+)\.bin$/.exec(nome);
+      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|sceglifile|ripris|eror|carica)_([^_]+)_(\d+)\.bin$/.exec(nome);
       if (m === null) {
         continue;
       }
@@ -991,6 +999,34 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         await cartella.removeEntry(nome).catch(() => {});
         log("ponte: el zogador xe uscì");
         esciDalGioco();
+        continue;
+      }
+      if (tipo === "carica") {
+        const dati = await leggi(nome);
+        if (dati === null) {
+          continue;
+        }
+        await cartella.removeEntry(nome).catch(() => {});
+        const testo = new TextDecoder().decode(dati);
+        opz.caricamento?.(testo.startsWith("1") ? (testo.split("\n")[1] ?? "") : null);
+        continue;
+      }
+      if (tipo === "eror") {
+        const dati = await leggi(nome);
+        if (dati === null) {
+          continue;
+        }
+        await cartella.removeEntry(nome).catch(() => {});
+        const righe = new TextDecoder().decode(dati).split("\n");
+        const e = {
+          grave: righe[0] === "1",
+          tipo: righe[1] ?? "",
+          versione: righe[2] ?? "",
+          mapa: righe[3] ?? "",
+          messagio: righe.slice(4).join("\n"),
+        };
+        log("ponte: eror del zogo", e);
+        opz.erore?.(e);
         continue;
       }
       if (tipo === "mappa") {

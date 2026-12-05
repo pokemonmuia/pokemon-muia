@@ -90,6 +90,21 @@
         pointer-events: none;
         text-align: center;
       }
+      /* Bara drento el zogo (1.79): in mezo al schermo del zogo, sora i tasti */
+      #bar.in-zogo {
+        bottom: auto;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 6;
+        padding: 46px 14px 10px;
+        background: rgba(0, 0, 0, 0.55);
+        border-radius: 10px;
+      }
+      @media (orientation: portrait) {
+        body.touch #bar.in-zogo {
+          top: calc(var(--alto-zogo, 75vw) / 2);
+        }
+      }
       #bar-track {
         position: relative;
         height: 16px;
