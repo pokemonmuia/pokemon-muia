@@ -347,7 +347,9 @@ module MuiaFile
     vp.z = 99_999
     fondo = Sprite.new(vp)
     fondo.bitmap = Bitmap.new(Graphics.width, Graphics.height)
-    fondo.bitmap.fill_rect(0, 0, Graphics.width, Graphics.height, Color.new(0, 0, 0))
+    # 1.83: soto ghe pol esser el titolo (Muia Caricamento): una fassa scura
+    # in mezo, no più tuto nero
+    fondo.bitmap.fill_rect(0, Graphics.height / 2 - 56, Graphics.width, 112, Color.new(0, 0, 0, 170))
     balla = Sprite.new(vp)
     balla.bitmap = Bitmap.new("Graphics/Items/POKEBALL") rescue Bitmap.new(32, 32)
     balla.ox = balla.bitmap.width / 2

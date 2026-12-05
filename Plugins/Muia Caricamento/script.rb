@@ -13,7 +13,7 @@
 #
 # Protocolo coi file (come Muia Web, vedi web/gioca/ponte.ts):
 #   muia_carica_<sigla>_<n>.bin  zogo -> pagina : "1\n<fase>" taca, "0" finì
-#   fasi: avvio, nova, continua, mapa
+#   fasi: avvio, nova, continua, mapa, menu (1.83)
 #===============================================================================
 module MuiaCaricamento
   FINE = "MUIA".b
@@ -114,6 +114,114 @@ if defined?(MuiaFile) && MuiaFile.respond_to?(:avvia_da_riassunto)
       def avvia_da_riassunto(*args)
         MuiaCaricamento.taca("continua")
         muia_car_avvia_da_riassunto(*args)
+      end
+    end
+  end
+end
+
+#===============================================================================
+# 1.83: dopo el titolo, niente più schermo nero
+#
+# Quando el zogador fraca spazio sul titolo, prima el titolo sfumava al nero
+# (con un secondo de pausa) e po' el zogo caricava el menu: se el video iera
+# sta saltà, el caricamento podeva durar e se restava sul nero senza capir.
+# Desso:
+#   - sparissi solo la scrita "Daghe, fraca spazio!", el disegno del titolo
+#     (Pokémon Muia Caput Mundi) RESTA fin che el menu xe pronto;
+#   - sul browser vien fora la bara col Wingull ("Preparo el menu…");
+#   - la pausa de un secondo dopo el verso del Pokémon no ghe xe più.
+#===============================================================================
+module MuiaCaricamento
+  module_function
+
+  # Mostra (e tien) l'imagine del titolo sora tuto, fin che no se la toe
+  def copri_titolo(nome)
+    scopri_titolo
+    return if nome.nil? || nome.to_s.empty?
+    vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
+    vp.z = 99_997
+    sp = Sprite.new(vp)
+    sp.bitmap = Bitmap.new(nome)
+    @copertura = [vp, sp]
+  rescue StandardError
+    @copertura = nil
+  end
+
+  def scopri_titolo
+    return if !@copertura
+    vp, sp = @copertura
+    @copertura = nil
+    sp.bitmap&.dispose if sp && !sp.disposed?
+    sp.dispose if sp && !sp.disposed?
+    vp.dispose if vp && !vp.disposed?
+  rescue StandardError
+    nil
+  end
+end
+
+class IntroEventScene
+  def fade_out_title_screen(scene)
+    onUpdate.clear
+    onCTrigger.clear
+    # El verso de un Pokémon a caso, come prima
+    begin
+      species_data = GameData::Species.get(GameData::Species.keys.sample)
+      Pokemon.play_cry(species_data.species, species_data.form)
+    rescue StandardError
+      nil
+    end
+    # Sparissi solo la scrita "Daghe, fraca spazio!"
+    @pic2.clearProcesses
+    @pic2.moveOpacity(0, FADE_TICKS, 0)
+    pictureWait
+    pbBGMStop(1.0)
+    MuiaCaricamento.copri_titolo(@pic.name)
+    MuiaCaricamento.taca("menu")
+    scene.dispose
+  end
+end
+
+class PokemonLoad_Scene
+  alias muia_car_pbStartScene2 pbStartScene2 unless method_defined?(:muia_car_pbStartScene2)
+  alias muia_car_pbStartDeleteScene pbStartDeleteScene unless method_defined?(:muia_car_pbStartDeleteScene)
+
+  def pbStartScene2
+    MuiaCaricamento.scopri_titolo
+    muia_car_pbStartScene2
+  end
+
+  def pbStartDeleteScene
+    MuiaCaricamento.scopri_titolo
+    muia_car_pbStartDeleteScene
+  end
+end
+
+# Se se riparti dal riassunto de un file o da una partida nova, el titolo va via
+module Game
+  class << self
+    alias muia_cop_start_new start_new unless method_defined?(:muia_cop_start_new)
+    alias muia_cop_load load unless method_defined?(:muia_cop_load)
+
+    def start_new(*args)
+      MuiaCaricamento.scopri_titolo
+      muia_cop_start_new(*args)
+    end
+
+    def load(*args)
+      MuiaCaricamento.scopri_titolo
+      muia_cop_load(*args)
+    end
+  end
+end
+
+if defined?(MuiaFile) && MuiaFile.respond_to?(:avvia_da_riassunto)
+  module MuiaFile
+    class << self
+      alias muia_cop_avvia_da_riassunto avvia_da_riassunto unless method_defined?(:muia_cop_avvia_da_riassunto)
+
+      def avvia_da_riassunto(*args)
+        MuiaCaricamento.scopri_titolo
+        muia_cop_avvia_da_riassunto(*args)
       end
     end
   end

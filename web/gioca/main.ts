@@ -1091,6 +1091,8 @@ const FASI: Record<string, { frase: string; secondi: number; ritardo: number; da
   nova: { frase: "Preparo la partida nova…", secondi: 6, ritardo: 500, da: 0 },
   continua: { frase: "Carico el salvataggio…", secondi: 6, ritardo: 500, da: 0 },
   mapa: { frase: "Cambio posto…", secondi: 3, ritardo: 700, da: 0 },
+  // 1.83: dopo el titolo, intanto che el zogo prepara el menu (Continua / Nuova partita)
+  menu: { frase: "Preparo el menu…", secondi: 4, ritardo: 300, da: 0 },
 };
 let caricamento: { fase: string; t0: number; visibile: boolean } | null = null;
 let timerCaricamento: ReturnType<typeof setInterval> | null = null;
