@@ -1,0 +1,4 @@
+Name         = Muia Musica
+Version      = 1.0
+Essentials   = 21.1
+Credits      = Nononever (Dynamic Music 1.1.2), Pokemon Muia
