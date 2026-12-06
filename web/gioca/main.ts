@@ -71,9 +71,15 @@ const GAME_NAME =
 // This can be arbitrary but needs to have at least two path elements when using OPFS
 const PERSISTENT_DIRECTORY = "/nostalgist/persistent";
 
+// Versione de prova (es. VITE_PROVA=volo, pagina /gioca-volo/): salvataggi e
+// copia del zogo a parte, cussì no la toca quei dela versione normale.
+const PROVA =
+  typeof import.meta.env.VITE_PROVA === "string" ? import.meta.env.VITE_PROVA.trim() : "";
+const SUFFISSO_PROVA = PROVA === "" ? "" : "-" + PROVA;
+
 // These can be arbitrary subdirectories of the persistent directory
-const SAVE_DIRECTORY = PERSISTENT_DIRECTORY + "/saves/" + CORE_NAME;
-const STATE_DIRECTORY = PERSISTENT_DIRECTORY + "/states/" + CORE_NAME;
+const SAVE_DIRECTORY = PERSISTENT_DIRECTORY + "/saves" + SUFFISSO_PROVA + "/" + CORE_NAME;
+const STATE_DIRECTORY = PERSISTENT_DIRECTORY + "/states" + SUFFISSO_PROVA + "/" + CORE_NAME;
 const OPFS_SYSTEM_DIRECTORY = PERSISTENT_DIRECTORY + "/system/" + CORE_NAME;
 
 const RTP_OPFS_PATH =
@@ -254,7 +260,7 @@ const fetchWithCache = async (
   let blob: Blob | undefined = undefined;
   let blobSource: "fetch" | "indexeddb" | "opfs" = "fetch";
 
-  const db = new Dexie("nostalgist cache for " + CORE_NAME) as Dexie & {
+  const db = new Dexie("nostalgist cache for " + CORE_NAME + SUFFISSO_PROVA) as Dexie & {
     cache: EntityTable<
       {
         path: string;
@@ -479,6 +485,46 @@ const nostalgist = await Nostalgist.prepare({
   },
 });
 
+// Versione de prova, la prima volta: se copia i salvataggi dela versione
+// normale (solo copia: quei originali no se toca mai).
+if (opfs !== null && PROVA !== "") {
+  try {
+    let esiste = true;
+    try {
+      await opfs.getDirectoryHandle(SALVATAGGI_RADICE);
+    } catch (err) {
+      esiste = false;
+    }
+    if (!esiste) {
+      let origine: CartellaOpfs | null = null;
+      try {
+        origine = await opfs.getDirectoryHandle("saves");
+      } catch (err) {
+        origine = null;
+      }
+      const destinazione = await opfs.getDirectoryHandle(SALVATAGGI_RADICE, { create: true });
+      const copia = async (da: CartellaOpfs, a: CartellaOpfs) => {
+        for await (const [nome, handle] of da.entries()) {
+          if (handle.kind === "directory") {
+            await copia(handle, await a.getDirectoryHandle(nome, { create: true }));
+          } else if (!nome.startsWith("muia_")) {
+            const dati = await (await handle.getFile()).arrayBuffer();
+            const w = await (await a.getFileHandle(nome, { create: true })).createWritable();
+            await w.write(dati);
+            await w.close();
+          }
+        }
+      };
+      if (origine !== null) {
+        await copia(origine, destinazione);
+        console.log("Prova " + PROVA + ": salvataggi copiai dala versione normale");
+      }
+    }
+  } catch (err) {
+    console.warn("Prova: salvataggi no copiai", err);
+  }
+}
+
 if (opfs !== null) {
   // Create the save, state and system directories
   for (const directoryPath of [
@@ -567,7 +613,7 @@ const setStatus = (text: string | null) => {
 // file. Si fa dalla schermata "Gioca", prima che parta il motore, così nessun
 // file è in uso. I salvataggi stanno in OPFS: saves/mkxp-z/.../Saves/<gioco>/
 // ---------------------------------------------------------------------------
-const SALVATAGGI_RADICE = "saves";
+const SALVATAGGI_RADICE = "saves" + SUFFISSO_PROVA;
 // Dove il motore mette i salvataggi (usato solo se la cartella non c'è ancora)
 const SALVATAGGI_PERCORSO = ["mkxp-z", "mkxp-z", "mkxp-z", "Saves"];
 const COPIA_FORMATO = "pokemon-muia-salvataggi";

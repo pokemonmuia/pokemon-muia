@@ -16,7 +16,10 @@
  * pagina. Ogni parte che riguarda la copia è in try/catch e, se qualcosa va
  * storto, si passa alla rete come se il programma non ci fosse.
  */
-const CACHE = "muia-app-v1";
+// /gioca/ = "muia-app-", una versione de prova (es. /gioca-volo/) ga la sua
+const NOME_PAGINA = new URL(self.registration.scope).pathname.split("/").filter(Boolean).pop() || "gioca";
+const FAMIGLIA = NOME_PAGINA === "gioca" ? "muia-app-" : "muia-" + NOME_PAGINA + "-";
+const CACHE = FAMIGLIA + "v1";
 const ATTESA_RETE_MS = 5000; // oltre, se c'è una copia, si usa quella
 const MAX_BYTE_COPIA = 8 * 1024 * 1024; // niente copie di file più grandi
 const NON_COPIARE = /\.(mkxpz|wasm)$|mkxp-z_libretro\.js$/;
@@ -42,7 +45,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       try {
         for (const nome of await caches.keys()) {
-          if (nome !== CACHE && nome.startsWith("muia-app-")) {
+          if (nome !== CACHE && nome.startsWith(FAMIGLIA)) {
             await caches.delete(nome);
           }
         }
