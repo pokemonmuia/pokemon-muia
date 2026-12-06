@@ -171,8 +171,90 @@ jobs:
           path: player/nostalgist/dist
           retention-days: 3
 
+  # Versione DE PROVA dal ramo "Prova_Componenti" (Hotfix v21.1, Deluxe
+  # Battle Kit e lote SOS), in /gioca-componenti/. Staccada dal zogo vero: ga i sui salvataggi (la prima volta
+  # copia quei de /gioca/) e no la cambia gnente su main. Se el ramo no ghe xe
+  # più o la build fallisse, el sito vien publicà lo stesso, senza.
+  prova-componenti:
+    needs: versione
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Scarica el ramo de prova
+        uses: actions/checkout@v4
+        with:
+          ref: Prova_Componenti
+          path: gioco
+
+      - name: Scarica il player web
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PLAYER_REPO }}
+          ref: ${{ env.PLAYER_REF }}
+          path: player
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Impacheta el zogo
+        run: |
+          pip3 install rpzip
+          cd gioco
+          python3 - <<'PY'
+          import json, re
+          s = open("mkxp.json", encoding="utf-8").read()
+          s = re.sub(r'(?m)^\s*//.*$', '', s)
+          s = re.sub(r',(\s*[}\]])', r'\1', s)
+          conf = json.loads(s)
+          conf["windowTitle"] = "Pokemon Muia"
+          json.dump(conf, open("mkxp.json", "w", encoding="utf-8"), indent=2)
+          PY
+          ruby web/gioca/specie_usate.rb > /tmp/escludi.txt
+          xargs -d '\n' rm -f < /tmp/escludi.txt
+          rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz \
+            Game.ini mkxp.json soundfont.sf2 version.txt \
+            Data Graphics Audio Fonts Plugins Movies
+
+      - name: Scarica il motore
+        run: |
+          cd player/nostalgist/public
+          curl -fL --retry 3 -o mkxp-z_libretro.js "$CORE_URL/mkxp-z_libretro.js"
+          curl -fL --retry 3 -o mkxp-z_libretro.wasm "$CORE_URL/mkxp-z_libretro.wasm"
+
+      - name: Costruisce la pagina
+        run: |
+          cd player/nostalgist
+          {
+            echo "VITE_CORE_JS_PATH=./mkxp-z_libretro.js"
+            echo "VITE_CORE_WASM_PATH=./mkxp-z_libretro.wasm"
+            echo "VITE_GAME_NAME=Pokémon Muia (prova componenti)"
+            echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
+            echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)-componenti"
+            echo "VITE_PROVA=componenti"
+          } >> .env
+          cp ../../gioco/web/gioca/index.html index.html
+          cp ../../gioco/web/gioca/main.ts src/main.ts
+          cp ../../gioco/web/gioca/ponte.ts src/ponte.ts
+          npm install
+          node update-env.ts
+          for f in sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do
+            cp ../../gioco/web/gioca/$f public/$f
+          done
+          mkdir -p public/sfondi
+          cp ../../gioco/web/gioca/sfondi/* public/sfondi/
+          npx vite build
+          cp node_modules/coi-serviceworker/coi-serviceworker.min.js dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gioca-componenti
+          path: player/nostalgist/dist
+          retention-days: 3
+
   build:
-    needs: gioco
+    needs: [gioco, prova-componenti]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     defaults:
@@ -198,6 +280,13 @@ jobs:
         with:
           name: gioca
           path: docs/_site/gioca
+      - name: Aggiunge la prova in /gioca-componenti/
+        if: needs.prova-componenti.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: gioca-componenti
+          path: docs/_site/gioca-componenti
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/_site
