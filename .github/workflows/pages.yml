@@ -171,11 +171,11 @@ jobs:
           path: player/nostalgist/dist
           retention-days: 3
 
-  # Versione DE PROVA dal ramo "prova-lotta" (lote più vive: respiro,
-  # telecamera, entrade, VS), in /gioca-lotta/. Staccada dal zogo vero: ga i sui salvataggi (la prima volta
+  # Versione DE PROVA dal ramo "prova-musica" (musica in tute le mape e
+  # musica dinamica), in /gioca-musica/. Staccada dal zogo vero: ga i sui salvataggi (la prima volta
   # copia quei de /gioca/) e no la cambia gnente su main. Se el ramo no ghe xe
   # più o la build fallisse, el sito vien publicà lo stesso, senza.
-  prova-lotta:
+  prova-musica:
     needs: versione
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -184,7 +184,7 @@ jobs:
       - name: Scarica el ramo de prova
         uses: actions/checkout@v4
         with:
-          ref: prova-lotta
+          ref: prova-musica
           path: gioco
 
       - name: Scarica il player web
@@ -229,10 +229,10 @@ jobs:
           {
             echo "VITE_CORE_JS_PATH=./mkxp-z_libretro.js"
             echo "VITE_CORE_WASM_PATH=./mkxp-z_libretro.wasm"
-            echo "VITE_GAME_NAME=Pokémon Muia (prova lota)"
+            echo "VITE_GAME_NAME=Pokémon Muia (prova musica)"
             echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
-            echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)-lota"
-            echo "VITE_PROVA=lota"
+            echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)-musica"
+            echo "VITE_PROVA=musica"
           } >> .env
           cp ../../gioco/web/gioca/index.html index.html
           cp ../../gioco/web/gioca/main.ts src/main.ts
@@ -249,12 +249,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: gioca-lotta
+          name: gioca-musica
           path: player/nostalgist/dist
           retention-days: 3
 
   build:
-    needs: [gioco, prova-lotta]
+    needs: [gioco, prova-musica]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     defaults:
@@ -280,13 +280,13 @@ jobs:
         with:
           name: gioca
           path: docs/_site/gioca
-      - name: Aggiunge la prova in /gioca-lotta/
-        if: needs.prova-lotta.result == 'success'
+      - name: Aggiunge la prova in /gioca-musica/
+        if: needs.prova-musica.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          name: gioca-lotta
-          path: docs/_site/gioca-lotta
+          name: gioca-musica
+          path: docs/_site/gioca-musica
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/_site
