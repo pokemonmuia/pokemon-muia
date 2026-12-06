@@ -1,0 +1,5 @@
+Name         = Muia Componenti
+Version      = 1.0
+Essentials   = 21.1
+Requires     = [DBK] SOS Battles
+Credits      = Pokemon Muia
