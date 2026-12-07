@@ -333,9 +333,60 @@ MidbattleHandlers.add(:midbattle_triggers, "muiaAiuto",
       next
     end
     PBDebug.log("     'muiaAiuto': #{nome} entra in lota (#{idx})")
+    # Man 7 dic: coi alenadori la lota deve esser giusta, 2 contro 2
+    begin
+      mio = battle.muia_zonta_mio
+      PBDebug.log("     'muiaAiuto': anca el zogador manda fora el secondo (#{mio})") if mio
+    rescue StandardError => e
+      PBDebug.log("     'muiaAiuto': secondo pokemon del zogador no: #{e.message}")
+    end
     if frase
       MidbattleHandlers.trigger(:midbattle_triggers, "speech", battle, idx, idxTarget, frase)
       battle.scene.pbForceEndSpeech
     end
   }
 )
+
+#===============================================================================
+# Quando riva l'amigo del alenador, anca el zogador manda fora el so secondo
+# Pokémon (se el ga un altro in forma): la lota deventa 2 contro 2.
+# Coi selvadeghi (SOS) resta 1 contro 2 o 3, come prima.
+#===============================================================================
+class Battle
+  def muia_zonta_mio
+    return nil if !trainerBattle? || pbSideSize(0) != 1
+    return nil if !@player || @player.length != 1
+    party = pbParty(0)
+    idxParty = nil
+    party.each_with_index do |pkmn, i|
+      next if !pkmn || !pkmn.able? || pkmn.egg?
+      next if pbFindBattler(i, 0)
+      idxParty = i
+      break
+    end
+    return nil if idxParty.nil?
+    pkmn = party[idxParty]
+    @sideSizes[0] = 2
+    pbCreateBattler(2, pkmn, idxParty)
+    @battleAI.create_new_ai_battler(2) if @battleAI.respond_to?(:create_new_ai_battler)
+    @battlers[2].lastRoundMoved = @turnCount
+    @scene.muia_zonta_mio(2) if @scene.respond_to?(:muia_zonta_mio)
+    pbSendOut([[2, pkmn]])
+    pbCalculatePriority(true)
+    pbOnBattlerEnteringBattle([2])
+    @battlers[2].pbCheckForm
+    return 2
+  end
+end
+
+class Battle::Scene
+  def muia_zonta_mio(idx)
+    pbPrepNewBattler(idx)
+    @battle.allSameSideBattlers(idx).each do |b|
+      next if b.index == idx
+      @sprites["pokemon_#{b.index}"]&.pbSetPosition
+      @sprites["shadow_#{b.index}"]&.pbSetPosition
+      @sprites["dataBox_#{b.index}"].visible = true if @sprites["dataBox_#{b.index}"] && !b.fainted?
+    end
+  end
+end
