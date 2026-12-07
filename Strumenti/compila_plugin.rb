@@ -27,7 +27,16 @@ def leggi_meta(dir)
     when "VERSION"      then meta[:version] = valore
     when "ESSENTIALS"   then meta[:essentials] = valori
     when "CREDITS"      then meta[:credits] = valori
-    when "REQUIRES"     then (meta[:dependencies] ||= []).push(*valori)
+    when "REQUIRES"   # come PluginManager.readMeta de Essentials
+      dip = (meta[:dependencies] ||= [])
+      if valori.length < 2 then dip.push(valori[0])
+      elsif valori.length == 2 then dip.push([valori[0], valori[1]])
+      else dip.push([valori[2].downcase.to_sym, valori[0], valori[1]])
+      end
+    when "EXACT", "OPTIONAL"
+      next if valori.length < 2
+      (meta[:dependencies] ||= []).push([chiave.downcase.to_sym, valori[0], valori[1]])
+    when "CONFLICTS"    then (meta[:incompatibilities] ||= []).push(*valori.reject(&:empty?))
     when "SCRIPTS"      then script.push(*valori)
     when "LINK", "WEBSITE" then meta[:link] = valori[0]
     else meta[chiave.downcase.to_sym] = valori[0]

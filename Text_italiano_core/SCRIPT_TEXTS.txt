@@ -6772,3 +6772,27 @@ Choose a play mode:
 Scegli una modalità di gioco:
 Enter Server IPv4
 Inserisci l'IPv4 del server
+{1} called for help!
+{1} chiama aiuto!
+Its help didn't appear!
+Ma non è arrivato nessuno!
+{1} appeared!
+È apparso {1}!
+{1} called its ally Pokémon!
+{1} ha chiamato un Pokémon alleato!
+{1} joined the battle!
+{1} si è unito alla lotta!
+The {1} makes the wild Pokémon nervous!
+{1} rende nervosi i Pokémon selvatici!
+Totem {1}
+{1} Dominante
+{1}'s aura flared to life!
+L'aura di {1} si è accesa!
+... ... ...
+... ... ...
+{1} can only use {2} due to its Encore!
+{1} può usare solo {2} per via di Ripeti!
+Cheer
+Incita
+Launch
+Lancia
