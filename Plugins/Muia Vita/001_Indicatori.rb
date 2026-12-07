@@ -233,3 +233,74 @@ class Scene_Map
     MuiaIndicatori.controla
   end
 end
+
+#-------------------------------------------------------------------------------
+# Caricamento svelto: al cambio de mapa no se disegna gnente subito.
+# I segni va in coda e se li costruissi uno par frame, solo quando el
+# zogador xe vizin (i fumeti lontani no i se disegna proprio).
+#-------------------------------------------------------------------------------
+EventHandlers.remove(:on_new_spriteset_map, :add_event_indicators)
+EventHandlers.add(:on_new_spriteset_map, :muia_indicatori_coda,
+  proc do |spriteset, _viewport|
+    map = spriteset.map
+    map.events.each_value { |ev| spriteset.refreshEventIndicator(ev) }
+  end
+)
+
+class Spriteset_Map
+  def muia_coda;   @muia_coda ||= {};   end
+  def muia_fatti;  @muia_fatti ||= {};  end
+
+  def refreshEventIndicator(event)
+    return if !@map || event.map_id != @map.map_id
+    params = event.pbCheckForActiveIndicator
+    vecio = @event_indicator_sprites[event.id]
+    if params
+      return if vecio && !vecio.disposed? && muia_fatti[event.id] == params
+      muia_coda[event.id] = [event, params]
+    else
+      muia_coda.delete(event.id)
+      muia_fatti.delete(event.id)
+      vecio.dispose if vecio && !vecio.disposed?
+    end
+  end
+
+  alias muia_coda_update update unless method_defined?(:muia_coda_update)
+  def update
+    muia_coda_update
+    muia_costruissi
+  end
+
+  def muia_costruissi
+    return if muia_coda.empty? || !$game_player
+    @muia_tic = (@muia_tic || 0) + 1
+    return if @muia_tic % 2 != 0
+    if Settings::EVENT_INDICATOR_ALLOW_HIDE_OPTION && $PokemonSystem.showeventindicators == 1
+      muia_coda.clear
+      return
+    end
+    px, py = $game_player.x, $game_player.y
+    miglior = nil
+    muia_coda.each do |id, (ev, params)|
+      d = (ev.x - px).abs + (ev.y - py).abs
+      dati = Settings::EVENT_INDICATORS[params[0][0]]
+      if !dati
+        miglior = [id, ev, params, -1]
+        break
+      end
+      lim = dati[:min_distance] ? dati[:min_distance] + 3 : 99
+      next if d > lim                       # lontan: se disegna quando te te vizini
+      miglior = [id, ev, params, d] if !miglior || d < miglior[3]
+    end
+    return if !miglior
+    id, ev, params = miglior
+    muia_coda.delete(id)
+    return if !Settings::EVENT_INDICATORS[params[0][0]]
+    nuovo = EventIndicator.new([params[0].dup, params[1].to_s.dup], ev, @@viewport1, @map)
+    if addEventIndicator(nuovo, true)
+      muia_fatti[id] = params
+    else
+      nuovo.dispose
+    end
+  end
+end
