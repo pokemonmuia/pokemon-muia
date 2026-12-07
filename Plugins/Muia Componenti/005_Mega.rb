@@ -199,3 +199,28 @@ class Battle::Battler
     return ret
   end
 end
+
+#-------------------------------------------------------------------------------
+# Animazion mega: se la salta con A (do volte, cussì no se la salta par
+# sbaglio co l'ultimo messagio) o col tasto Funzion come prima.
+# El boton in basso (skip_button.png) desso disi "SALTA" col tasto A.
+#-------------------------------------------------------------------------------
+class Battle::Scene
+  MUIA_A_PAR_SALTAR = 2
+
+  def pbShowMegaEvolution(idxBattler)
+    megaAnim = Animation::BattlerMegaEvolve.new(@sprites, @viewport, idxBattler, @battle)
+    premude = 0
+    loop do
+      premude += 1 if Input.trigger?(Input::USE)
+      if Input.press?(Input::ACTION) || premude >= MUIA_A_PAR_SALTAR
+        pbPlayCancelSE
+        break
+      end
+      megaAnim.update
+      pbUpdate
+      break if megaAnim.animDone?
+    end
+    megaAnim.dispose
+  end
+end
