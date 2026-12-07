@@ -6,6 +6,8 @@
 # - Le altre megapietre xe sconte in Poké Ball in giro par Muja (MEGA_BALE).
 #   I eventi vien zontai quando la mapa se carica, come quei de Muia Mondo:
 #   i file Map*.rxdata no vien tocai. ID novi: 975 (Gasparo), 976-1018 (bale).
+#   Blazikenite e Greninjite le dà solo Gasparo (Meganiumite xe anca sconta:
+#   Chikorita se ciapa nel'erba).
 # - L'animazion xe sempre quela del Deluxe Battle Kit (pbShowMegaEvolution),
 #   anca se nele opzioni le animazioni de lota xe studade.
 # - Mega Sol (abilità de MegaMeganium, Leggende Z-A): le mosse de 'sto
@@ -25,6 +27,11 @@ module MuiaMega
   }
 
   # Poké Ball con megapietre: [ID, mapa, x, y, pietra]
+  # Solo pietre de Pokémon che se pol ciapar o comprar nel zogo (erba, acqua,
+  # ami, bar, scambi; Gengar, Steelix e Scizor salta fora za evolui nel'erba
+  # ai livei alti). Tolte (ID 983, 992, 996, 997, 999, 1014 no se dopra più):
+  # Alakazam (solo scambio), Charizard, Blaziken e Greninja (solo starter),
+  # Glalie (Snorunt no se trova).
   MEGA_BALE = [
     [976,  22, 33,  9, :GYARADOSITE],     # Molo dei Bersaglieri
     [977,  76, 35, 13, :SWAMPERTITE],     # Mandracchio
@@ -33,7 +40,6 @@ module MuiaMega
     [980,  81, 29,  2, :AMPHAROSITE],     # Caliterna
     [981,  83,  4, 12, :MANECTITE],       # Vecchio Squero
     [982,  85, 30, 26, :KANGASKHANITE],   # Piazza dela Repubblica
-    [983,  86,  8,  4, :ALAKAZITE],       # Via Roma
     [984,  88,  7,  4, :PIDGEOTITE],      # Coppa Rotatoria
     [985,  91, 10, 13, :GENGARITE],       # Calle Parini (Alta)
     [986,  92, 11,  2, :GALLADITE],       # Via Roma_2
@@ -42,14 +48,10 @@ module MuiaMega
     [989,  95,  8, 18, :LOPUNNITE],       # Via Mazzini / Parco giochi
     [990,  96,  9, 14, :VENUSAURITE],     # Giardinetti D'Europa
     [991,  97, 19, 24, :HERACRONITE],     # Via D'Annunzio
-    [992,  98, 39,  9, :BLAZIKENITE],     # Via S. Giovanni
     [993,  99,  6,  4, :METAGROSSITE],    # Via S. Giovanni_2
     [994, 100, 14,  4, :SCIZORITE],       # Via Singolo
     [995, 101, 10,  2, :STEELIXITE],      # Via S. Giovanni_3
-    [996, 102, 23,  4, :CHARIZARDITEX],   # Piazzale Foschiatti
-    [997, 103, 14,  2, :CHARIZARDITEY],   # Piazzale Curiel
     [998, 104,  5, 17, :HOUNDOOMINITE],   # Via Mazzarei
-    [999, 105,  2,  9, :GRENINJITE],      # Via Mazzarei_2
     [1000, 106,  3,  8, :MEGANIUMITE],    # Viale XXV Aprile
     [1001, 107,  6,  8, :ALTARIANITE],    # Via S. Giovanni_4
     [1002, 108, 22,  6, :ABSOLITE],       # Via Bembo
@@ -64,7 +66,6 @@ module MuiaMega
     [1011,  97,  3, 27, :PINSIRITE],      # Via D'Annunzio
     [1012, 104, 18, 11, :SABLENITE],      # Via Mazzarei
     [1013, 109, 12, 24, :BANETTITE],      # Via Borgolauro
-    [1014, 110, 14,  9, :GLALITITE],      # Via D'Annunzio (sora)
     [1015, 106, 10, 25, :ABOMASITE],      # Viale XXV Aprile
     [1016,  81, 45,  9, :SCEPTILITE],     # Caliterna
     [1017,  96,  7, 19, :GARCHOMPITE],    # Giardinetti D'Europa
