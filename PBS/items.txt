@@ -2705,6 +2705,24 @@ BPPrice = 50
 Flags = MegaStone,Fling_80
 Description = Una delle numerose e misteriose Megapietre.
 #-------------------------------
+[MEGANIUMITE]
+Name = Meganiumite
+NamePlural = Meganiumiti
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Una delle numerose e misteriose Megapietre.
+#-------------------------------
+[GRENINJITE]
+Name = Greninjite
+NamePlural = Greninjiti
+Pocket = 1
+Price = 0
+BPPrice = 50
+Flags = MegaStone,Fling_80
+Description = Una delle numerose e misteriose Megapietre.
+#-------------------------------
 [SWAMPERTITE]
 Name = Swampertite
 NamePlural = Swampertiti

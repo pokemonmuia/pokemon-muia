@@ -798,6 +798,18 @@ Height = 1.9
 Weight = 55.2
 Generation = 6
 #-------------------------------
+[MEGANIUM,1]
+FormName = MegaMeganium
+MegaStone = MEGANIUMITE
+Types = GRASS,FAIRY
+BaseStats = 80,92,115,80,143,115
+BaseExp = 315
+Abilities = MEGASOL
+HiddenAbilities = MEGASOL
+Height = 2.4
+Weight = 201.0
+Generation = 9
+#-------------------------------
 [BLAZIKEN,1]
 FormName = MegaBlaziken
 MegaStone = BLAZIKENITE
@@ -1528,6 +1540,17 @@ BaseExp = 320
 Abilities = BATTLEBOND
 HiddenAbilities = BATTLEBOND
 Generation = 7
+#-------------------------------
+[GRENINJA,3]
+FormName = MegaGreninja
+MegaStone = GRENINJITE
+BaseStats = 72,125,77,142,133,81
+BaseExp = 314
+Abilities = PROTEAN
+HiddenAbilities = PROTEAN
+Height = 1.5
+Weight = 40.0
+Generation = 9
 #-------------------------------
 [VIVILLON,1]
 FormName = Motivo Continentale

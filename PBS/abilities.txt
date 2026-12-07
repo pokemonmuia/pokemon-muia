@@ -1070,3 +1070,7 @@ Description = Unisce gli effetti delle abilità Agitazione e Nitrito Bianco.
 [ASONEGRIMNEIGH]
 Name = Sintonia Equina
 Description = Unisce gli effetti delle abilità Agitazione e Nitrito Nero.
+#-------------------------------
+[MEGASOL]
+Name = Mega Sol
+Description = Le mosse del Pokémon agiscono come sotto la luce solare intensa.
