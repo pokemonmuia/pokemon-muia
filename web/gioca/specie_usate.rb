@@ -57,18 +57,13 @@ end
 # Plugin (codice aggiunto da voi): stringhe compresse dentro PluginScripts
 if File.exist?("Data/PluginScripts.rxdata")
   strings = []
-  plugins = (Marshal.load(File.binread("Data/PluginScripts.rxdata")) rescue [])
-  plugins = plugins.reject { |p| p.is_a?(Array) && p[0] == "Following Pokemon EX" }
-  collect_strings.call(plugins, strings) rescue nil
+  collect_strings.call(Marshal.load(File.binread("Data/PluginScripts.rxdata")), strings) rescue nil
   strings.each do |s|
     text = (Zlib::Inflate.inflate(s) rescue s)
     scan.call(text.force_encoding("UTF-8").scrub)
   end
 end
-Dir.glob("Plugins/**/*.rb").each do |f|
-  next if f.include?("Following Pokemon EX")   # liste de specie del plugin, no Pokémon del zogo
-  scan.call(File.read(f).scrub)
-end
+Dir.glob("Plugins/**/*.rb").each { |f| scan.call(File.read(f).scrub) }
 
 # Famiglie evolutive complete (se evolve, deve vedersi bene anche dopo)
 queue = used.to_a
@@ -81,9 +76,7 @@ until queue.empty?
   end
 end
 
-# Anca i Pokémon che te vien drio (Following Pokemon EX) in Graphics/Characters
-dirs = Dir.glob("Graphics/Pokemon/*/") + ["Audio/SE/Cries/"] +
-       Dir.glob("Graphics/Characters/{Followers,Levitates,Swimming}*/")
+dirs = Dir.glob("Graphics/Pokemon/*/") + ["Audio/SE/Cries/"]
 excluded = []
 dirs.each do |dir|
   next if dir.include?("Eggs") || dir.include?("Shadow")
