@@ -124,7 +124,7 @@ module MuiaIndicatori
   end
 
   # El segno giusto par 'sto evento adesso, o nil
-  def per(ev)
+  def per_base(ev)
     return nil if ev.is_a?(Game_Follower)
     return nil if !$game_map || ev.map_id != $game_map.map_id rescue nil
     f = firma(ev)
@@ -160,38 +160,45 @@ module MuiaIndicatori
     if f[/MuiaPesca\.marinaio\((\d+)\)/]
       return segno("muia_storia") if $1 == "973" && medaje >= 3 && !ga?(:GOODROD)
       return segno("muia_storia") if $1 == "974" && medaje >= 6 && !ga?(:SUPERROD)
-      return segno("muia_parla", "Cane da pesca")
+      return nil
     end
     return segno("muia_storia") if nome == "Mom" && $game_map.map_id == 3 && $player && !$player.has_pokegear
     if f[/MuiaStoria\.sacrestan/]
       col = defined?(MuiaStoria::MAPA_COLINA) ? MuiaStoria::MAPA_COLINA : 129
       return segno("muia_storia") if !$game_self_switches[[col, 1402, "A"]]
-      return segno("muia_ciacola", "Benvignù a Muggia Vecia")
+      return nil
     end
-    #--- Sfide ----------------------------------------------------------------
+    #--- Pochi fumeti (Man 7 dic: se no el zogo lagga) ---------------------
+    return segno("muia_cura", "Te curo i Pokémon!") if f[/MuiaMondo\.vecia/]
+    return segno("muia_botega", "Botega") if f[/MuiaMondo\.market/]
     if f[/MuiaMondo\.alenador\((\d+)\)/] && defined?(MuiaMondo)
       return nil if MuiaMondo.batù?($1.to_i)
       return segno("muia_sfida", pick(SFIDA, ev))
     end
-    return segno("muia_sfida", f[/mulo_rion\(true\)/] ? "Qua comando mi!" : pick(SFIDA, ev)) if f[/MuiaStoria\.mulo_rion/] && $game_switches[85]
-    if f[/MuiaStoria\.palestra_lota/] || (f[/pbTrainerIntro\(:(?!LEADER_)/] && !pagina_self?(ev))
-      return nil if gfx == "" || pagina_self?(ev)
-      return segno("muia_sfida", pick(SFIDA, ev))
+    return nil
+  rescue StandardError
+    return nil
+  end
+
+  # Massimo de fumeti par mapa: prima vecie e botege, po' i alenadori
+  MAX_FUMETI = 3
+  PRIORITA = { "muia_cura" => 0, "muia_botega" => 1, "muia_sfida" => 2 }
+  @ammessi = nil
+
+  def per(ev)
+    r = per_base(ev)
+    return r if !r || !PRIORITA.key?(r[0][0])
+    return nil if ev.is_a?(Game_Follower)
+    chiave = [$game_map.map_id, stato]
+    if !@ammessi || @ammessi[0] != chiave
+      cand = []
+      $game_map.events.each_value do |e|
+        x = per_base(e)
+        cand << [PRIORITA[x[0][0]], e.id] if x && PRIORITA.key?(x[0][0])
+      end
+      @ammessi = [chiave, cand.sort.first(MAX_FUMETI).map { |c| c[1] }]
     end
-    #--- Servizi --------------------------------------------------------------
-    return segno("muia_cura", "Te curo i Pokémon!") if f[/MuiaMondo\.vecia/]
-    return segno("muia_botega", "Botega") if f[/MuiaMondo\.market/]
-    return segno("muia_parla", pick(["Ordina qua!", "Cossa te bevi?", "Go roba bona!"], ev)) if f[/MuiaStoria\.bar_parla/]
-    return segno("muia_parla", "Novità in zità!") if f[/MuiaMondo\.banditor/]
-    return segno("muia_curiosa") if f[/MuiaStoria\.panorama/]
-    #--- Ciacole --------------------------------------------------------------
-    return segno("muia_ciacola", pick(SPETADORI, ev)) if f[/MuiaStoria\.spetador/]
-    return segno("muia_ciacola", pick(PESCADORI, ev)) if f[/MuiaStoria\.pescador/] && gfx != ""
-    return nil if gfx == "" || gfx[/^Object/] || ev.trigger != 0
-    return nil if gfx[/door|^tile/i]
-    return nil if !(ev.list || []).any? { |c| c.code == 101 || c.code == 355 }
-    t = ciacola(ev, prima_frase(ev))
-    return t ? segno("muia_ciacola", t) : nil
+    return @ammessi[1].include?(ev.id) ? r : nil
   rescue StandardError
     return nil
   end
