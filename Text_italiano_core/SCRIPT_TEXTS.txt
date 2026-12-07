@@ -6796,3 +6796,11 @@ Cheer
 Incita
 Launch
 Lancia
+Show NPC Indicator
+Fumeti sora la gente
+Show
+Mostra
+Hide
+Scondi
+Choose whether indicator bubbles appear above NPCs.
+Mostra o scondi i fumeti e i segni sora i personagi.
