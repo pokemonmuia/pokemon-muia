@@ -18,16 +18,16 @@ module MuiaIndicatori
   Settings::EVENT_INDICATORS.merge!({
     "muia_storia" => { :graphic => G + "flair_important", :movement_speed => 14, :y_adjustment => -2 },
     "muia_sfida"  => { :graphic => G + "message_4", :text => true, :no_movement => true,
-                       :min_distance => 5, :text_bubble_flair => { 1 => G + "flair_pokeball" } },
+                       :min_distance => 3, :text_bubble_flair => { 1 => G + "flair_pokeball" } },
     "muia_cura"   => { :graphic => G + "message_3", :text => true, :no_movement => true,
-                       :min_distance => 6, :text_bubble_flair => { 1 => G + "flair_pokeball" } },
+                       :min_distance => 3, :text_bubble_flair => { 1 => G + "flair_pokeball" } },
     "muia_botega" => { :graphic => G + "message_2", :text => true, :no_movement => true,
-                       :min_distance => 6, :text_bubble_flair => { 1 => G + "flair_item" } },
+                       :min_distance => 3, :text_bubble_flair => { 1 => G + "flair_item" } },
     "muia_parla"  => { :graphic => G + "message_2", :text => true, :no_movement => true,
-                       :min_distance => 6, :text_bubble_flair => { 1 => G + "flair_talk" } },
+                       :min_distance => 3, :text_bubble_flair => { 1 => G + "flair_talk" } },
     "muia_curiosa" => { :graphic => G + "event_question", :min_distance => 7 },
     "muia_ciacola" => { :graphic => G + "message_1", :text => true, :no_movement => true,
-                        :min_distance => 4 }
+                        :min_distance => 3 }
   })
 
   SFIDA = ["Ciò! Lota?", "Te sfido, foresto!", "Fermo là, mulo!", "Femo una lota?",
