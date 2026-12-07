@@ -6796,3 +6796,609 @@ Cheer
 Incita
 Launch
 Lancia
+{1} is holding a round object...
+{1} ga in boca una roba tonda...
+What would you like to do?
+Cossa te vol far?
+Play
+Zoga
+Talk
+Parla
+{1} is shivering with the effects of being poisoned.
+{1} trema par colpa del velen.
+{1}'s burn looks painful.
+La scotadura de {1} ga l'aria de far mal.
+{1} seems very cold. It's frozen solid!
+{1} xe congelà duro come un baccalà!
+{1} seems really tired.
+{1} xe proprio straco.
+{1} is standing still and twitching.
+{1} xe fermo e el ghe trema tuto.
+{1} is touching some kind of switch.
+{1} toca una specie de interutor.
+{1} has a cord in its mouth!
+{1} ga un filo in boca!
+{1} seems to want to touch the machinery.
+{1} vol tocar le machine.
+{1} is sniffing around the room.
+{1} nasa in giro per la stanza.
+{1} noticed {2}'s mom is nearby.
+{1} ga visto che la mama de {2} xe qua vizin.
+{1} seems to want to settle down at home.
+{1} gavessi voia de fermarse a casa.
+{1} looks happy to see the nurse.
+{1} xe contento de veder l'infermiera.
+{1} looks a little better just being in the Pokémon Center.
+{1} sta un fià meio solo a star nel Centro Pokémon.
+{1} seems fascinated by the healing machinery.
+{1} varda incantà le machine che cura.
+{1} looks like it wants to take a nap.
+{1} gavessi voia de far un pisolin.
+{1} chirped a greeting at the nurse.
+{1} ga saludà l'infermiera con un versin.
+{1} is watching {2} with a playful gaze.
+{1} varda {2} con l'ocio de chi vol zogar.
+{1} seems to be completely at ease.
+{1} xe tranquilo come un papa.
+{1} is making itself comfortable.
+{1} se meti comodo.
+There's a content expression on {1}'s face.
+{1} ga la facia contenta.
+{1} looks eager to battle!
+{1} no vedi l'ora de lotar!
+{1} is looking at {2} with a determined gleam in its' eye.
+{1} varda {2} coi oci che brila de grinta.
+{1} is trying to intimidate the other trainers.
+{1} prova a far paura ai altri alenadori.
+{1} trusts {2} to come up with a winning strategy.
+{1} se fida de {2}: la strategia giusta la trova ti.
+{1} is keeping an eye on the gym leader.
+{1} tien d'ocio el capopalestra.
+{1} is ready to pick a fight with someone.
+{1} xe pronto a far barufa con qualchedun.
+{1} looks like it might be preparing for a big showdown!
+{1} par che el se prepari par una lota granda!
+{1} wants to show off how strong it is!
+{1} vol far veder quanto che el xe forte!
+{1} is...doing warm-up exercises?
+{1} fa... el riscaldamento?
+{1} is growling quietly in contemplation...
+{1} brontola pian pian, pensando...
+{1} is staring up at the sky.
+{1} varda in su, verso el ziel.
+The storm seems to be making {1} excited.
+El temporal ga gasà {1}.
+{1} looked up at the sky and shouted loudly!
+{1} ga vardà el ziel e el ga zigà forte!
+The storm only seems to be energizing {1}!
+El temporal ghe dà solo più energia a {1}!
+{1} is happily zapping and jumping in circles!
+{1} salta in tondo tuto contento, sbrissando scintile!
+The lightning doesn't bother {1} at all.
+I lampi no ghe fa gnente a {1}.
+The storm seems to be making {1} a bit nervous.
+El temporal ga messo un fià de agitazion a {1}.
+The lightning startled {1}!
+Un lampo ga fato ciapar un spavento a {1}!
+The rain doesn't seem to bother {1} much.
+La piova no ghe dà fastidio a {1}.
+The weather seems to be putting {1} on edge.
+'Sto tempo ga messo {1} sui nervi.
+{1} was startled by the lightning and snuggled up to {2}!
+{1} se ga spaventà del lampo e el se ga strucà a {2}!
+{1} is watching the snow fall.
+{1} varda la neve che vien zo.
+{1} is thrilled by the snow!
+{1} xe al setimo ziel par la neve!
+{1} is staring up at the sky with a smile.
+{1} varda el ziel e el ridi.
+The snow seems to have put {1} in a good mood.
+La neve ga messo {1} de bon umor.
+{1} is cheerful because of the cold!
+{1} xe contento parché fa fredo!
+{1} is nipping at the falling snowflakes.
+{1} prova a morsegar i fiochi de neve.
+{1} wants to catch a snowflake in its' mouth.
+{1} vol ciapar un fioco de neve con la boca.
+{1} is fascinated by the snow.
+{1} xe incantà dala neve.
+{1}'s teeth are chattering!
+A {1} ghe bati i denti!
+{1} made its body slightly smaller because of the cold...
+{1} se ga fato picio picio par el fredo...
+{1} is watching the hail fall.
+{1} varda la tempesta che vien zo.
+{1} isn't bothered at all by the hail.
+La tempesta no ghe fa gnente a {1}.
+The hail seems to have put {1} in a good mood.
+La tempesta ga messo {1} de bon umor.
+{1} is gnawing on a piece of hailstone.
+{1} rosiga un toco de grandine.
+{1} is getting pelted by hail!
+{1} ciapa grandine dapertuto!
+{1} wants to avoid the hail.
+{1} vol scampar dala grandine.
+The hail is hitting {1} painfully.
+La grandine ghe fa mal a {1}.
+{1} looks unhappy.
+{1} no xe contento.
+{1} is shaking like a leaf!
+{1} trema come una foia!
+{1} is coated in sand.
+{1} xe pien de sabia.
+The weather doesn't seem to bother {1} at all!
+'Sto tempo no ghe dà fastidio a {1}!
+The sand can't slow {1} down!
+La sabia no ferma {1}!
+{1} is enjoying the weather.
+{1} se godi 'sto tempo.
+{1} is coated in sand, but doesn't seem to mind.
+{1} xe pien de sabia, ma no ghe interessa.
+{1} seems unbothered by the sandstorm.
+La tempesta de sabia no ghe fa gnente a {1}.
+The sand doesn't slow {1} down.
+La sabia no ferma {1}.
+{1} doesn't seem to mind the weather.
+{1} no ghe bada al tempo.
+{1} is covered in sand...
+{1} xe tuto sabia...
+{1} spat out a mouthful of sand!
+{1} ga spudà una bocada de sabia!
+{1} is squinting through the sandstorm.
+{1} strenzi i oci par la tempesta de sabia.
+The sand seems to be bothering {1}.
+La sabia ghe dà fastidio a {1}.
+{1} seems highly interested in the trees.
+{1} xe tanto curioso dei alberi.
+{1} seems to enjoy the buzzing of the bug Pokémon.
+A {1} ghe piasi el ronzar dei Pokémon Coleotero.
+{1} is jumping around restlessly in the forest.
+{1} salta de qua e de là nel bosco, no el sta fermo.
+{1} is wandering around and listening to the different sounds.
+{1} gira e ascolta tuti i rumori.
+{1} is munching at the grass.
+{1} magna l'erba.
+{1} is wandering around and enjoying the forest scenery.
+{1} gira e se godi el bosco.
+{1} is playing around, plucking bits of grass.
+{1} zoga strapando l'erba.
+{1} is staring at the light coming through the trees.
+{1} varda la luce che passa tra i alberi.
+{1} is playing around with a leaf!
+{1} zoga con una foia!
+{1} seems to be listening to the sound of rustling leaves.
+{1} ascolta el fruscio dele foie.
+{1} is standing perfectly still and might be imitating a tree...
+{1} xe fermo imobile... forsi el fa finta de esser un albero...
+{1} got tangled in the branches and almost fell down!
+{1} se ga ingropà nei rami e el xe quasi cascà!
+{1} was surprised when it got hit by a branch!
+{1} ga ciapà un ramo in testa e el xe restà de stuco!
+{1} seems very upset the weather.
+{1} xe proprio rabià col tempo.
+{1} is shivering...
+{1} trema...
+{1} doesn't seem to like being all wet...
+A {1} no ghe piasi esser tuto bagnà...
+{1} keeps trying to shake itself dry...
+{1} se scorla par sugarse...
+{1} moved closer to {2} for comfort.
+{1} se ga messo vizin a {2} par sentirse meio.
+{1} is looking up at the sky and scowling.
+{1} varda el ziel con la facia scura.
+{1} seems to be having difficulty moving its body.
+{1} fa fadiga a moverse.
+{1} seems to be enjoying the weather.
+{1} se godi 'sto tempo.
+{1} seems to be happy about the rain!
+{1} xe contento dela piova!
+{1} seems to be very surprised that it's raining!
+{1} no ghe credi che piovi!
+{1} beamed happily at {2}!
+{1} ga fato un sorison grando a {2}!
+{1} is gazing up at the rainclouds.
+{1} varda le nuvole de piova.
+Raindrops keep falling on {1}.
+Le gozze de piova casca su {1}.
+{1} is looking up with its mouth gaping open.
+{1} varda in su con la boca verta.
+{1} looks a bit surprised to see rain.
+{1} xe un fià sorpreso dela piova.
+{1} keeps trying to shake itself dry.
+{1} se scorla par sugarse.
+{1} is playing in a puddle!
+{1} zoga in una pozza!
+{1} is slipping in the water and almost fell over!
+{1} sbrissa nel'acqua e el xe quasi cascà!
+{1} seems to be enjoying the scenery.
+{1} se godi el panorama.
+{1} seems to enjoy the sound of the waves moving the sand.
+A {1} ghe piasi el rumor dele onde sula sabia.
+{1} looks like it wants to swim!
+{1} gavessi voia de far un bagno!
+{1} can barely look away from the ocean.
+{1} no riva a tirar via i oci del mar.
+{1} is staring longingly at the water.
+{1} varda el mar con nostalgia.
+{1} keeps trying to shove {2} towards the water.
+{1} spenzi {2} verso l'acqua.
+{1} is excited to be looking at the sea!
+{1} xe tuto gasà a vardar el mar!
+{1} is happily watching the waves!
+{1} varda le onde tuto contento!
+{1} is playing on the sand!
+{1} zoga sula sabia!
+{1} is staring at {2}'s footprints in the sand.
+{1} varda le pedade de {2} sula sabia.
+{1} is rolling around in the sand.
+{1} se rodola nela sabia.
+{1} seems pleased to be out in the sunshine.
+{1} xe contento de star al sol.
+{1} is soaking up the sunshine.
+{1} se ciapa el sol.
+The bright sunlight doesn't seem to bother {1} at all.
+El sol forte no ghe dà fastidio a {1}.
+{1} sent a ring-shaped cloud of spores into the air!
+{1} ga sbrufà in aria un anel de spore!
+{1} is stretched out its body and is relaxing in the sunshine.
+{1} se ga slungà e el se riposa al sol.
+{1} is giving off a floral scent.
+{1} ga un bon odor de fiori.
+{1} seems to be happy about the great weather!
+{1} xe contento del bel tempo!
+{1} looks thrilled by the sunshine!
+{1} xe al setimo ziel par el sol!
+{1} blew out a fireball.
+{1} ga sofià fora una bala de fogo.
+{1} is breathing out fire!
+{1} sbrufa fogo!
+{1} is hot and cheerful!
+{1} xe caldo e contento!
+{1} is glaring up at the sky.
+{1} varda el ziel inrabià.
+{1} seems personally offended by the sunshine.
+{1} ga l'aria de chi se ga ofeso col sol.
+The bright sunshine seems to bothering {1}.
+El sol forte ghe dà fastidio a {1}.
+{1} looks upset for some reason.
+{1} xe de luna storta, no se sa parché.
+{1} is trying to stay in {2}'s shadow.
+{1} prova a star nel'ombra de {2}.
+{1} keeps looking for shelter from the sunlight.
+{1} zerca un posto al riparo del sol.
+{1} is squinting in the bright sunshine.
+{1} strenzi i oci par el sol forte.
+{1} is starting to sweat.
+{1} scominzia a sudar.
+{1} seems a little uncomfortable in this weather.
+{1} no xe tanto comodo con 'sto tempo.
+{1} looks a little overheated.
+{1} xe un fià scaldà.
+{1} seems very hot...
+{1} ga tanto caldo...
+{1} shielded its vision against the sparkling light!
+{1} se ga riparà i oci dala luce che brila!
+{1} seems to want to play with {2}.
+{1} vol zogar con {2}.
+{1} is singing and humming.
+{1} canta e mugula.
+{1} is looking up at {2} with a happy expression.
+{1} varda {2} con la facia contenta.
+{1} swayed and danced around as it pleased.
+{1} se ga messo a balar come che ghe pareva.
+{1} is jumping around in a carefree way!
+{1} salta in giro senza pensieri!
+{1} is showing off its agility!
+{1} fa veder quanto che el xe svelto!
+{1} is moving around happily!
+{1} se movi tuto contento!
+Whoa! {1} suddenly started dancing in happiness!
+Ocio! {1} se ga messo a balar dala contentezza!
+{1} is steadily keeping up with {2}!
+{1} tien el passo de {2} senza fadiga!
+{1} is happy skipping about.
+{1} saltela tuto contento.
+{1} is playfully nibbling at the ground.
+{1} becheta par tera par zogo.
+{1} is playfully nipping at {2}'s feet!
+{1} morsega par zogo i pie de {2}!
+{1} is following {2} very closely!
+{1} sta tacà a {2}!
+{1} turns around and looks at {2}.
+{1} se gira e el varda {2}.
+{1} is working hard to show off its mighty power!
+{1} se dà de far par mostrar quanto che el xe forte!
+{1} looks like it wants to run around!
+{1} gavessi voia de corer!
+{1} is wandering around enjoying the scenery.
+{1} gira e se godi el panorama.
+{1} seems to be enjoying this a little bit!
+Par che a {1} ghe piasi un fià!
+{1} is cheerful!
+{1} xe alegro!
+{1} seems to be singing something?
+{1} canta qualcossa?
+{1} is dancing around happily!
+{1} bala tuto contento!
+{1} is having fun dancing a lively jig!
+{1} bala una furlana con tuta la grinta!
+{1} is so happy, it started singing!
+{1} xe cussì contento che el se ga messo a cantar!
+{1} looked up and howled!
+{1} ga vardà in su e el ga ulà!
+{1} seems to be feeling optimistic.
+{1} xe ottimista.
+It looks like {1} feels like dancing!
+Par che {1} gabi voia de balar!
+{1} suddenly started to sing! It seems to be feeling great.
+{1} se ga messo a cantar de colpo! El sta proprio ben.
+It looks like {1} wants to dance with {2}!
+Par che {1} voi balar con {2}!
+{1} let out a roar!
+{1} ga fato un ruggito!
+{1} is making a face like it's angry!
+{1} fa la facia rabiada!
+{1} seems to be angry for some reason.
+{1} xe inrabià, no se sa parché.
+{1} chewed on {2}'s feet.
+{1} ga morsegà i pie de {2}.
+{1} turned to face the other way, showing a defiant expression.
+{1} se ga girà de l'altra parte, testardo.
+{1} is trying to intimidate {2}'s foes!
+{1} prova a far paura ai nemici de {2}!
+{1} wants to pick a fight!
+{1} vol far barufa!
+{1} is ready to fight!
+{1} xe pronto a lotar!
+It looks like {1} will fight just about anyone right now!
+Par che {1} lotaria con chiunque, adesso!
+{1} is growling in a way that sounds almost like speech...
+{1} brontola in un modo che par quasi che el parli...
+{1} is looking down steadily.
+{1} varda zo fisso.
+{1} is sniffing around.
+{1} nasa in giro.
+{1} is concentrating deeply.
+{1} xe concentrà.
+{1} faced {2} and nodded.
+{1} ga vardà {2} e el ga fato de sì cola testa.
+{1} is glaring straight into {2}'s eyes.
+{1} varda {2} drito nei oci.
+{1} is surveying the area.
+{1} controla la zona.
+{1} focused with a sharp gaze!
+{1} se concentra col'ocio fisso!
+{1} is looking around absentmindedly.
+{1} se varda intorno coi pensieri in giro.
+{1} yawned very loudly!
+{1} ga sbadijà forte!
+{1} is relaxing comfortably.
+{1} se riposa comodo.
+{1} is focusing its attention on {2}.
+{1} sta tuto atento a {2}.
+{1} is staring intently at nothing.
+{1} varda fisso el vodo.
+{1} is concentrating.
+{1} xe concentrà.
+{1} is looking at {2}'s footprints.
+{1} varda le pedade de {2}.
+{1} seems to want to play and is gazing at {2} expectedly.
+{1} varda {2}: el vol zogar.
+{1} seems to be thinking deeply about something.
+{1} pensa a qualcossa de serio.
+{1} isn't paying attention to {2}...Seems it's thinking about something else.
+{1} no ghe bada a {2}... el ga la testa in altro.
+{1} seems to be feeling serious.
+{1} xe serio serio.
+{1} seems disinterested.
+{1} no xe interessà.
+{1}'s mind seems to be elsewhere.
+{1} ga la testa in giro.
+{1} seems to be observing the surroundings instead of watching {2}.
+{1} varda intorno invece de vardar {2}.
+{1} looks a bit bored.
+{1} xe un fià stufo.
+{1} has an intense look on its face.
+{1} ga una facia intensa.
+{1} is staring off into the distance.
+{1} varda lontan.
+{1} seems to be carefully examining {2}'s face.
+{1} studia la facia de {2}.
+{1} seems to be trying to communicate with its eyes.
+{1} prova a parlar coi oci.
+... {1} seems to have sneezed!
+... {1} ga stranudà!
+... {1} noticed that {2}'s shoes are a bit dirty.
+... {1} ga visto che le scarpe de {2} xe un fià sporche.
+Seems {1} ate something strange, it's making an odd face...
+{1} ga magnà qualcossa de strano: el fa una facia...
+{1} seems to be smelling something good.
+{1} ga sentì un bon odor.
+{1} noticed that {2}'s Bag has a little dirt on it...
+{1} ga visto che la saca de {2} xe un fià sporca...
+...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... {1} silently nodded!
+...... ...... ...... ...... ...... ...... ...... ...... ...... ...... ...... {1} ga fato de sì cola testa, zito zito!
+{1} began poking {2}.
+{1} ga scominzià a bussar {2}.
+{1} looks very happy.
+{1} xe contentissimo.
+{1} happily cuddled up to {2}.
+{1} se ga strucà contento a {2}.
+{1} is so happy that it can't stand still.
+{1} xe cussì contento che no 'l riva a star fermo.
+{1} looks like it wants to lead!
+{1} gavessi voia de andar avanti lui!
+{1} is coming along happily.
+{1} vien drio contento.
+{1} seems to be feeling great about walking with {2}!
+{1} xe contento de caminar con {2}!
+{1} is glowing with health.
+{1} xe pien de salute.
+{1} put in extra effort just for {2}!
+{1} se ga messo de impegno solo par {2}!
+{1} is smelling the scents of the surounding air.
+{1} nasa i odori del'aria.
+{1} is jumping with joy!
+{1} salta dala contentezza!
+{1} is still feeling great!
+{1} sta ancora benon!
+{1} stretched out its body and is relaxing.
+{1} se ga slungà e el se riposa.
+{1} is doing its best to keep up with {2}.
+{1} fa de tuto par tignir el passo de {2}.
+{1} is happily cuddling up to {2}!
+{1} se struca contento a {2}!
+{1} is full of energy!
+{1} xe pien de energia!
+{1} is so happy that it can't stand still!
+{1} xe cussì contento che no 'l riva a star fermo!
+{1} gives {2} a happy look and a smile.
+{1} ghe fa a {2} un sorison contento.
+{1} started breathing roughly through its nose in excitement!
+{1} sbrufa dal naso dala gasada!
+{1} is trembling with eagerness!
+{1} trema dala voia!
+{1} is so happy, it started rolling around.
+{1} xe cussì contento che el se ga messo a rodolarse.
+{1} looks thrilled at getting attention from {2}.
+{1} xe al setimo ziel parché {2} ghe dà atenzion.
+{1} seems very pleased that {2} is noticing it!
+{1} xe contento che {2} lo varda!
+{1} started wriggling its entire body with excitement!
+{1} se ga messo a scodolarse tuto dala gasada!
+It seems like {1} can barely keep itself from hugging {2}!
+Par che {1} no 'l riva a tignirse de strucar {2}!
+{1} is keeping close to {2}'s feet.
+{1} sta tacà ai pie de {2}.
+{1} suddenly started walking closer to {2}.
+{1} se ga messo a caminar più vizin a {2}.
+Woah! {1} suddenly hugged {2}.
+Ocio! {1} ga strucà {2} de colpo.
+{1} is rubbing up against {2}.
+{1} se strussia contro {2}.
+{1} is keeping close to {2}.
+{1} sta tacà a {2}.
+{1} blushed.
+{1} xe deventà rosso.
+{1} loves spending time with {2}!
+A {1} ghe piasi tanto star con {2}!
+{1} is suddenly playful!
+{1} xe de colpo voioso de zogar!
+{1} is rubbing against {2}'s legs!
+{1} se strussia contro le gambe de {2}!
+{1} is regarding {2} with adoration!
+{1} varda {2} con adorazion!
+{1} seems to want some affection from {2}.
+{1} vol un fià de cocole da {2}.
+{1} seems to want some attention from {2}.
+{1} vol un fià de atenzion da {2}.
+{1} seems happy travelling with {2}.
+{1} xe contento de viagiar con {2}.
+{1} seems to be feeling affectionate towards {2}.
+{1} ghe vol ben a {2}.
+{1} is looking at {2} with loving eyes.
+{1} varda {2} coi oci inamorai.
+{1} looks like it wants a treat from {2}.
+{1} vol un premio da {2}.
+{1} looks like it wants {2} to pet it!
+{1} vol che {2} lo carezzi!
+{1} is rubbing itself against {2} affectionately.
+{1} se strussia contro {2} con afeto.
+{1} bumps its head gently against {2}'s hand.
+{1} ghe dà una testadina pian pian ala man de {2}.
+{1} rolls over and looks at {2} expectantly.
+{1} se rodola e el varda {2}, speranzoso.
+{1} is looking at {2} with trusting eyes.
+{1} varda {2} coi oci de chi se fida.
+{1} seems to be begging {2} for some affection!
+{1} preghi {2} par un fià de cocole!
+{1} mimicked {2}!
+{1} ga imità {2}!
+{1} spun around in a circle!
+{1} ga fato un giro in tondo!
+{1} let out a battle cry.
+{1} ga zigà come in lota.
+{1} is on the lookout!
+{1} sta de vedeta!
+{1} is standing patiently.
+{1} speta con pazienza.
+{1} is looking around restlessly.
+{1} se varda intorno, no 'l sta fermo.
+{1} is wandering around.
+{1} gira de qua e de là.
+{1} yawned loudly!
+{1} ga sbadijà forte!
+{1} is steadily poking at the ground around {2}'s feet.
+{1} becheta par tera intorno ai pie de {2}.
+{1} is looking at {2} and smiling.
+{1} varda {2} e el ridi.
+{1} is staring intently into the distance.
+{1} varda fisso lontan.
+{1} is keeping up with {2}.
+{1} tien el passo de {2}.
+{1} looks pleased with itself.
+{1} xe contento de lui stesso.
+{1} is still going strong!
+{1} xe ancora in forma!
+{1} is walking in sync with {2}.
+{1} camina al passo con {2}.
+{1} started spinning around in circles.
+{1} se ga messo a girar in tondo.
+{1} looks at {2} with anticipation.
+{1} varda {2}, speta qualcossa.
+{1} fell down and looks a little embarrassed.
+{1} xe cascà e el se vergogna un fià.
+{1} is waiting to see what {2} will do.
+{1} speta de veder cossa che fa {2}.
+{1} is calmly watching {2}.
+{1} varda {2} tranquilo.
+{1} is looking to {2} for some kind of cue.
+{1} speta un segnal de {2}.
+{1} is staying in place, waiting for {2} to make a move.
+{1} sta fermo e speta che {2} se movi.
+{1} obediently sat down at {2}'s feet.
+{1} se ga sentà bravo ai pie de {2}.
+{1} jumped in surprise!
+{1} ga fato un salto dal spavento!
+{1} jumped a little!
+{1} ga fato un saltin!
+{1} seems to be holding something...
+{1} ga in boca qualcossa...
+\me[{1}]{3} found some \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} found \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{4} found \c[1]{2} {3}\c[0]!\wtnp[30]
+\me[{1}]{4} ga trovà \c[1]{2} {3}\c[0]!\wtnp[30]
+\me[{1}]{4} found {2} \c[1]{3}\c[0]!\wtnp[30]
+\me[{1}]{4} ga trovà {2} \c[1]{3}\c[0]!\wtnp[30]
+\me[{1}]{3} found an \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} found a \c[1]{2}\c[0]!\wtnp[30]
+\me[{1}]{3} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+You put the {1} away\nin the <icon=bagPocket{2}>\c[1]{3} Pocket\c[0].
+Te ga messo {1}\nnela <icon=bagPocket{2}>\c[1]Tasca {3}\c[0].
+{1} found some \c[1]{2}\c[0]!\wtnp[30]
+{1} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+{1} found \c[1]{2}\c[0]!\wtnp[30]
+{1} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+{1} found \c[1]{2} {3}\c[0]!\wtnp[30]
+{1} ga trovà \c[1]{2} {3}\c[0]!\wtnp[30]
+{1} found {2} \c[1]{3}\c[0]!\wtnp[30]
+{1} ga trovà {2} \c[1]{3}\c[0]!\wtnp[30]
+{1} found an \c[1]{2}\c[0]!\wtnp[30]
+{1} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+{1} found a \c[1]{2}\c[0]!\wtnp[30]
+{1} ga trovà \c[1]{2}\c[0]!\wtnp[30]
+Following Pokemon
+Pokémon che vien drio
+Let the first Pokemon in your party follow you in the overworld.
+El primo Pokémon dela squadra te vien drio per strada.
+Show NPC Indicator
+Fumeti sora la gente
+Show
+Mostra
+Hide
+Scondi
+Choose whether indicator bubbles appear above NPCs.
+Mostra o scondi i fumeti e i segni sora i personagi.
