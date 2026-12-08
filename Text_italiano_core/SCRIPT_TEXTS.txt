@@ -6804,3 +6804,429 @@ Hide
 Scondi
 Choose whether indicator bubbles appear above NPCs.
 Mostra o scondi i fumeti e i segni sora i personagi.
+: A
+: A
+: S
+: S
+{1}
+{1}
+Used: {1}
+Usata: {1}
+Turn {1}
+Turno {1}
+Abil.
+Abil.
+Accuracy
+Precisione
+Evasion
+Elusione
+Crit. Hit
+Brutto colpo
+The Pokémon's HP won't fall below {1}% when attacked.
+I PS del Pokémon non scendono sotto il {1}% se colpito.
+Damage Gate
+Barriera danni
+The Pokémon is immune to status moves and takes less damage.
+Immune alle mosse di stato e subisce meno danni.
+Raid Shield
+Scudo raid
+The Pokémon is in its Mega Evolved form.
+Il Pokémon è megaevoluto.
+The Pokémon is in its Primal form.
+Il Pokémon è nella sua forma archeo.
+Primal Reversion
+Archeorisveglio
+The Pokémon is in its Ultra form.
+Il Pokémon è nella sua forma Ultra.
+Ultra Burst
+Ultraesplosione
+The Pokémon is in the Dynamax state.
+Il Pokémon è Dynamax.
+Dynamax
+Dynamax
+The Pokémon is Terastallized into the {1} type.
+Il Pokémon è teracristallizzato nel tipo {1}.
+Terastallization
+Teracristal
+Hailstorm
+Tempesta di grandine
+Fire type moves deal 50% more damage. Halves Water move damage.
+Mosse Fuoco +50% di danno. Mosse Acqua dimezzate.
+Fire type moves deal 50% more damage. Negates Water type moves.
+Mosse Fuoco +50% di danno. Mosse Acqua annullate.
+Water type moves deal 50% more damage. Halves Fire move damage.
+Mosse Acqua +50% di danno. Mosse Fuoco dimezzate.
+Water type moves deal 50% more damage. Negates Fire type moves.
+Mosse Acqua +50% di danno. Mosse Fuoco annullate.
+All Flying-type weaknesses are suppressed.
+Le debolezze del tipo Volante sono annullate.
+The combined effects of both Hail and Snow.
+Gli effetti di Grandine e Neve insieme.
+Boosts the Sp. Defense stat of the Pokémon by 50%.
+Aumenta del 50% la Difesa Sp. del Pokémon.
+The Pokémon loses {1} HP each turn.
+Il Pokémon perde {1} PS ogni turno.
+Pokémon may lose HP each turn. Boosts Sp. Defense of Rock types.
+I Pokémon possono perdere PS ogni turno. Difesa Sp. dei tipi Roccia su.
+The Pokémon loses {1} HP each turn. Blizzard always hits.
+Il Pokémon perde {1} PS ogni turno. Bora va sempre a segno.
+Pokémon may lose HP each turn. Blizzard always hits.
+I Pokémon possono perdere PS ogni turno. Bora va sempre a segno.
+Boosts the Defense of the Pokémon by 50%. Blizzard always hits.
+Difesa del Pokémon +50%. Bora va sempre a segno.
+The move Blizzard always hits. Boosts Defense of Ice types.
+Bora va sempre a segno. Difesa dei tipi Ghiaccio su.
+The power of the Pokémon's Shadow type moves are boosted by 50%.
+Le mosse Ombra del Pokémon sono più forti del 50%.
+Non-Shadow Pokémon may lose HP each turn.
+I Pokémon non Ombra possono perdere PS ogni turno.
+Unknown weather.
+Tempo sconosciuto.
+{1} Terrain
+Campo {1}
+The Pokémon can't fall asleep. Electric moves boosted by 30%.
+Il Pokémon non può addormentarsi. Mosse Elettro +30%.
+Grounded Pokémon can't fall asleep. Boosts Electric moves.
+I Pokémon a terra non si addormentano. Mosse Elettro più forti.
+The Pokémon heals {1} HP each turn. Grass moves boosted by 30%.
+Il Pokémon recupera {1} PS ogni turno. Mosse Erba +30%.
+Grounded Pokémon may recover HP each turn. Boosts Grass moves.
+I Pokémon a terra recuperano PS ogni turno. Mosse Erba più forti.
+The Pokémon is immune to priority. Psychic moves boosted by 30%.
+Il Pokémon è immune alla priorità. Mosse Psico +30%.
+Grounded Pokémon immune to priority. Boosts Psychic moves.
+I Pokémon a terra sono immuni alla priorità. Mosse Psico più forti.
+The Pokémon is immune to statuses. Dragon moves weakened.
+Il Pokémon è immune agli stati. Mosse Drago indebolite.
+Grounded Pokémon immune to statuses. Weakens Dragon moves.
+I Pokémon a terra sono immuni agli stati. Mosse Drago più deboli.
+Unknown terrain.
+Campo sconosciuto.
+Normal type moves of all Pokémon on the field become Electric type.
+Le mosse Normale di tutti i Pokémon in campo diventano Elettro.
+No Pokémon on the field can flee.
+Nessun Pokémon in campo può fuggire.
+Grounds all Pokémon. Prevents midair actions. Increases accuracy.
+Tutti i Pokémon a terra. Niente mosse in volo. Precisione su.
+No Pokémon on the field can use their held items.
+Nessun Pokémon in campo può usare lo strumento tenuto.
+All Pokémon on the field swap their Defense and Sp. Defense stats.
+Difesa e Difesa Sp. dei Pokémon in campo sono scambiate.
+Reverses Speed order so slower Pokémon on the field move first.
+Inverte la Velocità: i Pokémon più lenti agiscono per primi.
+All Pokémon on the field take less damage from Electric moves.
+Tutti i Pokémon in campo subiscono meno danni dalle mosse Elettro.
+All Pokémon on the field take less damage from Fire moves.
+Tutti i Pokémon in campo subiscono meno danni dalle mosse Fuoco.
+Offense Cheer 1
+Incitamento attacco 1
+Attacks of Pokémon on this side deal increased damage.
+Gli attacchi dei Pokémon di questo lato fanno più danni.
+Offense Cheer 2
+Incitamento attacco 2
+Attacks Pokémon on this side always trigger effects.
+Gli attacchi dei Pokémon di questo lato attivano sempre gli effetti.
+Offense Cheer 3
+Incitamento attacco 3
+Attacks of Pokémon on this side bypass protections.
+Gli attacchi dei Pokémon di questo lato superano le protezioni.
+Defense Cheer 1
+Incitamento difesa 1
+Pokémon on this side take reduced damage from attacks.
+I Pokémon di questo lato subiscono meno danni.
+Defense Cheer 2
+Incitamento difesa 2
+Pokémon on this side are immune to move effects.
+I Pokémon di questo lato sono immuni agli effetti delle mosse.
+Defense Cheer 3
+Incitamento difesa 3
+Pokémon on this side will endure incoming attacks.
+I Pokémon di questo lato resistono agli attacchi.
++1/1
++1/1
+Pokémon on this side take Rock type damage upon entry.
+I Pokémon che entrano da questo lato subiscono danni Roccia.
+Pokémon on this side take Steel type damage upon entry.
+I Pokémon che entrano da questo lato subiscono danni Acciaio.
+The Speed of grounded Pokémon on this side is lowered upon entry.
+I Pokémon a terra che entrano da questo lato perdono Velocità.
+Grounded Pokémon on this side lose HP upon entry.
+I Pokémon a terra che entrano da questo lato perdono PS.
+Grounded Pokémon on this side are poisoned upon entry.
+I Pokémon a terra che entrano da questo lato vengono avvelenati.
+Pokémon on this side lose HP each turn. No effect on Grass types.
+I Pokémon di questo lato perdono PS ogni turno. Non sui tipi Erba.
+Pokémon on this side lose HP each turn. No effect on Fire types.
+I Pokémon di questo lato perdono PS ogni turno. Non sui tipi Fuoco.
+Pokémon on this side lose HP each turn. No effect on Water types.
+I Pokémon di questo lato perdono PS ogni turno. Non sui tipi Acqua.
+Pokémon on this side lose HP each turn. No effect on Rock types.
+I Pokémon di questo lato perdono PS ogni turno. Non sui tipi Roccia.
+Sea of Fire
+Mare di fuoco
+Rainbow
+Arcobaleno
+Pokémon on this side are more likely to trigger move effects.
+I Pokémon di questo lato attivano più spesso gli effetti delle mosse.
+Swamp
+Palude
+The Speed of the Pokémon on this side is halved.
+La Velocità dei Pokémon di questo lato è dimezzata.
+The Speed of the Pokémon on this side is doubled.
+La Velocità dei Pokémon di questo lato è raddoppiata.
+Pokémon on this side are protected from most status moves.
+I Pokémon di questo lato sono protetti da quasi tutte le mosse di stato.
+Pokémon on this side are protected from most priority moves.
+I Pokémon di questo lato sono protetti da quasi tutte le mosse prioritarie.
+Pokémon on this side are protected from most spread moves.
+I Pokémon di questo lato sono protetti da quasi tutte le mosse ad area.
+Pokémon on this side are protected from most damaging moves.
+I Pokémon di questo lato sono protetti da quasi tutti gli attacchi.
+All moves deal less damage to Pokémon on this side.
+Tutte le mosse fanno meno danni ai Pokémon di questo lato.
+Physical moves deal less damage to Pokémon on this side.
+Le mosse fisiche fanno meno danni ai Pokémon di questo lato.
+Special moves deal less damage to Pokémon on this side.
+Le mosse speciali fanno meno danni ai Pokémon di questo lato.
+Pokémon on this side are protected from status conditions.
+I Pokémon di questo lato sono protetti dai problemi di stato.
+The stats of Pokémon on this side cannot be lowered.
+Le statistiche dei Pokémon di questo lato non possono calare.
+Pokémon on this side are immune to critical hits.
+I Pokémon di questo lato sono immuni ai brutti colpi.
+Future Attack
+Attacco futuro
+{1} will strike the Pokémon in this spot in {2} more turn(s).
+{1} colpirà il Pokémon in questo posto tra {2} turno/i.
+The Pokémon in this spot will restore {1} HP in {2} more turn(s).
+Il Pokémon in questo posto recupererà {1} PS tra {2} turno/i.
+Fully heals a Pokémon switching into this spot.
+Cura del tutto il Pokémon che entra in questo posto.
+Z-Healing
+Cura Z
+A Pokémon switching into this spot will recover its HP.
+Il Pokémon che entra in questo posto recupera i PS.
+The Pokémon will survive all incoming attacks with 1 HP.
+Il Pokémon resiste a ogni attacco con 1 PS.
+A substitute with {1} HP stands in for the Pokémon.
+Un sostituto con {1} PS protegge il Pokémon.
+The Pokémon restores {1} HP at the end of each turn.
+Il Pokémon recupera {1} PS alla fine di ogni turno.
+The Pokémon restores {1} HP every turn, but cannot escape.
+Il Pokémon recupera {1} PS ogni turno, ma non può fuggire.
+Badly Poisoned
+Iperavvelenato
+Damage the Pokémon takes from its poison worsens every turn.
+Il danno da veleno aumenta ogni turno.
+Each turn, {1} leeches {2} HP from the Pokémon.
+Ogni turno {1} assorbe {2} PS al Pokémon.
+The Pokémon loses {1} HP at the end of each turn.
+Il Pokémon perde {1} PS alla fine di ogni turno.
+The Pokémon loses {1} HP each turn it spends asleep.
+Il Pokémon perde {1} PS ogni turno che dorme.
+Splinters
+Schegge
+The Pokémon takes {1} type damage at the end of each turn.
+Il Pokémon subisce danni {1} alla fine di ogni turno.
+The Pokémon takes damage at the end of each turn.
+Il Pokémon subisce danni alla fine di ogni turno.
+The Pokémon cannot use any healing effects that restores HP.
+Il Pokémon non può recuperare PS.
+Infatuation
+Infatuazione
+The Pokémon is less likely to attack {1}.
+Il Pokémon attacca {1} meno volentieri.
+Confusion
+Confusione
+?/?
+?/?
+The Pokémon may hurt itself in confusion instead of attacking.
+Il Pokémon può colpirsi da solo invece di attaccare.
+Rampaging
+Furia
+The Pokémon rampages for a few turns. It then becomes confused.
+Il Pokémon si scatena per qualche turno, poi si confonde.
+The Pokémon cannot use the same move twice in a row.
+Il Pokémon non può usare la stessa mossa due volte di fila.
+The Pokémon cannot use any sound-based moves.
+Il Pokémon non può usare mosse sonore.
+The Pokémon may only use the move {1}.
+Il Pokémon può usare solo la mossa {1}.
+Move Disabled
+Mossa bloccata
+The Pokémon cannot use the move {1}.
+Il Pokémon non può usare la mossa {1}.
+The Pokémon cannot use any status moves.
+Il Pokémon non può usare mosse di stato.
+No Ability
+Senza abilità
+The Pokémon's ability is negated.
+L'abilità del Pokémon è annullata.
+Items cannot be used on or by the Pokémon.
+Niente strumenti su questo Pokémon.
+The next Electric move used by the Pokémon will double in power.
+La prossima mossa Elettro del Pokémon avrà potenza doppia.
+The next move used by the Pokémon will become Electric type.
+La prossima mossa del Pokémon diventerà di tipo Elettro.
+The Pokémon is airborne and immune to Ground moves.
+Il Pokémon è in aria e immune alle mosse Terra.
+The next Fire move used by the Pokémon will ignite and explode.
+La prossima mossa Fuoco del Pokémon esploderà.
+The Pokémon has been made weaker to Fire type moves.
+Il Pokémon è più debole alle mosse Fuoco.
+The Pokémon is grounded and no longer immune to Ground moves.
+Il Pokémon è a terra e non è più immune alle mosse Terra.
+The Pokémon is grounded.
+Il Pokémon è a terra.
+The Pokémon's evasion boosts are ignored. No Ghost immunities.
+L'elusione del Pokémon è ignorata. Niente immunità Spettro.
+The Pokémon's evasion boosts are ignored.
+L'elusione del Pokémon è ignorata.
+The Pokémon's evasion boosts are ignored. No Dark immunities.
+L'elusione del Pokémon è ignorata. Niente immunità Buio.
+The Attack stat of the Pokémon increases whenever it is hit.
+L'Attacco del Pokémon sale ogni volta che viene colpito.
+The damage dealt with the Pokémon's next move will be increased.
+La prossima mossa del Pokémon farà più danni.
+The Attack and Defense stats of the Pokémon are swapped.
+Attacco e Difesa del Pokémon sono scambiati.
+The Pokémon's next attack will be a guaranteed critical hit.
+Il prossimo attacco del Pokémon sarà di sicuro un brutto colpo.
+The Pokémon is amassing a stockpile to use or consume.
+Il Pokémon sta accumulando energia.
+The Pokémon takes more damage from certain moves while minimized.
+Rimpicciolito, il Pokémon subisce più danni da certe mosse.
+Vulnerable
+Vulnerabile
+The Pokémon cannot evade and takes double damage from attacks.
+Il Pokémon non può schivare e subisce danni doppi.
+The Pokémon has been made airborne, but it cannot evade attacks.
+Il Pokémon è in aria, ma non può schivare gli attacchi.
+The Pokémon's next move is sure to hit {1}.
+La prossima mossa del Pokémon colpirà di sicuro {1}.
+Speed Down
+Velocità giù
+Each turn, {1} lowers the Pokémon's Speed.
+Ogni turno {1} abbassa la Velocità del Pokémon.
+Weight Changed
+Peso cambiato
+The Pokémon's weight has been {1}.
+Il peso del Pokémon è stato {1}.
+The Pokémon refuses to flee or switch out.
+Il Pokémon non vuole fuggire né cambiare.
+Trapped by {1}.
+Intrappolato da {1}.
+Trapped by {1}. Defense drops each turn.
+Intrappolato da {1}. La Difesa cala ogni turno.
+Bound
+Legato
+Trapped by {1}. Loses HP each turn.
+Intrappolato da {1}. Perde PS ogni turno.
+Trapped and loses HP each turn.
+Intrappolato, perde PS ogni turno.
+The Pokémon bounces back most incoming status moves.
+Il Pokémon rimanda indietro quasi tutte le mosse di stato.
+The Pokémon is protected from most incoming attacks.
+Il Pokémon è protetto da quasi tutti gli attacchi.
+Protected from most moves. Contact inflicts damage.
+Protetto da quasi tutte le mosse. Chi lo tocca si fa male.
+Protected from most moves. Contact inflicts poison.
+Protetto da quasi tutte le mosse. Chi lo tocca si avvelena.
+Protected from damage dealing moves. Contact inflicts a burn.
+Protetto dagli attacchi. Chi lo tocca si scotta.
+Protected from damage dealing moves. Contact lowers Attack.
+Protetto dagli attacchi. Chi lo tocca perde Attacco.
+Protected from damage dealing moves. Contact lowers Defense.
+Protetto dagli attacchi. Chi lo tocca perde Difesa.
+Protected from damage dealing moves. Contact lowers Speed.
+Protetto dagli attacchi. Chi lo tocca perde Velocità.
+Charging Turn
+Turno di carica
+The Pokémon will use {1} next turn.
+Il Pokémon userà {1} il prossimo turno.
+Semi-Invulnerable
+Semi-invulnerabile
+The Pokémon cannot be hit by most attacks.
+Il Pokémon non può essere colpito da quasi nessun attacco.
+The Pokémon is being lifted in the air by {1}.
+Il Pokémon è tenuto in aria da {1}.
+Recharging
+Ricarica
+The Pokémon cannot act for {1} more turn(s).
+Il Pokémon non può agire per {1} turno/i.
+Drowsy
+Sonnolenza
+The Pokémon will fall asleep in {1} more turn(s).
+Il Pokémon si addormenterà tra {1} turno/i.
+Perish Count
+Conto finale
+The Pokémon will be forced to faint in {1} more turn(s).
+Il Pokémon andrà KO tra {1} turno/i.
+The Pokémon gets its act together in {1} more turn(s).
+Il Pokémon si riprenderà tra {1} turno/i.
+The Pokémon is trapped while latched to {1}.
+Il Pokémon è bloccato perché attaccato a {1}.
+The Pokémon can't use moves known by {1}.
+Il Pokémon non può usare le mosse che conosce {1}.
+{1}'s uproar prevents sleeping.
+Il baccano di {1} impedisce di dormire.
+Pow
+Pot
+Pri
+Pri
+Eff
+Eff
+Type changed by the {1} ability.
+Tipo cambiato dall'abilità {1}.
+Effect chance boosted by the {1} ability.
+Probabilità dell'effetto aumentata dall'abilità {1}.
+Priority boosted by the {1} ability.
+Priorità aumentata dall'abilità {1}.
+Priority lowered by the {1} ability.
+Priorità ridotta dall'abilità {1}.
+Accuracy boosted by the {1} ability.
+Precisione aumentata dall'abilità {1}.
+Accuracy lowered by the {1} ability.
+Precisione ridotta dall'abilità {1}.
+Power boosted by the {1} ability.
+Potenza aumentata dall'abilità {1}.
+Power weakened by the {1} ability.
+Potenza ridotta dall'abilità {1}.
+Accuracy boosted by the held {1}.
+Precisione aumentata da {1}.
+Accuracy lowered by the held {1}.
+Precisione ridotta da {1}.
+Power boosted by the held {1}.
+Potenza aumentata da {1}.
+Power weakened by the held {1}.
+Potenza ridotta da {1}.
+Healing boosted by the {1} ability.
+Cura aumentata dall'abilità {1}.
+Power boosted by Terastallization.
+Potenza aumentata dalla teracristallizzazione.
+Z-Power: Fully restores the user's HP.
+Effetto Z: ripristina tutti i PS di chi la usa.
+Z-Power: Fully restores an incoming Pokémon's HP.
+Effetto Z: ripristina tutti i PS del Pokémon che entra.
+Z-Power: Raises the user's critical hit rate.
+Effetto Z: aumenta la probabilità di brutti colpi.
+Z-Power: Resets the user's lowered stat stages.
+Effetto Z: annulla i cali di statistiche di chi la usa.
+Z-Power: The user becomes the center of attention.
+Effetto Z: chi la usa attira l'attenzione.
+Z-Power: Drastically raises the user's {1}.
+Effetto Z: aumenta moltissimo {1} di chi la usa.
+Z-Power: Sharply raises the user's {1}.
+Effetto Z: aumenta di molto {1} di chi la usa.
+Z-Power: Raises the user's {1}.
+Effetto Z: aumenta {1} di chi la usa.
+Z: Hide
+Shift: Nascondi
+Z: Details
+Shift: Dettagli
+Return
+Indietro
+Return to the command menu.
+Torna al menu dei comandi.
+C: Use
+A: Usa

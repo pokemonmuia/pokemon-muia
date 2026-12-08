@@ -1,4 +1,5 @@
 Name         = Muia Storia
-Version      = 1.0
+Version      = 1.1
 Essentials   = 21.1
+Optional     = [DBK] Enhanced Battle UI,2.1.1
 Credits      = Pokemon Muia
