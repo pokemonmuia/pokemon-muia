@@ -13,6 +13,9 @@
 #   Dorada                        -> el se tufa soto acqua e el riemerge.
 #   Oscurotuffo, Spettrotuffo     -> el sparissi nel'ombra e el ricompari.
 #
+# Dala prova Gen 9: se la mossa ga la sua animazion intiera (carica e colpo),
+# se vedi quela e el Pokémon sparissi/torna sensa el nostro moto.
+#
 # Se la mossa va a vuoto, la vien fermada o el Pokémon va KO, el torna (o resta
 # zo) come che el devi. Con "Efeti lota: No" el sparissi e el torna sensa moto.
 #===============================================================================
@@ -87,10 +90,18 @@ class Battle::Scene
   end
 
   # El Pokémon va fora del campo
-  def muia_volo_via(battler, tipo)
+  # La mossa ga un'animazion sua (no quela de riserva)?
+  def muia_volo_anim_propria?(move_id, user)
+    return pbFindMoveAnimDetails(pbLoadMoveToAnim, move_id, user.index) ? true : false
+  rescue StandardError
+    return false
+  end
+
+  def muia_volo_via(battler, tipo, moto = true)
     sprite = @sprites["pokemon_#{battler.index}"]
     return if !sprite || sprite.disposed? || sprite.muia_via
-    if @battle.showAnims && sprite.visible
+    sprite.instance_variable_set(:@muia_tipo, tipo)
+    if moto && @battle.showAnims && sprite.visible
       MuiaVoloLota.suono(MuiaVoloLota::SUONI_VIA, tipo)
       muia_volo_moto(sprite, tipo, MUIA_VOLO_VIA_TEMPO, true)
     end
@@ -100,14 +111,14 @@ class Battle::Scene
   end
 
   # El Pokémon torna sul campo
-  def muia_volo_torna(battler, tipo = nil)
+  def muia_volo_torna(battler, tipo = nil, moto = true)
     sprite = @sprites["pokemon_#{battler.index}"]
     return if !sprite || sprite.disposed? || !sprite.muia_via
     tipo ||= sprite.instance_variable_get(:@muia_tipo) || :cielo
     sprite.muia_via = false
     muia_volo_ombra(battler.index, true)
     sprite.update
-    if @battle.showAnims && !battler.fainted?
+    if moto && @battle.showAnims && !battler.fainted?
       MuiaVoloLota.suono(MuiaVoloLota::SUONI_TORNA, tipo)
       muia_volo_moto(sprite, tipo, MUIA_VOLO_TORNA_TEMPO, false)
     end
@@ -221,7 +232,22 @@ class Battle::Move::TwoTurnMove
   def pbShowAnimation(id, user, targets, hitNum = 0, showAnimation = true)
     tipo = MuiaVoloLota::TIPO_MOSSA[@function_code]
     scene = @battle.scene
-    if tipo && scene.respond_to?(:muia_volo_via)
+    if tipo && scene.respond_to?(:muia_volo_via) && scene.muia_volo_anim_propria?(@id, user)
+      # La mossa ga la sua animazion intiera (Gen 9): la fa tuto ela, sparir
+      # e tornar. Noi metemo solo el Pokémon via/indrio sensa moto nostro.
+      if @chargingTurn && !@damagingTurn
+        muia_volo_pbShowAnimation(id, user, targets, hitNum, showAnimation)
+        scene.muia_volo_via(user, tipo, false)
+        if @function_code == "TwoTurnAttackInvulnerableInSkyTargetCannotAct"
+          Array(targets).each { |t| scene.muia_volo_via(t, :cielo, false) if t }
+        end
+        return
+      end
+      if @damagingTurn
+        scene.muia_volo_torna(user, tipo, false)
+        Array(targets).each { |t| scene.muia_volo_torna(t, :cielo, false) if t }
+      end
+    elsif tipo && scene.respond_to?(:muia_volo_via)
       if @chargingTurn && !@damagingTurn
         # Primo turno: invece del'animazion de carica (che spesso iera un
         # Azione de riserva), el Pokémon va via
