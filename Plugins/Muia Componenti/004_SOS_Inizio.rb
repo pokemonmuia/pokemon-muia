@@ -7,8 +7,13 @@
 # In svantagio el ciama con PROBABILITA_INIZIO % de probabilità e l'aiuto riva
 # sempre. Dopo, durante la lota, vali le regole normali del plugin SOS
 # (più facile con pochi PS), con una sola chiamata risposta per lota.
+#
+# 1.97: DISATIVADO (Man): i selvatici no ciama più aiuto al primo turno. Resta
+# solo el plugin SOS come de fabrica, con la so frequenza normale.
+# Per riativarlo: SOS_INIZIO_ATIVO = true.
 #===============================================================================
 module MuiaComponenti
+  SOS_INIZIO_ATIVO   = false
   LIVEI_SVANTAGIO    = 3
   PROBABILITA_INIZIO = 70
 
@@ -27,6 +32,7 @@ end
 
 MidbattleHandlers.add(:midbattle_global, :muia_sos_inizio,
   proc { |battle, idxBattler, idxTarget, trigger|
+    next if !MuiaComponenti::SOS_INIZIO_ATIVO
     next if trigger != "RoundStartCommand_1_foe"
     next if !battle.wildBattle? || !battle.sosBattle || battle.totemBattle
     next if battle.instance_variable_get(:@muia_sos_inizio)

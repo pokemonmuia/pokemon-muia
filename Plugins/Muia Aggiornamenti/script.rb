@@ -211,6 +211,30 @@ SaveData.register_conversion(:muia_1_71_stile_fisso) do
   end
 end
 
+# 1.97: el starter ga IV mai soto el minimo (vedi Muia Storia/025_Starter.rb).
+# Nei salvataggi veci se alza solo i IV del starter che xe massa bassi.
+SaveData.register_conversion(:muia_1_97_iv_starter) do
+  game_version "1.97"
+  display_title "1.97: IV del starter"
+  to_all do |save_data|
+    begin
+      player = save_data[:player]
+      pokemon = []
+      pokemon.concat(player.party.compact) if player && player.party
+      box = save_data[:storage_system]
+      if box
+        box.maxBoxes.times do |b|
+          box.maxPokemon(b).times { |i| pokemon.push(box[b, i]) if box[b, i] }
+        end
+      end
+      starter = pokemon.find { |pk| MuiaStoria.starter_del_zogador?(pk, player) }
+      MuiaStoria.sistema_iv_starter(starter) if starter
+    rescue StandardError
+      # se no riessi, el starter resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================
