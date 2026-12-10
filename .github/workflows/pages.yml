@@ -125,6 +125,9 @@ jobs:
           # Versione web più leggera: via sprite, icone, impronte e versi
           # delle specie che il gioco non usa (vedi web/gioca/specie_usate.rb)
           ruby web/gioca/specie_usate.rb > /tmp/escludi.txt
+          # animazion dele mosse divise: el zogo carga solo quele che serve
+          ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
+          rm Data/PkmnAnimations.rxdata
           xargs -d '\n' rm -f < /tmp/escludi.txt
           rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz \
             Game.ini mkxp.json soundfont.sf2 version.txt \
@@ -212,6 +215,9 @@ jobs:
           json.dump(conf, open("mkxp.json", "w", encoding="utf-8"), indent=2)
           PY
           ruby web/gioca/specie_usate.rb > /tmp/escludi.txt
+          # animazion dele mosse divise: el zogo carga solo quele che serve
+          ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
+          rm Data/PkmnAnimations.rxdata
           xargs -d '\n' rm -f < /tmp/escludi.txt
           rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz \
             Game.ini mkxp.json soundfont.sf2 version.txt \
