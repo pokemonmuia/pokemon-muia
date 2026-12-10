@@ -69,8 +69,7 @@ jobs:
             echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
           } >> .env
           cp ../../gioco/web/gioca/index.html index.html
-          cp ../../gioco/web/gioca/main.ts src/main.ts
-          cp ../../gioco/web/gioca/ponte.ts src/ponte.ts
+          cp ../../gioco/web/gioca/*.ts src/
           npm install
           node update-env.ts
           for f in sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do

@@ -4,6 +4,14 @@ import fetchProgress from "fetch-progress";
 import { toBase64 } from "js-base64";
 import { Nostalgist } from "nostalgist";
 import { avviaPonte, bottonePerTasto, nomeTasto } from "./ponte";
+import {
+  avviaSpecchio,
+  cartellaMemoria,
+  creaCartele,
+  opfsScrivibile,
+  scriviFileGrando,
+  type Specchio,
+} from "./salvataggi";
 
 const CORE_NAME = "mkxp-z";
 
@@ -78,6 +86,9 @@ const PROVA =
 const SUFFISSO_PROVA = PROVA === "" ? "" : "-" + PROVA;
 
 // These can be arbitrary subdirectories of the persistent directory
+// Cartela dei salvataggi in OPFS (2.00: dichiarada qua, prima la vegniva
+// doprada dala copia dela versione de prova prima de esser definida)
+const SALVATAGGI_RADICE = "saves" + SUFFISSO_PROVA;
 const SAVE_DIRECTORY = PERSISTENT_DIRECTORY + "/saves" + SUFFISSO_PROVA + "/" + CORE_NAME;
 const STATE_DIRECTORY = PERSISTENT_DIRECTORY + "/states" + SUFFISSO_PROVA + "/" + CORE_NAME;
 const OPFS_SYSTEM_DIRECTORY = PERSISTENT_DIRECTORY + "/system/" + CORE_NAME;
@@ -177,7 +188,9 @@ if (!window.crossOriginIsolated) {
 }
 const sessionStorageKey =
   "nostalgist status for " + CORE_NAME + " @ " + location.href;
-if (window.sessionStorage.getItem(sessionStorageKey) !== "ready") {
+// 2.00: se la pagina xe za isolada (el nostro sw.js funziona) no serve
+// ricaricarla: prima ogni avvio del'app la caricava do volte.
+if (!window.crossOriginIsolated && window.sessionStorage.getItem(sessionStorageKey) !== "ready") {
   window.sessionStorage.setItem(sessionStorageKey, "ready");
   location.reload();
   throw "Reloading once to make coi-serviceworker.js less flaky";
@@ -230,7 +243,7 @@ const copiaSana = async (blob: Blob, size: number): Promise<boolean> => {
 // Cancella le copie del gioco salvate nel browser (non i salvataggi)
 const cancellaCopie = async () => {
   try {
-    await Dexie.delete("nostalgist cache for " + CORE_NAME);
+    await Dexie.delete("nostalgist cache for " + CORE_NAME + SUFFISSO_PROVA);
   } catch (err) {
     console.error(err);
   }
@@ -391,10 +404,30 @@ const [coreJsBlob, coreWasmBlob, gameBlob, rtpBlob] = await Promise.all([
         GAME_PATH,
         undefined, // il gioco resta in memoria, non su OPFS (molto più veloce)
       ),
+  // Le risorse (Graphics, Audio, Movies: web/gioca/risorse.txt) xe un pacheto
+  // a parte, che cambia poco: a ogni versione nova se riscarica solo el
+  // pacheto picolo del zogo (Data, Plugins...), no più tuti i 90 MB.
   RTP_PATH === null
     ? null
-    : fetchWithCache(RTP_SIZE, RTP_HASH, RTP_PATH, RTP_OPFS_PATH ?? undefined),
+    : fetchWithCache(RTP_SIZE, RTP_HASH, RTP_PATH, undefined),
 ]);
+
+// Dove sta i file in memoria (MEMFS) dentro el motor
+const SISTEMA_MEMORIA = "/home/web_user/retroarch/userdata/system";
+const MEMORIA_RADICE = "/home/web_user/muia";
+const NOME_ROM = GAME_PATH === null ? "" : toBase64(GAME_PATH, true) + ".mkxpz";
+
+// 2.00: salvataggi in memoria, copiai in OPFS dala pagina (vedi salvataggi.ts).
+// Con ?salvataggi=opfs nel'indirizzo se torna al modo vecio (el motor lavora
+// direttamente su OPFS). Anca se el browser no lassa scriver OPFS dala pagina.
+const SALVATAGGI_IN_MEMORIA =
+  opfs !== null &&
+  new URLSearchParams(location.search).get("salvataggi") !== "opfs" &&
+  (await opfsScrivibile(opfs));
+const SAVE_DIRECTORY_MOTORE = SALVATAGGI_IN_MEMORIA
+  ? MEMORIA_RADICE + SAVE_DIRECTORY.slice(PERSISTENT_DIRECTORY.length)
+  : SAVE_DIRECTORY;
+console.log("Salvataggi: " + (SALVATAGGI_IN_MEMORIA ? "in memoria + OPFS" : "OPFS diretto"));
 
 const nostalgist = await Nostalgist.prepare({
   core: {
@@ -402,19 +435,15 @@ const nostalgist = await Nostalgist.prepare({
     js: coreJsBlob,
     wasm: coreWasmBlob,
   },
+  // 2.00: Nostalgist ga solo un file finto col nome giusto. Quel vero lo
+  // scrivemo nualtri subito dopo, a tochi: Nostalgist lo copiava tre volte e
+  // lo tigniva in memoria par tuta la partida (90 MB in più sul telefono).
   rom:
     GAME_PATH === null || gameBlob === null
       ? undefined
       : {
-          fileName: toBase64(GAME_PATH, true) + ".mkxpz",
-          fileContent: gameBlob,
-        },
-  bios:
-    opfs !== null || rtpBlob === null
-      ? undefined
-      : {
-          fileName: "RTP.mkxpz",
-          fileContent: rtpBlob,
+          fileName: NOME_ROM,
+          fileContent: new Blob([new Uint8Array(1)]),
         },
   emscriptenModule: {
     preRun: [
@@ -428,12 +457,10 @@ const nostalgist = await Nostalgist.prepare({
   },
   element: "#nostalgist-canvas",
   retroarchConfig: {
-    savefile_directory: SAVE_DIRECTORY,
+    savefile_directory: SAVE_DIRECTORY_MOTORE,
     savestate_directory: STATE_DIRECTORY,
-    system_directory:
-      opfs !== null
-        ? OPFS_SYSTEM_DIRECTORY
-        : "/home/web_user/retroarch/userdata/system",
+    // 2.00: sempre in memoria (le risorse xe qua, e OPFS xe lento)
+    system_directory: SISTEMA_MEMORIA,
     log_verbosity: true,
     libretro_log_level: DEBUG ? 0 : 1,
     frontend_log_level: DEBUG ? 0 : 2,
@@ -527,11 +554,7 @@ if (opfs !== null && PROVA !== "") {
 
 if (opfs !== null) {
   // Create the save, state and system directories
-  for (const directoryPath of [
-    SAVE_DIRECTORY,
-    STATE_DIRECTORY,
-    OPFS_SYSTEM_DIRECTORY,
-  ]) {
+  for (const directoryPath of [SAVE_DIRECTORY, STATE_DIRECTORY]) {
     let directory = opfs;
     for (const element of directoryPath
       .slice(PERSISTENT_DIRECTORY.length)
@@ -551,17 +574,6 @@ if (opfs !== null) {
     };
   } = nostalgist.getEmscriptenFS();
 
-  // Move the RTP to the correct path
-  if (RTP_PATH !== null) {
-    const system_directory = "/home/web_user/retroarch/userdata/system";
-    const system_directory_subdirectory = system_directory + "/mkxp-z/RTP";
-    fs.mkdirTree(system_directory_subdirectory);
-    fs.rename(
-      system_directory + "/RTP.mkxpz",
-      system_directory_subdirectory + "/" + RTP_PATH.split("/").slice(-1)[0],
-    );
-  }
-
   // If RetroArch was not built with OPFS support but was built with IDBFS support,
   // persist saves and save states to IndexedDB so that the user doesn't lose all of their saves and save states whenever the page is reloaded or closed
   if (fs.filesystems?.IDBFS !== undefined) {
@@ -579,6 +591,25 @@ if (opfs !== null) {
       });
     });
   }
+}
+
+// 2.00: el zogo e le risorse direttamente in memoria (MEMFS) dentro el motor
+// (vedi el "rom" finto più in su). Le risorse va dove mkxp-z cerca i RTP
+// dichiarai in mkxp.json ("RTP": ["muia-risorse.mkxpz"], lo zonta pages.yml).
+{
+  const fsMotore = nostalgist.getEmscriptenFS();
+  setBar(1, "Preparo il gioco…");
+  if (GAME_PATH !== null && gameBlob !== null) {
+    await scriviFileGrando(fsMotore, "/home/web_user/retroarch/userdata/content/" + NOME_ROM, gameBlob);
+  }
+  if (RTP_PATH !== null && rtpBlob !== null) {
+    await scriviFileGrando(
+      fsMotore,
+      SISTEMA_MEMORIA + "/mkxp-z/RTP/" + RTP_PATH.split("/").slice(-1)[0],
+      rtpBlob,
+    );
+  }
+  creaCartele(fsMotore, SISTEMA_MEMORIA + "/mkxp-z");
 }
 
 hideBar();
@@ -613,7 +644,7 @@ const setStatus = (text: string | null) => {
 // file. Si fa dalla schermata "Gioca", prima che parta il motore, così nessun
 // file è in uso. I salvataggi stanno in OPFS: saves/mkxp-z/.../Saves/<gioco>/
 // ---------------------------------------------------------------------------
-const SALVATAGGI_RADICE = "saves" + SUFFISSO_PROVA;
+// (SALVATAGGI_RADICE xe più in su, vizin a SAVE_DIRECTORY)
 // Dove il motore mette i salvataggi (usato solo se la cartella non c'è ancora)
 const SALVATAGGI_PERCORSO = ["mkxp-z", "mkxp-z", "mkxp-z", "Saves"];
 const COPIA_FORMATO = "pokemon-muia-salvataggi";
@@ -1565,6 +1596,68 @@ window.addEventListener("blur", () => {
 // Vedi ponte.ts. Se la pagina xe verta da localhost se pol dar un server de
 // prova con ?server=localhost:8088 (senza https).
 // ---------------------------------------------------------------------------
+// 2.00: salvataggi in memoria. Se fa adesso (dopo "Gioca"), cussì un
+// salvataggio caricà dala pagina iniziale xe za in OPFS.
+let specchio: Specchio | null = null;
+if (SALVATAGGI_IN_MEMORIA && opfs !== null) {
+  const fsMotore = nostalgist.getEmscriptenFS();
+  try {
+    specchio = await avviaSpecchio(
+      fsMotore,
+      opfs,
+      SALVATAGGI_RADICE,
+      MEMORIA_RADICE + "/" + SALVATAGGI_RADICE,
+    );
+    creaCartele(fsMotore, SAVE_DIRECTORY_MOTORE);
+    // par provar dala console: await muiaSalvataggi.salvaTuto()
+    (window as unknown as { muiaSalvataggi?: Specchio }).muiaSalvataggi = specchio;
+  } catch (err) {
+    // Senza la copia el zogo partiria senza salvataggi: meio fermarse.
+    console.error(err);
+    showError(
+      "no riesco a lezer i salvataggi (" + String((err as Error)?.message ?? err).slice(0, 80) +
+        "). Prova a ricaricar, o verzi la pagina con ?salvataggi=opfs",
+    );
+    throw err;
+  }
+}
+// El ponte cerca la cartela "Saves" dove la xe adesso (memoria o OPFS)
+const trovaCartellaPonte = async () => {
+  if (!SALVATAGGI_IN_MEMORIA) {
+    return trovaCartellaSaves();
+  }
+  const fsMotore = nostalgist.getEmscriptenFS();
+  const radice = MEMORIA_RADICE + "/" + SALVATAGGI_RADICE;
+  creaCartele(fsMotore, radice);
+  const r = cartellaMemoria(fsMotore, radice, SALVATAGGI_RADICE);
+  const cerca = async (dir: any, livello: number): Promise<any> => {
+    for await (const [nome, handle] of dir.entries()) {
+      if (handle.kind !== "directory") {
+        continue;
+      }
+      if (nome === "Saves") {
+        return handle;
+      }
+      if (livello < 6) {
+        const trovata = await cerca(handle, livello + 1);
+        if (trovata !== null) {
+          return trovata;
+        }
+      }
+    }
+    return null;
+  };
+  const esistente = await cerca(r, 0);
+  if (esistente !== null) {
+    return esistente;
+  }
+  let dir = r;
+  for (const nome of SALVATAGGI_PERCORSO) {
+    dir = await dir.getDirectoryHandle(nome, { create: true });
+  }
+  return dir;
+};
+
 const SERVER_MULTIPLAYER = "pokemon-muia-server-eu.onrender.com";
 if (opfs !== null && opfs !== undefined) {
   const locale = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -1572,7 +1665,7 @@ if (opfs !== null && opfs !== undefined) {
   const host = prova ?? SERVER_MULTIPLAYER;
   const sicuro = prova === null;
   avviaPonte({
-    trovaCartella: trovaCartellaSaves,
+    trovaCartella: trovaCartellaPonte,
     urlWebSocket: (sicuro ? "wss://" : "ws://") + host + "/ws",
     urlSveglia: (sicuro ? "https://" : "http://") + host + "/",
     log: (...args) => console.log(...args),
