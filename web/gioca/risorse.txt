@@ -1,8 +1,0 @@
-# Cartele che la version web mete nel pacheto a parte "muia-risorse.mkxpz"
-# (vedi .github/workflows/pages.yml e web/gioca/main.ts). Le cambia poco:
-# el browser le tien in memoria e, a ogni version nova del zogo, el riscarica
-# solo el pacheto picolo (Data, Plugins, ...), no più tuto.
-# Su Game.exe no cambia gnente.
-Graphics
-Audio
-Movies

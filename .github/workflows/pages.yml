@@ -119,11 +119,6 @@ jobs:
           s = re.sub(r',(\s*[}\]])', r'\1', s)
           conf = json.loads(s)
           conf["windowTitle"] = "Pokemon Muia"
-          # Risorse in un pacheto a parte (web/gioca/risorse.txt): mkxp-z le
-          # trova come "RTP" (la pagina le mete nela cartela de sistema)
-          import os
-          if os.path.exists("web/gioca/risorse.txt"):
-              conf["RTP"] = ["muia-risorse.mkxpz"]
           json.dump(conf, open("mkxp.json", "w", encoding="utf-8"), indent=2)
           print(open("mkxp.json").read())
           PY
@@ -134,15 +129,9 @@ jobs:
           ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
           rm Data/PkmnAnimations.rxdata
           xargs -d '\n' rm -f < /tmp/escludi.txt
-          GIOCO="Game.ini mkxp.json soundfont.sf2 version.txt Data Graphics Audio Fonts Plugins Movies"
-          # Risorse (Graphics, Audio...) in un pacheto a parte: cambia poco e
-          # el browser no lo riscarica a ogni version (web/gioca/risorse.txt)
-          if [ -f web/gioca/risorse.txt ]; then
-            RISORSE=$(grep -v '^#' web/gioca/risorse.txt | xargs)
-            rpzip -r ../player/nostalgist/public/muia-risorse.mkxpz $RISORSE
-            for d in $RISORSE; do GIOCO=$(echo " $GIOCO " | sed "s/ $d / /"); done
-          fi
-          rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz $GIOCO
+          rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz \
+            Game.ini mkxp.json soundfont.sf2 version.txt \
+            Data Graphics Audio Fonts Plugins Movies
           ls -lh ../player/nostalgist/public/pokemon-muia.mkxpz
 
       - name: Scarica il motore
@@ -160,13 +149,13 @@ jobs:
             echo "VITE_CORE_WASM_PATH=./mkxp-z_libretro.wasm"
             echo "VITE_GAME_NAME=Pokémon Muia"
             echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
-            if [ -f public/muia-risorse.mkxpz ]; then echo "VITE_RTP_PATH=./muia-risorse.mkxpz"; fi
             echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)"
           } >> .env
           # Pagina e script nostri (web/gioca): caricamento in memoria,
           # schermata di avvio, tasti touch e invito a girare il telefono.
           cp ../../gioco/web/gioca/index.html index.html
-          cp ../../gioco/web/gioca/*.ts src/
+          cp ../../gioco/web/gioca/main.ts src/main.ts
+          cp ../../gioco/web/gioca/ponte.ts src/ponte.ts
           npm install
           node update-env.ts
           # File dell'app installabile (programma in background, manifest, icone)
@@ -223,11 +212,6 @@ jobs:
           s = re.sub(r',(\s*[}\]])', r'\1', s)
           conf = json.loads(s)
           conf["windowTitle"] = "Pokemon Muia"
-          # Risorse in un pacheto a parte (web/gioca/risorse.txt): mkxp-z le
-          # trova come "RTP" (la pagina le mete nela cartela de sistema)
-          import os
-          if os.path.exists("web/gioca/risorse.txt"):
-              conf["RTP"] = ["muia-risorse.mkxpz"]
           json.dump(conf, open("mkxp.json", "w", encoding="utf-8"), indent=2)
           PY
           ruby web/gioca/specie_usate.rb > /tmp/escludi.txt
@@ -235,15 +219,9 @@ jobs:
           ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
           rm Data/PkmnAnimations.rxdata
           xargs -d '\n' rm -f < /tmp/escludi.txt
-          GIOCO="Game.ini mkxp.json soundfont.sf2 version.txt Data Graphics Audio Fonts Plugins Movies"
-          # Risorse (Graphics, Audio...) in un pacheto a parte: cambia poco e
-          # el browser no lo riscarica a ogni version (web/gioca/risorse.txt)
-          if [ -f web/gioca/risorse.txt ]; then
-            RISORSE=$(grep -v '^#' web/gioca/risorse.txt | xargs)
-            rpzip -r ../player/nostalgist/public/muia-risorse.mkxpz $RISORSE
-            for d in $RISORSE; do GIOCO=$(echo " $GIOCO " | sed "s/ $d / /"); done
-          fi
-          rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz $GIOCO
+          rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz \
+            Game.ini mkxp.json soundfont.sf2 version.txt \
+            Data Graphics Audio Fonts Plugins Movies
 
       - name: Scarica il motore
         run: |
@@ -259,12 +237,12 @@ jobs:
             echo "VITE_CORE_WASM_PATH=./mkxp-z_libretro.wasm"
             echo "VITE_GAME_NAME=Pokémon Muia (prova componenti)"
             echo "VITE_GAME_PATH=./pokemon-muia.mkxpz"
-            if [ -f public/muia-risorse.mkxpz ]; then echo "VITE_RTP_PATH=./muia-risorse.mkxpz"; fi
             echo "VITE_VERSIONE=$(cat ../../gioco/version.txt)-componenti"
             echo "VITE_PROVA=componenti"
           } >> .env
           cp ../../gioco/web/gioca/index.html index.html
-          cp ../../gioco/web/gioca/*.ts src/
+          cp ../../gioco/web/gioca/main.ts src/main.ts
+          cp ../../gioco/web/gioca/ponte.ts src/ponte.ts
           npm install
           node update-env.ts
           for f in sw.js manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png; do
