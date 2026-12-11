@@ -112,10 +112,13 @@ GoodRod
 #-------------------------------
 [081] # Caliterna
 Land,30
-    35,WINGULL,3,6
-    25,KRABBY,3,6
-    20,RATTATA,3,6
-    20,PIDGEY,3,6
+    25,WINGULL,3,6
+    15,KRABBY,3,6
+    15,RATTATA,3,6
+    15,PIDGEY,3,6
+    15,VULPIX,3,6
+    10,NUMEL,3,6
+    5,SLUGMA,3,6
 Water,2
     60,TENTACOOL,3,6
     30,WINGULL,3,6

@@ -972,7 +972,7 @@ if (startButton !== null) {
   }
   await new Promise<void>((resolve) => {
     const go = (ev: Event) => {
-      // "Carica salvataggio" e el so messagio xe dentro la schermata: no i fa partir el zogo
+      // el messagio dei salvataggi xe dentro la schermata: no el fa partir el zogo
       if ((ev.target as HTMLElement | null)?.closest?.("#save-import, #save-msg")) {
         return;
       }
