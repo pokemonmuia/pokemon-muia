@@ -149,6 +149,7 @@ module MuiaStoria
     # piaze e vie del centro
     42 => :zentro, 85 => :zentro, 86 => :zentro, 89 => :zentro, 91 => :zentro,
     92 => :zentro, 93 => :zentro, 97 => :zentro, 106 => :zentro, 110 => :zentro,
+    132 => :zentro,
     # parchi, giardini e la colina
     95 => :verde, 96 => :verde, 98 => :verde, 99 => :verde, 101 => :verde,
     103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,

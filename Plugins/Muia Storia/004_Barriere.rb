@@ -7,7 +7,7 @@
 #   - posto de bloco de Tubo in cima a Calle Puccini (cale da Calle Puccini)
 #   - pescadori sul molo C. Colombo: fin ala 3a medaja (Nane xe là in fondo)
 #   - corda sule scale del Castel: fin ala 4a medaja (Gigi xe su)
-#   - muli de Santa Lucia: te ga de bater el capo
+#   - muli de Santa Lucia (bar e strada de sora): te ga de bater el capo
 #===============================================================================
 module MuiaStoria
   # Transenne: [mapa, x, y, grafica de un spetador (o nil), tile dela transenna]
@@ -88,20 +88,21 @@ module MuiaStoria
   end
 
   #-----------------------------------------------------------------------------
-  # Muli de Santa Lucia: tre cali, el capo xe in quela de mezo
+  # Muli de Santa Lucia: el capo sta davanti ala porta del bar, do muli sera la
+  # strada che va su. La piazza resta verta, cussì se riva sempre al Castel.
   # [ID, x, y, grafica, capo?]
   #-----------------------------------------------------------------------------
-  RIONE_MAPA = 113
+  RIONE_MAPA = 132
   RIONE = [
-    [1061, 0, 12, "trainer_YOUNGSTER", false], [1062, 0, 13, "trainer_CAMPER", false],
-    [1063, 0, 21, "trainer_ROCKER", true],     [1064, 0, 22, "trainer_BIKER", false],
-    [1065, 0, 34, "trainer_TWINS", false],     [1066, 0, 35, "trainer_LASS", false]
+    [1061, 1, 15, "trainer_YOUNGSTER", false], [1062, 7, 15, "trainer_CAMPER", false],
+    [1063, 6, 15, "trainer_ROCKER", true],     [1064, 3, 13, "trainer_BIKER", false],
+    [1065, 4, 13, "trainer_TWINS", false],     [1066, 5, 15, "trainer_LASS", false]
   ]
   RIONE_SQUADRA = [[:ZIGZAGOON, -3], [:POOCHYENA, -2], [:SCRAGGY, -1]]
 
   def self.mulo_rion(capo)
     if !capo
-      dì("MULO DEL RION", _INTL("Santa Lucia xe roba nostra. I foresti passa solo se i bati el capo, in cale de mezo."))
+      dì("MULO DEL RION", _INTL("Santa Lucia xe roba nostra. I foresti passa solo se i bati el capo, quel davanti ala porta del bar."))
       return
     end
     dì("CAPO DEL RION", _INTL("Ciò, foresto. In Santa Lucia ghe xe el bar più bon de Muia e i pokemon più rari."))
@@ -146,7 +147,7 @@ module MuiaStoria
     end
     if map_id == RIONE_MAPA
       RIONE.each do |id, x, y, gfx, capo|
-        metti(map, evento(id, x, y, [{}, { sw: SW_RIONE, gfx: gfx, dir: 4,
+        metti(map, evento(id, x, y, [{}, { sw: SW_RIONE, gfx: gfx, dir: 2,
                                            cmd: "MuiaStoria.mulo_rion(#{capo})" }]))
       end
     end

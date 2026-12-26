@@ -24,7 +24,8 @@ module MuiaMondo
     [903,  81, 30,  9, "Siora Gema de Caliterna"],
     [904, 109, 13, 17, "Siora Bruna de Borgolauro"],
     [905, 106, 10, 30, "Siora Maria del Viale"],
-    [906,  98, 15,  9, "Siora Rosa de San Giovanni"]
+    [906,  98, 15,  9, "Siora Rosa de San Giovanni"],
+    [907, 132,  6, 23, "Siora Anita de Santa Lucia"]
   ]
 
   # [ID, mapa, x, y, tipo, grafica, direzion]
@@ -61,6 +62,16 @@ module MuiaMondo
     [958, 87, 10, 13, :CAMPER,     "Ivan",    [:POOCHYENA, :HOOTHOOT],
      "Cul de Nave xe el posto più bel de Muia. Per forza: ghe abito mi!",
      "Te pol abitarghe anche ti, va ben. Ma solo de giorno.", [5, 0]],
+    # --- Piazza S. Lucia ---
+    [1451, 132,  1, 21, :GAMBLER,   "Sior Nini",  [:MEOWTH, :VOLTORB],
+     "Son sentà soto 'sto ombrelon del 1998. Chi perdi paga el spritz, foresto!",
+     "Va ben, pago mi. Ma doman te torni.", [5, 0]],
+    [1452, 132, 14, 29, :PAINTER,   "Pitor Livio", [:SMEARGLE, :CASTFORM],
+     "Sto piturando i muri del Castel, e ti te me fa ombra! Desso te fazo un ritrato... in lota!",
+     "El quadro xe vignù mal. Come la lota.", [5, 0]],
+    [1453, 132,  7, 35, :CRUSHGIRL, "Nadia",      [:MACHOP, :MEDITITE],
+     "Mi in 'sta cale me aleno dale sie de matina. I vizini me odia. Vien, che fazemo rumor!",
+     "Ogi go saltà la colazion, se vedi.", [5, 0]],
     # --- Dopo el posto de bloco de Tubo ---
     [945, 90, 12, 12, :CAMPER,     "Luca",    [:GEODUDE, :ROLYCOLY],
      "Calle Puccini xe tuta sassi, come i mii pokemon! E come la testa de Tubo.",

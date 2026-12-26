@@ -57,7 +57,7 @@ module MuiaMega
     [1002, 108, 22,  6, :ABSOLITE],       # Via Bembo
     [1003, 109,  3, 28, :GARDEVOIRITE],   # Via Borgolauro
     [1004, 110, 19, 43, :CAMERUPTITE],    # Via D'Annunzio (sora)
-    [1005, 113, 13, 27, :MEDICHAMITE],    # Piazza Santa Lucia
+    [1005, 132,  4,  1, :MEDICHAMITE],    # Piazza S. Lucia (in cima ala strada de sora)
     [1006, 131,  8,  9, :TYRANITARITE],   # Castello di Muggia (prati soto i muri)
     [1007, 131, 39, 21, :SALAMENCITE],    # Castello di Muggia (in fondo a destra)
     [1008, 128,  4, 26, :SLOWBRONITE],    # Porto San Rocco

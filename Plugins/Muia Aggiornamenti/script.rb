@@ -298,6 +298,44 @@ SaveData.register_conversion(:muia_2_23_castel_novo) do
   end
 end
 
+# 2.25: Piazza Santa Lucia: bar, case, muli e megapietra passa dala vecia mapa 113
+# ala nova 132. Chi gaveva salvà su una dele do riparti in mezo ala piazza (cussì
+# nissun resta serà drio i muli del rion).
+SaveData.register_conversion(:muia_2_25_santa_lucia) do
+  game_version "2.25"
+  display_title "2.25: Piazza Santa Lucia sula mapa nova"
+  to_all do |save_data|
+    begin
+      dati = save_data[:self_switches]&.instance_variable_get(:@data)
+      if dati.is_a?(Hash)
+        dati.keys.each { |k| dati[[132, k[1], k[2]]] = dati[k] if k.is_a?(Array) && k[0] == 113 }
+      end
+      porta = save_data[:variables] && save_data[:variables][30]
+      if porta.is_a?(Array) && porta[0] == 113
+        x, y = { bar_slucia: [6, 14], slucia_capo_casa: [1, 14], slucia_vecia_gati: [11, 14],
+                 slucia_studioso: [9, 35], slucia_ragazzo: [4, 35] }[porta[3]] || [6, 14]
+        save_data[:variables][30] = [132, x, y, porta[3]]
+      end
+      mf = save_data[:map_factory]
+      id = mf&.map&.map_id
+      if id == 113
+        gm = Game_Map.new
+        gm.map_id = 132
+        mf.instance_variable_set(:@maps, [gm])
+        mf.instance_variable_set(:@mapIndex, 0)
+      end
+      if id == 113 || id == 132
+        pl = save_data[:game_player]
+        { :@x => 8, :@y => 16, :@real_x => 8 * Game_Map::REAL_RES_X,
+          :@real_y => 16 * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      save_data[:global_metadata].safesave = true if save_data[:global_metadata]
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

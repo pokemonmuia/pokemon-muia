@@ -61,7 +61,7 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
@@ -161,6 +161,7 @@ def frasi(cmd)
     d = MuiaPesca::MARINAI.find { |v| v[0] == a[0] }
     sup = d[5] == :SUPERROD
     [d[7], base.map { |_, t| [d[7], t] }]
+  when :bestia then [nil, c.(nil, MS::BESTIE_SLUCIA.find { |v| v[0] == a[0] }[8])]
   when :telefonada then ["Telefonada dopo ogni bollo", base + MS::TELEFONADE.compact.flatten(1)]
   when :imboscada
     [nil, []]
@@ -181,7 +182,7 @@ NOMI.update(1440 => "Gigi (in giro)", 1441 => "Porton del Castel", 1442 => "Targ
             1444 => "Panchina con vista", 1445 => "Turista", 1446 => "Custode del Castel")
 (1191..1194).each { |i| NOMI[i] = "Frana per Lazzareto" }
 (1411..1414).each { |i| NOMI[i] = "Bariera per Muggia Vecia" }
-[1404, 1405].each { |i| NOMI[i] = "Ogeto per tera" }
+[1404, 1405, *1455..1458].each { |i| NOMI[i] = "Ogeto per tera" }
 # no se move: i posti xe decisi dala scena, dala mapa o dal zogo
 def fisso(id)
   case id
@@ -203,6 +204,8 @@ def quando(id, ev)
   when 1171..1180 then "prima dela 3a medaja"
   when 1181..1183, 1431..1435 then "prima dela 4a medaja"
   when 1411..1414 then "prima del 2o bollo"
+  when 1463 then "con 3 bolli, fin che no te lo ciapi"
+  when 1462 then "fin che no te lo ciapi"
   when 1061..1066 then "fin che no te bati el capo del rion"
   when 1500..1599 then "con #{(id - 1500) / 2} boll#{(id - 1500) / 2 == 1 ? 'o' : 'i'}"
   end

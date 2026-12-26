@@ -484,3 +484,34 @@ LandNight,12
     20,ODDISH,3,6
     15,HOOTHOOT,3,6
     10,CLEFAIRY,3,6
+#-------------------------------
+[131] # Castello di Muggia
+Land,12
+    25,ZUBAT,3,6
+    20,RATTATA,3,6
+    20,SPEAROW,3,6
+    15,GEODUDE,3,6
+    10,ARON,3,6
+    10,MAWILE,3,6
+LandNight,12
+    35,GASTLY,3,6
+    30,ZUBAT,3,6
+    15,MISDREAVUS,3,6
+    10,SHUPPET,3,6
+    10,DUSKULL,3,6
+#-------------------------------
+[132] # Piazza S. Lucia
+Land,25
+    30,SKITTY,3,6
+    25,MEOWTH,3,6
+    15,GLAMEOW,3,6
+    15,BUDEW,3,6
+    10,PACHIRISU,3,6
+    5,EEVEE,3,6
+LandNight,25
+    30,MEOWTH,3,6
+    25,MURKROW,3,6
+    20,HOUNDOUR,3,6
+    15,STUNKY,3,6
+    5,MISDREAVUS,3,6
+    5,EEVEE,3,6

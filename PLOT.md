@@ -29,7 +29,7 @@ Le 8 sfide xe sempre nela Palestra del Pacco (Map115). Ogni capopalestra xe in g
 - con 3 bolli i pescadori te lassa passar sul molo C. Colombo (Nane)
 - con 4 bolli se toia la corda sule strade del Castel (Gigi) e Tubo te ferma su al Castel
 - dopo 6 bolli Tubo te ferma in Via Roma
-- facoltativo: i MULI DEL RION in Santa Lucia (Map113, 3 cali) no lassa passar fin che no te bati el capo; dentro ghe xe el Bar Santa Lucia (pokemon più rari)
+- facoltativo: i MULI DEL RION in Piazza S. Lucia (Map132: davanti al bar e nela strada de sora) no lassa passar fin che no te bati el capo; dentro ghe xe el Bar Santa Lucia (pokemon più rari)
 
 ### SCENA 6. (FATTA) - Super 4 e sindaco
 Location = Castello di Muggia (Map131), soto el muro del Castel. In ordine: Nerina, Capitan Ugo, Nona Gigia e TUBO (el più forte, livei 56-58). Dopo, el sindaco Pochibori.
@@ -40,7 +40,7 @@ Location = Molo dei Bersaglieri (Map022): el CONTROLOR del Delfin Verde. Prima e
 ### ROBE DE CONTORNO
 - Mapa de Muia: tolta (1.54), la mama no la dà più: tuti sa come che xe fata Muia.
 - Case: 34 porte se verzi (interni Map123-127, chi che te trovi dipendi dala porta), le altre xe serade con frasi a caso. Lista in `Plugins/Muia Storia/005_Porte.rb`.
-- Bar: Tendarossa (42: 26,2), Jimmy (42: 18,2), Santa Lucia (113: 11,11), Bar de Zuppo. Venditori de pokemon (anca leggendari), MT/MN, scambi. `006_Bar.rb`.
+- Bar: Tendarossa (42: 26,2), Jimmy (42: 18,2), Santa Lucia (132: 6,14), Bar de Zuppo. Venditori de pokemon (anca leggendari), MT/MN, scambi. `006_Bar.rb`.
 - Variabili e interuttori dela storia: var 27 trama, 29 lote con Tubo, 30 porta de casa, 31 bar; switch 81-88 (vedi `001_Base.rb`).
 
 ## DETTAGLI
