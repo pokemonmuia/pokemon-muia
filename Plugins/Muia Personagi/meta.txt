@@ -1,0 +1,6 @@
+Name         = Muia Personagi
+Version      = 1.0
+Requires     = Muia Mondo
+Requires     = Muia Storia
+Essentials   = 21.1
+Credits      = Muia

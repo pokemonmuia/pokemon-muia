@@ -62,3 +62,6 @@ end
 risultato = vecchio.map { |n, _, _| nuovi.delete(n) }.compact + nuovi.values
 File.binwrite(FILE, Marshal.dump(risultato))
 risultato.each { |n, m, s| puts "#{n} #{m[:version]} (#{s.size} file)" }
+
+# Lista dei personagi che i plugin meti sule mape (vedi Strumenti/personagi.rb)
+system(RbConfig.ruby, File.join(__dir__, "personagi.rb")) || warn("personagi.json NO agiornà: varda l'eror qua sora")
