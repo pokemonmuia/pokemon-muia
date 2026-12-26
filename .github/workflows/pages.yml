@@ -132,8 +132,10 @@ jobs:
           # animazion dele mosse divise: el zogo carga solo quele che serve
           ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
           rm Data/PkmnAnimations.rxdata
-          # misure dele mape in un file solo (web/gioca/misure_mape.rb)
+          # script za compilai: el zogo parti do secondi prima. Se qualcossa no
+          # va, el pacheto resta come che iera (web/gioca/script_pronti.rb)
           if [ -f web/gioca/misure_mape.rb ]; then ruby web/gioca/misure_mape.rb Data; fi
+          if [ -f web/gioca/script_pronti.rb ]; then ruby web/gioca/script_pronti.rb Data web/motore; fi
           xargs -d '\n' rm -f < /tmp/escludi.txt
           GIOCO="Game.ini mkxp.json soundfont.sf2 version.txt Data Graphics Audio Fonts Plugins Movies"
           # Risorse (Graphics, Audio...) in un pacheto a parte: cambia poco e
@@ -238,8 +240,10 @@ jobs:
           # animazion dele mosse divise: el zogo carga solo quele che serve
           ruby web/gioca/dividi_animazioni.rb Data/PkmnAnimations.rxdata Data/PkmnAnimations_web.dat
           rm Data/PkmnAnimations.rxdata
-          # misure dele mape in un file solo (web/gioca/misure_mape.rb)
+          # script za compilai: el zogo parti do secondi prima. Se qualcossa no
+          # va, el pacheto resta come che iera (web/gioca/script_pronti.rb)
           if [ -f web/gioca/misure_mape.rb ]; then ruby web/gioca/misure_mape.rb Data; fi
+          if [ -f web/gioca/script_pronti.rb ]; then ruby web/gioca/script_pronti.rb Data web/motore; fi
           xargs -d '\n' rm -f < /tmp/escludi.txt
           GIOCO="Game.ini mkxp.json soundfont.sf2 version.txt Data Graphics Audio Fonts Plugins Movies"
           # Risorse (Graphics, Audio...) in un pacheto a parte: cambia poco e
