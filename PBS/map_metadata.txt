@@ -358,3 +358,10 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,16,7
+#-------------------------------
+[132]   # Piazza S. Lucia
+Name = Piazza S. Lucia
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,16,7

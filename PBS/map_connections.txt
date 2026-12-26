@@ -376,3 +376,11 @@
 131,West,27,43,East,0
 # Castello di Muggia (131) - Porto San Rocco (128)
 131,East,27,128,West,0
+# Piazza S. Lucia (132) - Calle G. Puccini (Bassa) (90)
+132,West,3,90,East,0
+# Piazza S. Lucia (132) - Piazza Marconi (42)
+132,West,18,42,East,0
+# Piazza S. Lucia (132) - Calle G. Puccini (Alta) (91)
+132,West,0,91,East,17
+# Piazza S. Lucia (132) - Castello di Muggia (131)
+132,South,0,131,North,0
