@@ -23,7 +23,6 @@ env:
   # Player web di mkxp-z (lo stesso motore di Game.exe, compilato per browser).
   PLAYER_REPO: white-axe/mkxp-z-libretro-emscripten
   PLAYER_REF: 0b0a95277171dfdb2a261c8e50888bf48691ad6e
-  CORE_URL: https://white-axe.github.io/mkxp-z-libretro-emscripten/nostalgist-knight-blade-howling-of-kerberos
 
 jobs:
   # Ogni push su main alza la versione del gioco (version.txt) di 0.01, se chi
@@ -108,7 +107,7 @@ jobs:
 
       - name: Impacchetta i file del gioco
         run: |
-          pip3 install rpzip
+          pip3 install rpzip==0.1.3
           cd gioco
           # mkxp.json per il browser: niente commenti/virgole finali e titolo
           # senza accenti (con "é" il motore web si blocca all'avvio).
@@ -145,11 +144,14 @@ jobs:
           rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz $GIOCO
           ls -lh ../player/nostalgist/public/pokemon-muia.mkxpz
 
-      - name: Scarica il motore
+      # Copia nostra del motore, ferma a una versione che funziona (non si
+      # scarica più da internet). Per cambiarla: Strumenti/aggiorna_motore.sh
+      - name: Prepara il motore
         run: |
           cd player/nostalgist/public
-          curl -fL --retry 3 -o mkxp-z_libretro.js "$CORE_URL/mkxp-z_libretro.js"
-          curl -fL --retry 3 -o mkxp-z_libretro.wasm "$CORE_URL/mkxp-z_libretro.wasm"
+          cp ../../../gioco/web/motore/mkxp-z_libretro.js .
+          xz -dc ../../../gioco/web/motore/mkxp-z_libretro.wasm.xz > mkxp-z_libretro.wasm
+          sha256sum -c ../../../gioco/web/motore/SHA256SUMS
           ls -lh
 
       - name: Costruisce la pagina
@@ -214,7 +216,7 @@ jobs:
 
       - name: Impacheta el zogo
         run: |
-          pip3 install rpzip
+          pip3 install rpzip==0.1.3
           cd gioco
           python3 - <<'PY'
           import json, re
@@ -245,11 +247,14 @@ jobs:
           fi
           rpzip -r ../player/nostalgist/public/pokemon-muia.mkxpz $GIOCO
 
-      - name: Scarica il motore
+      # Copia nostra del motore, ferma a una versione che funziona (non si
+      # scarica più da internet). Per cambiarla: Strumenti/aggiorna_motore.sh
+      - name: Prepara il motore
         run: |
           cd player/nostalgist/public
-          curl -fL --retry 3 -o mkxp-z_libretro.js "$CORE_URL/mkxp-z_libretro.js"
-          curl -fL --retry 3 -o mkxp-z_libretro.wasm "$CORE_URL/mkxp-z_libretro.wasm"
+          cp ../../../gioco/web/motore/mkxp-z_libretro.js .
+          xz -dc ../../../gioco/web/motore/mkxp-z_libretro.wasm.xz > mkxp-z_libretro.wasm
+          sha256sum -c ../../../gioco/web/motore/SHA256SUMS
 
       - name: Costruisce la pagina
         run: |
