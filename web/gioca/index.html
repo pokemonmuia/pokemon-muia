@@ -645,23 +645,35 @@
     </div>
 
     <script>
-      // Verticale sul telefono: el zogo (4:3) va in cima, i tasti soto su nero.
+      // Verticale sul telefono: el zogo (4:3) va in cima (soto la fotocamera), i tasti soto su nero.
       // El canvas resta grando come la finestra perché RetroArch el calcola la
       // posizion del zogo sula finestra intiera: lo spostemo in su de quel che serve.
       (() => {
         const cv = document.getElementById("nostalgist-canvas");
+        // Spazio in cima par no finir soto la fotocamera: quel che disi el
+        // telefono (safe-area) e, a schermo intiero, almeno 32px (circa 5 mm)
+        // parché no tuti i telefoni lo disi.
+        const sonda = document.createElement("div");
+        sonda.style.cssText = "position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px)";
+        document.body.appendChild(sonda);
+        const spazioCima = () => {
+          const intiero = document.fullscreenElement || matchMedia("(display-mode: fullscreen)").matches;
+          return Math.round(Math.max(sonda.offsetHeight, intiero ? 32 : 0));
+        };
         const sistema = () => {
           const vert = document.body.classList.contains("touch") && innerHeight > innerWidth;
           const alto = Math.round((innerWidth * 3) / 4);
           if (vert) {
-            const su = Math.round((innerHeight - alto) / 2);
+            const cima = spazioCima();
+            const su = Math.round((innerHeight - alto) / 2) - cima;
             cv.style.transform = "translateY(" + -su + "px)";
-            document.documentElement.style.setProperty("--alto-zogo", alto + "px");
+            document.documentElement.style.setProperty("--alto-zogo", alto + cima + "px");
           } else {
             cv.style.transform = "";
           }
         };
         addEventListener("resize", sistema);
+        document.addEventListener("fullscreenchange", sistema);
         addEventListener("orientationchange", () => setTimeout(sistema, 300));
         setInterval(sistema, 1000);
         sistema();
