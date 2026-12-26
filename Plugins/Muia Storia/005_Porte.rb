@@ -38,7 +38,7 @@ module MuiaStoria
     cale_gemelle: [125, [[2, 6, "NPC 23", 6, [
       "Mi e mia sorela gavemo fato una scomessa: chi trova prima un Pokémon raro nel'erba.",
       "Ela xe andada in Caliterna. Mi son restada a casa. Vinzo mi: el raro xe el divan."]],
-      [8, 6, "NPC 22", 4, ["...Ela ga bara. Go visto un Hoothoot de note in Calle Parini, e lu xe rarissimo."]]]],
+      [8, 6, "NPC 22", 4, ["...Ela ga bara. Go visto un Hoothoot de note in Calle Puccini, e lu xe rarissimo."]]]],
     cale_pescador: [124, [[2, 3, "trainer_FISHERMAN", 2, [
       "Se te vol pescar a Muia te ga de gaver pazienza. E una canna.",
       "Ciol, xe la mia canna vecia. In mar ghe xe sempre qualcossa che abbocca... de solito un Magikarp."], :OLDROD]]],

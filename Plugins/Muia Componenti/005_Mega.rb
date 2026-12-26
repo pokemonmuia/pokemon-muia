@@ -41,7 +41,7 @@ module MuiaMega
     [981,  83,  4, 12, :MANECTITE],       # Vecchio Squero
     [982,  85, 30, 26, :KANGASKHANITE],   # Piazza dela Repubblica
     [984,  88,  7,  4, :PIDGEOTITE],      # Coppa Rotatoria
-    [985,  91, 10, 13, :GENGARITE],       # Calle Parini (Alta)
+    [985,  91, 10, 13, :GENGARITE],       # Calle Puccini (Alta)
     [986,  92, 11,  2, :GALLADITE],       # Via Roma_2
     [987,  93, 18,  4, :AGGRONITE],       # Salita dele Mura
     [988,  94, 10,  8, :LUCARIONITE],     # Ricreatorio

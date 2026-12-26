@@ -21,7 +21,7 @@ module MuiaStoria
       metti(map, evento(1020, 7, 4, [{ gfx: "NPC 24", dir: 2, cmd: "MuiaStoria.ornella" }], "Siora Ornella"))
     when MAPA_BLOCO
       # Una casela dentro Via Roma_2 (riga 13): ala riga 14 el zogador riva da
-      # Calle Parini Alta, che xe n'altra mapa, e no se podeva parlarghe (1.53)
+      # Calle Puccini Alta, che xe n'altra mapa, e no se podeva parlarghe (1.53)
       metti(map, evento(1080, 53, 13, [{}, { sw: SW_SFILATA, gfx: TUBO_GRAFICA, dir: 2,
                                              cmd: "MuiaStoria.posto_de_bloco" }], "Tubo (posto de bloco)"))
       metti(map, evento(1081, 54, 13, [{}, { sw: SW_SFILATA, tile: 559, cmd: "MuiaStoria.posto_de_bloco" }]))

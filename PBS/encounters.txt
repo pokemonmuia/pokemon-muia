@@ -189,7 +189,7 @@ LandNight,25
     15,RATTATA,3,6
     5,GASTLY,3,6
 #-------------------------------
-[091] # Calle Parini (Alta)
+[091] # Calle G. Puccini (Alta)
 Land,25
     30,RATTATA,3,6
     20,MEOWTH,3,6
@@ -479,3 +479,18 @@ Land,28
     10,STARLY,3,6
     10,PINECO,3,6
     5,BONSLY,3,6
+#-------------------------------
+[130] # Largo Caduti per la Libertà
+Land,12
+    25,LEDYBA,3,6
+    20,BUDEW,3,6
+    20,COMBEE,3,6
+    15,CHERUBI,3,6
+    10,PARAS,3,6
+    10,CLEFFA,3,6
+LandNight,12
+    30,VENONAT,3,6
+    25,KRICKETOT,3,6
+    20,ODDISH,3,6
+    15,HOOTHOOT,3,6
+    10,CLEFAIRY,3,6

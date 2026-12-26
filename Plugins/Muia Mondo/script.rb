@@ -63,7 +63,7 @@ module MuiaMondo
      "Te pol abitarghe anche ti, va ben. Ma solo de giorno.", [5, 0]],
     # --- Dopo el posto de bloco de Tubo ---
     [945, 90, 12, 12, :CAMPER,     "Luca",    [:GEODUDE, :ROLYCOLY],
-     "Calle Parini xe tuta sassi, come i mii pokemon! E come la testa de Tubo.",
+     "Calle Puccini xe tuta sassi, come i mii pokemon! E come la testa de Tubo.",
      "Me son sgretolà...", [7, 0]],
     [946, 90, 21, 12, :HIKER,      "Franco",  [:ROGGENROLA, :ONIX],
      "Su e zo per 'ste cale go le gambe de fero! Ti, foresto, te ga za el fià grosso?",
@@ -172,7 +172,7 @@ module MuiaMondo
     if $game_variables[27] < 4
       pbMessage(_INTL("BANDITOR: Ti te son quel novo? Prima va' parlar col sindaco in Comun e con Dei ian."))
     elsif $game_variables[27] < 7
-      pbMessage(_INTL("BANDITOR: Per via dela sfilata Via Roma xe transennada. Siora Ornella del Comun xe in Bar de Zuppo, e Tubo fa el posto de bloco in cima a Calle Parini."))
+      pbMessage(_INTL("BANDITOR: Per via dela sfilata Via Roma xe transennada. Siora Ornella del Comun xe in Bar de Zuppo, e Tubo fa el posto de bloco in cima a Calle Puccini."))
     elsif batù?(SINDACO[0], LEGA_MAPA)
       pbMessage(_INTL("BANDITOR: Viva el novo sindaco de Muja! Viva! E el Delfin Verde xe pronto in Molo dei Bersaglieri!"))
     else

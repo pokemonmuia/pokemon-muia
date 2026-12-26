@@ -2,7 +2,7 @@
 # Muia - Storia: le scene
 #   - folla in Piazza Marconi apena te esci dal Comun, Dei ian e prima lota con Tubo
 #   - la Siora Ornella in Bar de Zuppo (el Libreto del Carneval)
-#   - el posto de bloco de Tubo in cima a Calle Parini
+#   - el posto de bloco de Tubo in cima a Calle Puccini
 #   - el Delfin Verde (finale)
 #   - la mama che te dà la mapa dopo el primo KO
 #===============================================================================
@@ -76,7 +76,7 @@ module MuiaStoria
     dì("DEI IAN", _INTL("Robe pratiche: se i tui pokemon xe strachi, ghe xe le VECIE de Muia che te li cura gratis. Una la xe qua in piazza."))
     dì("DEI IAN", _INTL("Per Poké Ball e pozioni ghe xe el TABACHIN, qua de fronte al Comun. I bori te li ciapi lotando: anca i pokemon selvadeghi te molla qualche moneda."))
     dì("DEI IAN", _INTL("La palestra xe al Pacco, in Via D'Annunzio, su in alto. Ma ocio: per la sfilata del Carneval Via Roma xe tuta transennada."))
-    dì("DEI IAN", _INTL("Se passa solo dal posto de bloco in cima a Calle Parini, e là ghe xe..."))
+    dì("DEI IAN", _INTL("Se passa solo dal posto de bloco in cima a Calle Puccini, e là ghe xe..."))
     $game_variables[VAR_TRAMA] = 4
     # Riva Tubo
     tubo = ev(1010)
@@ -129,7 +129,7 @@ module MuiaStoria
   #-----------------------------------------------------------------------------
   # La mama riva in piazza coi scarponcini da corsa (dopo el giro con Dei ian)
   #-----------------------------------------------------------------------------
-  MAMA_INGRESSO = [31, 0]   # cima dela piazza, verso Calle Parini e Cul de Nave
+  MAMA_INGRESSO = [31, 0]   # cima dela piazza, verso Calle Puccini e Cul de Nave
 
   def self.mama_scarpe
     mama = ev(1011)
@@ -151,7 +151,7 @@ module MuiaStoria
     pbMessage(_INTL("{1} se ga messo le SCARPE DA CORSA!", $player.name))
     $player.has_running_shoes = true
     pbMessage(_INTL("Tien premù el tasto B (o X sula tastiera) mentre te camini per corer."))
-    dì("MAMA", _INTL("Bon, mi torno a casa in Cul de Nave. Se va su de qua, per Calle Parini: varda dove che vado, cussì te impari la strada!"))
+    dì("MAMA", _INTL("Bon, mi torno a casa in Cul de Nave. Se va su de qua, per Calle Puccini: varda dove che vado, cussì te impari la strada!"))
     dì("MAMA", _INTL("Se te servi qualcossa, la porta xe sempre verta. Ciao Picio!"))
     if mama
       camina(mama, *MAMA_INGRESSO, corri: true)   # e la scampa via de corsa
@@ -172,7 +172,7 @@ module MuiaStoria
       dì("DEI IAN", _INTL("Va' in Bar de Zuppo, qua in piazza: la Siora Ornella te darà el Libreto del Carneval."))
       dì("DEI IAN", _INTL("Ah, e la xe pignola: la vol che te gabi almeno DO pokemon. Le Poké Ball le vendi el tabachin.")) if $player.party.length < 2
     elsif t < 7
-      dì("DEI IAN", _INTL("Col Libreto in scarsela va' al posto de bloco de Tubo, in cima a Calle Parini. Soto la Salita dele Mure."))
+      dì("DEI IAN", _INTL("Col Libreto in scarsela va' al posto de bloco de Tubo, in cima a Calle Puccini. Soto la Salita dele Mure."))
     elsif medaje < 8
       dì("DEI IAN", _INTL("Te ga {1} bolli su oto. La palestra xe al Pacco, in Via D'Annunzio.", medaje))
       dì("DEI IAN", _INTL("Se el capopalestra no xe in palestra, el guardian te disi dove trovarlo. E el Banditor in piazza sa sempre tuto."))
@@ -220,13 +220,13 @@ module MuiaStoria
     pbMEPlay("Key item get") rescue nil
     pbMessage(_INTL("{1} ga ricevù el LIBRETO DEL CARNEVAL!", $player.name))
     dì("SIORA ORNELLA", _INTL("Qua dentro i capipalestra te timbra i bolli. Oto bolli, e el Delfin Verde te riporta a Trieste."))
-    dì("SIORA ORNELLA", _INTL("Desso va' da Tubo in cima a Calle Parini e mostrighe el Libreto. E salutimelo... anzi no."))
+    dì("SIORA ORNELLA", _INTL("Desso va' da Tubo in cima a Calle Puccini e mostrighe el Libreto. E salutimelo... anzi no."))
     $game_variables[VAR_TRAMA] = 6
     aggiorna
   end
 
   #-----------------------------------------------------------------------------
-  # Posto de bloco de Tubo in cima a Calle Parini (fin che var 27 < 7)
+  # Posto de bloco de Tubo in cima a Calle Puccini (fin che var 27 < 7)
   #-----------------------------------------------------------------------------
   def self.posto_de_bloco
     tubo = ev(1080)

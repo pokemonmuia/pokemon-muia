@@ -20,7 +20,7 @@ Location = Bar de Zuppo (Map080)
 Plot = la SIORA ORNELLA del Comun fa merenda. La te timbra el Libreto solo se te ga almeno do pokemon (te insegna a ciapar e a comprar Poké Ball). Var 27 = 6.
 
 ### SCENA 4. (FATTA) - El posto de bloco
-Location = Via Roma_2 (Map092, 53-54,14), in cima a Calle Parini, soto la Salita dele Mure
+Location = Via Roma_2 (Map092, 53-54,14), in cima a Calle Puccini, soto la Salita dele Mure
 Plot = per la sfilata del Carneval Via Roma xe transennada (spetadori e transenne in Map086 e Map088). L'unico passagio xe el posto de bloco de Tubo: te ghe mostri el Libreto, el disi che el timbro xe storto e te sfida. Se te vinci la sfilata finissi e le transenne sparissi. Var 27 = 7.
 
 ### SCENA 5. (FATTA) - I bolli

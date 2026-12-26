@@ -228,6 +228,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **26122026** **Largo Caduti per la Libertà e barche nove**: nova mapa (Map130) tacada a Coppa Rotatoria, Piazza dela Repubblica e Caliterna, con el giardin e la fioriera. Sul **molo** xe rivade le barche a vela. Calle Parini Alta e Bassa se ciama desso **Calle G. Puccini**. La mapa del Pokégear xe agiornada. Versione 2.08.
 - **26122026** **Schermo più basso sul telefono**: zogando in verticale el zogo xe calà de circa 5 mm, cussì no'l va più soto el balin dela fotocamera. I tasti se sposta de conseguenza; in orizzontale no cambia gnente. Versione 2.09.
 - **26122026** **El zogo online torna a partir**: dopo "Gioca" restava tuto nero, parché el motor del browser (che no xe nostro) xe cambià e no'l ga più la libreria dei socket, che'l multiplayer ghe domandava apena verto. Desso el zogo la salta, che nel browser no la servi. Versione 2.10.
+- **26122026** **Pokémon nel giardin de Largo Caduti**: nel'erba de Largo Caduti per la Libertà desso ghe xe Pokémon selvadeghi: de zorno Ledyba, Budew, Combee, Cherubi, Paras e Cleffa, de note Venonat, Kricketot, Oddish, Hoothoot e Clefairy. E Calle Parini la se ciama **Calle Puccini** anca nei dialoghi e nela mapa dela region. Versione 2.11.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

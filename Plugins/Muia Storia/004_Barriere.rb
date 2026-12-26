@@ -4,7 +4,7 @@
 # Le caselle xe state calcolade su la mapa intiera de Muia (tute le mape
 # atacade) in modo che no se possa passar de nissuna altra parte:
 #   - transenne del Carneval lungo Via Roma: fin che no te passi Tubo
-#   - posto de bloco de Tubo in cima a Calle Parini (cale da Calle Parini)
+#   - posto de bloco de Tubo in cima a Calle Puccini (cale da Calle Puccini)
 #   - pescadori sul molo C. Colombo: fin ala 3a medaja (Nane xe là in fondo)
 #   - corda sule scale del Castel: fin ala 4a medaja (Gigi xe su)
 #   - muli de Santa Lucia: te ga de bater el capo
@@ -32,7 +32,7 @@ module MuiaStoria
   FRASI_SPETADORI = [
     "Ssst! Sta per passar el caro dela Bora! Ocio che el ga el ventilator a manetta.",
     "Son qua dale sie de matina per el posto in prima fila. No me movo gnanca per el papa.",
-    "Te vol passar? Eh, mulo, xe la sfilata del Carneval: se passa solo dal posto de bloco de Tubo, in cima a Calle Parini.",
+    "Te vol passar? Eh, mulo, xe la sfilata del Carneval: se passa solo dal posto de bloco de Tubo, in cima a Calle Puccini.",
     "I Bulli e Pupe ga vinto ancora? Xe sempre lori! Xe tuto combinà!",
     "Mia nona la fazeva i costumi dela Trottola. Mi fazo el tifo... e magno crostoli.",
     "Coriandoli! CORIANDOLI! ...ah, no, xe la forfora del vecio qua davanti.",
@@ -41,7 +41,7 @@ module MuiaStoria
   ]
 
   def self.transenna
-    dì("TRANSENNA", _INTL("SFILATA DEL CARNEVAL DE MUIA - STRADA SERADA. Per passar: posto de bloco in cima a Calle Parini."))
+    dì("TRANSENNA", _INTL("SFILATA DEL CARNEVAL DE MUIA - STRADA SERADA. Per passar: posto de bloco in cima a Calle Puccini."))
   end
 
   def self.spetador(n)

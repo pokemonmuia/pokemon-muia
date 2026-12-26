@@ -27,7 +27,7 @@ module MuiaFrasi
                              "...Quel xe un sgraffo de prima. Sicuro."],
       "LastTargetHPLow_foe" => "No sta montarte la testa, foresto! Xe solo fortuna del principiante!"
     },
-    { # 1 - posto de bloco, Calle Parini
+    { # 1 - posto de bloco, Calle Puccini
       "BattlerFainted_foe" => "El timbro xe storto e anca la tua lota! Te fazo la multa doppia!",
       "AfterLastSendOut_foe" => "Senza Libreto no se passa! Gnanca morto. Gnanca vivo!",
       "LastTargetHPLow_foe" => "Speta, speta! Questo no xe regolamentar!"

@@ -152,7 +152,7 @@ module MuiaStoria
     # parchi, giardini e la colina
     95 => :verde, 96 => :verde, 98 => :verde, 99 => :verde, 101 => :verde,
     103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,
-    109 => :verde,
+    109 => :verde, 130 => :verde,
     # Castel e Muia Vecia
     114 => :storico, 129 => :storico
   }
