@@ -344,3 +344,10 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,22,2
+#-------------------------------
+[130]   # Largo Caduti per la Libertà
+Name = Largo Caduti per la Libertà
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,10,5

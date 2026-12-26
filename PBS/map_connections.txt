@@ -40,7 +40,7 @@
 87,West,35,82,East,0
 # Via Roma_2 (92) - Caliterna (P) (82)
 92,West,50,82,East,0
-# Calle Parini (Bassa) (90) - Caliterna (P) (82)
+# Calle G. Puccini (Bassa) (90) - Caliterna (P) (82)
 90,South,0,82,North,111
 # Via G. Mazzini / Parco giochi (95) - Caliterna (P) (82)
 95,West,80,82,East,0
@@ -58,9 +58,9 @@
 87,South,21,32,North,0
 # Calli: Bernardis / Parini (89) - Via Dante Alighieri (32)
 89,South,1,32,North,0
-# Calle Parini (Alta) (91) - Via Dante Alighieri (32)
+# Calle G. Puccini (Alta) (91) - Via Dante Alighieri (32)
 91,West,20,32,East,0
-# Calle Parini (Bassa) (90) - Via Dante Alighieri (32)
+# Calle G. Puccini (Bassa) (90) - Via Dante Alighieri (32)
 90,West,0,32,East,0
 # Piazza Marconi (42) - Vecchio Squero (83)
 42,West,0,83,East,0
@@ -78,7 +78,7 @@
 107,East,133,83,West,0
 # Via Roma (86) - Vecchio Squero (83)
 86,East,45,83,West,0
-# Calle Parini (Bassa) (90) - Vecchio Squero (83)
+# Calle G. Puccini (Bassa) (90) - Vecchio Squero (83)
 90,South,0,83,North,52
 # Ricreatorio F. Penso (94) - Vecchio Squero (83)
 94,East,68,83,West,0
@@ -94,7 +94,7 @@
 85,South,71,42,North,0
 # Via Dante Alighieri (Volto) (84) - Piazza Marconi (42)
 84,East,15,42,West,0
-# Calle Parini (Bassa) (90) - Piazza Marconi (42)
+# Calle G. Puccini (Bassa) (90) - Piazza Marconi (42)
 90,South,0,42,North,31
 # Circolo della Vela_2 (79) - Mandracchio (76)
 79,West,0,76,East,20
@@ -118,9 +118,9 @@
 97,East,141,79,West,0
 # Salita delle Mura / Via della Torre (93) - Circolo della Vela_2 (79)
 93,East,96,79,West,0
-# Calle Parini (Alta) (91) - Circolo della Vela_2 (79)
+# Calle G. Puccini (Alta) (91) - Circolo della Vela_2 (79)
 91,East,81,79,West,0
-# Calle Parini (Bassa) (90) - Circolo della Vela_2 (79)
+# Calle G. Puccini (Bassa) (90) - Circolo della Vela_2 (79)
 90,East,61,79,West,0
 # Via Gabriele D'annunzio (110) - Circolo della Vela_2 (79)
 110,East,194,79,West,0
@@ -192,7 +192,7 @@
 86,East,30,84,West,0
 # Calli: Bernardis / Parini (89) - Via Dante Alighieri (Volto) (84)
 89,South,0,84,North,20
-# Calle Parini (Alta) (91) - Via Dante Alighieri (Volto) (84)
+# Calle G. Puccini (Alta) (91) - Via Dante Alighieri (Volto) (84)
 91,South,0,84,North,52
 # Ricreatorio F. Penso (94) - Via Dante Alighieri (Volto) (84)
 94,East,53,84,West,0
@@ -236,7 +236,7 @@
 92,South,0,87,North,0
 # Salita delle Mura / Via della Torre (93) - Cul de Nave (87)
 93,South,0,87,North,55
-# Calle Parini (Bassa) (90) - Cul de Nave (87)
+# Calle G. Puccini (Bassa) (90) - Cul de Nave (87)
 90,North,0,87,South,52
 # Ricreatorio F. Penso (94) - Cul de Nave (87)
 94,East,33,87,West,0
@@ -260,15 +260,15 @@
 92,South,20,89,North,0
 # Salita delle Mura / Via della Torre (93) - Calli: Bernardis / Parini (89)
 93,South,0,89,North,35
-# Calle Parini (Alta) (91) - Calli: Bernardis / Parini (89)
+# Calle G. Puccini (Alta) (91) - Calli: Bernardis / Parini (89)
 91,West,0,89,East,0
-# Calle Parini (Bassa) (90) - Calli: Bernardis / Parini (89)
+# Calle G. Puccini (Bassa) (90) - Calli: Bernardis / Parini (89)
 90,West,0,89,East,20
 # Via G. Mazzini / Parco giochi (95) - Calli: Bernardis / Parini (89)
 95,East,45,89,West,0
 # Salita delle Mura / Via della Torre (93) - Via Roma_2 (92)
 93,West,0,92,East,0
-# Calle Parini (Alta) (91) - Via Roma_2 (92)
+# Calle G. Puccini (Alta) (91) - Via Roma_2 (92)
 91,North,0,92,South,52
 # Via G. Mazzini / Parco giochi (95) - Via Roma_2 (92)
 95,South,0,92,North,0
@@ -280,7 +280,7 @@
 96,South,0,92,North,20
 # Piazzale Curriel (103) - Via Roma_2 (92)
 103,South,70,92,North,0
-# Calle Parini (Alta) (91) - Salita delle Mura / Via della Torre (93)
+# Calle G. Puccini (Alta) (91) - Salita delle Mura / Via della Torre (93)
 91,North,3,93,South,0
 # Via G. Mazzini / Parco giochi (95) - Salita delle Mura / Via della Torre (93)
 95,South,55,93,North,0
@@ -288,7 +288,7 @@
 96,South,35,93,North,0
 # Piazzale Curriel (103) - Salita delle Mura / Via della Torre (93)
 103,South,125,93,North,0
-# Calle Parini (Bassa) (90) - Calle Parini (Alta) (91)
+# Calle G. Puccini (Bassa) (90) - Calle G. Puccini (Alta) (91)
 90,North,0,91,South,0
 # Ricreatorio F. Penso (94) - Via G. Mazzini / Parco giochi (95)
 94,East,0,95,West,12
@@ -356,15 +356,17 @@
 102,North,30,101,South,0
 # Piazzale Foschiatti (102) - Via Mazzarei_2 (105)
 102,East,0,105,West,50
-#-------------------------------
-# Calle Parini (Bassa) (90) - Piazza Santa Lucia (113)
+# Calle G. Puccini (Bassa) (90) - Piazza Santa Lucia (113)
 90,East,0,113,West,0
-#-------------------------------
 # Piazza Marconi (42) - Piazza Santa Lucia (113)
 42,East,0,113,West,15
-#-------------------------------
 # Circolo della Vela_2 (79) - Porto San Rocco (128)
 79,East,0,128,West,0
-#-------------------------------
 # Via Gabriele D'annunzio (110) - Muggia Vecia (129)
 110,North,0,129,South,0
+# Largo Caduti per la Libertà (130) - Caliterna (P) (82)
+130,South,21,82,North,0
+# Largo Caduti per la Libertà (130) - Piazza Della Repubblica (85)
+130,East,0,85,West,0
+# Largo Caduti per la Libertà (130) - Coppa Rotatoria (88)
+130,North,20,88,South,0
