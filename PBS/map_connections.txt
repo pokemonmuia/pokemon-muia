@@ -356,10 +356,6 @@
 102,North,30,101,South,0
 # Piazzale Foschiatti (102) - Via Mazzarei_2 (105)
 102,East,0,105,West,50
-# Calle G. Puccini (Bassa) (90) - Piazza Santa Lucia (113)
-90,East,0,113,West,0
-# Piazza Marconi (42) - Piazza Santa Lucia (113)
-42,East,0,113,West,15
 # Circolo della Vela_2 (79) - Porto San Rocco (128)
 79,East,0,128,West,0
 # Via Gabriele D'annunzio (110) - Muggia Vecia (129)
@@ -370,3 +366,13 @@
 130,East,0,85,West,0
 # Largo Caduti per la Libertà (130) - Coppa Rotatoria (88)
 130,North,20,88,South,0
+# Castello di Muggia (131) - Mandracchio (76)
+131,West,7,76,East,0
+# Castello di Muggia (131) - Piazza Marconi (42)
+131,West,0,42,East,19
+# Castello di Muggia (131) - Circolo della Vela_2 (79)
+131,South,0,79,North,0
+# Castello di Muggia (131) - Mandracchio_2 (43)
+131,West,27,43,East,0
+# Castello di Muggia (131) - Porto San Rocco (128)
+131,East,27,128,West,0

@@ -351,3 +351,10 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,10,5
+#-------------------------------
+[131]   # Castello di Muggia
+Name = Castello di Muggia
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,16,7
