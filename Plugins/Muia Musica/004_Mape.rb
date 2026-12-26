@@ -35,7 +35,7 @@ module MuiaMusica
     103 => :fora, 104 => :fora, 105 => :fora, 106 => :fora, 107 => :fora,
     108 => :fora, 109 => :fora, 110 => :fora,
     # Posti speciali
-    114 => :castel, 129 => :vecia,
+    114 => :castel, 131 => :castel, 129 => :vecia,
     # Dentro
     3 => :casa, 123 => :casa, 124 => :casa, 125 => :casa,
     80 => :bar, 126 => :bar, 127 => :bar,

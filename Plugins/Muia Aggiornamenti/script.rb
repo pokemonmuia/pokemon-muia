@@ -235,6 +235,33 @@ SaveData.register_conversion(:muia_1_97_iv_starter) do
   end
 end
 
+# 2.21: le scale vecie del Castel (mape 43 e 79) xe diventade muro e se va su dala
+# mapa 131. Chi che gaveva salvà su una de quele casele vien spostà rente, e la
+# mapa salvada vien rifata (se no in Castel resta l'uscida vecia, che riva nel muro)
+SaveData.register_conversion(:muia_2_21_scale_castel) do
+  game_version "2.21"
+  display_title "2.21: scale nove del Castel"
+  to_all do |save_data|
+    begin
+      mf = save_data[:map_factory]
+      id = mf&.map&.map_id
+      if mf && mf.maps.any? { |m| [43, 79, 114].include?(m.map_id) }
+        save_data[:global_metadata].safesave = true
+        pl = save_data[:game_player]
+        novo = nil
+        novo = [40, 9] if id == 43 && pl.x >= 42 && pl.y <= 6
+        novo = [3, 7]  if id == 79 && pl.x <= 31 && pl.y <= 6
+        if novo
+          { :@x => novo[0], :@y => novo[1], :@real_x => novo[0] * Game_Map::REAL_RES_X,
+            :@real_y => novo[1] * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+        end
+      end
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

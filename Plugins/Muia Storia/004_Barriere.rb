@@ -59,8 +59,28 @@ module MuiaStoria
     dì("PESCADOR", _INTL("Te pol passar solo se te ga almeno TRE bolli, come Nane del Brivido. Te ghe ne ga {1}.", medaje))
   end
 
-  # Le scale del Castel: corda in tre tochi sopra i eventi dele scale
-  CASTEL = [[43, 44, 4, 568], [79, 0, 4, 569], [79, 1, 4, 570]]
+  # Le scale del Castel (mapa 131, da Piazza Marconi e da Mandracchio): corda in
+  # tre tochi in fondo, e in cima se passa sula mapa del Castel (114)
+  CASTEL = [[131, 20, 8, 568], [131, 21, 8, 569], [131, 22, 8, 570]]
+  SCALE_CASTEL = [[131, 20, 5, 19], [131, 21, 5, 19], [131, 22, 5, 20]]   # mapa, x, y, x sul Castel
+  SOTO_CASTEL  = [131, 21, 9]                                            # dove che se riva vignindo zo
+
+  def self.su_castel(x)
+    trasferisci(MAPA_CASTEL, x, 28, 8)
+  end
+
+  # Le scale vecie (mape 43 e 79) no ghe xe più: chi che vien zo dal Castel
+  # riva in fondo a quele nove, senza tocar el file dela mapa 114
+  def self.zo_del_castel(map)
+    map.events.each_value do |ev|
+      ev.pages.each do |pg|
+        pg.list.each do |c|
+          next if c.code != 201 || c.parameters[0] != 0 || c.parameters[1, 3] != [79, 0, 6]
+          c.parameters[1, 3] = SOTO_CASTEL
+        end
+      end
+    end
+  end
 
   # Fondo dela strada per Lazzareto (Porto San Rocco, mapa 128): frana
   LAZZARETO = [[128, 39, 7, nil, 559], [128, 39, 8, "trainer_MANOVAL", nil], [128, 39, 9, nil, 559], [128, 39, 10, nil, 559]]
@@ -128,6 +148,11 @@ module MuiaStoria
       next if m != map_id
       metti(map, evento(1181 + i, x, y, [{}, { sw: SW_CASTEL, tile: tile, cmd: "MuiaStoria.corda_castel" }]))
     end
+    SCALE_CASTEL.each_with_index do |(m, x, y, sx), i|
+      next if m != map_id
+      metti(map, evento(1184 + i, x, y, [{ trig: 1, through: true, cmd: "MuiaStoria.su_castel(#{sx})" }]))
+    end
+    zo_del_castel(map) if map_id == MAPA_CASTEL
     LAZZARETO.each_with_index do |(m, x, y, gfx, tile), i|
       next if m != map_id
       metti(map, evento(1191 + i, x, y, [{ gfx: gfx, tile: tile, dir: 6, cmd: "MuiaStoria.frana" }]))

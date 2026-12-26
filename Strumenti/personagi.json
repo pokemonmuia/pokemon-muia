@@ -29,7 +29,6 @@
 {"m":42,"id":1308,"n":"Porta: piazza nona","x":55,"y":18,"d":2,"g":"","t":0,"testi":[],"f":"porta"},
 {"m":42,"id":1309,"n":"Porta serada","x":40,"y":19,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Qualchedun dentro zoga a briscola e el bestemia in tre lingue."]],"f":"porta"},
 {"m":42,"id":1310,"n":"Porta serada","x":44,"y":19,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Da dentro riva un profumo de jota. Te vien una fame..."]],"f":"porta"},
-{"m":43,"id":1181,"n":"Corda del Castel","x":44,"y":4,"d":2,"g":"","t":568,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
 {"m":43,"id":1301,"n":"Porta serada","x":29,"y":2,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Dentro i varda la partida dela Triestina. Meio no disturbar."]],"f":"porta"},
 {"m":43,"id":1302,"n":"Porta serada","x":20,"y":8,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Qualchedun dentro zoga a briscola e el bestemia in tre lingue."]],"f":"porta"},
 {"m":76,"id":957,"n":"Mulo Kevin","x":10,"y":7,"d":2,"g":"trainer_YOUNGSTER","t":0,"testi":[["prima dela lota","Ti te son el foresto? Mi son el mulo più forte del Mandracchio! ...Dopo Pina. E dopo mio fradel."],["dopo la lota","Bon, bon. Ma no sta dirghe a mio fradel."]],"q":"dopo la scena in piazza"},
@@ -54,8 +53,6 @@
 {"m":79,"id":1140,"n":"Spetador dela sfilata","x":44,"y":8,"d":8,"g":"NPC 02","t":0,"testi":[[null,"Ai mii tempi la sfilata durava tre giorni. Desso i se stufa dopo do ore."]],"q":"fin che no te passi Tubo"},
 {"m":79,"id":1141,"n":"Transenna","x":44,"y":9,"d":8,"g":"","t":565,"testi":[["TRANSENNA","SFILATA DEL CARNEVAL DE MUIA - STRADA SERADA. Per passar: posto de bloco in cima a Calle Puccini."]],"q":"fin che no te passi Tubo"},
 {"m":79,"id":1142,"n":"Transenna","x":44,"y":10,"d":8,"g":"","t":573,"testi":[["TRANSENNA","SFILATA DEL CARNEVAL DE MUIA - STRADA SERADA. Per passar: posto de bloco in cima a Calle Puccini."]],"q":"fin che no te passi Tubo"},
-{"m":79,"id":1182,"n":"Corda del Castel","x":0,"y":4,"d":2,"g":"","t":569,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
-{"m":79,"id":1183,"n":"Corda del Castel","x":1,"y":4,"d":2,"g":"","t":570,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
 {"m":79,"id":1301,"n":"Porta serada","x":28,"y":5,"d":2,"g":"","t":0,"testi":[[null,"Te bati. \"Se te xe del Comun, no son in casa!\""]],"f":"porta"},
 {"m":79,"id":1302,"n":"Porta: vela skipper","x":11,"y":6,"d":2,"g":"","t":0,"testi":[],"f":"porta"},
 {"m":79,"id":1303,"n":"Porta serada","x":18,"y":6,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Una vose da dentro: \"Mama, xe quel foresto! Sera le scuri!\""]],"f":"porta"},
@@ -390,5 +387,11 @@
 {"m":129,"id":1404,"n":"Ogeto per tera","x":3,"y":17,"d":2,"g":"Object ball","t":0,"testi":[]},
 {"m":129,"id":1405,"n":"Ogeto per tera","x":28,"y":25,"d":2,"g":"Object ball","t":0,"testi":[]},
 {"m":130,"id":1301,"n":"Porta serada","x":20,"y":3,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Se senti un nono che canta in dialeto, stonà come una campana."]],"f":"porta"},
-{"m":130,"id":1302,"n":"Porta serada","x":0,"y":26,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Un bigliet: \"Ciave soto el vaso\". Soto el vaso ghe xe un altro bigliet: \"Ciapà!\""]],"f":"porta"}
+{"m":130,"id":1302,"n":"Porta serada","x":0,"y":26,"d":2,"g":"","t":0,"testi":[[null,"Xe serà. Un bigliet: \"Ciave soto el vaso\". Soto el vaso ghe xe un altro bigliet: \"Ciapà!\""]],"f":"porta"},
+{"m":131,"id":1181,"n":"Corda del Castel","x":20,"y":8,"d":2,"g":"","t":568,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
+{"m":131,"id":1182,"n":"Corda del Castel","x":21,"y":8,"d":2,"g":"","t":569,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
+{"m":131,"id":1183,"n":"Corda del Castel","x":22,"y":8,"d":2,"g":"","t":570,"testi":[[null,"Una corda sbara le scale del Castel. Xe tacà un cartel:"],[null,"\"CASTEL SERÀ PER FANTASMI. Firmà: compagnia MANDRIOI. Se passa con QUATRO bolli.\""],[null,"Te ga {1} bolli."]],"q":"prima dela 4a medaja"},
+{"m":131,"id":1184,"n":"Scale del Castel","x":20,"y":5,"d":2,"g":"","t":0,"testi":[],"f":"porta"},
+{"m":131,"id":1185,"n":"Scale del Castel","x":21,"y":5,"d":2,"g":"","t":0,"testi":[],"f":"porta"},
+{"m":131,"id":1186,"n":"Scale del Castel","x":22,"y":5,"d":2,"g":"","t":0,"testi":[],"f":"porta"}
 ]
