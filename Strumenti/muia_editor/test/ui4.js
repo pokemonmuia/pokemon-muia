@@ -1,0 +1,21 @@
+const fs=require('fs');require('./ui.js')(async pg=>{const ok=(n,c)=>console.log(c?'ok  ':'NO  ',n),W=t=>pg.waitForTimeout(t),ev=(f,a)=>pg.evaluate(f,a);
+await pg.click('#tsprop');await W(700);await pg.screenshot({path:'/tmp/u1.png'});
+const b=await pg.locator('#tgs').boundingBox();const cl=(x,y,o={})=>pg.mouse.click(b.x+x*40+(o.dx||20),b.y+y*40+(o.dy||20),o);
+const T=(k,i)=>ev(([k,i])=>P.readTileset(P.tsNode.a[1],1)[k][i],[k,i]);
+const p0=await T('pass',384+16),q0=await T('prio',384+17);
+await cl(0,3);await pg.click('[data-m=prio]');await cl(1,3);await pg.click('[data-m=terr]');await pg.click('.tvr:nth-child(3)');await cl(2,3);await pg.screenshot({path:'/tmp/u2.png'});await pg.click('[data-m=dir]');await cl(3,3,{dy:4});await pg.click('[data-m=pass]');await cl(1,0);await pg.screenshot({path:'/tmp/u3.png'});
+await pg.click('.acts [value=no]');await W(100);ok('annulla chiede conferma',await ev(()=>$('#dlg').open));
+await pg.click('.acts .pri');await W(700);
+ok('passaggio',(await T('pass',400))===(p0===15?0:15));ok('priorità',(await T('prio',401))===(q0+1)%6);ok('terreno',(await T('terr',402))===2);ok('4 dir',((await T('pass',403))&8)===8||p0);ok('autotile bordo',await T('pass',48)===31&&await T('pass',48+46)===16);
+await pg.keyboard.press('Control+s');await W(1000);ok('salvato',await ev(()=>!P.dirty.size));console.log(await ev(()=>$('#toast').innerText));
+// tileset nuovo con immagine importata
+await pg.keyboard.press('F9');await W(400);await pg.click('#tadd');await W(300);
+const g='/home/user/pokemon-muia/Graphics/Tilesets/';fs.copyFileSync(g+'Museum interior.png','/tmp/Prova Muja.png');
+let fc=pg.waitForEvent('filechooser');await pg.click('[data-imp=file]');await (await fc).setFiles('/tmp/Stretto.png');await W(300);console.log(await ev(()=>$('#toast').innerText));
+fc=pg.waitForEvent('filechooser');await pg.click('[data-imp=file]');await (await fc).setFiles('/tmp/Prova Muja.png');await W(500);
+await pg.fill('[data-k=name]','Museo prova');await pg.keyboard.press('Enter');await W(500);ok('Invio = OK',await ev(()=>!$('#dlg').open&&P.tilesets[28]&&P.tilesets[28].name==='Museo prova'));
+ok('misura tabella',await ev(()=>P.tilesets[28].pass.length===384+736/4&&P.tilesets[28].prio[0]===5));
+await pg.selectOption('#tssel','28');await W(500);await pg.screenshot({path:'/tmp/u4.png'});ok('mappa cambiata',await ev(()=>st.map.ts===28));await pg.keyboard.press('Control+z');await W(300);ok('annulla tileset',await ev(()=>st.map.ts===1&&pal.height>16000&&$('#tssel').value==='1'));
+await pg.keyboard.press('Control+s');await W(1000);console.log(await ev(()=>$('#toast').innerText));
+fs.writeFileSync('/tmp/ts_new.rxdata',Buffer.from(await ev(async()=>Array.from(await P.disk.read('Data/Tilesets.rxdata')))));ok('png copiato',await ev(async()=>(await P.disk.read('Graphics/Tilesets/Prova Muja.png')).length)===fs.statSync('/tmp/Prova Muja.png').size);
+});

@@ -231,6 +231,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **26122026** **Pokémon nel giardin de Largo Caduti**: nel'erba de Largo Caduti per la Libertà desso ghe xe Pokémon selvadeghi: de zorno Ledyba, Budew, Combee, Cherubi, Paras e Cleffa, de note Venonat, Kricketot, Oddish, Hoothoot e Clefairy. E Calle Parini la se ciama **Calle Puccini** anca nei dialoghi e nela mapa dela region. Versione 2.11.
 - **26122026** **Motor del browser fermo**: el motor che fa girar el zogo online desso xe una copia nostra in `web/motore/`, cussì no'l cambia più de scondon. Se un giorno no'l va più, se lo agiorna con `Strumenti/aggiorna_motore.sh`, provandolo prima sula pagina de prova. Versione 2.12.
 - **26122026** **Zogo più svelto e fluido**: corendo per le vie el zogo fa metà dei conti de prima, cambiar mapa costa un terzo del tempo e el titolo riva un do secondi prima. El novo plugin `Muia Svelto` ridisegna solo quel che cambia e tien pronte le robe che servi (tileset, personaggi, mape vizine). L'aspeto xe uguale. Versione 2.14.
+- **26122026** **Muia Editor**: el nostro editor de mape per el Mac (al posto de RPG Maker XP) desso xe online su https://pokemonmuia.github.io/pokemon-muia/editor/ e se pol instalarlo de Chrome come app, con la so icona nel Dock. Le mape resta nela cartela sul computer: per meterle nel zogo ocori sempre far commit e push. I sorgenti xe in `Strumenti/muia_editor/`. Nel zogo no cambia gnente. Versione 2.16.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

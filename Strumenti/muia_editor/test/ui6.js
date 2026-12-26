@@ -1,0 +1,13 @@
+const fs=require('fs');require('./ui.js')(async pg=>{const ok=(n,c)=>console.log(c?'ok  ':'NO  ',n),W=t=>pg.waitForTimeout(t),ev=(f,a)=>pg.evaluate(f,a);
+const box=async id=>{await ev(i=>$(`.node[data-id="${i}"]`).scrollIntoView({block:'nearest'}),id);return pg.locator(`.node[data-id="${id}"]`).boundingBox()};
+const drag=async(a,b,f,shot)=>{await ev(([a,b])=>{$('#left').style.setProperty('--split','100px')},[a,b]);const A=await box(a),B=await pg.locator(`.node[data-id="${b}"]`).boundingBox();await pg.mouse.move(A.x+60,A.y+A.height/2);await pg.mouse.down();await pg.mouse.move(B.x+70,B.y+B.height*f,{steps:8});await W(120);if(shot)await pg.screenshot({path:shot,clip:{x:0,y:0,width:700,height:900}});await pg.mouse.up();await W(150)};
+const open0=await ev(()=>st.map.id);
+await drag(82,85,.5,'/tmp/v1.png');ok('raggruppa',await ev(()=>P.parent(82)===85));ok('non apre la mappa',await ev(()=>st.map.id)===open0);
+await drag(84,81,.1,'/tmp/v2.png');ok('prima di',await ev(()=>P.parent(84)===P.parent(81)&&P.order(84)<P.order(81)&&P.children(111).indexOf(84)===P.children(111).indexOf(81)-1));
+await pg.keyboard.press('Control+z');ok('annulla solo ultimo',await ev(()=>P.parent(82)===85&&P.children(111).indexOf(84)!==P.children(111).indexOf(81)-1));
+await drag(85,82,.5);ok('non dentro a un suo figlio',await ev(()=>P.parent(85)===111));
+await drag(42,76,.95);ok('gruppo si sposta coi figli',await ev(()=>P.children(111).indexOf(42)===P.children(111).indexOf(76)+1&&P.parent(80)===42));
+const s=await ev(()=>{const o=P.infos.h.map(([k,v])=>RM.num(RM.get(v,'@order')));return[o.length,new Set(o).size,Math.max(...o)]});ok('ordine senza doppioni '+s,s[0]===s[1]&&s[1]===s[2]);
+await W(400);const b=await box(97);await pg.mouse.click(b.x+60,b.y+8);await W(400);ok('clic apre',await ev(()=>st.map.id===97));
+await pg.keyboard.press('Control+s');await W(900);console.log(await pg.innerText('#toast'));fs.writeFileSync('/tmp/mi.rxdata',Buffer.from(await ev(async()=>Array.from(await P.disk.read('Data/MapInfos.rxdata')))));
+});
