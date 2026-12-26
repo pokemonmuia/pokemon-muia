@@ -227,6 +227,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **11122026** **Via "Carica salvataggio" dala pagina iniziale e più Fogo a Caliterna**: soto Gioca no ghe xe più el boton per caricar el file, se lo fa dal zogo con "Carica salvataggio" soto Nuova partita (in fondo resta solo "Salva una copia" e "Rimeti una copia" par el backup de tuti i salvataggi). Nel'erba de Caliterna adesso salta fora anca Vulpix, Numel e Slugma (30 su 100 dei Pokémon de casa), cussì chi ga sielto Froakie ga un Fogo contro l'erba de Tubo. Versione 2.04.
 - **26122026** **Largo Caduti per la Libertà e barche nove**: nova mapa (Map130) tacada a Coppa Rotatoria, Piazza dela Repubblica e Caliterna, con el giardin e la fioriera. Sul **molo** xe rivade le barche a vela. Calle Parini Alta e Bassa se ciama desso **Calle G. Puccini**. La mapa del Pokégear xe agiornada. Versione 2.08.
 - **26122026** **Schermo più basso sul telefono**: zogando in verticale el zogo xe calà de circa 5 mm, cussì no'l va più soto el balin dela fotocamera. I tasti se sposta de conseguenza; in orizzontale no cambia gnente. Versione 2.09.
+- **26122026** **El zogo online torna a partir**: dopo "Gioca" restava tuto nero, parché el motor del browser (che no xe nostro) xe cambià e no'l ga più la libreria dei socket, che'l multiplayer ghe domandava apena verto. Desso el zogo la salta, che nel browser no la servi. Versione 2.10.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

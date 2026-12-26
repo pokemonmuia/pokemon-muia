@@ -1,5 +1,11 @@
 module VMS
-  require 'socket'
+  # Nel browser el motor pol no gaver la libreria dei socket: no la serve, che'l
+  # zogo parla col server par el ponte dela pagina (004_VMS_Web_Bridge.rb).
+  begin
+    require 'socket'
+  rescue LoadError
+    @web = true   # cussì VMS.web? no la prova gnanca a verzer un socket
+  end
   require "zlib"
 
   # Usage: VMS.join(id #<Integer>) (connects to the server with the specified ID)
