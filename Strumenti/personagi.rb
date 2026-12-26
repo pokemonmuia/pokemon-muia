@@ -176,8 +176,9 @@ NOMI = { 1001 => "Scena in piazza (parti da sola)", 1010 => "Tubo (riva nela sce
 NOMI[1063] = "Capo del rion"
 [1171, 1174].each { |i| NOMI[i] = "Pescador sul molo" }
 [1172, 1173].each { |i| NOMI[i] = "Transenna dei pescadori" }
-(1181..1183).each { |i| NOMI[i] = "Corda del Castel" }
-(1184..1186).each { |i| NOMI[i] = "Scale del Castel" }
+[*1181..1183, *1431..1435].each { |i| NOMI[i] = "Corda del Castel" }
+NOMI.update(1440 => "Gigi (in giro)", 1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Panchina con vista",
+            1444 => "Panchina con vista", 1445 => "Turista", 1446 => "Custode del Castel")
 (1191..1194).each { |i| NOMI[i] = "Frana per Lazzareto" }
 (1411..1414).each { |i| NOMI[i] = "Bariera per Muggia Vecia" }
 [1404, 1405].each { |i| NOMI[i] = "Ogeto per tera" }
@@ -185,7 +186,7 @@ NOMI[1063] = "Capo del rion"
 def fisso(id)
   case id
   when 1001, 1010, 1011, 1090, 1420 then "scena"
-  when 1184..1186, 1290, 1300..1399 then "porta"
+  when 1290, 1300..1399 then "porta"
   end
 end
 def quando(id, ev)
@@ -195,10 +196,12 @@ def quando(id, ev)
     return "dopo #{r[0] >= 7 ? 'el posto de bloco de Tubo' : 'la scena in piazza'}" + (r[1] > 0 ? " e #{r[1]} boll#{r[1] == 1 ? 'o' : 'i'}" : "")
   end
   case id
+  when 961..965 then "con 8 bolli"
+  when 1440 then "dopo 4 bolli, fin che no te ghe parli"
   when 1002..1011 then "solo durante la scena in piazza"
   when 1080, 1081, 1101..1170 then "fin che no te passi Tubo"
   when 1171..1180 then "prima dela 3a medaja"
-  when 1181..1183 then "prima dela 4a medaja"
+  when 1181..1183, 1431..1435 then "prima dela 4a medaja"
   when 1411..1414 then "prima del 2o bollo"
   when 1061..1066 then "fin che no te bati el capo del rion"
   when 1500..1599 then "con #{(id - 1500) / 2} boll#{(id - 1500) / 2 == 1 ? 'o' : 'i'}"

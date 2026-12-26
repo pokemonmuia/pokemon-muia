@@ -297,13 +297,6 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 #-------------------------------
-[114]   # Castel de Muia
-MapPosition = 0,15,8
-Name = Castel de Muia
-Outdoor = true
-ShowArea = true
-Bicycle = true
-#-------------------------------
 [115]   # Palestra Pacco
 MapPosition = 0,15,1
 Name = Palestra del Pacco

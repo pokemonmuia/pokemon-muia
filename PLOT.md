@@ -27,12 +27,12 @@ Plot = per la sfilata del Carneval Via Roma xe transennada (spetadori e transenn
 Le 8 sfide xe sempre nela Palestra del Pacco (Map115). Ogni capopalestra xe in giro e te ga de andarlo a ciamar (vedi tabela soto). Lungo la strada:
 - dopo 2 bolli Tubo te ferma al Vecio Squero (cantier soto sequestro)
 - con 3 bolli i pescadori te lassa passar sul molo C. Colombo (Nane)
-- con 4 bolli se toia la corda sule scale del Castel (Gigi) e Tubo te ferma su al Castel
+- con 4 bolli se toia la corda sule strade del Castel (Gigi) e Tubo te ferma su al Castel
 - dopo 6 bolli Tubo te ferma in Via Roma
 - facoltativo: i MULI DEL RION in Santa Lucia (Map113, 3 cali) no lassa passar fin che no te bati el capo; dentro ghe xe el Bar Santa Lucia (pokemon più rari)
 
 ### SCENA 6. (FATTA) - Super 4 e sindaco
-Location = Castel de Muia (Map114). In ordine: Nerina, Capitan Ugo, Nona Gigia e TUBO (el più forte, livei 56-58). Dopo, el sindaco Pochibori.
+Location = Castello di Muggia (Map131), soto el muro del Castel. In ordine: Nerina, Capitan Ugo, Nona Gigia e TUBO (el più forte, livei 56-58). Dopo, el sindaco Pochibori.
 
 ### FINALE (FATTA)
 Location = Molo dei Bersaglieri (Map022): el CONTROLOR del Delfin Verde. Prima el te ricorda l'ordinanza; dopo el sindaco te pol partir: saludi de Dei ian, Tubo e Pochibori, el viagio verso Trieste, "FIN". Se pol continuar a zogar e rivedar el finale.
@@ -62,13 +62,12 @@ Mape de dentro: Map115-Map122 (copia della palestra de esempio, con guida e capo
 I tipi xe sta sceglidi per compagnia (19/10). Nei PBS i capipalestra se ciama col nome della compagnia: LEADER_BORA, LEADER_BELLEZZE, LEADER_LAMPO, LEADER_BRIVIDO, LEADER_MANDRIOI, LEADER_ONGIA, LEADER_TROTTOLA, LEADER_BULLI.
 
 ### CASTEL
-Castel de Muia (Map114), rifato sula foto de Google Maps: mastio quadrato coi merli (portòn ad arco, finestre ad arco), mura che vien su dala Porta medievale, scalinata tra le mura e la vila alta, punto panoramico coi pini e le panchine, parcheggio a destra e verde sula colina.
-Se riva dale scale tra Mandracchio_2 (Map043, 44,4) e Circolo della Vela (Map079, 0-1,4); tornando zo se riva in Circolo della Vela (0,6). El portòn xe serà: bon posto per i Super 4 e el sindaco.
+Castello di Muggia (Map131): se ghe va a pie, senza transizion, de Piazza Marconi, Mandracchio, Circolo della Vela e Piazza S. Lucia (Map132). El Castel xe in cima; corda sula scalinada, sule scale a destra e sula strada a sinistra fin al quarto bollo. La vecia mapa Castel de Muia (Map114) xe stada tolta nela 2.23: el numero 114 no va riusà.
 La grafica del mastio e dele mura xe in fondo a `Outside_V7.png` (9 righe nove, tile 4528-4599).
 
 ### CASA DEL ZOGADOR
 La casa (Map003, dove se torna quando i pokemon va KO) xe in Cul de Nave (Map087), porta in (7,9).
 
 ### LEGA E FINAL (plugin Muia Mondo)
-Dopo l'otavo bollo (switch 64) al Castel de Muia (Map114) davanti al portòn ghe xe i Super 4 (Nerina, Capitan Ugo, Nona Gigia, Tubo, livei 52-58) e el sindaco Pochibori (58-60). Se bati uno ala volta, in ordine; se te perdi no se ricomincia da capo. Batù el Sindaco: Sala d'Onore e fine.
+Dopo l'otavo bollo (switch 64) al Castello di Muggia (Map131) soto el muro compar i Super 4 (Nerina, Capitan Ugo, Nona Gigia, Tubo, livei 52-58) e, davanti ale porte, el sindaco Pochibori (58-60); prima no i se vedi. Se bati uno ala volta, in ordine; se te perdi no se ricomincia da capo. Batù el Sindaco: Sala d'Onore e fine.
 Vecie che cura, market, alenadori de strada e Banditor no xe nele mape .rxdata: i xe in `Plugins/Muia Mondo/script.rb` (liste con ID, mapa, x, y).

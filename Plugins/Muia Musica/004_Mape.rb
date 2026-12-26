@@ -28,14 +28,14 @@ module MuiaMusica
     # Zentro storico
     42 => :zentro, 32 => :zentro, 84 => :zentro, 85 => :zentro, 86 => :zentro,
     92 => :zentro, 89 => :zentro, 90 => :zentro, 91 => :zentro, 93 => :zentro,
-    113 => :zentro, 130 => :zentro,
+    113 => :zentro, 130 => :zentro, 132 => :zentro,
     # Strade fora del zentro
     88 => :fora, 94 => :fora, 95 => :fora, 96 => :fora, 97 => :fora,
     98 => :fora, 99 => :fora, 100 => :fora, 101 => :fora, 102 => :fora,
     103 => :fora, 104 => :fora, 105 => :fora, 106 => :fora, 107 => :fora,
     108 => :fora, 109 => :fora, 110 => :fora,
     # Posti speciali
-    114 => :castel, 131 => :castel, 129 => :vecia,
+    131 => :castel, 129 => :vecia,
     # Dentro
     3 => :casa, 123 => :casa, 124 => :casa, 125 => :casa,
     80 => :bar, 126 => :bar, 127 => :bar,

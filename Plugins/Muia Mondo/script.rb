@@ -110,7 +110,7 @@ module MuiaMondo
      "Nodo dal molo C. Colombo fin a Trieste ogni estate. Per tornar ciapo el Delfin, come ti. Ah, no, ti no te pol!",
      "Me ga vignù un crampo...", [7, 3]],
     # --- Dopo el quarto: Castel (Gigi) ---
-    [952, 114, 25, 19, :CHANNELER, "Ondina",  [:MISDREAVUS, :SHUPPET, :GASTLY],
+    [952, 131, 31, 3, :CHANNELER, "Ondina",  [:MISDREAVUS, :SHUPPET, :GASTLY],
      "Dopo mezanote al Castel se senti robe strane... Anche de giorno, a dir la verità.",
      "I spiriti se ga calmà.", [7, 4]],
     # --- Dopo el quinto e el sesto: Piazza dela Repubblica, Ricreatorio, Via Roma ---
@@ -133,22 +133,23 @@ module MuiaMondo
   ]
 
   # Lega del Castel: [ID, x, y, tipo, nome, squadra, frase prima, frase dopo]
-  LEGA_MAPA = 114
+  # I sta soto el muro del Castel (Castello di Muggia) e i se vedi solo con oto bolli
+  LEGA_MAPA = 131
   LEGA = [
-    [961, 21, 13, :ELITEFOUR_Lorelei, "Nerina dei Super 4",
+    [961, 16, 2, :ELITEFOUR_Lorelei, "Nerina dei Super 4",
      [[:LAPRAS, 52], [:DEWGONG, 52], [:SLOWBRO, 53], [:CLOYSTER, 53], [:JYNX, 54]],
      "Son la prima dei Super 4. El mar de Muja xe con mi!", "Te son forte. Va' avanti."],
-    [962, 24, 13, :ELITEFOUR_Lance, "Capitan Ugo dei Super 4",
+    [962, 18, 2, :ELITEFOUR_Lance, "Capitan Ugo dei Super 4",
      [[:GYARADOS, 53], [:DRAGONAIR, 53], [:AERODACTYL, 54], [:KINGDRA, 54], [:SALAMENCE, 55]],
      "Go navigà sete mari e go visto sete draghi. Ti te sarà l'otavo?", "Te ga el cuor de un vero muiesan."],
-    [963, 27, 13, :ELITEFOUR_Agatha, "Nona Gigia dei Super 4",
+    [963, 24, 2, :ELITEFOUR_Agatha, "Nona Gigia dei Super 4",
      [[:GENGAR, 54], [:MISMAGIUS, 54], [:DUSKNOIR, 55], [:CHANDELURE, 55], [:GENGAR, 56]],
      "Go visto passar sete sindaci, mulo. Desso vedemo ti.", "Ah, i zoveni de oggi..."],
-    [964, 31, 13, :TUBO, "Tubo dei Super 4", :tubo,
+    [964, 26, 2, :TUBO, "Tubo dei Super 4", :tubo,
      "Te lo gavevo dito che ghe iera uno che te conossevi ben! Ultimo dei Super 4: TUBO, Polizia Locale!",
      "...Va ben. Te ga vinto. Va' dal sindaco. Ma prima... fame un autografo. Per mio cugin."]
   ]
-  SINDACO = [965, 22, 11, :CHAMPION, "el Sindaco Pochibori",
+  SINDACO = [965, 21, 2, :CHAMPION, "el Sindaco Pochibori",
     [[:PIDGEOT, 58], [:ALAKAZAM, 58], [:RHYPERIOR, 58], [:ARCANINE, 59], [:STARMIE, 59], [:CHARIZARD, 60]],
     "Te ricordi? 'Te pensi de esser meio de mi?' Desso vedemo se te ga fato esperienza!",
     "No ghe credo... Muja ga un novo sindaco!"]
@@ -184,13 +185,18 @@ module MuiaMondo
   #-----------------------------------------------------------------------------
   # Creazion dei eventi
   #-----------------------------------------------------------------------------
-  def self.evento(id, x, y, grafica, comando, direzion = 2)
+  def self.evento(id, x, y, grafica, comando, direzion = 2, medaje = 0)
     ev = RPG::Event.new(x, y)
     ev.id   = id
     ev.name = "Muia Mondo #{id}"
     pagina = ev.pages[0]
     pagina.graphic.character_name = grafica
     pagina.graphic.direction      = direzion
+    if medaje > 0           # se vedi solo co tuti 'sti bolli (variabile 28)
+      pagina.condition.variable_valid = true
+      pagina.condition.variable_id    = 28
+      pagina.condition.variable_value = medaje
+    end
     pagina.trigger   = 0    # se parla col tasto de azion: nissun te ferma
     pagina.move_type = 0
     pagina.list = [RPG::EventCommand.new(355, 0, [comando]),
@@ -223,10 +229,10 @@ module MuiaMondo
     end
     if map_id == LEGA_MAPA
       LEGA.each do |id, x, y, tipo, *_resto|
-        metti(map, evento(id, x, y, grafica_alenador(tipo), "MuiaMondo.lega(#{id})"))
+        metti(map, evento(id, x, y, grafica_alenador(tipo), "MuiaMondo.lega(#{id})", 2, 8))
       end
       id, x, y = SINDACO
-      metti(map, evento(id, x, y, "trainer_POLIDORI", "MuiaMondo.sindaco"))   # grafica del sindaco Pochibori
+      metti(map, evento(id, x, y, "trainer_POLIDORI", "MuiaMondo.sindaco", 2, 8))   # grafica del sindaco Pochibori
     end
   end
 

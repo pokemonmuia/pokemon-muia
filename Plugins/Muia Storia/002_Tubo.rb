@@ -99,7 +99,7 @@ module MuiaStoria
       "Ti te volessi parlarghe? Prima te passi soto el mio verbal!"],
      ["Bon... fa quel che te vol. Tanto el verbal lo fazo istesso.",
       "Ma ricordite: a Muia comando mi! Dopo el sindaco. E dopo la mia mama."]],
-    [114, 4, 3,
+    [131, 4, 3,
      ["Alt! Le scale del Castel xe zona rossa: qua ghe xe i fantasmi dei Mandrioi.",
       "E mi, de note, son el fantasma più tremendo de tuti. Documenti!"],
      ["No ghe credo... Bon, va su, che Gigi te speta. Mi intanto fazo un giro de ronda... lontan."]],

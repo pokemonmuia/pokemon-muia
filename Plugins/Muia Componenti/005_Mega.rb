@@ -58,8 +58,8 @@ module MuiaMega
     [1003, 109,  3, 28, :GARDEVOIRITE],   # Via Borgolauro
     [1004, 110, 19, 43, :CAMERUPTITE],    # Via D'Annunzio (sora)
     [1005, 113, 13, 27, :MEDICHAMITE],    # Piazza Santa Lucia
-    [1006, 114, 18,  8, :TYRANITARITE],   # Castel de Muia
-    [1007, 114, 36, 18, :SALAMENCITE],    # Castel de Muia
+    [1006, 131,  8,  9, :TYRANITARITE],   # Castello di Muggia (prati soto i muri)
+    [1007, 131, 39, 21, :SALAMENCITE],    # Castello di Muggia (in fondo a destra)
     [1008, 128,  4, 26, :SLOWBRONITE],    # Porto San Rocco
     [1009, 128, 31, 28, :BEEDRILLITE],    # Porto San Rocco
     [1010,  76,  9,  8, :MAWILITE],       # Mandracchio

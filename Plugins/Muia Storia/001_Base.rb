@@ -36,7 +36,7 @@ module MuiaStoria
   MAPA_CASA    = 3
   MAPA_ZUPPO   = 80
   MAPA_BLOCO   = 92   # Via Roma_2: el posto de bloco xe in fondo a Calle Puccini
-  MAPA_CASTEL  = 114
+  MAPA_CASTEL  = 131  # Castello di Muggia (fin ala 2.22 iera la 114, che no ghe xe più)
 
   #-----------------------------------------------------------------------------
   # Stato

@@ -430,16 +430,6 @@ LandNight,25
     15,RATTATA,3,6
     5,GASTLY,3,6
 #-------------------------------
-[114] # Castel de Muia
-Land,12
-    40,ZUBAT,3,6
-    30,RATTATA,3,6
-    20,SPEAROW,3,6
-    10,GASTLY,3,6
-LandNight,12
-    50,GASTLY,3,6
-    50,ZUBAT,3,6
-#-------------------------------
 #-------------------------------
 [128] # Porto San Rocco
 Land,25

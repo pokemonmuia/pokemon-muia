@@ -154,7 +154,7 @@ module MuiaStoria
     103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,
     109 => :verde, 130 => :verde,
     # Castel e Muia Vecia
-    114 => :storico, 129 => :storico
+    131 => :storico, 129 => :storico
   }
 
   # Lista dei foresti par 'sta mapa e 'sto tipo de incontro

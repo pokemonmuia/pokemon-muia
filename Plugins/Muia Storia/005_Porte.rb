@@ -9,7 +9,7 @@
 #===============================================================================
 module MuiaStoria
   TILE_PORTE = [1993, 2026, 2014, 2065]
-  MAPE_FORA  = (22..113).to_a + [114, 128, 129, 130, 131]
+  MAPE_FORA  = (22..113).to_a + [128, 129, 130, 131, 132]
 
   # Interni: [mapa, x de entrada, y de entrada, x porta de uscida, y porta de uscida]
   INTERNI = {
@@ -147,7 +147,7 @@ module MuiaStoria
     [113, 29, 21] => :slucia_studioso, [113, 9, 33] => :slucia_ragazzo,
     [97, 7, 40] => :nord_infermiera, [98, 41, 8] => :nord_bambin, [104, 24, 21] => :nord_nono_guera,
     [106, 17, 8] => :nord_ciclista, [109, 17, 8] => :nord_fan_tubo, [107, 15, 5] => :nord_osmiza,
-    [105, 9, 8] => :nord_sposa, [128, 8, 20] => :psr_yacht, [128, 28, 20] => :psr_turista, [107, 16, 17] => :nord_gamer, [114, 2, 10] => :castel_custode
+    [105, 9, 8] => :nord_sposa, [128, 8, 20] => :psr_yacht, [128, 28, 20] => :psr_turista, [107, 16, 17] => :nord_gamer
   }
 
   FRASI_PORTE = [

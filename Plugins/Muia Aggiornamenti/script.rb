@@ -262,6 +262,42 @@ SaveData.register_conversion(:muia_2_21_scale_castel) do
   end
 end
 
+# 2.23: Castel de Muia (mapa 114) no ghe xe più: tuto sta sul Castello di Muggia
+# (131), che se riva a pie. Chi gaveva salvà su una dele do mape riparti soto la
+# scalinada; lote vinte e megapietre ciapade là resta valide.
+SaveData.register_conversion(:muia_2_23_castel_novo) do
+  game_version "2.23"
+  display_title "2.23: el Castel sula mapa nova"
+  to_all do |save_data|
+    begin
+      ss = save_data[:self_switches]
+      dati = ss&.instance_variable_get(:@data)
+      if dati.is_a?(Hash)
+        dati.keys.each { |k| dati[[131, k[1], k[2]]] = dati[k] if k.is_a?(Array) && k[0] == 114 }
+      end
+      porta = save_data[:variables] && save_data[:variables][30]
+      save_data[:variables][30] = [131, 28, 2, porta[3]] if porta.is_a?(Array) && porta[0] == 114
+      mf = save_data[:map_factory]
+      id = mf&.map&.map_id
+      if id == 114
+        gm = Game_Map.new
+        gm.map_id = 131
+        mf.instance_variable_set(:@maps, [gm])
+        mf.instance_variable_set(:@mapIndex, 0)
+      end
+      if id == 114 || id == 131
+        pl = save_data[:game_player]
+        { :@x => 21, :@y => 10, :@real_x => 21 * Game_Map::REAL_RES_X,
+          :@real_y => 10 * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      # le mape salvade vien rifate, cussì no resta in giro robe vece
+      save_data[:global_metadata].safesave = true if save_data[:global_metadata]
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================
