@@ -145,14 +145,14 @@ Bicycle = true
 #-------------------------------
 [090]   # Calle Parini (Bassa)
 MapPosition = 0,15,6
-Name = Calle Parini (Bassa)
+Name = Calle G. Puccini (Bassa)
 Outdoor = true
 ShowArea = true
 Bicycle = true
 #-------------------------------
 [091]   # Calle Parini (Alta)
 MapPosition = 0,15,5
-Name = Calle Parini (Alta)
+Name = Calle G. Puccini (Alta)
 Outdoor = true
 ShowArea = true
 Bicycle = true
