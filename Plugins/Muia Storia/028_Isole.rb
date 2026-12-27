@@ -40,6 +40,17 @@ module MuiaIsole
     141 => [24, 36, "ISOLA BULLI E PUPE. Palestra in alto. Prima de sfidar qualchedun, scaldarse."]
   }
 
+  # Pietre per far evolver i Pokémon: ogni Market vendi le sue
+  PIETRE = {
+    156 => [:LEAFSTONE, :SUNSTONE],    # Bellezze Naturali
+    157 => [:THUNDERSTONE],            # Lampo
+    158 => [:ICESTONE],                # Brivido
+    159 => [:DUSKSTONE, :MOONSTONE],   # Mandrioi
+    160 => [:FIRESTONE],               # Ongia
+    161 => [:SHINYSTONE, :DAWNSTONE],  # Trottola
+    162 => [:WATERSTONE, :OVALSTONE]   # Bulli e Pupe
+  }
+
   # Gente su le isole e dentro Centri e Market:
   #   mapa => [[x, y, grafica, direzion, [frasi], regalo], ...]   regalo: [:OGETO, quanti]
   GENTE = {
@@ -264,7 +275,7 @@ module MuiaIsole
 
   def venditor
     MuiaStoria.dì("VENDITOR", _INTL("Bondì! Tuta roba bona, vignuda col Delfin Verde."))
-    pbPokemonMart(MuiaMondo.roba(:grande))
+    pbPokemonMart(MuiaMondo.roba(:grande) + (PIETRE[$game_map.map_id] || []))
   end
 
   #-----------------------------------------------------------------------------

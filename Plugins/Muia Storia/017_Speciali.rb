@@ -38,7 +38,7 @@ module MuiaSpeciali
     end
     sp = rare.sample
     return nil if !sp
-    sp = MuiaStoria.specie_per_livel(sp, livel)
+    sp = MuiaStoria.specie_selvadega(sp, livel)
     return GameData::Species.exists?(sp) ? sp : nil
   end
 

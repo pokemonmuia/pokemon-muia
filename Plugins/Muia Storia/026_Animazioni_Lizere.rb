@@ -87,3 +87,25 @@ class Battle::Scene
     end
   end
 end
+
+#-------------------------------------------------------------------------------
+# 2.35: su un telefono o un PC lento l'animazion salta dei fotogrami. Se la
+# saltava proprio quel dove Essentials se segna de dove parti el sfondo
+# (oldbg/oldfo), i valori restava nil e la lota se blocava (visto con
+# Fintoattacco del Pikachu de Marieta). Qua i valori che manca se ciol de come
+# che el sfondo xe adesso.
+#-------------------------------------------------------------------------------
+class PBAnimation
+  alias muia_lizere_playTiming playTiming unless method_defined?(:muia_lizere_playTiming)
+  def playTiming(frame, bgGraphic, bgColor, foGraphic, foColor, oldbg = [], oldfo = [], user = nil)
+    [[oldbg, bgGraphic, bgColor], [oldfo, foGraphic, foColor]].each do |vecio, grafica, color|
+      next if vecio[3]
+      sora = grafica.bitmap ? grafica : color
+      vecio[0] ||= grafica.ox || 0
+      vecio[1] ||= grafica.oy || 0
+      vecio[2] ||= sora.opacity || 0
+      vecio[3] = sora.color ? sora.color.clone : Color.new(0, 0, 0, 0)
+    end
+    muia_lizere_playTiming(frame, bgGraphic, bgColor, foGraphic, foColor, oldbg, oldfo, user)
+  end
+end

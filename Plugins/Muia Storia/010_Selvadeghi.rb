@@ -146,6 +146,12 @@ module MuiaStoria
     :fogo    => [:FIRE], :psico => [:PSYCHIC], :lota => [:FIGHTING]
   }
   TEMI_NOTE = [:GHOST, :DARK]
+  # Quei de tipo Veleno no entra in nissun tema: ogni zona ga i sui
+  ZONTA_ZONA = {
+    :zentro  => [:KOFFING, :GRIMER, :GULPIN],       # fumo e scovaze
+    :verde   => [:NIDORANfE, :NIDORANmA, :EKANS],    # parchi e colina
+    :storico => [:SEVIPER]                           # soto i sassi del Castel
+  }
   ZONE = {
     # al mar
     79 => :mar, 81 => :mar, 83 => :mar, 87 => :mar, 128 => :mar,
@@ -178,7 +184,7 @@ module MuiaStoria
     @foresti_cache[chiave] ||= SELVADEGHI_TERA.select do |sp|
       d = GameData::Species.try_get(sp)
       d && !(d.types & tipi).empty?
-    end
+    end | (ZONTA_ZONA[tema] || [])
     return @foresti_cache[chiave]
   end
 
@@ -192,6 +198,21 @@ module MuiaStoria
       return sp if r < 0
     end
     return lista.last
+  end
+
+  # Come specie_per_livel, ma per i selvadeghi: tra più evoluzioni ne vien una a
+  # caso (Eevee, Tyrogue, Wurmple...) e a volte el resta indrio, cussì se pol
+  # trovar tuti i 493. Solo specie fin ala 4a generazion.
+  RESTA_INDRIO = 25   # su 100, per ogni evoluzion
+
+  def self.specie_selvadega(specie, livel)
+    sp = specie
+    5.times do
+      evo = evoluzioni_pronte(sp, livel).select { |s| GEN1_4.include?(s) }
+      break if evo.empty? || rand(100) < RESTA_INDRIO
+      sp = evo.sample
+    end
+    return sp
   end
 
   def self.selvadego_acqua?(specie)
@@ -224,7 +245,7 @@ module MuiaStoria
             end
     sp = pesca_pesada(lista.select { |s| GameData::Species.exists?(s) })
     return if !sp
-    encounter[0] = specie_per_livel(sp, livel)
+    encounter[0] = specie_selvadega(sp, livel)
   end
 end
 

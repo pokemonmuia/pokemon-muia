@@ -271,24 +271,30 @@ module MuiaStoria
   def self.specie_per_livel(specie, livel)
     sp = specie
     6.times do
-      dati = GameData::Species.try_get(sp)
-      break if !dati
-      evo = dati.get_evolutions(true).find do |s, metodo, param|
-        nome = metodo.to_s
-        if nome.start_with?("Level") || nome.start_with?("AttackGreater") ||
-           nome.start_with?("DefenseGreater") || nome.start_with?("AtkDefEqual") ||
-           nome == "Ninjask" || nome == "Shedinja" || nome == "Silcoon" || nome == "Cascoon"
-          param.is_a?(Integer) && livel >= param
-        elsif nome.start_with?("Happiness")
-          livel >= 28
-        else   # pietre, scambi e robe strane
-          livel >= 36
-        end
-      end
+      evo = evoluzioni_pronte(sp, livel).first
       break if !evo
-      sp = evo[0]
+      sp = evo
     end
     return sp
+  end
+
+  # Le evoluzioni che a 'sto livel una specie pol za gaver fato
+  def self.evoluzioni_pronte(specie, livel)
+    dati = GameData::Species.try_get(specie)
+    return [] if !dati
+    pronte = dati.get_evolutions(true).select do |_s, metodo, param|
+      nome = metodo.to_s
+      if nome.start_with?("Level") || nome.start_with?("AttackGreater") ||
+         nome.start_with?("DefenseGreater") || nome.start_with?("AtkDefEqual") ||
+         nome == "Ninjask" || nome == "Shedinja" || nome == "Silcoon" || nome == "Cascoon"
+        param.is_a?(Integer) && livel >= param
+      elsif nome.start_with?("Happiness")
+        livel >= 28
+      else   # pietre, scambi e robe strane
+        livel >= 36
+      end
+    end
+    return pronte.map { |evo| evo[0] }.uniq
   end
 
   def self.fa_pokemon(specie, livel, alenador = nil)

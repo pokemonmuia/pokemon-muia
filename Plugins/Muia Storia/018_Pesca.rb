@@ -80,7 +80,7 @@ module MuiaPesca
         break
       end
     end
-    encounter[0] = MuiaStoria.specie_per_livel(sp, encounter[1] || 5)
+    encounter[0] = MuiaStoria.specie_selvadega(sp, encounter[1] || 5)
   end
 
   def pokemon_pescado(pkmn)

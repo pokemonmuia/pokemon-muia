@@ -103,7 +103,7 @@ module MuiaMondo
      "I Giardinetti xe pieni de bestie: le go ciapade tute! Manca solo un foresto.",
      "Torno a cercarghe nel'erba.", [7, 1]],
     # --- Muggia Vecia (dopo el secondo bollo) ---
-    [971, 129,  5, 11, :HIKER,      "Escursionista Bruno", [:GEODUDE, :NIDORAN_M, :SANDSHREW],
+    [971, 129,  5, 11, :HIKER,      "Escursionista Bruno", [:GEODUDE, :NIDORANmA, :SANDSHREW],
      "Son vignù su a piedi da Muia. Tre ore. Ma te vol meter la vista? E la lota dopo?",
      "Desso me toca tornar zo. A piedi. Altre tre ore.", [7, 2]],
     [972, 129, 24, 11, :BIRDKEEPER, "Ornitologa Lia", [:PIDGEOTTO, :STARLY, :HOOTHOOT],
@@ -328,6 +328,7 @@ module MuiaMondo
     pbMessage(_INTL("{1}: {2}", nome, prima))
     return false if !pbConfirmMessage(_INTL("Te vol lotar con {1}?", nome))
     alenador = fa_alenador(tipo, nome, squadra, dopo)
+    MuiaStoria.alza_squadra(alenador, 1) if LEGA.any? { |a| a[0] == id }   # la Lega no xe mai più debole de ti
     vinto = TrainerBattle.start(alenador)
     segna_batù(id) if vinto
     return vinto
@@ -394,6 +395,7 @@ module MuiaMondo
     pbMessage(_INTL("{1}: {2}", nome, prima))
     return if !pbConfirmMessage(_INTL("Te son pronto per la lota finale?"))
     alenador = fa_alenador(tipo, nome, squadra, dopo)
+    MuiaStoria.alza_squadra(alenador, 2)
     if TrainerBattle.start(alenador)
       segna_batù(id)
       pbMessage(_INTL("{1}: Va ben, va ben. Muia xe tua.", nome))

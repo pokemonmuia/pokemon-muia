@@ -33,7 +33,8 @@ module MuiaStoria
     # In zogo xe un fià più facile (l'IA no xe perfeta): circa una su qualche mila.
     when 0 then [[st[0], ($game_variables[VAR_STARTER] == 1) ? 6 : 5]]
     # Dopo: come un rival vero, la squadra cressi e la xe 1-2 livei sora el tuo più forte
-    when 1 then [[:GROWLITHE, 1], [st[0], 2]]
+    # (la prima de queste fin a 1: te ga ancora pochi Pokémon)
+    when 1 then [[:GROWLITHE, 0], [st[0], 1]]
     when 2 then [[:GROWLITHE, 1], [:MAGNEMITE, 1], [:MURKROW, 1], [st[1], 2]]
     when 3 then [[:GROWLITHE, 1], [:MAGNETON, 1], [:MURKROW, 1], [:MACHOKE, 1], [st[1], 2]]
     when 4 then [[:ARCANINE, 2], [:MAGNETON, 1], [:HONCHKROW, 1], [:MACHOKE, 1], [:SNEASEL, 1], [st[2], 2]]
@@ -81,6 +82,7 @@ module MuiaStoria
     dì(nome, _INTL("Sie lote, sie volte che te me ga batù. Ma qua, al Castel, xe la setima. E la setima xe quela bona!")) if lote_tubo >= 5
     return if !pbConfirmMessage(_INTL("Te vol lotar con {1}?", nome))
     alenador = alenador_tubo(5)
+    alza_squadra(alenador, 1)
     alenador.lose_text = _INTL(dopo)
     if TrainerBattle.start(alenador)
       MuiaMondo.segna_batù(id)

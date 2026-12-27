@@ -223,18 +223,26 @@ module MuiaStoria
   end
 end
 
-# I capipalestra dele isole no xe mai più deboli de ti: se te te ga alenà tanto,
-# el suo Pokémon più forte xe un livel sora el tuo.
-EventHandlers.add(:on_trainer_load, :muia_capi_isole,
-  proc { |trainer|
-    next if !trainer || !trainer.trainer_type.to_s.start_with?("LEADER_")
-    next if !$game_map || !MuiaIsole.palestra($game_map.map_id)
-    zonta = MuiaStoria.livel_max + 1 - trainer.party.map { |pk| pk.level }.max
-    next if zonta <= 0
+module MuiaStoria
+  # Porta su la squadra de un alenador fin che el suo più forte xe almeno
+  # quanti livei sora el tuo. In zo no la va mai.
+  def self.alza_squadra(trainer, sora)
+    return if !trainer || trainer.party.empty?
+    zonta = livel_max + sora - trainer.party.map { |pk| pk.level }.max
+    return if zonta <= 0
     trainer.party.each do |pk|
       pk.level = [pk.level + zonta, GameData::GrowthRate.max_level].min
       pk.calc_stats
       pk.heal
     end
+  end
+end
+
+# I capipalestra no xe mai più deboli de ti: se te te ga alenà tanto, el suo
+# Pokémon più forte xe almeno un livel sora el tuo.
+EventHandlers.add(:on_trainer_load, :muia_capi_isole,
+  proc { |trainer|
+    next if !trainer || !trainer.trainer_type.to_s.start_with?("LEADER_") || !$game_map
+    MuiaStoria.alza_squadra(trainer, 1)
   }
 )
