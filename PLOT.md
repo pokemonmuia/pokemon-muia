@@ -31,6 +31,31 @@ Le 8 sfide xe sempre nela Palestra del Pacco (Map115). Ogni capopalestra xe in g
 - dopo 6 bolli Tubo te ferma in Via Roma
 - facoltativo: i MULI DEL RION in Piazza S. Lucia (Map132: davanti al bar e nela strada de sora) no lassa passar fin che no te bati el capo; dentro ghe xe el Bar Santa Lucia (pokemon più rari)
 
+### SCENA 5b. (FATTA) - Chi ga ciolto la Copa?
+Un capitolo dopo ogni bollo, sempre in ordine (el prossimo no parti se no te ga visto quel prima). Dei ian e una telefonada te disi dove andar. Codice: `Plugins/Muia Storia/029_Motor_Scene.rb` (motor) e `031_Copa.rb` (dialoghi).
+
+| Bolli | Dove | Cossa sucedi | MN |
+|---|---|---|---|
+| 1 | Piazza Marconi (42) | La Copa del Carneval xe sparida dal Comun, e con ela una pagina del'Anagrafe. Le compagnie se barufa, el sospetà te son ti | |
+| 2 | Mandracchio (76) | I pescadori tira su el baseto: "1954 - De tuti. Per tuti." Odor de canfora | |
+| 3 | Largo Caduti (130) | Soto una piera xe la foto dela prima sfilata. I Machop del cantier xe in siopero: te li sfidi | Spacaroccia (TM98, 3 copie) |
+| 4 | Molo dei Bersaglieri (22) | Un Tentacruel blocca l'elica del Delfin Verde. In te l'elica xe el capel de Tubo | Surf |
+| 5 | Piazza Marconi, Punta Molo (78), Giardinetti (96) | Tubo xe nato a Trieste: sospeso. El te conta la verità e te ghe trovi Argo, el suo can | Volo |
+| 6 | Piazza dela Repubblica (85) | Dopo la lota in Via Roma: do contro do con Tubo de parte tua contro le bande de Cinghio e Henry, per un baul | Forza |
+| 7 | Muggia Vecia (129) | La Copa la ga Nona Gigia, che xe la nona de Tubo | |
+| 8 | Piazza Marconi | Le oto compagnie a una tavola sola. Tubo entra in te i Super 4 | |
+
+La sagoma in nero (Nona Gigia) se vedi tre volte: Via Roma_2 (92), Giardinetti (96), Viale (106).
+El Tajo: nono Bortolo (Calle Bernardis) te lo insegna co te ghe porti indrio el falzeto, che ghe ga fregà un Meowth ai Giardinetti (`032_Mission_Scenete.rb`). Le MN no le xe più in vendita nei bar.
+
+### SCENA 5c. (FATTA, facoltativa) - I scout del Ricreatorio
+Ricreatorio (94): col primo bollo, se te parli con Ucra o Josef e te zoghi, i ziga "SPARÌ!" e 21 scout se scondi per tute le mape. I te vedi solo se te ghe passi propio davanti (una casela). Premi a 7, 14 e 21 trovai; in fondo lota contro Ucra e Josef insieme. `030_Scout.rb`.
+
+### SCENETE (FATTE, facoltative)
+El parchegio (82, 1 bollo), el cocal ladro de panini (48, 2 bolli), la gara de clanfe (81, 3 bolli), el quiz del'osmiza (98, 4 bolli).
+
+Numeri doprai: eventi 1601-1799, interutori 91-122 (liberi fin a 129), variabile 33.
+
 ### SCENA 6. (FATTA) - Super 4 e sindaco
 Location = Castello di Muggia (Map131), soto el muro del Castel. In ordine: Nerina, Capitan Ugo, Nona Gigia e TUBO (el più forte, livei 56-58). Dopo, el sindaco Pochibori.
 

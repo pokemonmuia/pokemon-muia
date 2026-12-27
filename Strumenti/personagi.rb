@@ -61,7 +61,7 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
@@ -97,7 +97,7 @@ def metodi(n)
   return if !n.is_a?(RubyVM::AbstractSyntaxTree::Node)
   if %i[DEFS DEFN].include?(n.type)
     nome, corpo = n.type == :DEFS ? n.children[1, 2] : n.children
-    zerca(corpo, METODI[nome] = [])
+    zerca(corpo, METODI[nome] ||= [])   # un metodo rifato con alias tien le frasi vecie
   else
     n.children.each { |c| metodi(c) }
   end
@@ -107,6 +107,24 @@ def testi_de(nome, visti = Set.new)
   return [] if !METODI[nome] || !visti.add?(nome)
   METODI[nome].flat_map { |x| x.is_a?(Symbol) ? testi_de(x, visti) : [x] }
 end
+
+# Le righe [personagio, "NOME", "frase"] dele scene (vedi 029_Motor_Scene.rb)
+RIGHE = {}
+def zerca_righe(n, out)
+  return if !n.is_a?(RubyVM::AbstractSyntaxTree::Node)
+  if %i[LIST ARRAY].include?(n.type) && n.children.compact.length == 3 && testo(n.children[2])
+    out << [testo(n.children[1]), testo(n.children[2])]
+  end
+  n.children.each { |c| zerca_righe(c, out) }
+end
+def righe_metodi(n)
+  return if !n.is_a?(RubyVM::AbstractSyntaxTree::Node)
+  if n.type == :DEFS then zerca_righe(n.children[2], RIGHE[n.children[1]] = [])
+  else n.children.each { |c| righe_metodi(c) }
+  end
+end
+FILES.each { |f| righe_metodi(RubyVM::AbstractSyntaxTree.parse(File.read(File.join(RAD, f), encoding: "UTF-8"))) }
+def testi_scena(nome) = RIGHE[nome] || []
 
 #--- cossa che el disi, dal comando del'evento --------------------------------
 MM = MuiaMondo
@@ -165,6 +183,11 @@ def frasi(cmd)
   when :telefonada then ["Telefonada dopo ogni bollo", base + MS::TELEFONADE.compact.flatten(1)]
   when :imboscada
     [nil, []]
+  when :scena        # capitoli e scenete: tuta la scena, uguale per tuta la gente
+    ["Scena: #{a[0].to_s.tr("_", " ")}", testi_de(:"scena_#{a[0]}") + testi_scena(:"scena_#{a[0]}")]
+  when :scout_lota
+    d = MS::SCOUT.find { |v| v[0] == a[0] }
+    ["Scout #{d[6]}", c.("prima dela lota", d[9]) + c.("dopo la lota", d[10]) + c.("indizio de Ucra e Josef", d[8])]
   else [nil, base]
   end
 end
@@ -207,6 +230,10 @@ def quando(id, ev)
   when 1463 then "con 3 bolli, fin che no te lo ciapi"
   when 1462 then "fin che no te lo ciapi"
   when 1061..1066 then "fin che no te bati el capo del rion"
+  when 1601..1621 then "fin che se zoga coi scout (dopo 1 bollo)"
+  when 1640..1799
+    d = MS::SCENE.values.find { |v| v[:gente].any? { |g| g[0] == id } }
+    "scena dela storia, dopo #{d[:bolli]} boll#{d[:bolli] == 1 ? 'o' : 'i'}" if d
   when 1500..1599 then "con #{(id - 1500) / 2} boll#{(id - 1500) / 2 == 1 ? 'o' : 'i'}"
   end
 end

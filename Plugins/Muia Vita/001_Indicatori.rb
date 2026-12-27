@@ -134,6 +134,7 @@ module MuiaIndicatori
     return segno("muia_storia") if f[/MuiaStoria\.ornella/] && trama == 5
     return segno("muia_storia") if f[/MuiaStoria\.posto_de_bloco/] && trama == 6 && gfx != ""
     return segno("muia_storia") if nome[/^Capopalestra .*\(in giro\)/] && gfx != ""
+    return segno("muia_storia") if nome[/^Scena .*\(!\)/] && gfx != ""   # capitoli e scenete
     if f[/pbTrainerIntro\(:(LEADER_\w+)\)/] && gfx != "" && !pagina_self?(ev)
       i = LEADER_ORDINE.index($1.to_sym)
       return segno("muia_storia") if i && i == medaje && trama >= 7
@@ -206,7 +207,7 @@ module MuiaIndicatori
   # Quando cambia qualcossa dela storia, se rifà i segni dela mapa
   def stato
     return [trama, medaje, ga?(:MEGARING), ga?(:OLDROD), ga?(:GOODROD), ga?(:SUPERROD),
-            $player&.has_pokegear, $game_switches[85], $game_switches[88],
+            $player&.has_pokegear, $game_switches[85], $game_switches[88], (MuiaStoria.scene.length rescue 0),
             (PBDayNight.isNight? rescue false), $game_screen&.weather_type, (pbGetTimeNow.hour / 2 rescue 0)]
   end
 
