@@ -33,7 +33,7 @@ module MuiaMusica
     88 => :fora, 94 => :fora, 95 => :fora, 96 => :fora, 97 => :fora,
     98 => :fora, 99 => :fora, 100 => :fora, 101 => :fora, 102 => :fora,
     103 => :fora, 104 => :fora, 105 => :fora, 106 => :fora, 107 => :fora,
-    108 => :fora, 109 => :fora, 110 => :fora,
+    108 => :fora, 109 => :fora, 110 => :fora, 134 => :fora,
     # Posti speciali
     131 => :castel, 129 => :vecia,
     # Dentro
