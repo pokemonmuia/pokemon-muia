@@ -2,7 +2,7 @@
 # Muia - Storia: alenadori dentro le palestre
 #
 # Come nei zoghi veri, prima del capopalestra ghe xe i alenadori dela stessa
-# compagnia del Carneval: do nela Palestra Pacco (Bepi), pò sempre de più su le
+# compagnia del Carneval: do nela Palestra Pacco (Bepi), po' sempre de più su le
 # isole, fin ai nove de Pina. I te vedi da lontan (nome "Trainer(9)") e i vien a
 # sfidarte. Batui, i resta batui.
 #
@@ -57,7 +57,7 @@ module MuiaStoria
        "Me se ga giazà anca i pensieri."],
       [:CAMPER, "Berto", [[:SNOVER, 25], [:SNEASEL, 26]],
        "Go dormì in tenda sul giazo. Son un toco de legno, ma loto!",
-       "Portime una cuverta."],
+       "Portime una coverta."],
       [:LASS, "Neva", [[:SMOOCHUM, 25], [:SNORUNT, 26]],
        "Go imparà a patinar prima che a caminar!",
        "Son cascada. Ma con stil."],
@@ -91,7 +91,7 @@ module MuiaStoria
        "Me son brusà le man."],
       [:BURGLAR, "Gelindo", [[:SLUGMA, 34], [:NUMEL, 35], [:MAGBY, 35]],
        "Ocio che qua se scota! Come la pignata dela nona.",
-       "Spento come un fero da stiro."],
+       "Distudà come un fero da stiro."],
       [:CUEBALL, "Franz", [[:HOUNDOUR, 35], [:SLUGMA, 35], [:NUMEL, 36]],
        "Go la testa pelada perché i cavei me se ga brusà. Rideghe sora!",
        "No sta rider più, per piazer."],
@@ -102,7 +102,7 @@ module MuiaStoria
        "Se te casca una leva in testa, no xe colpa mia!",
        "Go sbaglià leva."],
       [:SCIENTIST, "Dotor Cener", [[:MAGBY, 35], [:PONYTA, 36], [:CHARMELEON, 36]],
-       "La lava ga mile gradi. I mii Pokémon mile e un!",
+       "La lava ga mile gradi. I miei Pokémon mile e un!",
        "Sperimento falì. Se torna in laboratorio."],
       [:TAMER, "Atilio", [[:GROWLITHE, 36], [:PYROAR, 37]],
        "Mi domo le bestie feroci. Le scovaze inveze le porta fora mia moglie.",
@@ -148,7 +148,7 @@ module MuiaStoria
        "Prima un baseto, dopo una sberla. Oh, iera el contrario!",
        "Bela sberla. Rispeto."],
       [:BLACKBELT, "Dario Cintura", [[:HITMONLEE, 46], [:HITMONCHAN, 46]],
-       "Un Pokémon dà i pugni, l'altro le peade. Ti cossa te dà?",
+       "Un Pokémon dà i pugni, l'altro le piade. Ti cossa te dà?",
        "Te dà bote, go capì."],
       [:TAMER, "Rocco", [[:HARIYAMA, 46], [:POLIWRATH, 47]],
        "I pesi te li ga spostai? Bravo. Desso sposta mi!",

@@ -81,7 +81,7 @@ module MuiaStoria
     [["SINDACO POCHIBORI", "Sie bolli... Go fato rifar la serada dela porta del Comun. Cussì, per sicureza."],
      ["SINDACO POCHIBORI", "Licia te speta su l'Isola Trottola. Ela sa za che te rivi: la lo ga visto nele carte. Mi inveze no lo gavevo previsto."]],
     [["DEI IAN", "Sete bolli! Mulo, te son una leggenda. Al bar i ga za fato el panin col tuo nome: el 'Foresto', con persuto e cren."],
-     ["DEI IAN", "L'ultima xe Pina, su l'Isola Bulli e Pupe. La fa cento flessioni prima de colazion. Ocio."]],
+     ["DEI IAN", "L'ultima xe Pina, su l'Isola Bulli e Pupe. La fa zento flessioni prima de colazion. Ocio."]],
     [["SINDACO POCHIBORI", "...Oto bolli. Va ben. Te speto al Castel. I Super 4 xe pronti. Anca Tubo, che el se ga stirà la divisa."],
      ["SINDACO POCHIBORI", "E se te me bati... l'ordinanza la firmi ti. Ma no te me baterà. Credo. Spero."]]
   ]

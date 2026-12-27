@@ -268,7 +268,7 @@ module MuiaStoria
   # te porta su le isole dele palestre (028_Isole.rb)
   def self.controlor
     if medaje >= 1
-      dì("CONTROLOR", _INTL("Biglieti, prego! ...Ah, te son ti, mulo. Libreto ala man, te viagi gratis."))
+      dì("CONTROLOR", _INTL("Bilieti, prego! ...Ah, te son ti, mulo. Libreto ala man, te viagi gratis."))
       if !$game_self_switches[[MuiaIsole::PRIMA_ISOLA, 1801, "A"]] && medaje == 1
         dì("CONTROLOR", _INTL("A Trieste no te porto: ordinanza del sindaco Pochibori. Ma le isole dele compagnie xe roba de Muia, e là se pol!"))
         dì("CONTROLOR", _INTL("Ogni bollo che te ciapi, el Delfin riva un'isola più lontan. E mi te speto sul molo per tornar indrio."))
@@ -287,7 +287,7 @@ module MuiaStoria
       end
     end
     if !sindaco_batù?
-      dì("CONTROLOR", _INTL("Biglieti, prego! ...Ah, un foresto. Gnente da far, mulo."))
+      dì("CONTROLOR", _INTL("Bilieti, prego! ...Ah, un foresto. Gnente da far, mulo."))
       dì("CONTROLOR", _INTL("Ordinanza del sindaco Pochibori: el Delfin Verde no ciol foresti senza i oto bolli del Carneval e senza aver batù i Super 4 e el sindaco."))
       dì("CONTROLOR", _INTL("Te ga {1} bolli su oto. Torna quando te ga finì, che el Delfin no scampa.", medaje)) if trama >= 6
       return

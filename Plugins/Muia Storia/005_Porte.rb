@@ -104,14 +104,14 @@ module MuiaStoria
     nord_bambin: [124, [[2, 3, "trainer_TUBER_M", 2, [
       "Da grande voio far el capopalestra. O el gelatier. O tuti e do: la palestra del gelato!"]]]],
     nord_nono_guera: [125, [[2, 6, "NPC 17", 6, [
-      "Mi go visto Muia cambiar tante volte. Prima Austria, pò Italia, pò la zona B...",
+      "Mi go visto Muia cambiar tante volte. Prima Austria, po' Italia, po' la zona B...",
       "Ma el caffè in Piazza Marconi xe sempre stado el stesso. Bon e caro."]]]],
     nord_ciclista: [126, [[2, 9, "NPC_ciclista", 6, [
       "Fazo Muia-Lazzareto in bici ogni matina. Andata in salita, ritorno in salita. No so come.",
       "Ciol, xe energia pura. Per i pokemon, eh. No sta magnarla ti."], [:PROTEIN, 1, 3]]]],
     nord_fan_tubo: [123, [[10, 3, "NPC 05", 2, [
       "Tubo? El xe mio cugin. In famiglia lo ciamemo 'el Tubetto'.",
-      "Da picio el voleva far el sindaco. Pò el ga fato el concorso per vigile. Pò el ga fato el vigile e basta.",
+      "Da picio el voleva far el sindaco. Po' el ga fato el concorso per vigile. Po' el ga fato el vigile e basta.",
       "No sta dirghe che te lo go dito. Ciol, per el silenzio."], [:XATTACK, 2]]]],
     nord_osmiza: [124, [[7, 6, "NPC 17", 4, [
       "Sabo verzo l'osmiza su in colina. Vin, ovi duri e persuto.",
@@ -157,7 +157,7 @@ module MuiaStoria
     "Xe serà. Da dentro riva un profumo de jota. Te vien una fame...",
     "Xe serà. Sula porta: \"Torno subito\". El cartel xe del 1987.",
     "La porta xe serada a ciave. Anche la finestra. Anche el balcon. A Muia no i se fida de nissun.",
-    "Te soni el campanel. Un can taca a baiar. Pò do. Pò tre. Meio andar.",
+    "Te soni el campanel. Un can taca a baiar. Po' do. Po' tre. Meio andar.",
     "Xe serà. Una vose da dentro: \"Mama, xe quel foresto! Sera i scuri!\"",
     "Xe serà. Sul zerbin xe scrito BENVIGNUDI, ma la porta no la xe d'acordo.",
     "Xe serà. Un bigliet: \"Semo al mar a Porto San Rocco, tornemo dopo le sie\".",

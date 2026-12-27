@@ -293,7 +293,7 @@ module MuiaStoria
     frasi = [
       "Ciao, foresto. Cioè... amigo. Me scampa ancora, scusime.",
       "Vardo Trieste, sì. Ma desso la vardo come che se varda una cartolina.",
-      "Ogi go fato una multa sola. A mi stesso: Argo iera senza guinzaglio.",
+      "Ogi go fato una multa sola. A mi stesso: Argo iera senza guinzalio.",
       "Mia nona disi che el Libreto pol restar cussì: foresto fora, muiesan drento."
     ]
     dì("TUBO", _INTL(frasi.sample))
@@ -301,7 +301,7 @@ module MuiaStoria
 
   def self.argo_amigo
     GameData::Species.play_cry(:GROWLITHE) rescue nil
-    pbMessage(_INTL("Argo te lica la man. El sa de jota."))
+    pbMessage(_INTL("Argo te leca la man. El sa de jota."))
   end
 
   #-----------------------------------------------------------------------------
@@ -369,7 +369,7 @@ module MuiaStoria
       aspetta(tubo, argo)
       gira_zogador_verso(tubo)
     end
-    dì("TUBO", _INTL("Uff... Tranquilo, no xe una multa. Varda: go fato el biglieto. Per mi e per Argo."))
+    dì("TUBO", _INTL("Uff... Tranquilo, no xe una multa. Varda: go fato el bilieto. Per mi e per Argo."))
     dì("TUBO", _INTL("Te compagno. Cussì son sicuro che te va via sul serio."))
     dì("TUBO", _INTL("...Va ben, no xe vero. No me andava de lassarte andar solo."))
   end
@@ -390,7 +390,7 @@ module MuiaStoria
     f.son("Cries/WAILORD", 45, 60)
     f.speta(2.5)
     f.di(nil, "TUUUUUT! El Delfin Verde se stacca dal molo. Muia resta indrio, col Castel in alto e le case in fila.")
-    f.di("TUBO", "Sa che xe vintido ani che controlo sta barca? Biglieti, valise, foresti. E no son mai montà su.")
+    f.di("TUBO", "Sa che xe vintido ani che controlo sta barca? Bilieti, valise, foresti. E no son mai montà su.")
     f.varda(:tubo, 8)
     f.di("TUBO", "Ogni sera andavo in fondo a Punta Molo a vardar le luci de Trieste. E pensavo: se i me scovri, me toca tornar là.")
     f.varda(:tubo, 6)
@@ -432,7 +432,7 @@ module MuiaStoria
     f.di("MARINAIO", "Alora?! Chi smonta? Go la cena che se sfreda!")
     risposta = f.scegli("La passerela xe zo. Trieste xe là, a do passi.", ["Smonto", "Resto"])
     if risposta == 0
-      f.di(nil, "Te fa un passo. Argo te ciapa la manega coi denti, pian, e nol mola.")
+      f.di(nil, "Te fa un passo. Argo te ciapa la maniga coi denti, pian, e nol mola.")
       f.di("TUBO", "Va ben. No te fermo. Però prima vardite indrio. Una volta sola, e po' te va.")
     else
       f.di(nil, "Te lo ga dito cussì pian che no te son gnanca sicuro de gaverlo dito.")

@@ -66,7 +66,7 @@ module MuiaIsole
       [26, 16, "trainer_ESCURSIONISTA", 2, ["In palestra xe do piste de giazo. Co te parti, no te te fermi più fin che no te sbati contro qualcossa.",
                                             "El truco xe pensar prima de moverse. Mi no lo go fato, e go sbatù quaranta volte."]],
       [16, 52, "trainer_CORRIDOR", 6, ["Un giazaio in mezo al golfo! I sienziati no se lo spiega. Nane disi che xe perché el ga lassà la porta del congelador verta."]],
-      [38, 53, "NPC 21", 4, ["Fazo la guardia ai iceberg. Fin deso nissun ga provà a robarli."], [:ICEHEAL, 3]],
+      [38, 53, "NPC 21", 4, ["Fazo la guardia ai iceberg. Fin desso nissun ga provà a robarli."], [:ICEHEAL, 3]],
       [30, 60, "trainer_SWIMMER_M", 4, ["El bagno? Go fato do minuti. Desso son qua che speto de sentirme de novo i pìe."]],
       [33, 35, "trainer_HIKER", 2, ["Su sti prati de giazo gira Pokémon che in tera ferma no te vedi mai. Meti in squadra un de Fogo o un de Lota."]],
       [25, 23, "trainer_TUBER2_M", 2, ["Go fato mi quel pupazo de neve! Lo go ciamà Tubo, perché el sta sempre fermo a vardar i altri."]]
@@ -76,7 +76,7 @@ module MuiaIsole
                                         "I morti xe pazienti, ma i ghe tien al'ordine."]],
       [8, 19, "NPC 10", 6, ["Mi son el becamorti. Lavor tranquilo: nissun se ga mai lamentà."]],
       [32, 20, "trainer_VECIA", 4, ["Vegno a portar i fiori a mio marì ogni domenica. Lu me ringrazia. La prima volta me son ciapada un spavento!"], [:REVIVE, 1]],
-      [17, 32, "trainer_RUINMANIAC", 4, ["Go scavà tuta la note e go trovà una zuca. Pò la zuca me ga dito bonasera."]],
+      [17, 32, "trainer_RUINMANIAC", 4, ["Go scavà tuta la note e go trovà una zuca. Po' la zuca me ga dito bonasera."]],
       [26, 20, "trainer_PSYCHIC_F", 2, ["Con un Pokémon Normal i spetri no te pol far gnente. Ma gnanca ti a lori!"]],
       [19, 17, "NPC 28", 2, ["Te son sicuro de esser rivà solo? No, disevo... perché drio de ti xe un."]]
     ],
@@ -95,13 +95,13 @@ module MuiaIsole
       [13, 21, "NPC 14", 6, ["Son qua per far un giro. E un altro. E un altro."]],
       [27, 22, "trainer_JUGGLER", 4, ["Fazo girar oto piati in una volta. El nono el xe quel de mia mama, e quel lo go roto."], [:FULLHEAL, 2]],
       [24, 33, "trainer_LADY", 4, ["Savevo che te rivavi. Savevo anca che te me domandavi. E savevo che no gavevo gnente de dirte."]],
-      [25, 24, "NPC 06", 2, ["Go magnà massa e pò go vardà la spiral. No sta far come mi."]],
+      [25, 24, "NPC 06", 2, ["Go magnà massa e po' go vardà la spiral. No sta far come mi."]],
       [19, 11, "trainer_GENTLEMAN", 2, ["Contro i Psichici ghe vol i Pokémon de tipo Buio, Spetro o Coleotero. Lo go leto ne la mia mente. E anca sul libreto."]]
     ],
     141 => [
       [20, 13, "trainer_BLACKBELT", 2, ["Prova de Pina: tre pesi su tre tapedi. Te li pol spinger ma no tirar: se te li meti in un canton, i resta là.",
                                         "Se te sbagli, tocheghe un peso e te pol rimeterli tuti a posto."]],
-      [8, 25, "trainer_CRUSHGIRL", 6, ["Cento flessioni ogni matina. Pina ne fa dusento, e intanto la bevi el cafè."]],
+      [8, 25, "trainer_CRUSHGIRL", 6, ["Zento flessioni ogni matina. Pina ne fa dusento, e intanto la bevi el cafè."]],
       [33, 23, "trainer_CUEBALL", 4, ["El baston lo tegno per belezza. Mi fazo yoga."], [:XATTACK, 3]],
       [24, 35, "NPC 02", 4, ["De grande voio far el lotador! Mama disi che prima devo finir el minestron."]],
       [26, 22, "trainer_GAMBLER", 2, ["Sul ring no se scometi. ...Diese bori sul mulo novo. Ma no sta dirghelo a Pina."]],
@@ -113,20 +113,20 @@ module MuiaIsole
     150 => [[3, 9, "NPC 24", 6, ["Me son sentà un momento a caricar el telefonin. Desso son carico anca mi."]],
             [12, 7, "trainer_SUPERNERD", 2, ["El Magnemite xe atirà dal computer del Centro. Per quel ogni tanto el PC fa le bizze."]]],
     151 => [[3, 9, "trainer_SWIMMER_F", 6, ["No me movo de qua fin che no me torna el color nela facia."]],
-            [12, 7, "NPC 20", 2, ["Qua i scalda con un Vulpix soto el banco. No xe vero, ma sarìa belo."]]],
+            [12, 7, "NPC 20", 2, ["Qua i scalda con un Vulpix soto el banco. No xe vero, ma saria bel."]]],
     152 => [[3, 9, "NPC 21", 6, ["Speto el mio turno. Son qua del 1911."]],
             [12, 7, "trainer_POKEMANIAC", 2, ["L'infermiera disi che de note i Pokémon del Centro xe uno de più. E la matina uno de meno."]]],
     153 => [[3, 9, "trainer_BURGLAR", 6, ["Me son sentà sul divan. Iera quel fresco. Desso no xe più."]],
             [12, 7, "NPC 18", 2, ["Ogni sera el vulcan se impiza e noi vardemo. Xe meio dela television."]]],
     154 => [[3, 9, "NPC 16", 6, ["Son l'altra infermiera. O son sempre la stessa? Su sta isola no se sa mai."]],
-            [12, 7, "trainer_BEAUTY", 2, ["Lo specio me ga dito che ogi vinzo. Ma no'l me ga dito cossa."]]],
+            [12, 7, "trainer_BEAUTY", 2, ["El specio me ga dito che ogi vinzo. Ma no'l me ga dito cossa."]]],
     155 => [[3, 9, "trainer_TAMER", 6, ["Go mal de schena, de brazi, de gambe. Bel alenamento!"]],
             [12, 7, "NPC 23", 2, ["El Mankey de mio fradel ga roto tre porte. Co'l iera de bon umor."]]],
     # Market
     156 => [[13, 7, "NPC 08", 4, ["Go domandà un mazo de fiori. I me ga dà una Repel. Ma profumada."]]],
     157 => [[13, 7, "NPC 07", 4, ["Le pile le xe sempre finide. Su un'isola piena de corente!"]]],
     158 => [[13, 7, "NPC 27", 4, ["El reparto dei surgelai xe tuta l'isola."]]],
-    159 => [[13, 7, "NPC 17", 4, ["El scontrin me xe rivà prima che pagasi. Qua xe tuto un fià strano."]]],
+    159 => [[13, 7, "NPC 17", 4, ["El scontrin me xe rivà prima che pagassi. Qua xe tuto un fià strano."]]],
     160 => [[13, 7, "NPC 19", 4, ["El gelato? Se te lo compri qua, te lo bevi."]]],
     161 => [[13, 7, "NPC 22", 4, ["Son vignuda per el late e son andada via con una sfera de cristal. Come sempre."]]],
     162 => [[13, 7, "trainer_CRUSHGIRL", 4, ["I sachi de patate qua se compra a peso. E dopo te li porti a casa de corsa."]]]
@@ -384,7 +384,7 @@ module MuiaIsole
     if ORDINE_LAMPADE[impizade] != i
       pbSEPlay("GUI sel buzzer") rescue nil
       (0..3).each { |k| cambia(1840 + k, false) }
-      pbMessage(_INTL("Un supio giazà distuda tute le lampade. Una vose disi: \"No xe el suo turno...\""))
+      pbMessage(_INTL("Un sofio giazà distuda tute le lampade. Una vose disi: \"No xe el suo turno...\""))
       return
     end
     pbSEPlay("GUI sel decision") rescue nil

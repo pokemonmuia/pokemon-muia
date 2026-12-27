@@ -139,7 +139,7 @@ module MuiaMondo
      "Qua al Mandracchio pesco solo pokemon grossi! E stasera, un foresto.",
      "Ogi no ciapa gnente.", [7, 7]],
     [956, 76, 45, 10, :BLACKBELT,  "Nino",    [:MACHOP, :TYROGUE, :MANKEY],
-     "Pina me ga alenà: prima de ela te ga de passar de mi! Cento flessioni e una lota.",
+     "Pina me ga alenà: prima de ela te ga de passar de mi! Zento flessioni e una lota.",
      "Va', che Pina te speta.", [7, 7]]
   ]
 

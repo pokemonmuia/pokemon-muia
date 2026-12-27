@@ -339,8 +339,8 @@ module MuiaStoria
       [tubo, "TUBO", "E mi, el gran pulotto, son scampà. Go perso el capel in mar e la dignità in Comun."],
       [tubo, "TUBO", "La conosso quela vose. La conosso ben. Ma no me vien in mente..."],
       [tubo, "TUBO", "E desso go perso anca Argo. El mio can. In piazza el se ga spaventà ed el xe corso via. El ga de esser ai Giardinetti: ghe piasi l'erba alta."],
-      [tubo, "TUBO", "Mi là no posso andar, la gente me varda. Te... te me lo zerchi ti? Per piaser."],
-      [nil, nil, "Xe la prima volta che Tubo disi 'per piaser'."]
+      [tubo, "TUBO", "Mi là no posso andar, la gente me varda. Te... te me lo zerchi ti? Per piazer."],
+      [nil, nil, "Xe la prima volta che Tubo disi 'per piazer'."]
     ])
     return true
   end
