@@ -1,13 +1,13 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
 [CAMPER,Liam]
-LoseText = A very good battle, indeed!
+LoseText = Bela lota, no go gnente de dir!
 Pokemon = DIGLETT,10
 Pokemon = BONSLY,11
 #-------------------------------
 [LEADER_Brock,Brock]
 Items = FULLRESTORE,FULLRESTORE
-LoseText = Very good.
+LoseText = Bravo, mulo.
 Pokemon = GEODUDE,12
     Moves = DEFENSECURL,HEADSMASH,ROCKPOLISH,ROCKTHROW
     AbilityIndex = 0
@@ -24,60 +24,60 @@ Pokemon = ONIX,14
     Ball = HEAVYBALL
 #-------------------------------
 [TEAMROCKET_M,Grunt,1]
-LoseText = You're too good for me!
+LoseText = Te son tropo forte per mi!
 Pokemon = WEEPINBELL,21
     Shadow = true
 #-------------------------------
 [TEAMROCKET_F,Grunt,1]
-LoseText = You're too good for me!
+LoseText = Te son tropo forte per mi!
 Pokemon = BURMY,19
 Pokemon = WINGULL,19
 Pokemon = ELECTABUZZ,20
     Shadow = true
 #-------------------------------
 [YOUNGSTER,Ben]
-LoseText = Aww, I lost.
+LoseText = Uff, go perso.
 Pokemon = RATTATA,11
 Pokemon = EKANS,11
 #-------------------------------
 [CAMPER,Jeff]
-LoseText = A very good battle, indeed!
+LoseText = Bela lota, no go gnente de dir!
 Pokemon = SPEAROW,16
 Pokemon = SENTRET,16
 #-------------------------------
 [CAMPER,Jeff,1]
-LoseText = You beat me again!
+LoseText = Te me ga batù de novo!
 Pokemon = FEAROW,29
 Pokemon = FURRET,29
 #-------------------------------
 [PICNICKER,Susie]
-LoseText = Defeated! Oh my!
+LoseText = Batuda! Mama mia!
 Pokemon = MEOWTH,18
 #-------------------------------
 [PICNICKER,Susie,1]
-LoseText = Defeated! Oh my!
+LoseText = Batuda! Mama mia!
 Pokemon = PERSIAN,32
 #-------------------------------
 [HIKER,Ford]
-LoseText = You're too good for me!
+LoseText = Te son tropo forte per mi!
 Pokemon = MACHOP,19
 #-------------------------------
 [FISHERMAN,Andrew]
-LoseText = Washed out!
+LoseText = Son finì a mollo!
 Pokemon = MAGIKARP,14
 Pokemon = MAGIKARP,18
 #-------------------------------
 [BEAUTY,Bridget]
-LoseText = My Skitty!
+LoseText = El mio Skitty!
 Pokemon = SKITTY,18
 #-------------------------------
 [LASS,Crissy]
-LoseText = You didn't have to win so convincingly!
+LoseText = No iera miga bisogno de vinzer cussì!
 Pokemon = PLUSLE,17
 Pokemon = MINUN,17
 #-------------------------------
 [COOLCOUPLE,Alice & Bob]
-LoseText = Our teamwork failed!
+LoseText = In do no semo boni de far uno!
 Pokemon = TURTWIG,19
 Pokemon = CHIMCHAR,19
 #-------------------------------
@@ -86,30 +86,30 @@ LoseText = ...
 Pokemon = COMBUSKEN,19
 #-------------------------------
 [SWIMMER2_F,Ariel]
-LoseText = Washed out!
+LoseText = Son finì a mollo!
 Pokemon = STARYU,15
 Pokemon = GOLDEEN,11
 #-------------------------------
 [RIVAL1,Blue]
-LoseText = Not too shabby.
+LoseText = Mica mal.
 Pokemon = PIDGEOTTO,17
 Pokemon = RATTATA,15
 Pokemon = BULBASAUR,18
 #-------------------------------
 [RIVAL1,Blue,1]
-LoseText = Not too shabby.
+LoseText = Mica mal.
 Pokemon = PIDGEOTTO,17
 Pokemon = RATTATA,15
 Pokemon = CHARMANDER,18
 #-------------------------------
 [RIVAL1,Blue,2]
-LoseText = Not too shabby.
+LoseText = Mica mal.
 Pokemon = PIDGEOTTO,17
 Pokemon = RATTATA,15
 Pokemon = SQUIRTLE,18
 #-------------------------------
 [CHAMPION,Blue]
-LoseText = A good battle indeed!
+LoseText = Bela lota, sul serio!
 Pokemon = VENUSAUR,63
     Item = SITRUSBERRY
 Pokemon = CHARIZARD,63
@@ -165,7 +165,7 @@ Pokemon = PIKACHU,24
 # 4. GHIACCIO - Brivido - Lv 27-29
 [LEADER_BRIVIDO,Nane]
 Items = HYPERPOTION,HYPERPOTION
-LoseText = Brr... me xe vegnù i brividi, e no xe gnanca el fredo!
+LoseText = Brr... me xe vignù i brividi, e no xe gnanca el fredo!
 Pokemon = SNEASEL,27
     Moves = ICESHARD,QUICKATTACK,METALCLAW,HONECLAWS
 Pokemon = PILOSWINE,27
@@ -193,7 +193,7 @@ Pokemon = DUSCLOPS,34
 # 6. FUOCO - Ongia - Lv 37-39
 [LEADER_ONGIA,Toni]
 Items = HYPERPOTION,FULLRESTORE
-LoseText = Te me ga studà come una cicca in tel mar!
+LoseText = Te me ga distudà come una cicca in mar!
 Pokemon = TORKOAL,37
     Moves = LAVAPLUME,PROTECT,IRONDEFENSE,CURSE
 Pokemon = MAGMAR,37

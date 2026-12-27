@@ -18,7 +18,7 @@ MenuHandlers.add(:options_menu, :dynamic_music, {
   "order"       => 25,
   "type"        => EnumOption,
   "parameters"  => [_INTL("Sì"), _INTL("No")],
-  "description" => _INTL("La musica cambia col momento: zorno e note, e tension in lota."),
+  "description" => _INTL("La musica cambia col momento: giorno e note, e tension in lota."),
   "condition"   => proc { next DynamicMusic::ENABLED },
   "get_proc"    => proc { next $PokemonSystem.dynamic_music },
   "set_proc"    => proc { |value, _scene|

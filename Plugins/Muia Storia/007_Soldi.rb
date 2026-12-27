@@ -12,7 +12,7 @@ module MuiaStoria
   FRASI_SCHEI = [
     "Soto el pel del pokemon ghe iera {1} Poké$!",
     "El pokemon ga perso el portafoi: dentro ghe iera {1} Poké$.",
-    "Te trovi {1} Poké$ par tera. Muia xe generosa!",
+    "Te trovi {1} Poké$ per tera. Muia xe generosa!",
     "Tra l'erba lusi qualcossa: {1} Poké$!"
   ]
 

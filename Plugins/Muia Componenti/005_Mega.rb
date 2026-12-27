@@ -113,27 +113,27 @@ module MuiaMega
     evento.turn_toward_player if evento
     d = dati
     if d[:pietra_starter]
-      pbMessage(_INTL("{1}: Le megapietre xe sconte in Poké Ball par tuta Muja: dai moli fin al Castel. Varda ben nei cantoni!", NOME))
-      pbMessage(_INTL("{1}: Ricordite: in lota una megaevoluzion sola, e el Pokémon deve tignir in man la so pietra.", NOME))
+      pbMessage(_INTL("{1}: Le megapietre xe sconte in Poké Ball per tuta Muia: dai moli fin al Castel. Varda ben nei cantoni!", NOME))
+      pbMessage(_INTL("{1}: Ricordite: in lota una megaevoluzion sola, e el Pokémon deve tignir in man la sua pietra.", NOME))
       return
     end
     if !d[:cerchio]
-      pbMessage(_INTL("{1}: Ehi, ti! Sì, proprio ti, col zaino. Te go visto rivar coi to Pokémon.", NOME))
+      pbMessage(_INTL("{1}: Ehi, ti! Sì, proprio ti, col zaino. Te go visto rivar coi tui Pokémon.", NOME))
       pbMessage(_INTL("{1}: Son el profesor Gasparo, studio la megaevoluzion. Ve' qua che te fazo veder una roba.", NOME))
-      pbMessage(_INTL("{1}: Questo xe el Megacerchio, el megabracial. Con questo al polso, el to Pokémon pol megaevolverse in lota.", NOME))
+      pbMessage(_INTL("{1}: Questo xe el Megacerchio, el megabracial. Con questo al polso, el tuo Pokémon pol megaevolverse in lota.", NOME))
       return if !pbReceiveItem(:MEGARING)
       d[:cerchio] = true
     end
     pietra = pietra_starter
     if !pietra
-      pbMessage(_INTL("{1}: Par la megapietra del to primo Pokémon torna quando te ga un compagno de viagio.", NOME))
+      pbMessage(_INTL("{1}: Per la megapietra del tuo primo Pokémon torna quando te ga un compagno de viagio.", NOME))
       return
     end
-    pbMessage(_INTL("{1}: E questa xe par el to primo compagno: quando el diventa {2}, el pol megaevolverse!", NOME, nome_starter(pietra)))
+    pbMessage(_INTL("{1}: E questa xe per el tuo primo compagno: quando el diventa {2}, el pol megaevolverse!", NOME, nome_starter(pietra)))
     return if !pbReceiveItem(pietra)
     d[:pietra_starter] = true
     pbMessage(_INTL("{1}: Dàghela de tignir al Pokémon, e in lota struca el boton MEGA prima de sceglier la mossa.", NOME))
-    pbMessage(_INTL("{1}: Altre megapietre xe sconte in Poké Ball in giro par Muja. Se te le trovi, ocio a chi che te le dà de tignir!", NOME))
+    pbMessage(_INTL("{1}: Altre megapietre xe sconte in Poké Ball in giro per Muia. Se te le trovi, ocio a chi che te le dà de tignir!", NOME))
   end
 
   #-----------------------------------------------------------------------------

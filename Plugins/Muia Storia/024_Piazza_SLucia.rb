@@ -28,9 +28,9 @@ module MuiaStoria
   # [ID, x, y, specie, grafica, unico?, bolli minimi, se movi?, frase]
   BESTIE_SLUCIA = [
     [1460,  5, 21, :PIDGEY,  "Muia Pidgey", false, 0, true,
-     "Un Pidgey sta becolando le fregole soto i ombreloni. El te varda storto!"],
+     "Un Pidgey beca le fregole soto i ombreloni. El te varda storto!"],
     [1461, 12, 25, :PIDGEY,  "Muia Pidgey", false, 0, true,
-     "Un Pidgey ga puntà el to panin. El riva!"],
+     "Un Pidgey ga puntà el tuo panin. El riva!"],
     [1462,  4,  3, :PIKACHU, "Muia Pikachu", true, 0, false,
      "Un Pikachu! El rosiga i fili dela luce del rion. El te ga visto!"],
     [1463,  3, 31, :SNORLAX, "Muia Snorlax", true, 3, false,

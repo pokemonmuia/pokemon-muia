@@ -21,7 +21,7 @@ module MuiaStoria
   def self.sacrestan
     dì("SACRESTAN", _INTL("Benvignù a Muggia Vecia. Qua ghe iera la Muia vecia, sul monte, prima che i la distrudi nel Medioevo."))
     dì("SACRESTAN", _INTL("De tuto el paese xe restada solo la basilica de Santa Maria Assunta. La ga più de mile ani, mulo."))
-    dì("SACRESTAN", _INTL("I muiesani xe andai zo al mar e i ga fato la Muia de desso. Ma el cuor, dicono, el xe restà qua su."))
+    dì("SACRESTAN", _INTL("I muiesani xe andai zo al mar e i ga fato la Muia de desso. Ma el cuor, i disi, el xe restà qua su."))
     if !$game_self_switches[[MAPA_COLINA, 1402, "A"]] && GameData::Item.exists?(:SOOTHEBELL)
       dì("SACRESTAN", _INTL("Ciol, xe una campanela vecia dela basilica. I pokemon che la porta se vol più ben."))
       $game_self_switches[[MAPA_COLINA, 1402, "A"]] = true if pbReceiveItem(:SOOTHEBELL)
@@ -79,7 +79,7 @@ module MuiaStoria
      ["SIORA ORNELLA", "Toni dela Ongia el xe in Piazza dela Repubblica a bever spritz. Come sempre. Va' prima che el ghe ne bevi un altro."]],
     [["SINDACO POCHIBORI", "Sie bolli... Go fato rifar la serada dela porta del Comun. Cussì, per sicureza."],
      ["SINDACO POCHIBORI", "Licia dela Trottola la xe in Via Roma. Ela sa za che te rivi: la lo ga visto nele carte. Mi inveze no lo gavevo previsto."]],
-    [["DEI IAN", "Sete bolli! Mulo, te son una leggenda. Al bar i ga za fato el panin col to nome: el 'Foresto', con persuto e cren."],
+    [["DEI IAN", "Sete bolli! Mulo, te son una leggenda. Al bar i ga za fato el panin col tuo nome: el 'Foresto', con persuto e cren."],
      ["DEI IAN", "L'ultima xe Pina dei Bulli e Pupe, al Mandracchio. La fa cento flessioni prima de colazion. Ocio."]],
     [["SINDACO POCHIBORI", "...Oto bolli. Va ben. Te speto al Castel. I Super 4 xe pronti. Anca Tubo, che el se ga stirà la divisa."],
      ["SINDACO POCHIBORI", "E se te me bati... l'ordinanza la firmi ti. Ma no te me baterà. Credo. Spero."]]

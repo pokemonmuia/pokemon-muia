@@ -42,14 +42,14 @@ module MuiaPokegear
       MuiaStoria.dì("MAMA", _INTL("Ciao Picio! Ma varda come che te son conzà... i tui pokemon xe tuti sfinidi!"))
       MuiaStoria.dì("MAMA", _INTL("Te son un foresto, te gira in tondo tra le cali e po' te finissi KO in qualche canton."))
     else
-      MuiaStoria.dì("MAMA", _INTL("Ciao Picio! Un bollo za? Brao! Ma te son ancora un foresto: no te sa gnanca dove che xe el marcà."))
+      MuiaStoria.dì("MAMA", _INTL("Ciao Picio! Un bollo za? Bravo! Ma te son ancora un foresto: no te sa gnanca dove che xe el marcà."))
     end
-    MuiaStoria.dì("MAMA", _INTL("Ciol, xe el POKÉGEAR de to zio. El lo doprava per ciamar la nona e scoltar Radio Capodistria."))
+    MuiaStoria.dì("MAMA", _INTL("Ciol, xe el POKÉGEAR de tuo zio. El lo doprava per ciamar la nona e scoltar Radio Capodistria."))
     pbMEPlay("Item get") rescue nil
     $player.has_pokegear = true
     pbMessage(_INTL("{1} ga ciapà el POKÉGEAR!", $player.name))
     MuiaStoria.dì("MAMA", _INTL("Drento ghe xe la MAPA: almeno no te se perdi più, foresto. E el TELEFONO: ciamime ogni tanto, che no te me ciami mai!"))
-    MuiaStoria.dì("MAMA", _INTL("Lo trovi nel menu. E se qualchedun te dà el so numero, el resta drento."))
+    MuiaStoria.dì("MAMA", _INTL("Lo trovi nel menu. E se qualchedun te dà el suo numero, el resta drento."))
     ev&.erase
   end
 
@@ -124,12 +124,12 @@ module MuiaPokegear
 
   FRASI_MAMA = [
     "Picio! Te ga magnà? No sta magnar solo pizze al taglio in Piazza.",
-    "Xe vegnù la vicina a domandar de ti. Ghe go dito che te son a far el campion.",
+    "Xe vignù la vicina a domandar de ti. Ghe go dito che te son a far el campion.",
     "Ricordite de cambiar le mudande, che i pokemon no se acorzi ma i altri sì.",
-    "To zio domanda se te ga trovà el so ombrela. Quel del Pokégear, sì.",
+    "Tuo zio domanda se te ga trovà el suo ombrela. Quel del Pokégear, sì.",
     "Se te vedi el Delfin Verde, saludime el capitan. Ma no sta montar senza el bollo!",
     "Go fato la jota. Se te torni a casa, ghe ne xe ancora.",
-    "No sta far tardi, che de sera in Muja Vecia tira la bora."
+    "No sta far tardi, che de sera in Muia Vecia tira la bora."
   ]
 
   def telefono

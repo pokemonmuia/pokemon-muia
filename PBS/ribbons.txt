@@ -1,401 +1,401 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
 [HOENNCOOL]
-Name = Cool Ribbon
+Name = Fiocco Classe
 IconPosition = 0
-Description = Hoenn Cool Contest Normal Rank winner!
+Description = Ha vinto la Gara di Classe di Hoenn, categoria Normale!
 #-------------------------------
 [HOENNCOOLSUPER]
-Name = Cool Ribbon Super
+Name = Fiocco Classe Super
 IconPosition = 1
-Description = Hoenn Cool Contest Super Rank winner!
+Description = Ha vinto la Gara di Classe di Hoenn, categoria Super!
 #-------------------------------
 [HOENNCOOLHYPER]
-Name = Cool Ribbon Hyper
+Name = Fiocco Classe Iper
 IconPosition = 2
-Description = Hoenn Cool Contest Hyper Rank winner!
+Description = Ha vinto la Gara di Classe di Hoenn, categoria Iper!
 #-------------------------------
 [HOENNCOOLMASTER]
-Name = Cool Ribbon Master
+Name = Fiocco Classe Master
 IconPosition = 3
-Description = Hoenn Cool Contest Master Rank winner!
+Description = Ha vinto la Gara di Classe di Hoenn, categoria Master!
 #-------------------------------
 [HOENNBEAUTY]
-Name = Beauty Ribbon
+Name = Fiocco Bellezza
 IconPosition = 4
-Description = Hoenn Beauty Contest Normal Rank winner!
+Description = Ha vinto la Gara di Bellezza di Hoenn, categoria Normale!
 #-------------------------------
 [HOENNBEAUTYSUPER]
-Name = Beauty Ribbon Super
+Name = Fiocco Bellezza Super
 IconPosition = 5
-Description = Hoenn Beauty Contest Super Rank winner!
+Description = Ha vinto la Gara di Bellezza di Hoenn, categoria Super!
 #-------------------------------
 [HOENNBEAUTYHYPER]
-Name = Beauty Ribbon Hyper
+Name = Fiocco Bellezza Iper
 IconPosition = 6
-Description = Hoenn Beauty Contest Hyper Rank winner!
+Description = Ha vinto la Gara di Bellezza di Hoenn, categoria Iper!
 #-------------------------------
 [HOENNBEAUTYMASTER]
-Name = Beauty Ribbon Master
+Name = Fiocco Bellezza Master
 IconPosition = 7
-Description = Hoenn Beauty Contest Master Rank winner!
+Description = Ha vinto la Gara di Bellezza di Hoenn, categoria Master!
 #-------------------------------
 [HOENNCUTE]
-Name = Cute Ribbon
+Name = Fiocco Grazia
 IconPosition = 8
-Description = Hoenn Cute Contest Normal Rank winner!
+Description = Ha vinto la Gara di Grazia di Hoenn, categoria Normale!
 #-------------------------------
 [HOENNCUTESUPER]
-Name = Cute Ribbon Super
+Name = Fiocco Grazia Super
 IconPosition = 9
-Description = Hoenn Cute Contest Super Rank winner!
+Description = Ha vinto la Gara di Grazia di Hoenn, categoria Super!
 #-------------------------------
 [HOENNCUTEHYPER]
-Name = Cute Ribbon Hyper
+Name = Fiocco Grazia Iper
 IconPosition = 10
-Description = Hoenn Cute Contest Hyper Rank winner!
+Description = Ha vinto la Gara di Grazia di Hoenn, categoria Iper!
 #-------------------------------
 [HOENNCUTEMASTER]
-Name = Cute Ribbon Master
+Name = Fiocco Grazia Master
 IconPosition = 11
-Description = Hoenn Cute Contest Master Rank winner!
+Description = Ha vinto la Gara di Grazia di Hoenn, categoria Master!
 #-------------------------------
 [HOENNSMART]
-Name = Smart Ribbon
+Name = Fiocco Acume
 IconPosition = 12
-Description = Hoenn Smart Contest Normal Rank winner!
+Description = Ha vinto la Gara di Acume di Hoenn, categoria Normale!
 #-------------------------------
 [HOENNSMARTSUPER]
-Name = Smart Ribbon Super
+Name = Fiocco Acume Super
 IconPosition = 13
-Description = Hoenn Smart Contest Super Rank winner!
+Description = Ha vinto la Gara di Acume di Hoenn, categoria Super!
 #-------------------------------
 [HOENNSMARTHYPER]
-Name = Smart Ribbon Hyper
+Name = Fiocco Acume Iper
 IconPosition = 14
-Description = Hoenn Smart Contest Hyper Rank winner!
+Description = Ha vinto la Gara di Acume di Hoenn, categoria Iper!
 #-------------------------------
 [HOENNSMARTMASTER]
-Name = Smart Ribbon Master
+Name = Fiocco Acume Master
 IconPosition = 15
-Description = Hoenn Smart Contest Master Rank winner!
+Description = Ha vinto la Gara di Acume di Hoenn, categoria Master!
 #-------------------------------
 [HOENNTOUGH]
-Name = Tough Ribbon
+Name = Fiocco Grinta
 IconPosition = 16
-Description = Hoenn Tough Contest Normal Rank winner!
+Description = Ha vinto la Gara di Grinta di Hoenn, categoria Normale!
 #-------------------------------
 [HOENNTOUGHSUPER]
-Name = Tough Ribbon Super
+Name = Fiocco Grinta Super
 IconPosition = 17
-Description = Hoenn Tough Contest Super Rank winner!
+Description = Ha vinto la Gara di Grinta di Hoenn, categoria Super!
 #-------------------------------
 [HOENNTOUGHHYPER]
-Name = Tough Ribbon Hyper
+Name = Fiocco Grinta Iper
 IconPosition = 18
-Description = Hoenn Tough Contest Hyper Rank winner!
+Description = Ha vinto la Gara di Grinta di Hoenn, categoria Iper!
 #-------------------------------
 [HOENNTOUGHMASTER]
-Name = Tough Ribbon Master
+Name = Fiocco Grinta Master
 IconPosition = 19
-Description = Hoenn Tough Contest Master Rank winner!
+Description = Ha vinto la Gara di Grinta di Hoenn, categoria Master!
 #-------------------------------
 [SINNOHCOOL]
-Name = Cool Ribbon
+Name = Fiocco Classe
 IconPosition = 20
-Description = Super Contest Cool Category Normal Rank winner!
+Description = Ha vinto la Supergara di Classe, categoria Normale!
 #-------------------------------
 [SINNOHCOOLSUPER]
-Name = Cool Ribbon Great
+Name = Fiocco Classe Mega
 IconPosition = 21
-Description = Super Contest Cool Category Great Rank winner!
+Description = Ha vinto la Supergara di Classe, categoria Mega!
 #-------------------------------
 [SINNOHCOOLHYPER]
-Name = Cool Ribbon Ultra
+Name = Fiocco Classe Ultra
 IconPosition = 22
-Description = Super Contest Cool Category Ultra Rank winner!
+Description = Ha vinto la Supergara di Classe, categoria Ultra!
 #-------------------------------
 [SINNOHCOOLMASTER]
-Name = Cool Ribbon Master
+Name = Fiocco Classe Master
 IconPosition = 23
-Description = Super Contest Cool Category Master Rank winner!
+Description = Ha vinto la Supergara di Classe, categoria Master!
 #-------------------------------
 [SINNOHBEAUTY]
-Name = Beauty Ribbon
+Name = Fiocco Bellezza
 IconPosition = 24
-Description = Super Contest Beauty Category Normal Rank winner!
+Description = Ha vinto la Supergara di Bellezza, categoria Normale!
 #-------------------------------
 [SINNOHBEAUTYSUPER]
-Name = Beauty Ribbon Great
+Name = Fiocco Bellezza Mega
 IconPosition = 25
-Description = Super Contest Beauty Category Great Rank winner!
+Description = Ha vinto la Supergara di Bellezza, categoria Mega!
 #-------------------------------
 [SINNOHBEAUTYHYPER]
-Name = Beauty Ribbon Ultra
+Name = Fiocco Bellezza Ultra
 IconPosition = 26
-Description = Super Contest Beauty Category Ultra Rank winner!
+Description = Ha vinto la Supergara di Bellezza, categoria Ultra!
 #-------------------------------
 [SINNOHBEAUTYMASTER]
-Name = Beauty Ribbon Master
+Name = Fiocco Bellezza Master
 IconPosition = 27
-Description = Super Contest Beauty Category Master Rank winner!
+Description = Ha vinto la Supergara di Bellezza, categoria Master!
 #-------------------------------
 [SINNOHCUTE]
-Name = Cute Ribbon
+Name = Fiocco Grazia
 IconPosition = 28
-Description = Super Contest Cute Category Normal Rank winner!
+Description = Ha vinto la Supergara di Grazia, categoria Normale!
 #-------------------------------
 [SINNOHCUTESUPER]
-Name = Cute Ribbon Great
+Name = Fiocco Grazia Mega
 IconPosition = 29
-Description = Super Contest Cute Category Great Rank winner!
+Description = Ha vinto la Supergara di Grazia, categoria Mega!
 #-------------------------------
 [SINNOHCUTEHYPER]
-Name = Cute Ribbon Ultra
+Name = Fiocco Grazia Ultra
 IconPosition = 30
-Description = Super Contest Cute Category Ultra Rank winner!
+Description = Ha vinto la Supergara di Grazia, categoria Ultra!
 #-------------------------------
 [SINNOHCUTEMASTER]
-Name = Cute Ribbon Master
+Name = Fiocco Grazia Master
 IconPosition = 31
-Description = Super Contest Cute Category Master Rank winner!
+Description = Ha vinto la Supergara di Grazia, categoria Master!
 #-------------------------------
 [SINNOHSMART]
-Name = Smart Ribbon
+Name = Fiocco Acume
 IconPosition = 32
-Description = Super Contest Smart Category Normal Rank winner!
+Description = Ha vinto la Supergara di Acume, categoria Normale!
 #-------------------------------
 [SINNOHSMARTSUPER]
-Name = Smart Ribbon Great
+Name = Fiocco Acume Mega
 IconPosition = 33
-Description = Super Contest Smart Category Great Rank winner!
+Description = Ha vinto la Supergara di Acume, categoria Mega!
 #-------------------------------
 [SINNOHSMARTHYPER]
-Name = Smart Ribbon Ultra
+Name = Fiocco Acume Ultra
 IconPosition = 34
-Description = Super Contest Smart Category Ultra Rank winner!
+Description = Ha vinto la Supergara di Acume, categoria Ultra!
 #-------------------------------
 [SINNOHSMARTMASTER]
-Name = Smart Ribbon Master
+Name = Fiocco Acume Master
 IconPosition = 35
-Description = Super Contest Smart Category Master Rank winner!
+Description = Ha vinto la Supergara di Acume, categoria Master!
 #-------------------------------
 [SINNOHTOUGH]
-Name = Tough Ribbon
+Name = Fiocco Grinta
 IconPosition = 36
-Description = Super Contest Tough Category Normal Rank winner!
+Description = Ha vinto la Supergara di Grinta, categoria Normale!
 #-------------------------------
 [SINNOHTOUGHSUPER]
-Name = Tough Ribbon Great
+Name = Fiocco Grinta Mega
 IconPosition = 37
-Description = Super Contest Tough Category Great Rank winner!
+Description = Ha vinto la Supergara di Grinta, categoria Mega!
 #-------------------------------
 [SINNOHTOUGHHYPER]
-Name = Tough Ribbon Ultra
+Name = Fiocco Grinta Ultra
 IconPosition = 38
-Description = Super Contest Tough Category Ultra Rank winner!
+Description = Ha vinto la Supergara di Grinta, categoria Ultra!
 #-------------------------------
 [SINNOHTOUGHMASTER]
-Name = Tough Ribbon Master
+Name = Fiocco Grinta Master
 IconPosition = 39
-Description = Super Contest Tough Category Master Rank winner!
+Description = Ha vinto la Supergara di Grinta, categoria Master!
 #-------------------------------
 [WINNING]
-Name = Winning Ribbon
+Name = Fiocco Vincente
 IconPosition = 40
-Description = Ribbon awarded for clearing Hoenn's Battle Tower's Lv. 50 challenge.
+Description = Ha superato la sfida L. 50 della Torre Lotta di Hoenn.
 #-------------------------------
 [VICTORY]
-Name = Victory Ribbon
+Name = Fiocco Vittoria
 IconPosition = 41
-Description = Ribbon awarded for clearing Hoenn's Battle Tower's Lv. 100 challenge.
+Description = Ha superato la sfida L. 100 della Torre Lotta di Hoenn.
 #-------------------------------
 [ABILITY]
-Name = Ability Ribbon
+Name = Fiocco Abilità
 IconPosition = 42
-Description = A Ribbon awarded for defeating the Tower Tycoon at the Battle Tower.
+Description = Ha battuto l'Asso della Torre Lotta.
 #-------------------------------
 [GREATABILITY]
-Name = Great Ability Ribbon
+Name = Fiocco Grandabilità
 IconPosition = 43
-Description = A Ribbon awarded for defeating the Tower Tycoon at the Battle Tower.
+Description = Ha battuto l'Asso della Torre Lotta.
 #-------------------------------
 [DOUBLEABILITY]
-Name = Double Ability Ribbon
+Name = Fiocco Abilità Doppia
 IconPosition = 44
-Description = A Ribbon awarded for completing the Battle Tower Double challenge.
+Description = Ha superato la sfida in doppio della Torre Lotta.
 #-------------------------------
 [MULTIABILITY]
-Name = Multi Ability Ribbon
+Name = Fiocco Abilità Multipla
 IconPosition = 45
-Description = A Ribbon awarded for completing the Battle Tower Multi challenge.
+Description = Ha superato la multisfida della Torre Lotta.
 #-------------------------------
 [PAIRABILITY]
-Name = Pair Ability Ribbon
+Name = Fiocco Abilità di Coppia
 IconPosition = 46
-Description = A Ribbon awarded for completing the Battle Tower Link Multi challenge.
+Description = Ha superato la multisfida in collegamento della Torre Lotta.
 #-------------------------------
 [WORLDABILITY]
-Name = World Ability Ribbon
+Name = Fiocco Abilità Mondiale
 IconPosition = 47
-Description = A Ribbon awarded for completing the Wi-Fi Battle Tower challenge.
+Description = Ha superato la sfida Wi-Fi della Torre Lotta.
 #-------------------------------
 [CHAMPION]
-Name = Champion Ribbon
+Name = Fiocco Campione
 IconPosition = 48
-Description = Ribbon for clearing the Pokémon League and entering the Hall of Fame in another region.
+Description = Ha vinto la Lega Pokémon ed è entrato nella Sala d'Onore di un'altra regione.
 #-------------------------------
 [SINNOHCHAMP]
-Name = Sinnoh Champ Ribbon
+Name = Fiocco Campione di Sinnoh
 IconPosition = 49
-Description = Ribbon awarded for beating the Sinnoh Champion and entering the Hall of Fame.
+Description = Ha battuto il Campione di Sinnoh ed è entrato nella Sala d'Onore.
 #-------------------------------
 [RECORD]
-Name = Record Ribbon
+Name = Fiocco Record
 IconPosition = 50
-Description = A Ribbon awarded for setting an incredible record.
+Description = Premio per un record incredibile.
 #-------------------------------
 [EVENT]
-Name = Event Ribbon
+Name = Fiocco Evento
 IconPosition = 51
-Description = Pokémon Event Participation Ribbon.
+Description = Premio per aver partecipato a un evento Pokémon.
 #-------------------------------
 [LEGEND]
-Name = Legend Ribbon
+Name = Fiocco Leggenda
 IconPosition = 52
-Description = A Ribbon awarded for setting a legendary record.
+Description = Premio per un record leggendario.
 #-------------------------------
 [GORGEOUS]
-Name = Gorgeous Ribbon
+Name = Fiocco Sfarzoso
 IconPosition = 53
-Description = An extraordinarily gorgeous and extravagant Ribbon.
+Description = Un fiocco straordinariamente sfarzoso e stravagante.
 #-------------------------------
 [ROYAL]
-Name = Royal Ribbon
+Name = Fiocco Regale
 IconPosition = 54
-Description = An incredibly regal Ribbon with an air of nobility.
+Description = Un fiocco molto regale, dall'aria nobile.
 #-------------------------------
 [GORGEOUSROYAL]
-Name = Gorgeous Royal Ribbon
+Name = Fiocco Regal Sfarzo
 IconPosition = 55
-Description = A gorgeous and regal Ribbon that is the peak of fabulous.
+Description = Un fiocco sfarzoso e regale: più bello di così non si può.
 #-------------------------------
 [ALERT]
-Name = Alert Ribbon
+Name = Fiocco Vigile
 IconPosition = 56
-Description = A Ribbon for recalling an invigorating event that created life energy.
+Description = Ricorda un evento che ha dato nuova energia.
 #-------------------------------
 [SHOCK]
-Name = Shock Ribbon
+Name = Fiocco Emozione
 IconPosition = 57
-Description = A Ribbon for recalling a thrilling event that made life more exciting.
+Description = Ricorda un evento da brivido che ha reso la vita più emozionante.
 #-------------------------------
 [DOWNCAST]
-Name = Downcast Ribbon
+Name = Fiocco Malinconia
 IconPosition = 58
-Description = A Ribbon for recalling feelings of sadness that added spice to life.
+Description = Ricorda una tristezza che ha dato sapore alla vita.
 #-------------------------------
 [CARELESS]
-Name = Careless Ribbon
+Name = Fiocco Distrazione
 IconPosition = 59
-Description = A Ribbon for recalling a careless error that helped steer life decisions.
+Description = Ricorda un errore di distrazione che ha aiutato a scegliere la strada giusta.
 #-------------------------------
 [RELAX]
-Name = Relax Ribbon
+Name = Fiocco Relax
 IconPosition = 60
-Description = A Ribbon for recalling a refreshing event that added sparkle to life.
+Description = Ricorda un evento rilassante che ha dato brio alla vita.
 #-------------------------------
 [SNOOZE]
-Name = Snooze Ribbon
+Name = Fiocco Pisolino
 IconPosition = 61
-Description = A Ribbon for recalling a deep slumber that made life soothing.
+Description = Ricorda un sonno profondo che ha reso la vita più dolce.
 #-------------------------------
 [SMILE]
-Name = Smile Ribbon
+Name = Fiocco Sorriso
 IconPosition = 62
-Description = A Ribbon for recalling that smiles enrich the quality of life.
+Description = Ricorda che con un sorriso si vive meglio.
 #-------------------------------
 [FOOTPRINT]
-Name = Footprint Ribbon
+Name = Fiocco Orma
 IconPosition = 63
-Description = A Ribbon awarded to a Pokémon deemed to have a top-quality footprint.
+Description = Premio per un Pokémon dall'orma di prima qualità.
 #-------------------------------
 [ARTIST]
-Name = Artist Ribbon
+Name = Fiocco Artista
 IconPosition = 64
-Description = Ribbon awarded for being chosen as a super sketch model in Hoenn.
+Description = Scelto come modello per un superritratto a Hoenn.
 #-------------------------------
 [EFFORT]
-Name = Effort Ribbon
+Name = Fiocco Impegno
 IconPosition = 65
-Description = Ribbon awarded for being an exceptionally hard worker.
+Description = Premio per chi si è impegnato davvero tanto.
 #-------------------------------
 [BIRTHDAY]
-Name = Birthday Ribbon
+Name = Fiocco Compleanno
 IconPosition = 66
-Description = A Ribbon to celebrate a birthday.
+Description = Un fiocco per festeggiare un compleanno.
 #-------------------------------
 [SPECIAL]
-Name = Special Ribbon
+Name = Fiocco Speciale
 IconPosition = 67
-Description = A special Ribbon for a special day.
+Description = Un fiocco speciale per un giorno speciale.
 #-------------------------------
 [CLASSIC]
-Name = Classic Ribbon
+Name = Fiocco Classico
 IconPosition = 68
-Description = A Ribbon that proclaims love for Pokémon.
+Description = Un fiocco che dichiara l'amore per i Pokémon.
 #-------------------------------
 [PREMIER]
-Name = Premier Ribbon
+Name = Fiocco Première
 IconPosition = 69
-Description = Special Holiday Ribbon.
+Description = Fiocco speciale delle feste.
 #-------------------------------
 [SOUVENIR]
-Name = Souvenir Ribbon
+Name = Fiocco Ricordo
 IconPosition = 70
-Description = A Ribbon to cherish a special memory.
+Description = Un fiocco per custodire un ricordo speciale.
 #-------------------------------
 [WISHING]
-Name = Wishing Ribbon
+Name = Fiocco Desiderio
 IconPosition = 71
-Description = A Ribbon said to make your wish come true.
+Description = Si dice che faccia avverare i desideri.
 #-------------------------------
 [NATIONAL]
-Name = National Ribbon
+Name = Fiocco Nazionale
 IconPosition = 72
-Description = A Ribbon awarded for overcoming all difficult challenges.
+Description = Premio per aver superato tutte le sfide più difficili.
 #-------------------------------
 [COUNTRY]
-Name = Country Ribbon
+Name = Fiocco Paese
 IconPosition = 73
-Description = Pokémon League Champion Ribbon.
+Description = Fiocco del Campione della Lega Pokémon.
 #-------------------------------
 [BATTLECHAMPION]
-Name = Battle Champion Ribbon
+Name = Fiocco Campione di Lotta
 IconPosition = 74
-Description = Battle Competition Champion Ribbon.
+Description = Fiocco del campione delle gare di lotta.
 #-------------------------------
 [REGIONALCHAMPION]
-Name = Regional Champion Ribbon
+Name = Fiocco Campione Regionale
 IconPosition = 75
-Description = Pokémon World Championships Regional Champion Ribbon.
+Description = Fiocco del campione regionale dei Campionati Mondiali Pokémon.
 #-------------------------------
 [EARTH]
-Name = Earth Ribbon
+Name = Fiocco Terra
 IconPosition = 76
-Description = A Ribbon awarded for winning 100 matches in a row.
+Description = Premio per 100 vittorie di fila.
 #-------------------------------
 [WORLD]
-Name = World Ribbon
+Name = Fiocco Mondo
 IconPosition = 77
-Description = Pokémon League Champion Ribbon.
+Description = Fiocco del Campione della Lega Pokémon.
 #-------------------------------
 [NATIONALCHAMPION]
-Name = National Champion Ribbon
+Name = Fiocco Campione Nazionale
 IconPosition = 78
-Description = Pokémon World Championships National Champion Ribbon.
+Description = Fiocco del campione nazionale dei Campionati Mondiali Pokémon.
 #-------------------------------
 [WORLDCHAMPION]
-Name = World Champion Ribbon
+Name = Fiocco Campione del Mondo
 IconPosition = 79
-Description = Pokémon World Championships World Champion Ribbon.
+Description = Fiocco del campione del mondo dei Campionati Mondiali Pokémon.

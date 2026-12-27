@@ -904,7 +904,7 @@ const importaSalvataggi = async (file: File) => {
     esistenti.length > 0 &&
     !confirm(
       "In sto browser ghe xe za dei salvataggi. Se continuo, quei con lo stesso nome " +
-        "vien sostituii (ghe resta una copia vecia con " + COPIA_ESTENSIONE_VECCHIO +
+        "vien sostituidi (ghe resta una copia vecia con " + COPIA_ESTENSIONE_VECCHIO +
         "). Continuo?",
     )
   ) {

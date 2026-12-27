@@ -48,10 +48,10 @@ module MuiaMondo
      "Ti te son el foresto? Mi son el mulo più forte del Mandracchio! ...Dopo Pina. E dopo mio fradel.",
      "Bon, bon. Ma no sta dirghe a mio fradel.", [5, 0]],
     [941, 81, 20,  8, :YOUNGSTER,  "Mattia", [:PIDGEY, :SPEAROW],
-     "I mii uccei vola sora Caliterna da quando i xe nati. Ti, inveze, te son pena sbarcà!",
+     "I mii usei vola sora Caliterna da quando i xe nati. Ti, inveze, te son pena sbarcà!",
      "Va ben, va ben... te son più bravo de mi.", [5, 0]],
     [942, 81, 45, 10, :LASS,       "Giulia",  [:WINGULL, :PIKIPEK],
-     "In Caliterna tira sempre vento: i mii uccei xe abituadi. E ti, foresto, te xe abituà ala bora?",
+     "In Caliterna tira sempre vento: i mii usei xe abituadi. E ti, foresto, te son abituà ala bora?",
      "Mona mi a sfidarte...", [5, 0]],
     [943, 89, 10, 14, :BUGCATCHER, "Nicolò",  [:CATERPIE, :WEEDLE, :VENIPEDE],
      "Nele cali se trova le bestiole più bele! Anca i foresti, ogni tanto.",
@@ -78,10 +78,10 @@ module MuiaMondo
      "Me son sgretolà...", [7, 0]],
     [946, 90, 21, 12, :HIKER,      "Franco",  [:ROGGENROLA, :ONIX],
      "Su e zo per 'ste cale go le gambe de fero! Ti, foresto, te ga za el fià grosso?",
-     "Mejo che torno in osmiza.", [7, 0]],
+     "Meio che torno in osmiza.", [7, 0]],
     [947, 93, 15,  7, :BLACKBELT,  "Stefano", [:MACHOP, :MAKUHITA],
      "La Salita dele Mure me la fazo tuti i giorni de corsa! Desso che Tubo ga tolto el bloco, xe tuta mia.",
-     "Ahia... oggi no xe giornada.", [7, 0]],
+     "Ahia... ogi no xe giornada.", [7, 0]],
     [959, 92, 30,  8, :BIKER,      "Rico",    [:GRIMER, :KOFFING, :GROWLITHE],
      "Via Roma xe verta! Finalmente posso tornar a far rumor col motorin!",
      "Me se ga spento el motor.", [7, 0]],
@@ -98,17 +98,17 @@ module MuiaMondo
     # --- Dopo el primo bollo: Giardinetti (Nives) ---
     [948, 96,  6, 22, :AROMALADY,  "Sara",    [:ODDISH, :BELLSPROUT, :FOMANTIS],
      "Nives xe vignuda a bagnar le rose. Mi inveze bagno i foresti!",
-     "Che pecà, i fiori se ga sfiorì.", [7, 1]],
+     "Che pecà, i fiori xe sfioridi.", [7, 1]],
     [949, 96, 20,  6, :BUGCATCHER, "Tommaso", [:BUTTERFREE, :COMBEE, :NINCADA],
      "I Giardinetti xe pieni de bestie: le go ciapade tute! Manca solo un foresto.",
      "Torno a cercarghe nel'erba.", [7, 1]],
     # --- Muggia Vecia (dopo el secondo bollo) ---
     [971, 129,  5, 11, :HIKER,      "Escursionista Bruno", [:GEODUDE, :NIDORAN_M, :SANDSHREW],
-     "Son vignù su a piedi da Muia. Tre ore. Ma vuto meter la vista? E la lota dopo?",
+     "Son vignù su a piedi da Muia. Tre ore. Ma te vol meter la vista? E la lota dopo?",
      "Desso me toca tornar zo. A piedi. Altre tre ore.", [7, 2]],
     [972, 129, 24, 11, :BIRDKEEPER, "Ornitologa Lia", [:PIDGEOTTO, :STARLY, :HOOTHOOT],
-     "Qua su i uccei vola sora la basilica da mile ani. I mii, da tre settimane.",
-     "I mii uccei va a riposarse sul campanil.", [7, 2]],
+     "Qua su i usei vola sora la basilica da mile ani. I mii, da tre settimane.",
+     "I mii usei va a riposarse sul campanil.", [7, 2]],
     # --- Dopo el secondo: Vecio Squero (Marieta) ---
     [950, 83, 10,  6, :SAILOR,     "Bruno",   [:TENTACOOL, :KRABBY, :WINGULL],
      "Al Squero se riparava le barche. Mi riparo i foresti dopo che li bato!",
@@ -116,7 +116,7 @@ module MuiaMondo
     # --- Dopo el terzo: Molo C. Colombo (Nane) ---
     [967, 78, 20,  3, :FISHERMAN,  "Pescador Gino", [:MAGIKARP, :TENTACOOL, :HORSEA],
      "Te ga passà i pescadori in cima al molo? Alora te ga i bolli giusti. Vedemo se te ga anche la cana!",
-     "Oggi no ciapa gnente. Gnanca le lote.", [7, 3]],
+     "Ogi no ciapa gnente. Gnanca le lote.", [7, 3]],
     [968, 78, 40,  4, :SWIMMER_F,  "Ariana",  [:STARYU, :GOLDEEN, :WINGULL],
      "Nodo dal molo C. Colombo fin a Trieste ogni estate. Per tornar ciapo el Delfin, come ti. Ah, no, ti no te pol!",
      "Me ga vignù un crampo...", [7, 3]],
@@ -137,7 +137,7 @@ module MuiaMondo
     # --- Dopo el setimo: Mandracchio (Pina) ---
     [955, 76, 30,  7, :FISHERMAN,  "Bepi Pescador", [:MAGIKARP, :SEAKING, :SHELLDER],
      "Qua al Mandracchio pesco solo pokemon grossi! E stasera, un foresto.",
-     "Oggi no ciapa gnente.", [7, 7]],
+     "Ogi no ciapa gnente.", [7, 7]],
     [956, 76, 45, 10, :BLACKBELT,  "Nino",    [:MACHOP, :TYROGUE, :MANKEY],
      "Pina me ga alenà: prima de ela te ga de passar de mi! Cento flessioni e una lota.",
      "Va', che Pina te speta.", [7, 7]]
@@ -149,13 +149,13 @@ module MuiaMondo
   LEGA = [
     [961, 16, 2, :ELITEFOUR_Lorelei, "Nerina dei Super 4",
      [[:LAPRAS, 52], [:DEWGONG, 52], [:SLOWBRO, 53], [:CLOYSTER, 53], [:JYNX, 54]],
-     "Son la prima dei Super 4. El mar de Muja xe con mi!", "Te son forte. Va' avanti."],
+     "Son la prima dei Super 4. El mar de Muia xe con mi!", "Te son forte. Va' avanti."],
     [962, 18, 2, :ELITEFOUR_Lance, "Capitan Ugo dei Super 4",
      [[:GYARADOS, 53], [:DRAGONAIR, 53], [:AERODACTYL, 54], [:KINGDRA, 54], [:SALAMENCE, 55]],
      "Go navigà sete mari e go visto sete draghi. Ti te sarà l'otavo?", "Te ga el cuor de un vero muiesan."],
     [963, 24, 2, :ELITEFOUR_Agatha, "Nona Gigia dei Super 4",
      [[:GENGAR, 54], [:MISMAGIUS, 54], [:DUSKNOIR, 55], [:CHANDELURE, 55], [:GENGAR, 56]],
-     "Go visto passar sete sindaci, mulo. Desso vedemo ti.", "Ah, i zoveni de oggi..."],
+     "Go visto passar sete sindaci, mulo. Desso vedemo ti.", "Ah, i giovini de ogi..."],
     [964, 26, 2, :TUBO, "Tubo dei Super 4", :tubo,
      "Te lo gavevo dito che ghe iera uno che te conossevi ben! Ultimo dei Super 4: TUBO, Polizia Locale!",
      "...Va ben. Te ga vinto. Va' dal sindaco. Ma prima... fame un autografo. Per mio cugin."]
@@ -163,7 +163,7 @@ module MuiaMondo
   SINDACO = [965, 21, 2, :CHAMPION, "el Sindaco Pochibori",
     [[:PIDGEOT, 58], [:ALAKAZAM, 58], [:RHYPERIOR, 58], [:ARCANINE, 59], [:STARMIE, 59], [:CHARIZARD, 60]],
     "Te ricordi? 'Te pensi de esser meio de mi?' Desso vedemo se te ga fato esperienza!",
-    "No ghe credo... Muja ga un novo sindaco!"]
+    "No ghe credo... Muia ga un novo sindaco!"]
 
   # Banditor in Piazza Marconi: el te disi dove andar in base ale medaje
   BANDITOR = [966, 42, 29, 10, "NPC 01"]
@@ -180,16 +180,16 @@ module MuiaMondo
   ]
 
   def self.banditor
-    pbMessage(_INTL("BANDITOR: Sentì, sentì! Novità de Muja!"))
+    pbMessage(_INTL("BANDITOR: Sentì, sentì! Novità de Muia!"))
     if $game_variables[27] < 4
       pbMessage(_INTL("BANDITOR: Ti te son quel novo? Prima va' parlar col sindaco in Comun e con Dei ian."))
     elsif $game_variables[27] < 7
       pbMessage(_INTL("BANDITOR: Per via dela sfilata Via Roma xe transennada. Siora Ornella del Comun xe in Bar de Zuppo, e Tubo fa el posto de bloco in cima a Calle Puccini."))
     elsif batù?(SINDACO[0], LEGA_MAPA)
-      pbMessage(_INTL("BANDITOR: Viva el novo sindaco de Muja! Viva! E el Delfin Verde xe pronto in Molo dei Bersaglieri!"))
+      pbMessage(_INTL("BANDITOR: Viva el novo sindaco de Muia! Viva! E el Delfin Verde xe pronto in Molo dei Bersaglieri!"))
     else
       pbMessage(_INTL("BANDITOR: {1}", CONSIGLI[[$player.badge_count, 8].min]))
-      pbMessage(_INTL("BANDITOR: Se te ga i pokemon strachi, le vecie de Muja te li cura. Per comprar roba ghe xe el tabachin qua de fronte."))
+      pbMessage(_INTL("BANDITOR: Se te ga i pokemon strachi, le vecie de Muia te li cura. Per comprar roba ghe xe el tabachin qua de fronte."))
     end
   end
 
@@ -384,7 +384,7 @@ module MuiaMondo
   def self.sindaco
     id, _x, _y, tipo, nome, squadra, prima, dopo = SINDACO
     if batù?(id, LEGA_MAPA)
-      pbMessage(_INTL("{1}: Desso el sindaco de Muja te son ti. Trieste te speta, se te vol tornar.", nome))
+      pbMessage(_INTL("{1}: Desso el sindaco de Muia te son ti. Trieste te speta, se te vol tornar.", nome))
       return
     end
     if !lega_verta? || !LEGA.all? { |a| batù?(a[0], LEGA_MAPA) }
@@ -396,8 +396,8 @@ module MuiaMondo
     alenador = fa_alenador(tipo, nome, squadra, dopo)
     if TrainerBattle.start(alenador)
       segna_batù(id)
-      pbMessage(_INTL("{1}: Va ben, va ben. Muja xe tua.", nome))
-      pbMessage(_INTL("DEI IAN: Te ghe la ga fata! Te son el novo sindaco de Muja!"))
+      pbMessage(_INTL("{1}: Va ben, va ben. Muia xe tua.", nome))
+      pbMessage(_INTL("DEI IAN: Te ghe la ga fata! Te son el novo sindaco de Muia!"))
       pbMessage(_INTL("SINDACO POCHIBORI: Firma qua... e qua. L'ordinanza xe tua: el Delfin Verde te speta in Molo dei Bersaglieri."))
       MuiaStoria.aggiorna rescue nil
       pbHallOfFameEntry

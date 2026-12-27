@@ -46,7 +46,7 @@ Gender = Male
 BaseMoney = 32
 #-------------------------------
 [BIRDKEEPER]
-Name = Ciapa osei
+Name = Ciapa usei
 Gender = Male
 BaseMoney = 32
 #-------------------------------

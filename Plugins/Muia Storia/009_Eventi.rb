@@ -36,7 +36,7 @@ module MuiaStoria
   end
 
   def self.turista_castel
-    dì("TURISTA", _INTL("Che vista, ah? Me xe passà tuta la fadiga dele scale. Dicono che drento el castel ghe sia un che fa statue..."))
+    dì("TURISTA", _INTL("Che vista, ah? Me xe passà tuta la fadiga dele scale. I disi che drento el castel ghe sia un che fa statue..."))
   end
 
   def self.zonta(map_id, map)

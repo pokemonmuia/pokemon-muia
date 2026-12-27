@@ -104,7 +104,7 @@ module MuiaPesca
   def dona(amo)
     return false if !GameData::Item.exists?(amo)
     if $bag.has?(amo)
-      pbMessage(_INTL("Ah, ma ti te ga za questa! Alora ciol queste, che le xe bone par i Pokémon d'acqua."))
+      pbMessage(_INTL("Ah, ma ti te ga za questa! Alora ciol queste, che le xe bone per i Pokémon d'acqua."))
       return pbReceiveItem(GameData::Item.exists?(:NETBALL) ? :NETBALL : :POKEBALL, 3)
     end
     return pbReceiveItem(amo)
@@ -134,7 +134,7 @@ module MuiaPesca
     end
     if $player.badge_count < bolli
       if amo == :SUPERROD
-        pbMessage(_INTL("{1}: Go navigà par tuti i mari, mulo. Qua soto ghe xe pessi che ti no te se insoni gnanca.", nome))
+        pbMessage(_INTL("{1}: Go navigà per tuti i mari, mulo. Qua soto ghe xe pessi che ti no te se insogni gnanca.", nome))
       else
         pbMessage(_INTL("{1}: Ocio a no cascar in acqua dal molo! Con la cana vecia te ciapi solo Magikarp, eh.", nome))
       end
@@ -142,13 +142,13 @@ module MuiaPesca
       return
     end
     if amo == :SUPERROD
-      pbMessage(_INTL("{1}: {2} bolli! Te meriti el Super Amo, el mio de quando gero zovine.", nome, $player.badge_count))
+      pbMessage(_INTL("{1}: {2} bolli! Te meriti el Super Amo, el mio de quando iero giovine.", nome, $player.badge_count))
     else
       pbMessage(_INTL("{1}: Vedo che te ga i bolli giusti. Ciol 'sta Cana Bona: con questa abbocca pessi più rari!", nome))
     end
     regalai[id] = true if dona(amo)
     if amo == :SUPERROD
-      pbMessage(_INTL("{1}: Con questo te tiri su anca i pessi che i veci conta in ostaria... e se te xe fortunà, un Magikarp dorà!", nome))
+      pbMessage(_INTL("{1}: Con questo te tiri su anca i pessi che i veci conta in ostaria... e se te son fortunà, un Magikarp dorà!", nome))
     end
   end
 

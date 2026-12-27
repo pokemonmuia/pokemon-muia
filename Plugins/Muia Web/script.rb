@@ -212,7 +212,7 @@ MenuHandlers.add(:pause_menu, :quit_game, {
 })
 
 #-------------------------------------------------------------------------------
-# A ogni fotogramma (solo browser): stato "libero sulla mapa" par la pagina
+# A ogni fotogramma (solo browser): stato "libero sulla mapa" per la pagina
 #-------------------------------------------------------------------------------
 module Graphics
   class << self
@@ -221,6 +221,18 @@ module Graphics
     def update(*args)
       muia_web_update(*args)
       MuiaWeb.aggiorna_mappa
+    end
+  end
+end
+
+#-------------------------------------------------------------------------------
+# El Pokédex mostra metri e chili: el motore del browser disi sempre che semo in
+# America (piedi e libbre), anca se el zogo xe per italiani.
+#-------------------------------------------------------------------------------
+module System
+  class << self
+    def user_language
+      return "it_IT"
     end
   end
 end

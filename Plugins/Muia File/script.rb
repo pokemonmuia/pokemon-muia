@@ -305,7 +305,7 @@ module MuiaFile
       esito = speta_risposta(richiesta, "muia_fileris_#{sigla}_00000001.bin")
       Input.update
       if esito.nil?
-        pbMessage(_INTL("La pagina no risponde: el file no xe sta fato. Ricarica la pagina del zogo e riprova."))
+        pbMessage(_INTL("La pagina no risponde: el file no xe stado fato. Ricarica la pagina del zogo e riprova."))
       elsif esito == "ok"
         pbMessage(_INTL("File de salvataggio aggiornà!"))
       elsif esito == "scaricà"
@@ -313,7 +313,7 @@ module MuiaFile
       elsif esito == "anula"
         pbMessage(_INTL("File no salvà. El zogo xe salvà lo stesso nel browser."))
       else
-        pbMessage(_INTL("El file no xe sta salvà: {1}", esito.sub(/\Aerore\n?/, "")))
+        pbMessage(_INTL("El file no xe stado salvà: {1}", esito.sub(/\Aerore\n?/, "")))
       end
       return
     end
@@ -322,7 +322,7 @@ module MuiaFile
     pbMessage(_INTL("File de salvataggio fato:\n{1}", percorso))
   rescue StandardError => e
     echoln("Muia File: #{e.class} #{e.message}") rescue nil
-    pbMessage(_INTL("El file no xe sta salvà. El zogo xe salvà lo stesso."))
+    pbMessage(_INTL("El file no xe stado salvà. El zogo xe salvà lo stesso."))
   end
 
   #-----------------------------------------------------------------------------
@@ -333,7 +333,7 @@ module MuiaFile
   FRASI_ATESA = [
     _INTL("Varo se te ga un salvataggio…"),
     _INTL("Cerco el Libreto in scarsela…"),
-    _INTL("Un atimo, che finisso el caffè…"),
+    _INTL("Un atimo, che finisso el cafè…"),
     _INTL("Conto i Pokémon nela squadra…"),
     _INTL("Sveio el professor…"),
     _INTL("Quasi pronto…")
@@ -481,7 +481,7 @@ module MuiaFile
     @riassunto = nil
     dati = chiedi_ripristino
     return if !dati.is_a?(Hash)
-    usa_dati(dati, _INTL("File caricà! Sceglì Continua par zogar."))
+    usa_dati(dati, _INTL("File caricà! Scegli Continua per zogar."))
   end
 
   # Mete i dati del file al posto del salvataggio. Se el salvataggio intiero no
@@ -585,7 +585,7 @@ module MuiaFile
       luogo.empty? ? "#{nome} (#{t})" : "#{nome}, #{luogo} (#{t})"
     end
     voci.push(_INTL("Indrio"))
-    scelta = pbMessage(_INTL("Quale file vol caricar?"), voci, voci.length)
+    scelta = pbMessage(_INTL("Che file te vol caricar?"), voci, voci.length)
     return false if scelta < 0 || scelta >= trovai.length
     dati = leggi_file(trovai[scelta][0])
     if !dati.is_a?(Hash)
@@ -619,7 +619,7 @@ module MuiaFile
         pbMessage(_INTL("Sto file no se pol verzer."))
         return false
       end
-      return !usa_dati(h, _INTL("File caricà! Sceglì Continua par zogar.")).nil?
+      return !usa_dati(h, _INTL("File caricà! Scegli Continua per zogar.")).nil?
     end
   rescue StandardError => e
     echoln("Muia File: Carica salvataggio: #{e.message}") rescue nil

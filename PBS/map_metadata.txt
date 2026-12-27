@@ -5,12 +5,12 @@ Name = Intro
 #-------------------------------
 [003]   # Casa del zogador (Cul de Nave)
 MapPosition = 0,12,5
-Name = \PN's house
+Name = Casa de \PN
 HealingSpot = 87,7,10
 #-------------------------------
 [004]   # Pokémon Lab
 MapPosition = 0,14,7
-Name = Pokémon Lab
+Name = Comun de Muia
 #-------------------------------
 [022]   # Molo dei Bersaglieri
 MapPosition = 0,15,11

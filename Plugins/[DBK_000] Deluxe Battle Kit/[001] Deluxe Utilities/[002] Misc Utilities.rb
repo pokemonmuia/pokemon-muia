@@ -466,8 +466,8 @@ class TrainerBattle
     gender = (args[0].is_a?(NPCTrainer)) ? args[0].gender : GameData::TrainerType.get(args[0]).gender
     g = (gender == 0) ? "\\b" : (gender == 1) ? "\\r" : ""
     if $player.able_pokemon_count < size
-      pbMessage(_INTL("#{g}You don't have enough Pokémon in your party that can participate..."))
-      pbMessage(_INTL("#{g}Come back when you have enough Pokémon to battle with."))
+      pbMessage(_INTL("#{g}Non hai abbastanza Pokémon in squadra che possano partecipare..."))
+      pbMessage(_INTL("#{g}Torna quando avrai abbastanza Pokémon per lottare."))
       return nil
     else
       new_party = nil
@@ -491,8 +491,8 @@ class TrainerBattle
         $player.party += reserve
         return outcome == 1
       else
-        pbMessage(_INTL("#{g}Huh? Changed your mind?"))
-        pbMessage(_INTL("#{g}Come back when you have the right Pokéméon you want to battle with."))
+        pbMessage(_INTL("#{g}Eh? Hai cambiato idea?"))
+        pbMessage(_INTL("#{g}Torna quando avrai i Pokémon giusti per lottare."))
         return nil
       end
     end

@@ -21,7 +21,7 @@ module MuiaStoria
   BISBIGLI = [
     ["SIORA", "Te ga visto? Xe quel novo!"],
     ["VECIO", "El foresto! El vien de Trieste, se vedi dale scarpe."],
-    ["MULA", "Dicono che el ga parlà col sindaco Pochibori in persona..."],
+    ["MULA", "I disi che el ga parlà col sindaco Pochibori in persona..."],
     ["SIORA", "Ocio ai portafoi, che quei de Trieste..."],
     ["MULO", "Ma el parla muiesan o triestin?"],
     ["VECIO", "Ai mii tempi i foresti i restava in Piazza Unità!"],
@@ -70,7 +70,7 @@ module MuiaStoria
     dì("DEI IAN", _INTL("Te son quel che el sindaco ga ciamà in Comun, vero? Lassa che te spiego come che funziona qua."))
     dì("DEI IAN", _INTL("Te vol tornar a Trieste? Eh, no xe cussì facile, mulon. El sindaco Pochibori ga firmà un'ordinanza."))
     dì("DEI IAN", _INTL("Nissun foresto ciapa el Delfin Verde fin che no el ga i OTO BOLLI dele compagnie del Carneval."))
-    dì("DEI IAN", _INTL("Ogni compagnia ga el so capopalestra: te lo bati, e lu te timbra el bollo sul Libreto del Carneval."))
+    dì("DEI IAN", _INTL("Ogni compagnia ga el suo capopalestra: te lo bati, e lu te timbra el bollo sul Libreto del Carneval."))
     dì("DEI IAN", _INTL("Dopo i oto bolli te toca i Super 4, su al Castel. E alla fine... el sindaco in persona."))
     dì("DEI IAN", _INTL("Se te li bati tuti, l'ordinanza la firmi ti. E el Delfin Verde te riporta a casa."))
     dì("DEI IAN", _INTL("Robe pratiche: se i tui pokemon xe strachi, ghe xe le VECIE de Muia che te li cura gratis. Una la xe qua in piazza."))
@@ -145,8 +145,8 @@ module MuiaStoria
       gira_zogador_verso(mama)
       pbExclaim(mama)
     end
-    dì("MAMA", _INTL("Fiol mio, ieri al marcà ghe iera i sconti! Varda cossa che te go ciapà: SCARPE DA CORSA!"))
-    dì("MAMA", _INTL("Metitele subito, che con quele pantofole no te vadi da nissuna parte. E no sta corer in cesa!"))
+    dì("MAMA", _INTL("Fio mio, ieri al marcà iera i sconti! Varda cossa che te go ciapà: SCARPE DA CORSA!"))
+    dì("MAMA", _INTL("Metitele subito, che con quele pantofole no te va de nissuna parte. E no sta corer in cesa!"))
     pbMEPlay("Item get") rescue nil
     pbMessage(_INTL("{1} se ga messo le SCARPE DA CORSA!", $player.name))
     $player.has_running_shoes = true
@@ -282,7 +282,7 @@ module MuiaStoria
     pbBGMFade(1.0) rescue nil
     pbMessage(_INTL("Su la passerela, una vose conossuda..."))
     dì("DEI IAN", _INTL("Speta! SPETA! Te va via cussì, senza saludar?"))
-    dì("DEI IAN", _INTL("Te son rivà foresto e te va via sindaco. A Muia no se la desmentegherà più nissun."))
+    dì("DEI IAN", _INTL("Te son rivà foresto e te va via sindaco. A Muia no se la dismentigherà più nissun."))
     dì("TUBO", _INTL("...E mi go perso con un triestin. Ma solo perché el mio can gaveva fame."))
     dì("TUBO", _INTL("Ciò... bon viagio, foresto. Cioè... sindaco. Va ben, foresto."))
     dì("SINDACO POCHIBORI", _INTL("Ricordite: el Delfin Verde va e vien. E a Muia un caffè per ti se trova sempre."))

@@ -9249,7 +9249,7 @@ Generation = 3
 #-------------------------------
 [CASTFORM]
 Name = Castform
-FormName = Normal Form
+FormName = Forma Normale
 Types = NORMAL
 BaseStats = 70,70,70,70,70,70
 GenderRatio = Female50Percent
@@ -10176,7 +10176,7 @@ WildItemRare = STARPIECE
 #-------------------------------
 [DEOXYS]
 Name = Deoxys
-FormName = Normal Forme
+FormName = Forma Normale
 Types = PSYCHIC
 BaseStats = 50,150,50,150,150,50
 GenderRatio = Genderless
@@ -10831,7 +10831,7 @@ Generation = 4
 #-------------------------------
 [BURMY]
 Name = Burmy
-FormName = Plant Cloak
+FormName = Manto Pianta
 Types = BUG
 BaseStats = 40,29,45,36,29,45
 GenderRatio = Female50Percent
@@ -10858,7 +10858,7 @@ Evolutions = WORMADAM,LevelFemale,20,MOTHIM,LevelMale,20
 #-------------------------------
 [WORMADAM]
 Name = Wormadam
-FormName = Plant Cloak
+FormName = Manto Pianta
 Types = BUG,GRASS
 BaseStats = 60,59,85,36,79,105
 GenderRatio = AlwaysFemale
@@ -11063,7 +11063,7 @@ Evolutions = CHERRIM,Level,25
 #-------------------------------
 [CHERRIM]
 Name = Cherrim
-FormName = Overcast Form
+FormName = Forma Nuvola
 Types = GRASS
 BaseStats = 70,60,70,85,87,78
 GenderRatio = Female50Percent
@@ -11088,7 +11088,7 @@ WildItemUncommon = MIRACLESEED
 #-------------------------------
 [SHELLOS]
 Name = Shellos
-FormName = West Sea
+FormName = Mare Ovest
 Types = WATER
 BaseStats = 76,48,48,34,57,62
 GenderRatio = Female50Percent
@@ -11116,7 +11116,7 @@ Evolutions = GASTRODON,Level,30
 #-------------------------------
 [GASTRODON]
 Name = Gastrodon
-FormName = West Sea
+FormName = Mare Ovest
 Types = WATER,GROUND
 BaseStats = 111,83,68,39,92,82
 GenderRatio = Female50Percent
@@ -12721,7 +12721,7 @@ Flags = Legendary
 #-------------------------------
 [GIRATINA]
 Name = Giratina
-FormName = Altered Forme
+FormName = Forma Alterata
 Types = GHOST,DRAGON
 BaseStats = 150,100,120,90,100,120
 GenderRatio = Genderless
@@ -12844,7 +12844,7 @@ Flags = Mythical
 #-------------------------------
 [SHAYMIN]
 Name = Shaymin
-FormName = Land Forme
+FormName = Forma Terra
 Types = GRASS
 BaseStats = 100,100,100,100,100,100
 GenderRatio = Genderless
@@ -12872,7 +12872,7 @@ WildItemRare = LUMBERRY
 #-------------------------------
 [ARCEUS]
 Name = Arceus
-FormName = Normal Type
+FormName = Tipo Normale
 Types = NORMAL
 BaseStats = 120,120,120,120,120,120
 GenderRatio = Genderless
@@ -14314,7 +14314,7 @@ WildItemUncommon = ABSORBBULB
 #-------------------------------
 [BASCULIN]
 Name = Basculin
-FormName = Red-Striped
+FormName = Forma Linearossa
 Types = WATER
 BaseStats = 70,92,65,98,80,55
 GenderRatio = Female50Percent
@@ -14446,7 +14446,7 @@ Evolutions = DARMANITAN,Level,35
 #-------------------------------
 [DARMANITAN]
 Name = Darmanitan
-FormName = Standard Mode
+FormName = Stato Normale
 Types = FIRE
 BaseStats = 105,140,55,95,30,55
 GenderRatio = Female50Percent
@@ -15203,7 +15203,7 @@ WildItemCommon = NEVERMELTICE
 #-------------------------------
 [DEERLING]
 Name = Deerling
-FormName = Spring Form
+FormName = Forma Primavera
 Types = NORMAL,GRASS
 BaseStats = 60,60,50,75,40,50
 GenderRatio = Female50Percent
@@ -15230,7 +15230,7 @@ Evolutions = SAWSBUCK,Level,34
 #-------------------------------
 [SAWSBUCK]
 Name = Sawsbuck
-FormName = Spring Form
+FormName = Forma Primavera
 Types = NORMAL,GRASS
 BaseStats = 80,100,70,95,60,70
 GenderRatio = Female50Percent
@@ -16603,7 +16603,7 @@ Flags = Legendary
 #-------------------------------
 [TORNADUS]
 Name = Tornadus
-FormName = Incarnate Forme
+FormName = Forma Incarnazione
 Types = FLYING
 BaseStats = 79,115,70,111,125,80
 GenderRatio = AlwaysMale
@@ -16629,7 +16629,7 @@ Flags = Legendary
 #-------------------------------
 [THUNDURUS]
 Name = Thundurus
-FormName = Incarnate Forme
+FormName = Forma Incarnazione
 Types = ELECTRIC,FLYING
 BaseStats = 79,115,70,111,125,80
 GenderRatio = AlwaysMale
@@ -16703,7 +16703,7 @@ Flags = Legendary
 #-------------------------------
 [LANDORUS]
 Name = Landorus
-FormName = Incarnate Forme
+FormName = Forma Incarnazione
 Types = GROUND,FLYING
 BaseStats = 89,125,90,101,115,80
 GenderRatio = AlwaysMale
@@ -16753,7 +16753,7 @@ Flags = Legendary
 #-------------------------------
 [KELDEO]
 Name = Keldeo
-FormName = Ordinary Form
+FormName = Forma Normale
 Types = WATER,FIGHTING
 BaseStats = 91,72,90,108,129,90
 GenderRatio = Genderless
@@ -16778,7 +16778,7 @@ Flags = Mythical
 #-------------------------------
 [MELOETTA]
 Name = Meloetta
-FormName = Aria Forme
+FormName = Forma Canto
 Types = NORMAL,PSYCHIC
 BaseStats = 100,77,77,90,128,128
 GenderRatio = Genderless
@@ -16806,7 +16806,7 @@ WildItemRare = STARPIECE
 #-------------------------------
 [GENESECT]
 Name = Genesect
-FormName = Normal
+FormName = Normale
 Types = BUG,STEEL
 BaseStats = 71,120,95,99,120,95
 GenderRatio = Genderless
@@ -17232,7 +17232,7 @@ Evolutions = VIVILLON,Level,12
 #-------------------------------
 [VIVILLON]
 Name = Vivillon
-FormName = Archipelago Pattern
+FormName = Motivo Arcipelago
 Types = BUG,FLYING
 BaseStats = 80,52,50,89,90,50
 GenderRatio = Female50Percent
@@ -17307,7 +17307,7 @@ Generation = 6
 #-------------------------------
 [FLABEBE]
 Name = Flabébé
-FormName = Red Flower
+FormName = Fiore Rosso
 Types = FAIRY
 BaseStats = 44,38,39,42,61,79
 GenderRatio = AlwaysFemale
@@ -17335,7 +17335,7 @@ Evolutions = FLOETTE,Level,19
 #-------------------------------
 [FLOETTE]
 Name = Floette
-FormName = Red Flower
+FormName = Fiore Rosso
 Types = FAIRY
 BaseStats = 54,45,47,52,75,98
 GenderRatio = AlwaysFemale
@@ -17362,7 +17362,7 @@ Evolutions = FLORGES,Item,SHINYSTONE
 #-------------------------------
 [FLORGES]
 Name = Florges
-FormName = Red Flower
+FormName = Fiore Rosso
 Types = FAIRY
 BaseStats = 78,65,68,75,112,154
 GenderRatio = AlwaysFemale
@@ -17490,7 +17490,7 @@ WildItemUncommon = MENTALHERB
 #-------------------------------
 [FURFROU]
 Name = Furfrou
-FormName = Natural Form
+FormName = Forma Selvatica
 Types = NORMAL
 BaseStats = 75,80,60,102,65,90
 GenderRatio = Female50Percent
@@ -17541,7 +17541,7 @@ Evolutions = MEOWSTIC,Level,25
 #-------------------------------
 [MEOWSTIC]
 Name = Meowstic
-FormName = Male
+FormName = Maschio
 Types = PSYCHIC
 BaseStats = 74,48,76,104,83,81
 GenderRatio = Female50Percent
@@ -17615,7 +17615,7 @@ Evolutions = AEGISLASH,Item,DUSKSTONE
 #-------------------------------
 [AEGISLASH]
 Name = Aegislash
-FormName = Shield Forme
+FormName = Forma Scudo
 Types = STEEL,GHOST
 BaseStats = 60,50,140,60,50,140
 GenderRatio = Female50Percent
@@ -18338,7 +18338,7 @@ Generation = 6
 #-------------------------------
 [PUMPKABOO]
 Name = Pumpkaboo
-FormName = Small Size
+FormName = Mini
 Types = GHOST,GRASS
 BaseStats = 44,66,70,56,44,55
 GenderRatio = Female50Percent
@@ -18365,7 +18365,7 @@ Evolutions = GOURGEIST,Trade,
 #-------------------------------
 [GOURGEIST]
 Name = Gourgeist
-FormName = Small Size
+FormName = Mini
 Types = GHOST,GRASS
 BaseStats = 55,85,122,99,58,75
 GenderRatio = Female50Percent
@@ -18490,7 +18490,7 @@ Generation = 6
 #-------------------------------
 [XERNEAS]
 Name = Xerneas
-FormName = Neutral Mode
+FormName = Modo Relax
 Types = FAIRY
 BaseStats = 126,131,95,99,131,98
 GenderRatio = Genderless
@@ -18539,7 +18539,7 @@ Flags = Legendary
 #-------------------------------
 [ZYGARDE]
 Name = Zygarde
-FormName = 50% Forme
+FormName = Forma 50%
 Types = DRAGON,GROUND
 BaseStats = 108,100,121,95,81,95
 GenderRatio = Genderless
@@ -18588,7 +18588,7 @@ Flags = Mythical
 #-------------------------------
 [HOOPA]
 Name = Hoopa
-FormName = Hoopa Confined
+FormName = Hoopa Vincolato
 Types = PSYCHIC,GHOST
 BaseStats = 80,110,60,70,150,130
 GenderRatio = Genderless
@@ -19117,7 +19117,7 @@ WildItemUncommon = CHERIBERRY
 #-------------------------------
 [ORICORIO]
 Name = Oricorio
-FormName = Baile Style
+FormName = Stile Flamenco
 Types = FIRE,FLYING
 BaseStats = 75,70,70,93,98,70
 GenderRatio = Female75Percent
@@ -19222,7 +19222,7 @@ Evolutions = LYCANROC,Level,25
 #-------------------------------
 [LYCANROC]
 Name = Lycanroc
-FormName = Midday Form
+FormName = Forma Giorno
 Types = ROCK
 BaseStats = 75,115,65,112,55,65
 GenderRatio = Female50Percent
@@ -19247,7 +19247,7 @@ Generation = 7
 #-------------------------------
 [WISHIWASHI]
 Name = Wishiwashi
-FormName = Solo Form
+FormName = Forma Individuale
 Types = WATER
 BaseStats = 45,20,20,40,25,25
 GenderRatio = Female50Percent
@@ -19940,7 +19940,7 @@ Evolutions = SILVALLY,Happiness,
 #-------------------------------
 [SILVALLY]
 Name = Silvally
-FormName = Type: Normal
+FormName = Tipo Normale
 Types = NORMAL
 BaseStats = 95,95,95,95,95,95
 GenderRatio = Genderless
@@ -19965,7 +19965,7 @@ Flags = Legendary
 #-------------------------------
 [MINIOR]
 Name = Minior
-FormName = Meteor Form
+FormName = Forma Meteora
 Types = ROCK,FLYING
 BaseStats = 60,60,100,60,60,100
 GenderRatio = Genderless
@@ -20065,7 +20065,7 @@ WildItemUncommon = ELECTRICSEED
 #-------------------------------
 [MIMIKYU]
 Name = Mimikyu
-FormName = Disguised Form
+FormName = Forma Mascherata
 Types = GHOST,FAIRY
 BaseStats = 55,90,80,96,50,105
 GenderRatio = Female50Percent
@@ -21828,7 +21828,7 @@ Evolutions = TOXTRICITY,Level,30
 #-------------------------------
 [TOXTRICITY]
 Name = Toxtricity
-FormName = Amped Form
+FormName = Forma Melodia
 Types = ELECTRIC,POISON
 BaseStats = 75,98,70,75,114,70
 GenderRatio = Female50Percent
@@ -21953,7 +21953,7 @@ Generation = 8
 #-------------------------------
 [SINISTEA]
 Name = Sinistea
-FormName = Phony Form
+FormName = Forma Contraffatta
 Types = GHOST
 BaseStats = 40,45,45,50,74,54
 GenderRatio = Genderless
@@ -21979,7 +21979,7 @@ Evolutions = POLTEAGEIST,Item,CRACKEDPOT
 #-------------------------------
 [POLTEAGEIST]
 Name = Polteageist
-FormName = Phony Form
+FormName = Forma Contraffatta
 Types = GHOST
 BaseStats = 60,65,65,70,134,114
 GenderRatio = Genderless
@@ -22335,7 +22335,7 @@ Evolutions = ALCREMIE,HoldItem,STRAWBERRYSWEET,ALCREMIE,HoldItem,BERRYSWEET,ALCR
 #-------------------------------
 [ALCREMIE]
 Name = Alcremie
-FormName = Vanilla Cream
+FormName = Lattevaniglia
 Types = FAIRY
 BaseStats = 65,60,75,64,110,121
 GenderRatio = AlwaysFemale
@@ -22484,7 +22484,7 @@ Generation = 8
 #-------------------------------
 [EISCUE]
 Name = Eiscue
-FormName = Ice Face
+FormName = Faccia Gelata
 Types = ICE
 BaseStats = 75,80,110,50,65,90
 GenderRatio = Female50Percent
@@ -22509,7 +22509,7 @@ Generation = 8
 #-------------------------------
 [INDEEDEE]
 Name = Indeedee
-FormName = Male
+FormName = Maschio
 Types = PSYCHIC,NORMAL
 BaseStats = 60,65,55,95,105,95
 GenderRatio = Female50Percent
@@ -22535,7 +22535,7 @@ Generation = 8
 #-------------------------------
 [MORPEKO]
 Name = Morpeko
-FormName = Full Belly Mode
+FormName = Motivo Panciapiena
 Types = ELECTRIC,DARK
 BaseStats = 58,95,58,97,70,58
 GenderRatio = Female50Percent
@@ -22808,7 +22808,7 @@ Generation = 8
 #-------------------------------
 [ZACIAN]
 Name = Zacian
-FormName = Hero of Many Battles
+FormName = Eroe di Mille Lotte
 Types = FAIRY
 BaseStats = 92,130,115,138,80,115
 GenderRatio = Genderless
@@ -22836,7 +22836,7 @@ WildItemRare = RUSTEDSWORD
 #-------------------------------
 [ZAMAZENTA]
 Name = Zamazenta
-FormName = Hero of Many Battles
+FormName = Eroe di Mille Lotte
 Types = FIGHTING
 BaseStats = 92,130,115,138,80,115
 GenderRatio = Genderless
@@ -22913,7 +22913,7 @@ Evolutions = URSHIFU,Event,1
 #-------------------------------
 [URSHIFU]
 Name = Urshifu
-FormName = Single Strike Style
+FormName = Stile Singolcolpo
 Types = FIGHTING,DARK
 BaseStats = 100,130,100,97,63,60
 GenderRatio = FemaleOneEighth

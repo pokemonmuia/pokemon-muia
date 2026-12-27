@@ -40,13 +40,13 @@ module MuiaIndicatori
                  "Che profumo de salso", "Ciò, i pessi magna ogi?"],
     :zentro  => ["Un spritz, dai!", "Xe Carneval!", "Ciò, el foresto!", "Gnente parcheggio...",
                  "Ndemo de Jimmy?", "Che casin in piazza", "Te ga visto Tubo?"],
-    :verde   => ["Che bel fresco qua", "Ocio al'erba alta!", "Go visto un Pokémon!", "Bel posto par un picnic"],
+    :verde   => ["Che bel fresco qua", "Ocio al'erba alta!", "Go visto un Pokémon!", "Bel posto per un picnic"],
     :storico => ["Che vista sul golfo!", "Mile ani de storia!", "Qua tira la bora", "Che fadiga 'ste scale"],
     :dentro  => ["Vol un cafè?", "Sentite pur", "Ocio ai mobili!", "Fora xe meio, no?"],
     :tuti    => ["Bondì!", "Ciò, come la va?", "Che bora ogi!", "Ti te son quel novo?",
                  "No go tempo, mulo!", "Pian pian se va lontan", "Ah, la Muia de una volta..."],
     :notte   => ["Xe tardi, mulo", "Che sonno...", "Bela luna stasera", "Ndemo a dormir?"],
-    :piova   => ["Che piova!", "Go desmentegà l'ombrela", "Speremo che smeti"]
+    :piova   => ["Che piova!", "Go dismentigà l'ombrela", "Speremo che smeti"]
   }
   LEADER_ORDINE = [:LEADER_BORA, :LEADER_BELLEZZE, :LEADER_LAMPO, :LEADER_BRIVIDO,
                    :LEADER_MANDRIOI, :LEADER_ONGIA, :LEADER_TROTTOLA, :LEADER_BULLI]

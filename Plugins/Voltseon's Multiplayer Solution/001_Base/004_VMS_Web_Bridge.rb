@@ -177,9 +177,9 @@ module VMS
         testo = if s.nil? && Time.now - t0 > 8
           _INTL("La pagina no risponde: ricarica la pagina del zogo.")
         elsif s == "svejo"
-          _INTL("Svejo el server... Pol voler fin a un minuto. (B par anular)")
+          _INTL("Sveio el server... Pol voler fin a un minuto. (B per anular)")
         else
-          _INTL("Me coneto al server... (B par anular)")
+          _INTL("Me coneto al server... (B per anular)")
         end
         if testo != testo_prima
           finestra.text = testo

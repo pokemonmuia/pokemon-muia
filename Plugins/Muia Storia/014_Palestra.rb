@@ -25,7 +25,7 @@ module MuiaStoria
     ],
     1 => [   # Nives, Bellezze Naturali (erba)
       [:PICNICKER, "Lalla", [[:BELLSPROUT, 14], [:SUNKERN, 15]],
-       "Ti xe quel che ga calpestà le aiuole dei Giardinetti?",
+       "Ti te son quel che ga calpestà le aiuole dei Giardinetti?",
        "Almeno te ga le scarpe nete."],
       [:AROMALADY, "Gina", [[:HOPPIP, 14], [:BUDEW, 15], [:ODDISH, 15]],
        "Senti che profumo! Xe l'ultima roba che te sentirà prima de perder.",
@@ -36,7 +36,7 @@ module MuiaStoria
        "Go tirà su la corente de mezo Muia per sta lota!",
        "Salta el salvavita... e anca mi."],
       [:SCIENTIST, "Fulvia", [[:ELEKID, 19], [:SHINX, 20], [:MAREEP, 20]],
-       "Ti xe carico? Mi son a trecento volt!",
+       "Ti te son carico? Mi son a trecento volt!",
        "Scarica. Completamente scarica."]
     ],
     3 => [   # Nane, Brivido (giaccio)
@@ -45,7 +45,7 @@ module MuiaStoria
        "Brrr... desso go fredo anca mi."],
       [:SWIMMER_F, "Neve", [[:SPHEAL, 24], [:SWINUB, 25], [:SNOVER, 25]],
        "Qua dentro xe più fredo che in Val Rosandra de inverno!",
-       "Me se ga giazà i pensieri."]
+       "Me se ga giazà anca i pensieri."]
     ],
     4 => [   # Gigi, Mandrioi (spetri)
       [:CHANNELER, "Siora Rosa", [[:GASTLY, 29], [:SHUPPET, 30]],
@@ -58,7 +58,7 @@ module MuiaStoria
     5 => [   # Toni, Ongia (fogo)
       [:BIKER, "Max", [[:GROWLITHE, 34], [:PONYTA, 35]],
        "Go la moto in folle e i pokemon in fiama!",
-       "Me son bruscà le man."],
+       "Me son brusà le man."],
       [:BURGLAR, "Gelindo", [[:SLUGMA, 34], [:NUMEL, 35], [:MAGBY, 35]],
        "Ocio che qua se scota! Come la pignata dela nona.",
        "Spento come un fero da stiro."]

@@ -107,7 +107,7 @@ module MuiaStoria
      ["Tuti fermi! Controlo stradal in Via Roma.",
       "Sie bolli, ah? I me ga dito che te vol diventar sindaco. Un foresto sindaco de Muia!",
       "Prima de rivarghe, te ga de passar sul mio corpo. E su quel del mio can."],
-     ["Te son forte, mulo. Lo ammeto. Ma i Super 4 no xe come mi...",
+     ["Te son forte, mulo. Lo ameto. Ma i Super 4 no xe come mi...",
       "...anzi, xe pezo. Ghe xe anca uno che te conossi ben. Ahahah!"]]
   ]
 

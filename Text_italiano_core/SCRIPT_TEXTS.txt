@@ -2310,8 +2310,8 @@ REFEREE: Judgment: {1} to {2}!<<n>>The winner is {3}!
 ARBITRO: Verdetto: {1} a {2}!<<n>>Vince {3}!
 The game has detected that the battery is low. You should save soon to avoid losing your progress.
 Il gioco ha rilevato che la batteria è scarica. Salva presto per non perdere i progressi.
-{1} survived the poisoning.\<<n>>The poison faded away!
-{1} è sopravvissuto all'avvelenamento.\<<n>>Il veleno è svanito!
+{1} survived the poisoning.\nThe poison faded away!
+{1} è sopravvissuto all'avvelenamento.\nIl veleno è svanito!
 {1} fainted...
 {1} è esausto...
 You found \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
@@ -2326,8 +2326,8 @@ You found an \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
 Hai trovato \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
 You found a \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
 Hai trovato \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
-You put the {1} in\<<n>>your Bag's <icon=bagPocket{2}>\c<<[>>1<<]>>{3}\c<<[>>0<<]>> pocket.
-Hai messo {1}\<<n>>nella tasca <icon=bagPocket{2}>\c<<[>>1<<]>>{3}\c<<[>>0<<]>> della Borsa.
+You put the {1} in\nyour Bag's <icon=bagPocket{2}>\c<<[>>1<<]>>{3}\c<<[>>0<<]>> pocket.
+Hai messo {1}\nnella tasca <icon=bagPocket{2}>\c<<[>>1<<]>>{3}\c<<[>>0<<]>> della Borsa.
 But your Bag is full...
 Ma la tua Borsa è piena...
 You obtained \c<<[>>1<<]>>{1}\c<<[>>0<<]>>!
@@ -2644,8 +2644,8 @@ Ai Pokémon Ombra non si possono insegnare mosse.
 {1} conosce già {2}.
 1, 2, and...\wt<<[>>16<<]>> ...\wt<<[>>16<<]>> ...\wt<<[>>16<<]>> Ta-da!
 1, 2 e...\wt<<[>>16<<]>> ...\wt<<[>>16<<]>> ...\wt<<[>>16<<]>> Puff!
-{1} forgot how to use {2}.\<<n>>And...
-{1} ha dimenticato {2}.\<<n>>E...
+{1} forgot how to use {2}.\nAnd...
+{1} ha dimenticato {2}.\nE...
 There is no Pokémon.
 Non c'è nessun Pokémon.
 ABLE
@@ -5905,7 +5905,7 @@ There are no NPC trainers in this battle.
 Choose a trainer.
 Choose a trainer.
 Mega Evolution
-Mega Evolution
+Megaevoluzione
 Whether each trainer is allowed to Mega Evolve.
 Whether each trainer is allowed to Mega Evolve.
 Choose trainer to toggle whether they can Mega Evolve.
@@ -7173,7 +7173,7 @@ Il baccano di {1} impedisce di dormire.
 Pow
 Pot
 Pri
-Pri
+Prior.
 Eff
 Eff
 Type changed by the {1} ability.
@@ -7230,3 +7230,143 @@ Return to the command menu.
 Torna al menu dei comandi.
 C: Use
 A: Usa
+NPC Indicator Move
+Movimento dei fumetti
+Don't Move
+Fermi
+Choose whether indicator bubbles above NPCs move up and down.
+Scegli se i fumetti sopra la gente si muovono su e giù.
+This is a working Menu Entry for Voltseon's Pause Menu.
+Questa voce del menu funziona.
+Set Menu Theme
+Tema del menu
+Change the Menu Theme for Voltseon's Pause Menu...
+Cambia il tema del menu di pausa...
+Set the menu theme. (1 - {1})
+Scegli il tema del menu. (1 - {1})
+The menu theme has been set to {1}.
+Il tema del menu ora è {1}.
+Steps: {1}/{2}
+Passi: {1}/{2}
+Caught: {1}
+Presi: {1}
+Level: {1}
+Livello: {1}
+Caught: None
+Presi: nessuno
+You have {1} new quest!
+Hai {1} nuova missione!
+You have {1} new quests!
+Hai {1} nuove missioni!
+{1} is completely immune to being copied!
+{1} non può essere copiato in nessun modo!
+{1} used the {2} on {3}.
+{1} ha usato {2} su {3}.
+{1} used the {2}.
+{1} ha usato {2}.
+{1} transformed into the {2}-type!
+{1} è diventato di tipo {2}!
+{1} put on its {2}!
+{1} ha indossato {2}!
+{1} evolved into {2}!
+{1} si è evoluto in {2}!
+{1} is weak!<<n>>Throw a Poké Ball now!
+{1} è debole!<<n>>Lancia subito una Poké Ball!
+Capture {1}?
+Vuoi catturare {1}?
+But there is no room left in the PC!
+Ma non c'è più posto nel PC!
+Items can't be used in this battle.
+In questa lotta non si possono usare strumenti.
+{1} is completely immune to being put to sleep!
+{1} non può essere addormentato!
+{1} is completely immune to poisoning!
+{1} non può essere avvelenato!
+{1} is completely immune to burns!
+{1} non può essere scottato!
+{1} is completely immune to paralysis!
+{1} non può essere paralizzato!
+{1} is completely immune to being frozen!
+{1} non può essere congelato!
+{1} is completely immune to frostbite!
+{1} non può subire il congelamento!
+{1} is completely immune to becoming drowsy!
+{1} non può essere assopito!
+{1} is completely immune to confusion!
+{1} non può essere confuso!
+{1} is completely immune to infatuation!
+{1} non può infatuarsi!
+{1} is completely immune to having its stats lowered!
+Le statistiche di {1} non possono diminuire!
+{1} is completely immune to indirect damage!
+{1} non subisce danni indiretti!
+{1} is completely immune to effects that may disable its moves!
+Le mosse di {1} non possono essere bloccate!
+{1} radiates with Mega energy!
+{1} sprigiona energia Mega!
+{1}'s {2} radiates with Mega energy!
+{2} di {1} sprigiona energia Mega!
+Basic
+Base
+Long
+Lungo
+{1} reverted to its original typing!
+{1} è tornato al suo tipo originale!
+{1}'s held {2} was removed!
+{2} è stato tolto a {1}!
+{1} obtained {2} {3}!
+{1} ha ottenuto {2} {3}!
+{1}'s stat changes returned to normal!
+Le statistiche di {1} sono tornate normali!
+{1}'s raised stats returned to normal!
+Le statistiche aumentate di {1} sono tornate normali!
+{1}'s lowered stats returned to normal!
+Le statistiche diminuite di {1} sono tornate normali!
+{1} made a wish!
+{1} ha espresso un desiderio!
+The snow stopped.
+Ha smesso di nevicare.
+The hailstorm ended.
+La grandinata è finita.
+The weather cleared.
+Il tempo è tornato sereno.
+The battlefield returned to normal.
+Il campo di lotta è tornato normale.
+{1} emited a powerful magnetic pulse!
+{1} ha emesso un forte impulso magnetico!
+Your Poké Balls short-circuited!<<n>>They cannot be used this battle!
+Le tue Poké Ball sono andate in corto!<<n>>Non puoi usarle in questa lotta!
+{1} possessed a new appliance!
+{1} si è impossessato di un altro elettrodomestico!
+{1} equipped a {2} it found in the appliance!
+{1} ha preso {2} che era nell'elettrodomestico!
+{1} emited an electrical pulse out of desperation!
+{1}, disperato, ha emesso un impulso elettrico!
+The cave ceiling begins to crumble down all around you!
+Il soffitto della grotta comincia a crollarti attorno!
+I am not letting you escape!
+De qua no te scampi!
+I don't care if this whole cave collapses down on the both of us...haha!
+No me interessa se casca zo tuta la grota sora de noi... ahah!
+Defeat your opponent before time runs out!
+Batti l'avversario prima che scada il tempo!
+The cave continues to collapse all around you!
+La grotta continua a crollarti attorno!
+{1} was struck on the head by a falling rock!
+{1} è stato colpito in testa da un masso!
+You're running out of time!
+Il tempo sta per scadere!
+You need to escape immediately!
+Devi scappare subito!
+You failed to defeat your opponent in time!
+Non hai battuto l'avversario in tempo!
+You were forced to flee the battle!
+Hai dovuto abbandonare la lotta!
+My {1} will never give up!
+El mio {1} no se arendi mai!
+{1} is standing its ground!
+{1} non molla!
+Haha...you'll never make it out alive!
+Ahah... de qua no te vien fora vivo!
+{1}'s Mega Evolution faded!<<n>>It may now be captured!
+La megaevoluzione di {1} è svanita!<<n>>Ora puoi catturarlo!

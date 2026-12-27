@@ -307,7 +307,7 @@ module MuiaTasti
   def self.cattura(nome)
     finestra = pbCreateMessageWindow
     finestra.letterbyletter = false
-    finestra.text = _INTL("Schicia el tasto novo par \"{1}\"...", nome)
+    finestra.text = _INTL("Schiza el tasto novo per \"{1}\"...", nome)
     # se speta che i tasti sia molai, cussì no se ciapa el Invio de prima
     20.times { Graphics.update; Input.update; finestra.update }
     t0 = System.uptime
@@ -383,8 +383,8 @@ MenuHandlers.add(:options_menu, :muia_tasti, {
   "name"        => _INTL("Tasti"),
   "order"       => 115,
   "type"        => MuiaBotonOption,
-  "parameters"  => [_INTL("Schicia A")],
-  "description" => _INTL("Cambia i tasti della tastiera (do par azion)."),
+  "parameters"  => [_INTL("Schiza A")],
+  "description" => _INTL("Cambia i tasti della tastiera (do per azion)."),
   "get_proc"    => proc { next 0 },
   "set_proc"    => proc { |_value, _scene| },
   "muia_azione" => proc { |_scene| MuiaTasti.schermata }

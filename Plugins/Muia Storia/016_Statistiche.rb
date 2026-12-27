@@ -293,7 +293,7 @@ class PokemonSummary_Scene
       t = MuiaStatistiche.total_ev(pk)
       textpos.push([_INTL("Totale"), 224, 290, :left, base, shadow])
       textpos.push([_INTL("{1}/510", t), 362, 290, :left, vb, vs])
-      descr = _INTL("Punti ciapai lotando: max 252 par statistica.")
+      descr = _INTL("Punti ciapai lotando: max 252 per statistica.")
     end
     pbDrawTextPositions(overlay, textpos)
     drawTextEx(overlay, 224, 322, 282, 2, descr, vb, vs)

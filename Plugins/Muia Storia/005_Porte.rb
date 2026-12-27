@@ -25,7 +25,7 @@ module MuiaStoria
   CASE = {
     piazza_sindacheto: [123, [[8, 6, "NPC 13", 2, [
       "Mi son el vice-sindaco. Cioè, el vice del vice. Insoma, fazo le fotocopie.",
-      "Pochibori xe un bon omo, ma el ga una passion per le ordinanze. L'ultima: proibì fis-ciar dopo le diese.",
+      "Pochibori xe un bon omo, ma el ga una passion per le ordinanze. L'ultima: proibido fis'ciar dopo le diese.",
       "Ciol 'sta roba, me la ga lassada un triestin l'ano passà. Anca lu el xe ancora qua."], [:POTION, 3]]]],
     piazza_nona: [124, [[7, 6, "NPC 11", 4, [
       "Ah, el foresto! Vien, vien, sentite. Te vol un toco de presnitz?",
@@ -34,7 +34,7 @@ module MuiaStoria
     cale_bortolo: [123, [[2, 6, "NPC 17", 6, [
       "Son el nono Bortolo, giardinier de Muia da quando che Tito iera ancora in fasse.",
       "Te vedi quei alberi che sbara le cali? Con un pokemon che sa TAJAR te li tiri zo in un fià.",
-      "Ciol, xe la MN del Tajo. Ma ocio: el Tajo funziona fora dela bataia solo se te ga almeno un bollo."], [:HM01, 1]]]],
+      "Ciol, xe la MN del Tajo. Ma ocio: el Tajo funziona fora dela lota solo se te ga almeno un bollo."], [:HM01, 1]]]],
     cale_gemelle: [125, [[2, 6, "NPC 23", 6, [
       "Mi e mia sorela gavemo fato una scomessa: chi trova prima un Pokémon raro nel'erba.",
       "Ela xe andada in Caliterna. Mi son restada a casa. Vinzo mi: el raro xe el divan."]],
@@ -91,10 +91,10 @@ module MuiaStoria
       "Qua in rion ghe xe el bar più rifornì de Muia. Ocio ai prezi."], [:GREATBALL, 3]]]],
     slucia_vecia_gati: [123, [[8, 6, "NPC 14", 2, [
       "Go tredici gati e un Meowth. El Meowth xe el più educà.",
-      "Lu me porta anca i schei, de note. No so de dove. Meio no domandar."], [:NUGGET, 1]]]],
+      "Lu me porta anca i bori, de note. No so de dove. Meio no domandar."], [:NUGGET, 1]]]],
     slucia_studioso: [126, [[4, 3, "trainer_RUINMANIAC", 2, [
       "Santa Lucia, Muia Vecia, el Castel... qua ogni sasso ga sete secoli.",
-      "Dicono che soto el Castel ghe sia un passagio segreto fin al mar. Mi no lo go mai trovà. Ancora."]]]],
+      "I disi che soto el Castel ghe sia un passagio segreto fin al mar. Mi no lo go mai trovà. Ancora."]]]],
     slucia_ragazzo: [125, [[9, 3, "trainer_YOUNGSTER", 4, [
       "Te sa che a Trieste i ga el tram de Opicina? Noi gavemo el Delfin Verde. Vincemo noi.",
       "Cioè, gavevimo. Desso el xe fermo per l'ordinanza. Pareggio."]]]],
@@ -110,7 +110,7 @@ module MuiaStoria
       "Fazo Muia-Lazzareto in bici ogni matina. Andata in salita, ritorno in salita. No so come.",
       "Ciol, xe energia pura. Per i pokemon, eh. No sta magnarla ti."], [:PROTEIN, 1, 3]]]],
     nord_fan_tubo: [123, [[10, 3, "NPC 05", 2, [
-      "Tubo? El xe mio cugin. In fameia lo ciamemo 'el Tubetto'.",
+      "Tubo? El xe mio cugin. In famiglia lo ciamemo 'el Tubetto'.",
       "Da picio el voleva far el sindaco. Pò el ga fato el concorso per vigile. Pò el ga fato el vigile e basta.",
       "No sta dirghe che te lo go dito. Ciol, per el silenzio."], [:XATTACK, 2]]]],
     nord_osmiza: [124, [[7, 6, "NPC 17", 4, [
@@ -119,7 +119,7 @@ module MuiaStoria
     nord_sposa: [125, [[8, 6, "trainer_LADY", 4, [
       "Me sposo in Duomo sabo. El sposo xe de Trieste. Mia mama ancora no la ga digerida."]]]],
     nord_gamer: [126, [[9, 9, "trainer_SUPERNERD", 4, [
-      "Te zoghi anche ti al 'Pokémon Muia' sul telefono? Dicono che ghe xe un fan game ambientà qua.",
+      "Te zoghi anche ti al 'Pokémon Muia' sul telefono? I disi che ghe xe un fan game ambientà qua.",
       "Sì, va ben, ma chi xe che fa un zogo su Muia? Ahahah."]]]],
     psr_yacht: [126, [[4, 3, "trainer_GENTLEMAN", 2, [
       "Benvignù al Yacht Club de Porto San Rocco. Qua le barche costa più dele case.",
@@ -156,15 +156,15 @@ module MuiaStoria
     "Te bati. \"CHI XE?!\" \"Un foresto!\" \"NO GAVEMO BISOGNO!\"",
     "Xe serà. Da dentro riva un profumo de jota. Te vien una fame...",
     "Xe serà. Sula porta: \"Torno subito\". El cartel xe del 1987.",
-    "La porta xe serada a ciave. Anche la finestra. Anche el balcon. A Muia no se fida de nissun.",
-    "Te soni el campanel. Un can taca a bauar. Pò do. Pò tre. Meio andar.",
-    "Xe serà. Una vose da dentro: \"Mama, xe quel foresto! Sera le scuri!\"",
+    "La porta xe serada a ciave. Anche la finestra. Anche el balcon. A Muia no i se fida de nissun.",
+    "Te soni el campanel. Un can taca a baiar. Pò do. Pò tre. Meio andar.",
+    "Xe serà. Una vose da dentro: \"Mama, xe quel foresto! Sera i scuri!\"",
     "Xe serà. Sul zerbin xe scrito BENVIGNUDI, ma la porta no la xe d'acordo.",
     "Xe serà. Un bigliet: \"Semo al mar a Porto San Rocco, tornemo dopo le sie\".",
-    "Te bati. \"Se te xe del Comun, no son in casa!\"",
+    "Te bati. \"Se te son del Comun, no son in casa!\"",
     "Xe serà. Qualchedun dentro zoga a briscola e el bestemia in tre lingue.",
     "Xe serà. Un bigliet: \"Ciave soto el vaso\". Soto el vaso ghe xe un altro bigliet: \"Ciapà!\"",
-    "Xe serà. Se senti odor de pesse fritto. Deve esser venerdì.",
+    "Xe serà. Se senti odor de pesse fritto. Devi esser venerdì.",
     "Xe serà. Dentro i varda la partida dela Triestina. Meio no disturbar.",
     "Xe serà. Se senti un nono che canta in dialeto, stonà come una campana.",
     "Xe serà. Sula cassetta dela posta: \"NO PUBBLICITÀ. E NO FORESTI.\" Ahia.",

@@ -43,7 +43,7 @@ module VMS
       # Sync selection - Muia 1.46: la squadra va come testo (vedi
       # VMS.muia_squadra_testo: i oggetti Pokemon el server no li pol lexer)
       $game_temp.vms[:state] = [:battle_selection, player.id, VMS.muia_squadra_testo(new_party)]
-      if !VMS.await_player_state(player, :battle_selection, _INTL("Speto che {1} el sielgi i Pokémon...", player.name), true, true)
+      if !VMS.await_player_state(player, :battle_selection, _INTL("Speto che {1} scegli i Pokémon...", player.name), true, true)
         $game_temp.vms[:state] = [:idle, nil]
         return
       end
@@ -52,7 +52,7 @@ module VMS
 
       # Validate opponent party
       if filtered_opponent_party.nil? || !filtered_opponent_party.is_a?(Array) || filtered_opponent_party.empty?
-        VMS.message(_INTL("No se pol scominsiar la lota: l'avversario no ga Pokémon validi."))
+        VMS.message(_INTL("No se pol scominziar la lota: l'avversario no ga Pokémon validi."))
         $game_temp.vms[:state] = [:idle, nil]
         return
       end
@@ -75,7 +75,7 @@ module VMS
       $game_temp.vms[:state] = [:idle, nil]
       VMS.sync_seed
     rescue StandardError => e
-      VMS.message(_INTL("Xe sucedù un eror: {1}", e.message))
+      VMS.message(_INTL("Xe suceso un eror: {1}", e.message))
       $player.party = old_party if old_party
       $game_temp.vms[:state] = [:idle, nil]
     end
@@ -242,14 +242,14 @@ class Battle
       loop do
         player = VMS.get_player($game_temp.vms[:state][1])
         if player.nil?
-          @battle.pbDisplayPaused(_INTL("{1} el se ga desconetù...", player_name))
+          @battle.pbDisplayPaused(_INTL("{1} se ga disconesso...", player_name))
           @battle.decision = 1
           msgwindow.visible = false
           msgwindow.setText("")
           return -1
         end
         if !VMS.is_connected?
-          @battle.pbDisplayPaused(_INTL("Te te son desconetù..."))
+          @battle.pbDisplayPaused(_INTL("Ti te son disconesso..."))
           @battle.decision = 2
           msgwindow.visible = false
           msgwindow.setText("")
@@ -267,7 +267,7 @@ class Battle
         if msgwindow.text == ""
           @battle.scene.pbShowWindow(Battle::Scene::MESSAGE_BOX)
           msgwindow.visible = true
-          msgwindow.setText(_INTL("Speto che {1} el sielgi un Pokémon novo...", player.name))
+          msgwindow.setText(_INTL("Speto che {1} scegli un Pokémon novo...", player.name))
           while msgwindow.busy?
             @battle.scene.pbUpdate(msgwindow)
           end
@@ -286,14 +286,14 @@ class Battle
       loop do
         player = VMS.get_player(player_info.id)
         if player.nil?
-          @battle.pbDisplayPaused(_INTL("{1} el se ga desconetù...", player_name))
+          @battle.pbDisplayPaused(_INTL("{1} se ga disconesso...", player_name))
           @battle.decision = 1
           msgwindow.visible = false
           msgwindow.setText("")
           return
         end
         if !VMS.is_connected?
-          @battle.pbDisplayPaused(_INTL("Te te son desconetù..."))
+          @battle.pbDisplayPaused(_INTL("Ti te son disconesso..."))
           @battle.decision = 2
           msgwindow.visible = false
           msgwindow.setText("")
@@ -302,7 +302,7 @@ class Battle
         if player.state&.length >= 1 && player.state[0] == :idle
           msgwindow.visible = false
           msgwindow.setText("")
-          @battle.pbDisplayPaused(_INTL("{1} el se ga arso.", player_name))
+          @battle.pbDisplayPaused(_INTL("{1} se ga reso.", player_name))
           @battle.decision = 1
           return
         end
@@ -391,7 +391,7 @@ class Battle
         if msgwindow.text == ""
           @battle.scene.pbShowWindow(Battle::Scene::MESSAGE_BOX)
           msgwindow.visible = true
-          msgwindow.setText(_INTL("Speto che {1} el sielgi una mossa...", player_name))
+          msgwindow.setText(_INTL("Speto che {1} scegli una mossa...", player_name))
           while msgwindow.busy?
             @battle.scene.pbUpdate(msgwindow)
           end

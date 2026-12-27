@@ -534,7 +534,7 @@ MenuHandlers.add(:pause_menu, :vms, {
       # When external server is enabled, show Local Play / Online Play choice
       mode_choices = ["Zogo in locale", "Zogo online", "Anula"]
       # Nel browser el zogo in locale no ghe xe (serve un server su 'sto dispositivo)
-      mode_choice = VMS.web? ? 1 : VMS.message(_INTL("Siegli come zogar:"), mode_choices)
+      mode_choice = VMS.web? ? 1 : VMS.message(_INTL("Scegli come zogar:"), mode_choices)
 
       case mode_choice
       when 0 # Local Play (Integrated Server)

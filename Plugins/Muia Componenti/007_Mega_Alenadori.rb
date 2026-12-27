@@ -29,7 +29,7 @@ module MuiaMegaAlen
 
   FRASE_TUBO = "Polizia Locale, modalità MEGA! Desso te fazo la multa sul serio!"
   FRASI = {
-    "Nerina dei Super 4"      => "El mar de Muja se alza... e anca el mio Pokémon!",
+    "Nerina dei Super 4"      => "El mar de Muia se alza... e anca el mio Pokémon!",
     "Capitan Ugo dei Super 4" => "L'otavo drago xe questo, mulo! Tuti a bordo!",
     "Nona Gigia dei Super 4"  => "Hihihi... gnanca i sete sindaci gaveva visto 'sta roba.",
     "el Sindaco Pochibori"    => "Un sindaco ga sempre un asso nela manega. Ecolo!",
@@ -40,7 +40,7 @@ module MuiaMegaAlen
   }
   FRASI_GENERICHE = [
     "Varda qua che roba! No te se l'aspetavi, eh?",
-    "La megapietra la go trovada in giro par Muja. Desso te la fazo provar!",
+    "La megapietra la go trovada in giro per Muia. Desso te la fazo provar!",
     "Megaevoluzion! Adesso se ridi meno, mulo.",
     "Gnanca a la sagra de San Giovanni se vedi una roba cussì!"
   ]

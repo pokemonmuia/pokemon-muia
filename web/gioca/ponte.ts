@@ -422,7 +422,7 @@ const mostraTasti = (): Promise<string> =>
       return;
     }
     finestraAperta = true;
-    const { fondo, panel } = creaFinestra("Tasti (do par azion)");
+    const { fondo, panel } = creaFinestra("Tasti (do per azion)");
     fondo.firstElementChild?.classList.add("muia-larga");
     const tabella = document.createElement("table");
     tabella.className = "muia-tasti";
@@ -646,10 +646,10 @@ const scegliFileSalvataggio = async (
     return null;
   }
   let nota =
-    "Sceglì el file che te ga salvà con «Salva File» (pokemon-muia-….json), " +
+    "Scegli el file che te ga salvà con «Salva File» (pokemon-muia-….json), " +
     "anca se el vien de un altro telefono o computer.";
   for (;;) {
-    const esito = await mostraDomanda("Carica salvataggio", nota, "Sceglì el file", async () => {
+    const esito = await mostraDomanda("Carica salvataggio", nota, "Scegli el file", async () => {
       const f = await sceltaFile();
       if (f === null) {
         return null;
@@ -698,7 +698,7 @@ const salvaSuFile = async (chiave: string, nome: string, testo: string): Promise
         "Salva File",
         "Sto browser no lassa al zogo aggiornar sempre el stesso file: ogni volta " +
           "che te fa Salva File se scarica una copia nova (" + nome + "). " +
-          "Tien sempre quela più nova: la te servi par caricar el zogo se te " +
+          "Tien sempre quela più nova: la te servi per caricar el zogo se te " +
           "cancelli i dati del sito o se te cambi telefono.",
         "Scarica",
         async () => {

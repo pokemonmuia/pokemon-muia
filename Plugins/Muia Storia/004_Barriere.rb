@@ -65,7 +65,7 @@ module MuiaStoria
           [78, 11, 0, nil, 559], [78, 12, 0, "NPC 17", nil]]
 
   def self.pescador
-    dì("PESCADOR", _INTL("Ferma là! Oggi el molo xe nostro: gara de pesca dele compagnie."))
+    dì("PESCADOR", _INTL("Ferma là! Ogi el molo xe nostro: gara de pesca dele compagnie."))
     dì("PESCADOR", _INTL("Te pol passar solo se te ga almeno TRE bolli, come Nane del Brivido. Te ghe ne ga {1}.", medaje))
   end
 
@@ -80,7 +80,7 @@ module MuiaStoria
 
   def self.frana
     dì("MANOVAL", _INTL("FAZO BUSOOO! ...Ah, scusa. La strada per Lazzareto xe serada: xe vignuda zo una frana."))
-    dì("MANOVAL", _INTL("I dixi che la verzerà 'presto'. A Muia 'presto' vol dir tra el 2027 e la fine del mondo."))
+    dì("MANOVAL", _INTL("I disi che la verzerà 'presto'. A Muia 'presto' vol dir tra el 2027 e la fine del mondo."))
   end
 
   def self.corda_castel

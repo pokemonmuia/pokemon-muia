@@ -49,10 +49,10 @@ module VMS
   }
 
   MB_SLOT_LABELS = {
-    [0,0] => "Scuadra 0 (Posto A)",
-    [0,1] => "Scuadra 0 (Posto B)",
-    [1,0] => "Scuadra 1 (Posto A)",
-    [1,1] => "Scuadra 1 (Posto B)"
+    [0,0] => "Squadra 0 (Posto A)",
+    [0,1] => "Squadra 0 (Posto B)",
+    [1,0] => "Squadra 1 (Posto A)",
+    [1,1] => "Squadra 1 (Posto B)"
   }
 
   # -------------------------------------------------------------------------
@@ -292,7 +292,7 @@ module VMS
           lines << "#{slot_label}: <empty>"
         end
       end
-      lines << "" << "Struca B par ndar fora"
+      lines << "" << "Struca B per ndar fora"
       msgwindow.setText(lines.join("\n"))
       msgwindow.update
       # Cancel
@@ -604,14 +604,14 @@ class Battle
 
         # Disconnect / forfeit detection
         if remote_player.nil? || remote_player.state[0] == :idle
-          @battle.pbDisplayPaused(_INTL("{1} el se ga desconetù.", remote_name))
+          @battle.pbDisplayPaused(_INTL("{1} se ga disconesso.", remote_name))
           @battle.decision = 1
           msgwindow.visible = false
           msgwindow.setText("")
           return
         end
         unless VMS.is_connected?
-          @battle.pbDisplayPaused(_INTL("Te te son desconetù..."))
+          @battle.pbDisplayPaused(_INTL("Ti te son disconesso..."))
           @battle.decision = 2
           msgwindow.visible = false
           msgwindow.setText("")
@@ -654,14 +654,14 @@ class Battle
         remote_player = VMS.mb_get_player_for_global_battler(global_idx)
 
         if remote_player.nil? || remote_player.state[0] == :idle
-          @battle.pbDisplayPaused(_INTL("{1} el se ga desconetù.", remote_name))
+          @battle.pbDisplayPaused(_INTL("{1} se ga disconesso.", remote_name))
           @battle.decision = 1
           msgwindow.visible = false
           msgwindow.setText("")
           return -1
         end
         unless VMS.is_connected?
-          @battle.pbDisplayPaused(_INTL("Te te son desconetù..."))
+          @battle.pbDisplayPaused(_INTL("Ti te son disconesso..."))
           @battle.decision = 2
           msgwindow.visible = false
           msgwindow.setText("")
@@ -686,7 +686,7 @@ class Battle
         if msgwindow.text.to_s == ""
           @battle.scene.pbShowWindow(Battle::Scene::MESSAGE_BOX)
           msgwindow.visible = true
-          msgwindow.setText(_INTL("Speto che {1} el sielgi un Pokémon...", remote_name))
+          msgwindow.setText(_INTL("Speto che {1} scegli un Pokémon...", remote_name))
           while msgwindow.busy?
             @battle.scene.pbUpdate(msgwindow)
           end

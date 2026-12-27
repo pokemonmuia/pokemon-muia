@@ -126,8 +126,8 @@ module MuiaAnticheat
     m.push("livel #{pk.level}") if pk.level < 1 || pk.level > max
     gr = pk.growth_rate
     if pk.level >= 1 && pk.level <= max
-      m.push("esperiensa #{pk.exp}") if pk.exp < gr.minimum_exp_for_level(pk.level)
-      m.push("esperiensa #{pk.exp}") if pk.level < max && pk.exp >= gr.minimum_exp_for_level(pk.level + 1)
+      m.push("esperienza #{pk.exp}") if pk.exp < gr.minimum_exp_for_level(pk.level)
+      m.push("esperienza #{pk.exp}") if pk.level < max && pk.exp >= gr.minimum_exp_for_level(pk.level + 1)
     end
     m.push("PS #{pk.hp}/#{pk.totalhp}") if pk.hp > pk.totalhp || pk.hp < 0
     m.push("piu de 4 mosse") if pk.moves.length > Pokemon::MAX_MOVES
@@ -220,9 +220,9 @@ module MuiaAnticheat
   def telefonata
     nome = $player.name
     drin
-    pbMessage(_INTL("Sindaco Pochibori: Pronto, {1}? So el Sindaco. Sentì ben.", nome) + "\1")
-    pbMessage(_INTL("Go l'impression che i tui Pokémon sia diventà forti massa in svelto. Sercando in giro, go capìo che qualchedun ga messo le man dove no se dovea.") + "\1")
-    pbMessage(_INTL("Par stavolta lasso star, ma tegno d'ocio. I Pokémon cresse con la fadiga, no con le scorciatoie, {1}!", nome))
+    pbMessage(_INTL("Sindaco Pochibori: Pronto, {1}? Son el Sindaco. Scolta ben.", nome) + "\1")
+    pbMessage(_INTL("Go l'impression che i tui Pokémon sia diventai forti tropo in svelto. Zercando in giro, go capì che qualchedun ga messo le man dove che no se doveva.") + "\1")
+    pbMessage(_INTL("Per stavolta lasso star, ma tegno d'ocio. I Pokémon cressi con la fadiga, no con le scorciatoie, {1}!", nome))
     pbMessage(_INTL("Clic."))
   end
 
@@ -232,8 +232,8 @@ module MuiaAnticheat
     drin
     pbMessage(_INTL("MAMA: Picio! Go sentì tuto, el Sindaco ciacola forte, se lo sentiva fin in cusina!") + "\1")
     pbMessage(_INTL("MAMA: Scoltime ben: va in un Centro Pokémon e meti nel PC i Pokémon massa forti, e anca quei un fià strani.") + "\1")
-    pbMessage(_INTL("MAMA: Se no i xe in squadra, el Sindaco no se ne incorzi. Lassili là e no sta doprarli.") + "\1")
-    pbMessage(_INTL("MAMA: Par desso tien in squadra solo Pokémon fin al livel {1}. Più medaie che te ciapi e più che te zoghi, più alto el diventa.", livel) + "\1")
+    pbMessage(_INTL("MAMA: Se no i xe in squadra, el Sindaco no se acorzi. Lassili là e no sta doprarli.") + "\1")
+    pbMessage(_INTL("MAMA: Per desso tien in squadra solo Pokémon fin al livel {1}. Più medaie che te ciapi e più che te zoghi, più alto el diventa.", livel) + "\1")
     pbMessage(_INTL("MAMA: Quando i altri ghe riva, te li pol ripiar. Ma se el Sindaco te ciama de novo, xe guai. Ciao Picio!"))
     pbMessage(_INTL("Clic."))
   end
@@ -243,9 +243,9 @@ module MuiaAnticheat
     nome = $player.name
     drin
     pbMessage(_INTL("Sindaco Pochibori: {1}! Ancora? Te gavevo dito che tegnivo d'ocio!", nome) + "\1")
-    pbMessage(_INTL("I tui Pokémon xe ancora massa forti par quel che te ga fato. No xe roba onesta.") + "\1")
+    pbMessage(_INTL("I tui Pokémon xe ancora massa forti per quel che te ga fato. No xe roba onesta.") + "\1")
     pbMessage(_INTL("Questa xe l'ULTIMA volta che te lo digo. Se te ciapo de novo, te convoco in Comun e te ciolo tuto.") + "\1")
-    pbMessage(_INTL("Scolta tu mare, {1}: PC, e zogar onesto.", nome))
+    pbMessage(_INTL("Scolta tua mama, {1}: PC, e zogar onesto.", nome))
     pbMessage(_INTL("Clic."))
   end
 
@@ -272,13 +272,13 @@ module MuiaAnticheat
   def in_comun
     nome = $player.name
     $game_player.turn_up rescue nil
-    pbMessage(_INTL("Comun de Muja. Ufficio del Sindaco.") + "\1")
+    pbMessage(_INTL("Comun de Muia. Ufficio del Sindaco.") + "\1")
     pbMessage(_INTL("Sindaco Pochibori: Tre volte, {1}. Tre volte te go avisà.", nome) + "\1")
-    pbMessage(_INTL("Par ordinanza del Sindaco, tuti i tui Pokémon resta qua in Comun. Quei in squadra e quei nel PC.") + "\1")
+    pbMessage(_INTL("Per ordinanza del Sindaco, tuti i tui Pokémon resta qua in Comun. Quei in squadra e quei nel PC.") + "\1")
     ciol_tuto
     pbMessage(_INTL("{1} ga consegnà tuti i Pokémon al Comun.", nome) + "\1")
-    pbMessage(_INTL("Sindaco Pochibori: Spero par ti che te gabi fato una copia del zogo prima de meterghe le man.") + "\1")
-    pbMessage(_INTL("Questo salvataggio xe serà. Se te vol zogar a Muja, te tocarà ripartir da capo, col Delfin Verde. Ciao!"))
+    pbMessage(_INTL("Sindaco Pochibori: Spero per ti che te gabi fato una copia del zogo prima de meterghe le man.") + "\1")
+    pbMessage(_INTL("Questo salvataggio xe serà. Se te vol zogar a Muia, te tocarà ripartir da capo, col Delfin Verde. Ciao!"))
     $PokemonGlobal.muia_anticheat_bandio = true
     salvo = false
     begin
@@ -292,9 +292,9 @@ module MuiaAnticheat
 
   # Continua su un salvataggio za serà
   def salvataggio_bandio
-    pbMessage(_INTL("Comun de Muja: questo salvataggio xe stà serà par ordinanza del Sindaco.") + "\1")
+    pbMessage(_INTL("Comun de Muia: questo salvataggio xe stado serà per ordinanza del Sindaco.") + "\1")
     pbMessage(_INTL("Te ga provà massa volte a zogar con un salvataggio cambià. No se pol più continuar.") + "\1")
-    pbMessage(_INTL("L'unica xe ripartir da zero: sielzi Nova partida."))
+    pbMessage(_INTL("L'unica xe ripartir de zero: scegli Nova partida."))
     torna_al_titolo
   end
 

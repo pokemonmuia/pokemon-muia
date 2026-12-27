@@ -143,8 +143,8 @@ module MuiaStoria
     nome = GameData::Species.get(sp).name
     leggendario = POKEMON_LEGGENDARI.any? { |x| x[0] == sp }
     if leggendario
-      dì("VENDITOR", _INTL("Ssst... vien qua. Go una roba che no te trovi in nissun negozio de Muia."))
-      dì("VENDITOR", _INTL("Un {1}. Vero. Leggendario. Non me domandar de dove che el riva.", nome))
+      dì("VENDITOR", _INTL("Ssst... vien qua. Go una roba che no te trovi in nissuna botega de Muia."))
+      dì("VENDITOR", _INTL("Un {1}. Vero. Leggendario. No sta domandarme de dove che el riva.", nome))
     else
       dì("VENDITOR", _INTL("Ciò, foresto! Go un {1} de livel {2}. Bel, sano, mai fato una lota.", nome, livel))
     end
@@ -155,7 +155,7 @@ module MuiaStoria
       return
     end
     if $player.money < prezo
-      dì("VENDITOR", _INTL("Te manca i schei, mulo. Va' a lotar e torna."))
+      dì("VENDITOR", _INTL("Te manca i bori, mulo. Va' a lotar e torna."))
       return
     end
     if pbBoxesFull?
@@ -197,13 +197,13 @@ module MuiaStoria
     dati = GameData::Item.get(item)
     mossa = GameData::Move.get(dati.move).name
     tipo = dati.is_HM? ? _INTL("MN") : _INTL("MT")
-    dì("PROFESSOR DELE MACHINE", _INTL("Bondì! Oggi go in vendita una {1}: {2} ({3}).", tipo, dati.name, mossa))
+    dì("PROFESSOR DELE MACHINE", _INTL("Bondì! Ogi go in vendita una {1}: {2} ({3}).", tipo, dati.name, mossa))
     dì("PROFESSOR DELE MACHINE", _INTL("Le MN te servi anche fora dele lote: tajar alberi, svolar, nodar...")) if dati.is_HM?
     sc = pbMessage(_INTL("Prezo: {1} Poké$. Te ga {2} Poké$.", prezo.to_s_formatted, $player.money.to_s_formatted),
                    [_INTL("Compro"), _INTL("No grazie")], 1)
     return if sc != 0
     if $player.money < prezo
-      dì("PROFESSOR DELE MACHINE", _INTL("Te manca qualche schei. Torna."))
+      dì("PROFESSOR DELE MACHINE", _INTL("Te manca un poco de bori. Torna."))
       return
     end
     if !pbReceiveItem(item)

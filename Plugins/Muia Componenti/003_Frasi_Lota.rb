@@ -49,7 +49,7 @@ module MuiaFrasi
     },
     { # 5 - Super 4, la setima lota
       "RoundStartCommand_1_foe" => "Setima lota, foresto. E la setima xe quela bona!",
-      "BattlerFainted_foe" => "Ahia... Vara che mio cugin xe qua che varda!",
+      "BattlerFainted_foe" => "Ahia... Ocio che mio cugin xe qua che varda!",
       "AfterLastSendOut_foe" => ["Sie volte te me ga batù...", "Ma qua, al Castel, comando mi! Dopo el sindaco. E dopo mia mama."],
       "LastTargetHPLow_foe" => {
         "speech" => "Polizia Locale de Muia: MAI arenderse! Daghe, {1}!",
@@ -65,7 +65,7 @@ module MuiaFrasi
     "Nerina dei Super 4" => {
       "BattlerFainted_foe" => "La marea va zo... ma la torna sempre su.",
       "AfterLastSendOut_foe" => "Senti l'odor del mar? Xe l'ultima onda, foresto!",
-      "LastTargetHPLow_foe" => "El mar de Muja xe con mi! No el se ferma per un foresto!"
+      "LastTargetHPLow_foe" => "El mar de Muia xe con mi! No el se ferma per un foresto!"
     },
     "Capitan Ugo dei Super 4" => {
       "BattlerFainted_foe" => "Un drago in meno... ma in mar ghe ne resta altri sete!",
@@ -73,12 +73,12 @@ module MuiaFrasi
       "LastTargetHPLow_foe" => "Se se rompi l'albero, se navega a remi! Avanti tuta!"
     },
     "Nona Gigia dei Super 4" => {
-      "BattlerFainted_foe" => "Ah, i fantasmi de oggi no xe più quei de una volta.",
+      "BattlerFainted_foe" => "Ah, i fantasmi de ogi no xe più quei de una volta.",
       "AfterLastSendOut_foe" => "Go visto passar sete sindaci, mulo. Ti no te sarà l'otavo!",
       "LastTargetHPLow_foe" => "Ai mii tempi se perdeva con più dignità... ma mi no perdo!"
     },
     "el Sindaco Pochibori" => {
-      "RoundStartCommand_1_foe" => "Muja la go fata mi: ogni cale, ogni cantier, ogni sagra!",
+      "RoundStartCommand_1_foe" => "Muia la go fata mi: ogni cale, ogni cantier, ogni sagra!",
       "BattlerFainted_foe" => "Questo lo meto a bilancio come spesa straordinaria.",
       "AfterLastSendOut_foe" => "'Te pensi de esser meio de mi?' Desso vedemo!",
       "LastTargetHPLow_foe" => {
@@ -97,7 +97,7 @@ module MuiaFrasi
       "LastTargetHPLow_foe" => "Anca le rose ga le spine, mulo!"
     },
     "Marieta" => {
-      "BattlerFainted_foe" => "Ostrega, xe saltà el salvavita!",
+      "BattlerFainted_foe" => "Orpo, xe saltà el salvavita!",
       "AfterLastSendOut_foe" => "Ultima carica! Trecento volt... anzi, quatrocento!",
       "LastTargetHPLow_foe" => "Speta che riarmo el contator!"
     },
@@ -112,13 +112,13 @@ module MuiaFrasi
       "LastTargetHPLow_foe" => "Sento la paura, foresto... la tua o la mia?"
     },
     "Toni" => {
-      "BattlerFainted_foe" => "Ciò, me se ga studà la ciche!",
+      "BattlerFainted_foe" => "Ciò, me se ga distudà la cica!",
       "AfterLastSendOut_foe" => "Onge longhe e fogo drento! Ultimo spritz, foresto!",
       "LastTargetHPLow_foe" => "Qua se scota, mulo! Anca per mi..."
     },
     "Licia" => {
       "BattlerFainted_foe" => "Questo... lo gavevo previsto. Più o meno.",
-      "AfterLastSendOut_foe" => "Zira, zira, come una trotola! Te gira za la testa?",
+      "AfterLastSendOut_foe" => "Gira, gira, come una trotola! Te gira za la testa?",
       "LastTargetHPLow_foe" => "Le carte diseva che vinzevo mi! ...Le gavevo lete al contrario?"
     },
     "Pina" => {
@@ -140,8 +140,8 @@ module MuiaFrasi
     "Mulo Kevin" => [:aiuto, "FRADEEEL! Vien zo, che ghe xe el foresto!",
                      :YOUNGSTER, "Fradel de Kevin", [:POOCHYENA],
                      "Ciò, chi xe che rompi le scatole a mio fradel?"],
-    "Mattia"     => [:frase, "Ultimo uccel in volo! Ocio ala testa, foresto!"],
-    "Giulia"     => [:aiuto, "Sofia! Porta i tui uccei, che questo no se buta zo gnanca cola bora!",
+    "Mattia"     => [:frase, "Ultimo usel in volo! Ocio ala testa, foresto!"],
+    "Giulia"     => [:aiuto, "Sofia! Porta i tui usei, che questo no se buta zo gnanca cola bora!",
                      :LASS, "Amica Sofia", [:STARLY],
                      "Rivo, rivo! Go perso el bus per colpa del vento."],
     "Nicolò"     => [:frase, "Speta che giro el sasso... gnente. Alora va' ti, ultima bestiola!"],
@@ -196,12 +196,12 @@ module MuiaFrasi
     "Gina"       => [:frase, "Ultimo profumo... respira fondo, foresto!"],
     "Fulvia"     => [:frase, "Trecento volt? Quatrocento! Tuto quel che go!"],
     "Neve"       => [:frase, "Me se giaza tuto, ma no la voia de bater un foresto!"],
-    "Siora Rosa" => [:frase, "I mandrioi disi che... speta, che li scolto mejo."],
+    "Siora Rosa" => [:frase, "I mandrioi disi che... speta, che li scolto meio."],
     "Morgana"    => [:frase, "Uuuuh! Ultimo spavento!"],
     "Max"        => [:frase, "Tuta maneta! Ultimo pokemon in fiama!"],
     "Gelindo"    => [:frase, "La pignata bogi! Ocio che scota!"],
     "Ezio"       => [:frase, "Go previsto anca questo... credo."],
-    "Sibilla"    => [:frase, "Zira la trotola! Zira ancora!"],
+    "Sibilla"    => [:frase, "Gira la trotola! Gira ancora!"],
     "Bortolo"    => [:frase, "Atenti! Ultimo assalto!"],
     "Tina"       => [:frase, "Pina me varda! No posso perder!"]
   }

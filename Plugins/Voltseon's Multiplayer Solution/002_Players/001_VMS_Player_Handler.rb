@@ -214,7 +214,7 @@ module VMS
         else next
         end
         # Select party size
-        size_choices = (type == :single) ? [VMS::PARTY_SIZE_3, VMS::PARTY_SIZE_6, _INTL("Sensa limite")] : [VMS::PARTY_SIZE_4, VMS::PARTY_SIZE_6, _INTL("Sensa limite")]
+        size_choices = (type == :single) ? [VMS::PARTY_SIZE_3, VMS::PARTY_SIZE_6, _INTL("Senza limite")] : [VMS::PARTY_SIZE_4, VMS::PARTY_SIZE_6, _INTL("Senza limite")]
         size_choice = VMS.message(VMS::SELECT_PARTY_SIZE_MESSAGE, size_choices + [_INTL("Anula")])
         if size_choice == size_choices.length
           next
