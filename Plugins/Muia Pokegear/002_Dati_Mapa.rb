@@ -1,8 +1,8 @@
 # Generà da Strumenti/mapa_mondo (no modificar a man: rifà el file).
 module MuiaPokegear
   MAPA_PX = 8
-  MAPA_LARGHEZZA = 1952
-  MAPA_ALTEZZA = 2640
+  MAPA_LARGHEZZA = 1984
+  MAPA_ALTEZZA = 3712
   # id => [x, y, larghezza, altezza (in casele), nome]
   MAPE_MONDO = {
     22 => [114, 290, 90, 20, "Molo dei Bersaglieri"],
@@ -50,5 +50,31 @@ module MuiaPokegear
     131 => [159, 203, 45, 27, "Castello di Muggia"],
     132 => [159, 166, 48, 37, "Piazza S. Lucia"],
     133 => [159, 136, 22, 30, "C. Volta Alessandro"],
+    135 => [21, 230, 44, 40, "Isola Bellezze Naturali"],
+    136 => [21, 285, 48, 42, "Isola Lampo"],
+    137 => [36, 342, 58, 70, "Isola Brivido"],
+    138 => [116, 345, 46, 42, "Isola Mandrioi"],
+    139 => [114, 402, 48, 42, "Isola Ongia"],
+    140 => [182, 330, 46, 44, "Isola Trottola"],
+    141 => [182, 395, 46, 44, "Isola Bulli e Pupe"],
+    163 => [1, 210, 20, 132, "Mar de Caliterna 1"],
+    164 => [21, 270, 44, 15, "Mar de Caliterna 2"],
+    165 => [65, 230, 29, 55, "Mar de Caliterna 3"],
+    166 => [69, 285, 25, 57, "Mar de Caliterna 4"],
+    167 => [21, 327, 48, 15, "Mar de Caliterna 5"],
+    168 => [1, 342, 35, 122, "Mar del Giazo 1"],
+    169 => [36, 412, 58, 52, "Mar del Giazo 2"],
+    170 => [94, 330, 22, 72, "Canal dei Mandrioi 1"],
+    171 => [94, 402, 20, 62, "Canal dei Mandrioi 2"],
+    172 => [116, 330, 38, 15, "Canal dei Mandrioi 3"],
+    173 => [154, 310, 28, 35, "Valon de Muia 1"],
+    174 => [162, 345, 20, 119, "Largo de Punta Sotil 1"],
+    175 => [116, 387, 46, 15, "Canal dei Mandrioi 4"],
+    176 => [114, 444, 48, 20, "Canal dei Mandrioi 5"],
+    177 => [182, 310, 66, 20, "Valon de Muia 2"],
+    178 => [204, 270, 44, 40, "Valon de Muia 3"],
+    179 => [182, 374, 46, 21, "Largo de Punta Sotil 2"],
+    180 => [228, 330, 20, 134, "Largo de Punta Sotil 3"],
+    181 => [182, 439, 46, 25, "Largo de Punta Sotil 4"],
   }
 end

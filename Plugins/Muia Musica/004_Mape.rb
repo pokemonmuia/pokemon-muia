@@ -47,6 +47,7 @@ module MuiaMusica
 
   # Isole dele palestre (028_Isole.rb): isola, palestra, Centro e Market
   (135..141).each { |m| MAPE[m] = :isole }
+  (163..181).each { |m| MAPE[m] = :isole }   # el mar in mezo
   (142..148).each { |m| MAPE[m] = :palestra }
   (149..155).each { |m| MAPE[m] = :centro }
   (156..162).each { |m| MAPE[m] = :market }

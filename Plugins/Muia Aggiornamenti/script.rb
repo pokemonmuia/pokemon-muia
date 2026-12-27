@@ -392,6 +392,16 @@ SaveData.register_conversion(:muia_2_32_isole_palestre) do
   end
 end
 
+# 2.36: le isole xe tacade a Muia per mar (mape 163-181): le mape salvade va rifate,
+# senò intorno ale isole restassi el nero.
+SaveData.register_conversion(:muia_2_36_mar) do
+  game_version "2.36"
+  display_title "2.36: mar tra le isole"
+  to_value :global_metadata do |global|
+    global.safesave = true
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

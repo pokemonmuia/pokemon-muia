@@ -24,7 +24,9 @@ class Color; def self._load(_s) = allocate; end
 class Tone; def self._load(_s) = allocate; end
 module RPG
   class Map; attr_accessor :events, :data, :width, :height, :tileset_id; end
-  %w[MapInfo AudioFile MoveRoute MoveCommand].each { |c| const_set(c, Class.new) }
+  %w[MapInfo AudioFile].each { |c| const_set(c, Class.new) }
+  class MoveRoute; attr_accessor :repeat, :skippable, :list; end
+  class MoveCommand; def initialize(*) = nil; end
   class EventCommand
     attr_accessor :code, :indent, :parameters
     def initialize(c = 0, i = 0, p = []) = (@code, @indent, @parameters = c, i, p)
@@ -61,7 +63,7 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final 035_Mar]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
@@ -180,7 +182,9 @@ def frasi(cmd)
     d = MuiaPesca::MARINAI.find { |v| v[0] == a[0] }
     sup = d[5] == :SUPERROD
     [d[7], base.map { |_, t| [d[7], t] }]
-  when :bestia then [nil, c.(nil, MS::BESTIE_SLUCIA.find { |v| v[0] == a[0] }[8])]
+  when :bestia
+    m = MuiaMar::BESTIE.find { |v| v[0] == a[0] }   # quei del mar (035_Mar.rb)
+    [nil, c.(nil, m ? MuiaMar::FRASI[m[4]] : MS::BESTIE_SLUCIA.find { |v| v[0] == a[0] }[8])]
   when :parla        # gente su le isole, nei Centri e nei Market
     [nil, c.(nil, MI::GENTE[$mapa][a[0]][4])]
   when :cartel then ["Cartel", c.(nil, MI::CARTEI[$mapa][2])]

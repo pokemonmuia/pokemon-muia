@@ -378,7 +378,6 @@ Name = Isola Bellezze Naturali
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [136]   # Isola Lampo
@@ -386,7 +385,6 @@ Name = Isola Lampo
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [137]   # Isola Brivido
@@ -394,7 +392,6 @@ Name = Isola Brivido
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [138]   # Isola Mandrioi
@@ -402,7 +399,6 @@ Name = Isola Mandrioi
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [139]   # Isola Ongia
@@ -410,7 +406,6 @@ Name = Isola Ongia
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [140]   # Isola Trottola
@@ -418,7 +413,6 @@ Name = Isola Trottola
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [141]   # Isola Bulli e Pupe
@@ -426,7 +420,6 @@ Name = Isola Bulli e Pupe
 Outdoor = true
 ShowArea = true
 Bicycle = true
-SnapEdges = true
 MapPosition = 0,15,11
 #-------------------------------
 [142]   # Palestra Bellezze Naturali
@@ -532,4 +525,99 @@ MapPosition = 0,15,11
 #-------------------------------
 [162]   # Market (Isola Bulli e Pupe)
 Name = Market (Isola Bulli e Pupe)
+MapPosition = 0,15,11
+#-------------------------------
+[163]   # Mar de Caliterna 1
+Name = Mar de Caliterna
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[164]   # Mar de Caliterna 2
+Name = Mar de Caliterna
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[165]   # Mar de Caliterna 3
+Name = Mar de Caliterna
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[166]   # Mar de Caliterna 4
+Name = Mar de Caliterna
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[167]   # Mar de Caliterna 5
+Name = Mar de Caliterna
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[168]   # Mar del Giazo 1
+Name = Mar del Giazo
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[169]   # Mar del Giazo 2
+Name = Mar del Giazo
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[170]   # Canal dei Mandrioi 1
+Name = Canal dei Mandrioi
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[171]   # Canal dei Mandrioi 2
+Name = Canal dei Mandrioi
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[172]   # Canal dei Mandrioi 3
+Name = Canal dei Mandrioi
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[173]   # Valon de Muia 1
+Name = Valon de Muia
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[174]   # Largo de Punta Sotil 1
+Name = Largo de Punta Sotil
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[175]   # Canal dei Mandrioi 4
+Name = Canal dei Mandrioi
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[176]   # Canal dei Mandrioi 5
+Name = Canal dei Mandrioi
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[177]   # Valon de Muia 2
+Name = Valon de Muia
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[178]   # Valon de Muia 3
+Name = Valon de Muia
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[179]   # Largo de Punta Sotil 2
+Name = Largo de Punta Sotil
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[180]   # Largo de Punta Sotil 3
+Name = Largo de Punta Sotil
+Outdoor = true
+MapPosition = 0,15,11
+#-------------------------------
+[181]   # Largo de Punta Sotil 4
+Name = Largo de Punta Sotil
+Outdoor = true
 MapPosition = 0,15,11

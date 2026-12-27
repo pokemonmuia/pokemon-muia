@@ -80,6 +80,7 @@ module MuiaVolo
     y = $game_player.y
     mapa = $game_map
     return false if !mapa.valid?(x, y)
+    return false if defined?(MuiaMar) && MuiaMar.serada?(mapa.map_id)
     tag = $game_player.pbTerrainTag
     return false if tag.can_surf || tag.waterfall || tag.waterfall_crest || tag.ledge
     # un evento con grafica (persona, ogeto, albero) sula casela
@@ -100,7 +101,11 @@ module MuiaVolo
     return if !in_volo?
     if !puo_aterar?
       pbSEPlay("Player bump") rescue nil
-      pbMessage(_INTL("Qua no se pol aterar! Cerca un posto dove se pol caminar."))
+      if defined?(MuiaMar) && MuiaMar.serada?($game_map.map_id)
+        pbMessage(_INTL("Su 'sta isola no se pol ancora aterar! Prima te ga de vinzer i altri bolli."))
+      else
+        pbMessage(_INTL("Qua no se pol aterar! Cerca un posto dove se pol caminar."))
+      end
       return false
     end
     @svolo[:meta] = 0.0

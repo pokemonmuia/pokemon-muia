@@ -592,3 +592,387 @@ Land,10
     8,TYROGUE,3,6
     6,MIENFOO,3,6
     4,RIOLU,3,6
+#-------------------------------
+[163] # Mar de Caliterna 1
+Water,3
+    30,TENTACOOL,3,6
+    20,WINGULL,3,6
+    18,STARYU,3,6
+    14,KRABBY,3,6
+    10,SHELLDER,3,6
+    8,SLOWPOKE,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,TENTACOOL,3,6
+GoodRod
+    40,MAGIKARP,3,6
+    35,KRABBY,3,6
+    25,HORSEA,3,6
+SuperRod
+    40,HORSEA,3,6
+    35,SHELLDER,3,6
+    25,STARYU,3,6
+#-------------------------------
+[164] # Mar de Caliterna 2
+Water,3
+    30,TENTACOOL,3,6
+    20,WINGULL,3,6
+    18,STARYU,3,6
+    14,KRABBY,3,6
+    10,SHELLDER,3,6
+    8,SLOWPOKE,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,TENTACOOL,3,6
+GoodRod
+    40,MAGIKARP,3,6
+    35,KRABBY,3,6
+    25,HORSEA,3,6
+SuperRod
+    40,HORSEA,3,6
+    35,SHELLDER,3,6
+    25,STARYU,3,6
+#-------------------------------
+[165] # Mar de Caliterna 3
+Water,3
+    30,TENTACOOL,3,6
+    20,WINGULL,3,6
+    18,STARYU,3,6
+    14,KRABBY,3,6
+    10,SHELLDER,3,6
+    8,SLOWPOKE,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,TENTACOOL,3,6
+GoodRod
+    40,MAGIKARP,3,6
+    35,KRABBY,3,6
+    25,HORSEA,3,6
+SuperRod
+    40,HORSEA,3,6
+    35,SHELLDER,3,6
+    25,STARYU,3,6
+#-------------------------------
+[166] # Mar de Caliterna 4
+Water,3
+    30,TENTACOOL,3,6
+    20,WINGULL,3,6
+    18,STARYU,3,6
+    14,KRABBY,3,6
+    10,SHELLDER,3,6
+    8,SLOWPOKE,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,TENTACOOL,3,6
+GoodRod
+    40,MAGIKARP,3,6
+    35,KRABBY,3,6
+    25,HORSEA,3,6
+SuperRod
+    40,HORSEA,3,6
+    35,SHELLDER,3,6
+    25,STARYU,3,6
+#-------------------------------
+[167] # Mar de Caliterna 5
+Water,3
+    30,TENTACOOL,3,6
+    20,WINGULL,3,6
+    18,STARYU,3,6
+    14,KRABBY,3,6
+    10,SHELLDER,3,6
+    8,SLOWPOKE,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,TENTACOOL,3,6
+GoodRod
+    40,MAGIKARP,3,6
+    35,KRABBY,3,6
+    25,HORSEA,3,6
+SuperRod
+    40,HORSEA,3,6
+    35,SHELLDER,3,6
+    25,STARYU,3,6
+#-------------------------------
+[168] # Mar del Giazo 1
+Water,3
+    28,SEEL,3,6
+    26,SPHEAL,3,6
+    18,TENTACOOL,3,6
+    14,SHELLDER,3,6
+    9,WAILMER,3,6
+    5,LAPRAS,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,SHELLDER,3,6
+GoodRod
+    35,MAGIKARP,3,6
+    35,SEEL,3,6
+    30,SHELLDER,3,6
+SuperRod
+    40,CLAMPERL,3,6
+    35,WAILMER,3,6
+    25,SPHEAL,3,6
+#-------------------------------
+[169] # Mar del Giazo 2
+Water,3
+    28,SEEL,3,6
+    26,SPHEAL,3,6
+    18,TENTACOOL,3,6
+    14,SHELLDER,3,6
+    9,WAILMER,3,6
+    5,LAPRAS,3,6
+OldRod
+    80,MAGIKARP,3,6
+    20,SHELLDER,3,6
+GoodRod
+    35,MAGIKARP,3,6
+    35,SEEL,3,6
+    30,SHELLDER,3,6
+SuperRod
+    40,CLAMPERL,3,6
+    35,WAILMER,3,6
+    25,SPHEAL,3,6
+#-------------------------------
+[170] # Canal dei Mandrioi 1
+Water,3
+    32,TENTACOOL,3,6
+    26,CHINCHOU,3,6
+    16,QWILFISH,3,6
+    14,HORSEA,3,6
+    9,MANTYKE,3,6
+    3,RELICANTH,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CHINCHOU,3,6
+GoodRod
+    40,CHINCHOU,3,6
+    30,QWILFISH,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    40,CHINCHOU,3,6
+    40,QWILFISH,3,6
+    20,RELICANTH,3,6
+#-------------------------------
+[171] # Canal dei Mandrioi 2
+Water,3
+    32,TENTACOOL,3,6
+    26,CHINCHOU,3,6
+    16,QWILFISH,3,6
+    14,HORSEA,3,6
+    9,MANTYKE,3,6
+    3,RELICANTH,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CHINCHOU,3,6
+GoodRod
+    40,CHINCHOU,3,6
+    30,QWILFISH,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    40,CHINCHOU,3,6
+    40,QWILFISH,3,6
+    20,RELICANTH,3,6
+#-------------------------------
+[172] # Canal dei Mandrioi 3
+Water,3
+    32,TENTACOOL,3,6
+    26,CHINCHOU,3,6
+    16,QWILFISH,3,6
+    14,HORSEA,3,6
+    9,MANTYKE,3,6
+    3,RELICANTH,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CHINCHOU,3,6
+GoodRod
+    40,CHINCHOU,3,6
+    30,QWILFISH,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    40,CHINCHOU,3,6
+    40,QWILFISH,3,6
+    20,RELICANTH,3,6
+#-------------------------------
+[173] # Valon de Muia 1
+Water,3
+    28,WINGULL,3,6
+    22,BUIZEL,3,6
+    16,MANTYKE,3,6
+    14,TENTACOOL,3,6
+    12,SHELLOS,3,6
+    8,PSYDUCK,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,GOLDEEN,3,6
+GoodRod
+    40,FINNEON,3,6
+    30,GOLDEEN,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    45,FINNEON,3,6
+    35,REMORAID,3,6
+    20,STARYU,3,6
+#-------------------------------
+[174] # Largo de Punta Sotil 1
+Water,3
+    20,WINGULL,3,6
+    22,CARVANHA,3,6
+    20,LUVDISC,3,6
+    16,CORSOLA,3,6
+    14,WAILMER,3,6
+    8,HORSEA,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CARVANHA,3,6
+GoodRod
+    40,LUVDISC,3,6
+    30,REMORAID,3,6
+    30,CARVANHA,3,6
+SuperRod
+    35,CARVANHA,3,6
+    30,WAILMER,3,6
+    25,CORSOLA,3,6
+    10,GYARADOS,3,6
+#-------------------------------
+[175] # Canal dei Mandrioi 4
+Water,3
+    32,TENTACOOL,3,6
+    26,CHINCHOU,3,6
+    16,QWILFISH,3,6
+    14,HORSEA,3,6
+    9,MANTYKE,3,6
+    3,RELICANTH,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CHINCHOU,3,6
+GoodRod
+    40,CHINCHOU,3,6
+    30,QWILFISH,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    40,CHINCHOU,3,6
+    40,QWILFISH,3,6
+    20,RELICANTH,3,6
+#-------------------------------
+[176] # Canal dei Mandrioi 5
+Water,3
+    32,TENTACOOL,3,6
+    26,CHINCHOU,3,6
+    16,QWILFISH,3,6
+    14,HORSEA,3,6
+    9,MANTYKE,3,6
+    3,RELICANTH,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CHINCHOU,3,6
+GoodRod
+    40,CHINCHOU,3,6
+    30,QWILFISH,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    40,CHINCHOU,3,6
+    40,QWILFISH,3,6
+    20,RELICANTH,3,6
+#-------------------------------
+[177] # Valon de Muia 2
+Water,3
+    28,WINGULL,3,6
+    22,BUIZEL,3,6
+    16,MANTYKE,3,6
+    14,TENTACOOL,3,6
+    12,SHELLOS,3,6
+    8,PSYDUCK,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,GOLDEEN,3,6
+GoodRod
+    40,FINNEON,3,6
+    30,GOLDEEN,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    45,FINNEON,3,6
+    35,REMORAID,3,6
+    20,STARYU,3,6
+#-------------------------------
+[178] # Valon de Muia 3
+Water,3
+    28,WINGULL,3,6
+    22,BUIZEL,3,6
+    16,MANTYKE,3,6
+    14,TENTACOOL,3,6
+    12,SHELLOS,3,6
+    8,PSYDUCK,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,GOLDEEN,3,6
+GoodRod
+    40,FINNEON,3,6
+    30,GOLDEEN,3,6
+    30,MAGIKARP,3,6
+SuperRod
+    45,FINNEON,3,6
+    35,REMORAID,3,6
+    20,STARYU,3,6
+#-------------------------------
+[179] # Largo de Punta Sotil 2
+Water,3
+    20,WINGULL,3,6
+    22,CARVANHA,3,6
+    20,LUVDISC,3,6
+    16,CORSOLA,3,6
+    14,WAILMER,3,6
+    8,HORSEA,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CARVANHA,3,6
+GoodRod
+    40,LUVDISC,3,6
+    30,REMORAID,3,6
+    30,CARVANHA,3,6
+SuperRod
+    35,CARVANHA,3,6
+    30,WAILMER,3,6
+    25,CORSOLA,3,6
+    10,GYARADOS,3,6
+#-------------------------------
+[180] # Largo de Punta Sotil 3
+Water,3
+    20,WINGULL,3,6
+    22,CARVANHA,3,6
+    20,LUVDISC,3,6
+    16,CORSOLA,3,6
+    14,WAILMER,3,6
+    8,HORSEA,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CARVANHA,3,6
+GoodRod
+    40,LUVDISC,3,6
+    30,REMORAID,3,6
+    30,CARVANHA,3,6
+SuperRod
+    35,CARVANHA,3,6
+    30,WAILMER,3,6
+    25,CORSOLA,3,6
+    10,GYARADOS,3,6
+#-------------------------------
+[181] # Largo de Punta Sotil 4
+Water,3
+    20,WINGULL,3,6
+    22,CARVANHA,3,6
+    20,LUVDISC,3,6
+    16,CORSOLA,3,6
+    14,WAILMER,3,6
+    8,HORSEA,3,6
+OldRod
+    75,MAGIKARP,3,6
+    25,CARVANHA,3,6
+GoodRod
+    40,LUVDISC,3,6
+    30,REMORAID,3,6
+    30,CARVANHA,3,6
+SuperRod
+    35,CARVANHA,3,6
+    30,WAILMER,3,6
+    25,CORSOLA,3,6
+    10,GYARADOS,3,6

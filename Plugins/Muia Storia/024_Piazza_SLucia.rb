@@ -59,6 +59,11 @@ module MuiaStoria
     dati = BESTIE_SLUCIA.find { |b| b[0] == id }
     return if !dati
     _id, _x, _y, specie, _gfx, unico, _bolli, _movi, frase = dati
+    lota_bestia(id, specie, frase, unico)
+  end
+
+  # Anca per i Pokémon del mar (035_Mar.rb)
+  def self.lota_bestia(id, specie, frase, unico)
     evento_bestia = $game_map.events[id]
     pbMessage(_INTL("{1}", _INTL(frase)))
     GameData::Species.play_cry(specie) rescue nil
