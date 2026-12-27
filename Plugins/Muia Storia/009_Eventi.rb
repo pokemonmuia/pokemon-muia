@@ -7,8 +7,8 @@ module MuiaStoria
   def self.zonta_castel(map)
     metti(map, evento(1440, 23, 3, [{}, { var: [VAR_MEDAJE, 4], gfx: "trainer_LEADER_MANDRIOI", cmd: "MuiaStoria.gigi_in_giro" },
                                     { sw: 69 }], "Capopalestra Gigi (in giro)"))
-    metti(map, evento(1441, 20, 2, [{ cmd: "MuiaStoria.porton_castel" }], "Porton castel"))
-    metti(map, evento(1442, 22, 2, [{ cmd: "MuiaStoria.targa_castel" }], "Targa castel"))
+    metti(map, evento(1441, 20, 1, [{ cmd: "MuiaStoria.porton_castel" }], "Porton castel"))
+    metti(map, evento(1442, 22, 1, [{ cmd: "MuiaStoria.targa_castel" }], "Targa castel"))
     metti(map, evento(1443, 15, 13, [{ cmd: "MuiaStoria.panorama_castel" }], "Panchina punto panoramico"))
     metti(map, evento(1444, 18, 13, [{ cmd: "MuiaStoria.panorama_castel" }], "Panchina punto panoramico"))
     metti(map, evento(1445, 24, 12, [{ gfx: "NPC 11", cmd: "MuiaStoria.turista_castel" }], "Turista"))

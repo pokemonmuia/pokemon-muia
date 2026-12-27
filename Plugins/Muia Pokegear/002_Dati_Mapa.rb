@@ -48,6 +48,7 @@ module MuiaPokegear
     129 => [126, 0, 33, 36, "Muggia Vecia"],
     130 => [0, 154, 30, 30, "Largo Caduti per la Libertà"],
     131 => [159, 203, 45, 27, "Castello di Muggia"],
-    132 => [159, 166, 23, 37, "Piazza S. Lucia"],
+    132 => [159, 166, 48, 37, "Piazza S. Lucia"],
+    133 => [159, 136, 22, 30, "C. Volta Alessandro"],
   }
 end

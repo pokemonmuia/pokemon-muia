@@ -28,7 +28,9 @@ module MuiaStoria
     # strada per Porto San Rocco (fin del Circolo dela Vela)
     [79, 44, 7, nil, 573], [79, 44, 8, "NPC 02", nil], [79, 44, 9, nil, 565], [79, 44, 10, nil, 573],
     # Coppa Rotatoria, rivando de Largo Caduti (se no se girava intorno a Tubo)
-    [88, 5, 19, nil, 573], [88, 6, 19, nil, 565], [88, 7, 19, "NPC 22", nil], [88, 8, 19, nil, 565], [88, 9, 19, nil, 573]
+    [88, 5, 19, nil, 573], [88, 6, 19, nil, 565], [88, 7, 19, "NPC 22", nil], [88, 8, 19, nil, 565], [88, 9, 19, nil, 573],
+    # Calle A. Volta, rivando de Piazza S. Lucia (se no se girava intorno a Tubo)
+    [133, 3, 28, nil, 573], [133, 4, 28, nil, 565]
   ]
 
   FRASI_SPETADORI = [

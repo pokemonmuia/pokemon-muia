@@ -384,3 +384,11 @@
 132,West,0,91,East,17
 # Piazza S. Lucia (132) - Castello di Muggia (131)
 132,South,0,131,North,0
+# C. Volta Alessandro (133) - Calle G. Puccini (Alta) (91)
+133,West,13,91,East,0
+# C. Volta Alessandro (133) - Salita delle Mura / Via della Torre (93)
+133,West,0,93,East,2
+# C. Volta Alessandro (133) - Piazza S. Lucia (132)
+133,South,0,132,North,0
+# C. Volta Alessandro (133) - Calle G. Puccini (Bassa) (90)
+133,West,33,90,East,0

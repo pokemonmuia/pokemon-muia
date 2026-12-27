@@ -346,6 +346,41 @@ SaveData.register_conversion(:muia_2_26_grafica_pokemon) do
   end
 end
 
+# 2.27: Castel, duomo, municipio e tavolini novi. Chi gaveva salvà dove che desso
+# ghe xe un muro (o un tavolin) vien spostà in un posto libero dela stessa mapa, e
+# la mapa salvada vien rifata, senò se vedi ancora quela vecia.
+# mapa => [x sicura, y sicura, { y => [x murade] }]
+MUIA_MURI_2_27 = {
+  42  => [16, 12, { 3 => [5, 6, 7, 21, 22, 29, 30],
+                    4 => [5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 26, 27, 28, 29, 30],
+                    5 => [18, 19, 26, 27], 6 => [35, 37, 38], 7 => [3, 4, 5], 12 => [32], 13 => [32],
+                    14 => [3, 4, 5, 6, 19, 32], 15 => [3, 4, 5, 6, 7], 16 => [3, 4, 5, 6] }],
+  131 => [21, 10, { 0 => [13, 14], 1 => [20, 21, 22] }],
+  132 => [8, 16, { 14 => [18, 19, 20, 21, 22], 15 => [18, 19, 20, 21, 22], 16 => [18, 19, 20, 21, 22],
+                   17 => [18, 19, 20, 21, 22], 18 => [18], 19 => [18], 20 => [17, 18], 24 => [18, 20, 21, 22],
+                   25 => [18], 35 => [13, 14], 36 => [13, 14] }]
+}
+(26..34).each { |y| MUIA_MURI_2_27[132][2][y] = [13, 14, 18, 21, 22] }
+
+SaveData.register_conversion(:muia_2_27_edifici_novi) do
+  game_version "2.27"
+  display_title "2.27: Castel, duomo e municipio novi"
+  to_all do |save_data|
+    begin
+      id = save_data[:map_factory]&.map&.map_id
+      x, y, muri = MUIA_MURI_2_27[id]
+      pl = save_data[:game_player]
+      if muri && pl && (muri[pl.y] || []).include?(pl.x)
+        { :@x => x, :@y => y, :@real_x => x * Game_Map::REAL_RES_X,
+          :@real_y => y * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      save_data[:global_metadata].safesave = true if save_data[:global_metadata]
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================
