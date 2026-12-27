@@ -78,7 +78,7 @@ module MuiaStoria
     end
     case scene["bortolo"]
     when "trovà"
-      dì("NONO BORTOLO", _INTL("El mio falzeto! E el xe anca neto! Quel bruto gataz lo doprava per farse i ongi, vero?"))
+      dì("NONO BORTOLO", _INTL("El mio falzeto! E el xe anca neto! Quel bruto gataz lo doprava per farse le onge, vero?"))
       dì("NONO BORTOLO", _INTL("Te son un mulo de parola. Alora te insegno el mestier."))
       return if !dai_ogeto(:HM01)
       scene["bortolo"] = "fato"
@@ -91,13 +91,13 @@ module MuiaStoria
       return if !pbConfirmMessage(_INTL("Te ghe trovi el falzeto a nono Bortolo?"))
       scene["bortolo"] = "zerca"
       aggiorna
-      dì("NONO BORTOLO", _INTL("Bravo! E ocio ai ongi, che quel no scherza."))
+      dì("NONO BORTOLO", _INTL("Bravo! E ocio ale onge, che quel no scherza."))
     end
   end
 
   def self.scena_falzeto
     Pokemon.play_cry(:MEOWTH) rescue nil
-    pbMessage(_INTL("Un Meowth se speccia in te un falzeto grando el dopio de lu. Co el te vedi, el lo strenzi forte e el sofia!"))
+    pbMessage(_INTL("Un Meowth se specia in te un falzeto grando el dopio de lu. Co el te vedi, el lo strenzi forte e el sofia!"))
     setBattleRule("single")
     return false if !WildBattle.start(:MEOWTH, [livel_max - 1, 5].max)
     return false if $game_variables[1] == 3   # te son scampà
@@ -137,7 +137,7 @@ module MuiaStoria
       [omo,   "OMO", "No... no ghe credo. Do ore! DO ORE!"],
       [vecio, "VECIO COL'APE", "Siora... ghe ofro un spritz?"],
       [siora, "SIORA COL MACHINON", "Ma sì, dai. Ma guido mi."],
-      [mulo,  "MULO", "Mejo de una telenovela. Tien, foresto, me iera restà in scarsela."]
+      [mulo,  "MULO", "Meio de una telenovela. Tien, foresto, me iera restà in scarsela."]
     ])
     pbReceiveItem(:NUGGET)
     return true
@@ -173,7 +173,7 @@ module MuiaStoria
   def self.scena_clanfe
     capo, primo, picio, mula, siora, sior = gente(:clanfe)
     ciacole([
-      [capo,  "CAPO DELA CLANFA", "Siori e siore! Gara de CLANFE! Se se buta in aqua piegai come un gancio, e vinzi chi che fa più spruz!"],
+      [capo,  "CAPO DELA CLANFA", "Siori e siore! Gara de CLANFE! Se se buta in aqua piegai come un ganzo, e vinzi chi che fa più spruz!"],
       [sior,  "SIOR",  "Manca el giudice. Quel de prima el xe ancora bagnà e el xe andà casa ofeso."],
       [capo,  "CAPO DELA CLANFA", "El foresto! Lui no xe cugin de nissun! Senteve, giudice, in prima fila!"],
       [primo, "BRUNO", "Varda e impara. Clanfa classica!"]

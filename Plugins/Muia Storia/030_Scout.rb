@@ -60,7 +60,7 @@ module MuiaStoria
      "Gavevo portà anche la merenda, per restar qua fin a Pasqua!", "Vol dir che la merenda la magno desso."],
     [1614,  99,  6, 16, 4, :CAMPER,    "Andrea",   [:HOOTHOOT, :SPINARAK],
      "Un xe soto un albero enorme in San Giovanni.",
-     "Zito! Sto fazendo amicizia con un Hoothoot. El me ga dito 'uh'.", "Uh. Vol dir 'go perso' in Hoothoot."],
+     "Zito! Son drio far amicizia con un Hoothoot. El me ga dito 'uh'.", "Uh. Vol dir 'go perso' in Hoothoot."],
     [1615, 101,  4,  3, 4, :PICNICKER, "Nicole",   [:LOTAD, :WOOPER],
      "Una la sta al fresco dela fontana, vizin al market.",
      "Vado a cior una bibita e torno... ah no, te me ga za trovà.", "Almeno la bibita me la compro."],
@@ -78,7 +78,7 @@ module MuiaStoria
      "Tua mama me ga portà anche el te coi biscoti! La xe un amor!", "I biscoti iera boni. La lota meno."],
     [1620,  92, 34,  1, 6, :CAMPER,    "Kristian", [:SHROOMISH, :NINCADA],
      "Un xe sora Via Roma, tacà al muro in mezo al verde.",
-     "Alt! Parola d'ordine! ...No la so gnanca mi, la go dimenticada.", "La parola d'ordine iera 'jota'. Me xe tornada desso."],
+     "Alt! Parola d'ordine! ...No la so gnanca mi, la go dismentigada.", "La parola d'ordine iera 'jota'. Me xe tornada desso."],
     [1621, 129,  0, 35, 8, :PICNICKER, "Aurora",   [:EEVEE],
      "La più brava de tuti la xe andada su, a Muggia Vecia.",
      "Do bolli te servi solo per rivar fin qua! Son la regina del sconderse!", "La regina te saluda. Che fadiga tornar zo, desso."]

@@ -124,7 +124,7 @@ module MuiaStoria
       [marieta, "MARIETA", "Le carte, le carte! Quela note xe saltada la corente, e tuti a dir che son stada mi dela Lampo!"],
       [gigi,    "GIGI",    "E co sparissi qualcossa de note xe sempre colpa dei Mandrioi. Uuuh, che originai."],
       [ornella, "SIORA ORNELLA", "Zito un momento! No manca solo la Copa. Qualchedun ga strazà anca una pagina del registro del'Anagrafe."],
-      [nil, nil, "Tuti tasi. Se senti solo una sedia che la bora ga butà per tera."],
+      [nil, nil, "Tuti tasi. Se senti solo una carega che la bora ga butà per tera."],
       [nane,    "NANE",    "Una pagina? E chi ghe servi una pagina del'Anagrafe?"],
       [nives,   "NIVES",   "Mi so solo una roba: fin a ieri no spariva niente. Po' xe rivà LU."],
       [nil, nil, "Tuta la piazza se gira verso de ti."]
@@ -134,7 +134,7 @@ module MuiaStoria
       riva(tubo, TUBO_GRAFICA, 31, 7, 24, 7)
     end
     ciacole([
-      [tubo, "TUBO", "Largo! Polizia Locale! Go savù tuto. Cioè, no go savù niente, ma go za un sospetà."],
+      [tubo, "TUBO", "Largo! Polizia Locale! Go savù tuto. Cioè, no go savù niente, ma go za un sospeto."],
       [tubo, "TUBO", "El foresto. Prima note a Muia, e sparissi la Copa. Mi fazo do più do."]
     ])
     risposta = pbMessage(_INTL("Tuti te varda. Cossa te ghe disi?"),
@@ -165,7 +165,7 @@ module MuiaStoria
   def self.scena_baseto
     pescador, vecio, siora, mula, zovine = gente(:baseto)
     ciacole([
-      [pescador, "PESCADOR", "Tira! TIRA! El pesa come un'incuine!"],
+      [pescador, "PESCADOR", "Tira! TIRA! El pesa come un'ancuzine!"],
       [vecio,    "VECIO",    "Xe un branzin de diese chili!"],
       [siora,    "SIORA",    "Xe una bici. Al Mandracchio xe sempre una bici."],
       [nil, nil, "Splash! Vien su un toco de legno scuro, tondo, con una targheta de oton."],
@@ -195,8 +195,8 @@ module MuiaStoria
       [siora, "SIORA", "De note! I ga scavà de NOTE! Go sentì tuto dala finestra: tac, tac, tac."],
       [mulo,  "MULO",  "Xe un tesoro. Oro de Napoleon!"],
       [capo,  "CAPO CANTIER", "Macché tesoro. Qualchedun ga sepelì una scatola e ghe ga butà sora 'sta piera. Pesa quatro quintai."],
-      [capo,  "CAPO CANTIER", "E i mii Machop xe in siopero: i disi che de domenica no se rompi piere. E ogi no xe gnanca domenica!"],
-      [capo,  "CAPO CANTIER", "Fazemo cussì: se ti te ghe fa veder ai mii Machop come che se lota, forsi ghe torna la voia."]
+      [capo,  "CAPO CANTIER", "E i miei Machop xe in siopero: i disi che de domenica no se rompi piere. E ogi no xe gnanca domenica!"],
+      [capo,  "CAPO CANTIER", "Fazemo cussì: se ti te ghe fa veder ai miei Machop come che se lota, forsi ghe torna la voia."]
     ])
     return false if !pbConfirmMessage(_INTL("Te sfidi i Machop del cantier?"))
     alenador = NPCTrainer.new(_INTL("Drago"), :CUEBALL)
@@ -266,7 +266,7 @@ module MuiaStoria
       [ornella, "SIORA ORNELLA", "...Devo propio?"],
       [sindaco, "SINDACO POCHIBORI", "Lezi."],
       [ornella, "SIORA ORNELLA", "La pagina che mancava del registro. La go trovada in te l'armadieto dela Polizia Locale. Drento un calzin."],
-      [ornella, "SIORA ORNELLA", "\"Tubo. Nato el 3 de febraio, ale quatro de matina, a...\""],
+      [ornella, "SIORA ORNELLA", "\"Tubo. Nato el 3 de febraro, ale quatro de matina, a...\""],
       [ornella, "SIORA ORNELLA", "\"...a TRIESTE.\""]
     ])
     pbSEPlay("Exclaim") rescue nil
@@ -325,7 +325,7 @@ module MuiaStoria
       [nil, nil, "In fondo al golfo se vedi le luci de Trieste. Tubo le varda."]
     ])
     if scene["difeso"]
-      ciacole([[tubo, "TUBO", "Ti te me ga difeso, davanti a tuti. No me capita spesso. Ansi, mai."]])
+      ciacole([[tubo, "TUBO", "Ti te me ga difeso, davanti a tuti. No me capita spesso. Anzi, mai."]])
     else
       ciacole([[tubo, "TUBO", "Te ga fato ben a no difenderme. Mi al tuo posto te gavessi fato la multa."]])
     end
@@ -377,7 +377,7 @@ module MuiaStoria
     Pokemon.play_cry(:GROWLITHE) rescue nil
     ciacole([
       [tubo, "TUBO", "ARGO! Bruta bestia! Vien qua! Vien qua de mi!"],
-      [nil, nil, "Argo ghe salta indosso. Tubo casca per tera e el ridi. No te lo gavevi mai visto rider sul serio."],
+      [nil, nil, "Argo ghe salta adosso. Tubo casca per tera e el ridi. No te lo gavevi mai visto rider sul serio."],
       [tubo, "TUBO", "...No te ga visto niente. Me xe andada la sabia in te i oci. Sì, la sabia. Sul molo."],
       [tubo, "TUBO", "Scolta, {NOME}. Mi trovo quela siora col bastòn e te porto la Copa. No per la divisa. Per mi."],
       [tubo, "TUBO", "E questa iera del corpo dela Polizia, per i controli de l'alto. Mi go le vertigini, no la go mai doprada."]
@@ -468,7 +468,7 @@ module MuiaStoria
       [tubo, "TUBO", "E mi, nona? Perché no te me ga mai dito che lo savevi? De Trieste?"],
       [nona, "NONA GIGIA", "Savevo? Ghe iero, mona! Te son nato in ambulanza davanti al Burlo, e la prima roba che te ga visto xe el mio muso."],
       [nona, "NONA GIGIA", "E sa cossa? Mia mama iera de Capodistria. E el pare de Pochibori de Servola. A Muia semo tuti foresti, picio: qualchedun xe solo rivà prima."],
-      [nil, nil, "Tubo no disi niente. El se sofia el naso cola manega. \"Xe la bora\", el disi. No tira un fil de vento."],
+      [nil, nil, "Tubo no disi niente. El se sofia el naso cola maniga. \"Xe la bora\", el disi. No tira un fil de vento."],
       [nona, "NONA GIGIA", "La Copa la torna in piazza el giorno che le oto compagnie se senta a una tavola sola. {NOME}, ti te le ga conossude tute: portimele."],
       [tubo, "TUBO", "Ghe penso mi ale careghe. Ti pensa al otavo bollo."]
     ])
@@ -485,7 +485,7 @@ module MuiaStoria
   def self.scena_tavolada
     nona, tubo, nives, marieta, nane, gigi, toni, licia, pina, sindaco, bepi = gente(:tavolada)
     ciacole([
-      [bepi,    "BEPI",    "Eco el nostro! Dai, che la jota se fredda!"],
+      [bepi,    "BEPI",    "Eco el nostro! Dai, che la jota se sfreda!"],
       [nane,    "NANE",    "A mi la me piasi freda."],
       [marieta, "MARIETA", "Go tirà mi le luci. Se salta la corente, stavolta xe veramente colpa mia."],
       [toni,    "TONI",    "Pina, senti... per quel mezo punto. El caro vostro iera più bel. Eco, lo go dito. Desso dame el spritz."],
@@ -495,9 +495,9 @@ module MuiaStoria
       [licia,   "LICIA",   "Le carte diseva 'un foresto li meterà insieme'. No go dito niente per no rovinar la sorpresa."],
       [nil, nil, "Nona Gigia se alza in pie sula carega e la poza la Copa in mezo ala tavola. Tuta la piazza tasi, e po' tuta la piazza canta."],
       [nona,    "NONA GIGIA", "De tuti. Per tuti. E el primo che disi 'mezo punto' lo bato col bastòn."],
-      [sindaco, "SINDACO POCHIBORI", "Tubo... go fato stirar la divisa. L'ordinanza però xe leze, e mi una leze no la posso far finta che no la sia."],
+      [sindaco, "SINDACO POCHIBORI", "Tubo... go fato stirar la divisa. L'ordinanza però xe lege, e mi una lege no la posso far finta che no la sia."],
       [sindaco, "SINDACO POCHIBORI", "La pol cavar solo un sindaco novo. E mi no go nissuna voia de perder, savè?"],
-      [tubo,    "TUBO",    "Go fato anca mi i mii oto bolli, de scondon. Son foresto regolamentar! E i me ga ciolto in te i Super 4."],
+      [tubo,    "TUBO",    "Go fato anca mi i miei oto bolli, de scondon. Son foresto regolamentar! E i me ga ciolto in te i Super 4."],
       [tubo,    "TUBO",    "Al Castel no te farò la multa, {NOME}. Te farò veder chi che xe el meio foresto de Muia."],
       [nona,    "NONA GIGIA", "Magna, prima. Al Castel no se va cola panza svoda."]
     ])
