@@ -404,7 +404,7 @@ module MuiaSvelto
     # A quante caselle dal confin se prepara la finestra col nome
     PASSI_PRIMA   = 5
     # Tileset che se incontra zogando (i autotile vien da soli)
-    TILESET = ["Outside_V13", "Interior general", "Gyms interior"]
+    TILESET = ["Outside_V14", "Interior general", "Gyms interior"]
 
     @pesanti = nil    # tileset e autotile, solo de fermo o soto la bara
     @lizere  = []     # file dele mape e personaggi

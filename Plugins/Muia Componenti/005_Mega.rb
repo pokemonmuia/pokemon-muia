@@ -133,7 +133,7 @@ module MuiaMega
     return if !pbReceiveItem(pietra)
     d[:pietra_starter] = true
     pbMessage(_INTL("{1}: Dàghela de tignir al Pokémon, e in lota struca el boton MEGA prima de sceglier la mossa.", NOME))
-    pbMessage(_INTL("{1}: Altre megapietre xe sconte in Poké Ball in giro per Muia. Se te le trovi, ocio a chi che te le dà de tignir!", NOME))
+    pbMessage(_INTL("{1}: Altre megapietre xe sconte in Poké Ball in giro per Muia, e qualcheduna su le isolete in mezo al mar. Se te le trovi, ocio a chi che te le dà de tignir!", NOME))
   end
 
   #-----------------------------------------------------------------------------

@@ -8,67 +8,86 @@
 #   - Pokémon che noda, svola e salta fora de l'aqua, ogeti sui banchi de sabia
 #   - el guardian del faro
 # I nodadori che sfida xe in Muia Mondo (ALENADORI, 2001-2014).
+# Le case (ricordamosse, osmiza...) xe in CASE de 005_Porte.rb.
 # Nei file dele mape i scoi intorno ale isole NO ghe xe: li meti el zogo.
 #===============================================================================
 module MuiaMar
   SCOIO     = 335   # scoio in mezo al mar, no se passa gnanca con Surf
   DISTANZA  = 3     # quante casele de aqua resta tra la riva e i scoi
-  FARO      = [169, 25, 25]
 
-  # [ID, mapa, x, y, ogeto]
-  OGETI = [
-    [2015, 165, 15, 23, :DIVEBALL],
-    [2016, 168, 20, 44, :NEVERMELTICE],
-    [2017, 169, 35, 21, :RARECANDY],
-    [2018, 169, 27, 22, :BIGPEARL],
-    [2019, 170,  9, 36, :WATERSTONE],
-    [2020, 174,  9, 42, :PPUP],
-    [2021, 178, 23, 17, :MYSTICWATER],
-    [2022, 180,  9, 56, :MAXREVIVE],
-    [2023, 181, 25, 10, :STARPIECE]
-  ]
-
-  # Pokémon che se vedi in giro: te ghe parli e parti la lota (come in Piazza S. Lucia).
-  # [ID, mapa, x, y, specie, bolli minimi]
-  BESTIE = [
-    [2024, 163, 12, 123, :MAGIKARP,  0],
-    [2025, 163, 11,  50, :STARYU,    0],
-    [2026, 165,  9,  31, :HORSEA,    0],
-    [2027, 165, 23,  31, :WINGULL,   0],
-    [2028, 166,  1,   0, :TENTACOOL, 0],
-    [2029, 166, 10,  36, :MAGIKARP,  0],
-    [2030, 164, 12,  11, :HORSEA,    0],
-    [2031, 167, 31,   4, :TENTACOOL, 0],
-    [2032, 168, 18,  16, :SEEL,      0],
-    [2033, 168, 12,  12, :SPHEAL,    0],
-    [2034, 168, 34,  81, :WAILMER,   0],
-    [2035, 169, 29,  40, :SPHEAL,    0],
-    [2036, 169, 38,  33, :MAGIKARP,  0],
-    [2037, 169, 50,  13, :LAPRAS,    5],
-    [2038, 170,  6,  45, :CHINCHOU,  0],
-    [2039, 170, 13,   3, :MAGIKARP,  0],
-    [2040, 171,  6,  39, :CHINCHOU,  0],
-    [2041, 171, 18,  43, :HORSEA,    0],
-    [2042, 172, 32,   6, :MANTYKE,   0],
-    [2043, 173, 13,  24, :GOLDEEN,   0],
-    [2044, 173, 18,  10, :WINGULL,   0],
-    [2045, 174,  2,  79, :CARVANHA,  0],
-    [2046, 174, 14,  15, :LUVDISC,   0],
-    [2047, 174, 14,  37, :WAILMER,   0],
-    [2048, 175,  2,  11, :CHINCHOU,  0],
-    [2049, 176, 34,  10, :MAGIKARP,  0],
-    [2050, 177,  1,   2, :BUIZEL,    0],
-    [2051, 177, 34,  17, :REMORAID,  0],
-    [2052, 178, 17,  37, :GOLDEEN,   0],
-    [2053, 178,  6,  15, :WINGULL,   0],
-    [2054, 179,  3,   4, :LUVDISC,   0],
-    [2055, 180,  7,  23, :WINGULL,   0],
-    [2056, 180,  5,  99, :CARVANHA,  0],
-    [2057, 180,  9, 113, :WAILMER,   0],
-    [2058, 181, 40,   8, :LUVDISC,   0],
-    [2059, 181,  4,   2, :REMORAID,  0]
-  ]
-
+  # Zente sule isolete (posti in 036_Dati_Mar.rb):
+  # chiave => [grafica, dir, [frasi], regalo o nil]   regalo: :OGETO o [:OGETO, quantità]
+  TESTI = {
+    molie_memo: ["NPC 24", 2, [
+      "Mio marì Memo xe drento. El se ricorda tute le mosse de tuti i Pokémon del mondo.",
+      "Dove che el ga lassà i ociai, inveze, mai."]],
+    cartel_memo: ["", 2, ["MEMO EL RICORDAMOSSE. Sempre verto. Se no rispondo, me go dismentigà."]],
+    bagnin: ["trainer_SWIMMER_M", 2, [
+      "Son el bagnin. Regola numero uno: no se cori sula spiagia. Regola numero do: no se nega.",
+      "Ciol 'sta fassa: chi che tien duro, no 'l va soto."], :FOCUSBAND],
+    bagnante: ["trainer_SWIMMER_F", 2, [
+      "Qua xe meio che ai Topolini: xe pien de sabia e no ghe xe nissun che te sburta."]],
+    inventor: ["trainer_ENGINEER", 2, [
+      "Go inventà una machina che fa corente col mar! Ogni tanto la fa anca el contrario.",
+      "Ciol, xe un calamita. Me la go trovada tacada ala schena stamatina."], :MAGNET],
+    osmizer: ["NPC 17", 2, [
+      "Benvignù in osmiza! La sola osmiza del Golfo dove che se riva nodando.",
+      "Persuto, ovi duri e un toco de pan: ecco, i tui Pokémon xe come novi!",
+      "E ciol 'sta campanela. Co la soni, te torna la fame. E anca un poco de forza."], :SHELLBELL],
+    vecio_briscola: ["NPC 11", 4, [
+      "Zoghemo a briscola de quarantadò ani. Sempre la stessa partida.", "El bara. Ma bara mal, alora ghe lasso."]],
+    vecio_briscola2: ["NPC 17", 6, [
+      "Son partì de casa per comprar el pan nel 1984. No sta dirghe a mia molie dove che son."]],
+    mulo_sabia: ["trainer_TUBER2_M", 2, [
+      "Go fato el Castel de Muia! Con la corda, i Mandrioi e tuto. Manca solo el sindaco: el iera massa grosso."]],
+    pescador_fora: ["trainer_FISHERMAN", 2, [
+      "Sst! Go una boca de sete chili soto la zatera. Xe tre ani che la go."]],
+    siora_mar: ["trainer_BEAUTY", 2, [
+      "Dovevo star qua un'oreta a ciapar el sol. Xe agosto? No? Orpo.",
+      "Ciol 'sta campanela, la me ga calmà tanto. Fin massa."], :SOOTHEBELL],
+    naufrago: ["trainer_HIKER", 2, [
+      "SON SALVO! ...Ah. No te ga una barca. Te son vignù nodando anca ti.",
+      "Xe do setimane che son qua. A trezento metri de Caliterna. Ma la corente, te sa...",
+      "Ciol, go trovà 'sta ongia in sabia. Per gratar la schena la xe un spetacolo."], :QUICKCLAW],
+    vecio_tartaruga: ["NPC 17", 2, [
+      "Una volta qua vigniva le tartarughe. Po' xe rivà el turismo. Desso vien solo i triestini.",
+      "Le perle ghe xe ancora. Varda in tera."]],
+    siora_erbe: ["trainer_AROMALADY", 2, [
+      "No sta tocar i funghi rossi. No sta tocar gnanca quei viola. Insoma, no sta tocar.",
+      "'Sta radise inveze la fa ben. La go provada su mio marì, e el camina ancora."], :BIGROOT],
+    sienziato_neve: ["trainer_SCIENTIST", 2, [
+      "Un toco de giazaio se ga stacà e xe rivà fin qua. Drento ghe xe una pietra che no go mai visto.",
+      "I disi che la servi a un Glalie. Mi go fredo e basta. Ciol 'sta fassa, che no te svegni."], :FOCUSSASH],
+    mulo_pupazi: ["trainer_TUBER2_M", 2, [
+      "Go fato tre pupazi e ghe go dà un nome: Gigi, Toni e Pina. Pina xe quela che me fa paura."]],
+    esplorator: ["trainer_CAMPER", 6, [
+      "Semo in mission: trovar tute le isole del Golfo. Fin desso ne gavemo trovà una. Questa.",
+      "Ciol, el xe un ovo che porta fortuna. Chi che lo tien impara prima."], :LUCKYEGG],
+    esploratora: ["trainer_PICNICKER", 4, [
+      "Go segnà sula carta dove che xe le do isole gemele: una a nord e una a sud, tute do piene de fiori.",
+      "I disi che le protegi un fradel e una sorela che svola. Mi go visto solo cocai."]],
+    medium: ["trainer_CHANNELER", 2, [
+      "I spiriti me disi che te vignirà una persona bagnada. Ah, te son ti.",
+      "Ciol 'sto bilieto. No sta lezerlo a vose alta. Dopo mezanote gnanca a vose bassa."], :SPELLTAG],
+    contadin: ["NPC 17", 2, [
+      "A Muia no ghe iera più posto per l'orto. Alora lo go fato qua. Cussì no me ruba più i pomodori.",
+      "Ciol do frutini. Tre, va, che te son magro."], [:LUMBERRY, 3]],
+    vulcanologo: ["trainer_SCIENTIST", 6, [
+      "Tuto soto controlo! El vulcan xe distudà. Quel fumo xe... el mio pranzo.",
+      "Ciol un toco de carbon. Per la grilia, se la va mal."], :CHARCOAL],
+    maga: ["trainer_PSYCHIC_F", 2, [
+      "Savevo che te vignivi. Savevo anca che te vignivi più tardi. Go sbalià.",
+      "Ciol 'sto cuciar. Lo go piegà vardandolo. Mia mama iera furiosa."], :TWISTEDSPOON],
+    dragonier: ["trainer_TAMER", 2, [
+      "I disi che qua ghe dormissi un dragon. Mi lo speto de vinti ani. Per desso xe vignù un Magikarp.",
+      "Ciol 'sto dente. Lo go trovà drento la mia scarpa. No domando altro."], :DRAGONFANG],
+    eremita: ["trainer_BLACKBELT", 2, [
+      "Vivo solo, in silenzio, lontan de tuto. ...Conta! Cossa xe de novo a Muia? Chi ga vinto la Copa?",
+      "Ciol la mia zintura. A mi me la ga strenta massa i sardoni impanai."], :EXPERTBELT],
+    fotografa: ["trainer_LADY", 2, [
+      "Son qua per fotografar un Wailord. Fin desso go zento foto de aqua.",
+      "Ciol 'sta lente. Mi ormai vedo meio senza."], :WIDELENS]
+  }
   # Questi sta soto aqua e salta fora ogni tanto; i altri noda a gala
   SALTA = [:MAGIKARP, :GOLDEEN, :REMORAID, :LUVDISC, :HORSEA, :CARVANHA]
 
@@ -253,8 +272,86 @@ module MuiaMar
     end
   end
 
+  def ciapai
+    v = ($game_variables[MuiaStoria::VAR_BAR].is_a?(Hash) ? $game_variables[MuiaStoria::VAR_BAR] : ($game_variables[MuiaStoria::VAR_BAR] = {}))
+    return v[:regali] ||= {}
+  end
+
+  # Zente sule isolete: i conta la sua e, la prima volta, qualchedun te dà qualcossa
+  def conta(chiave)
+    return pirata if chiave == :pirata
+    _gfx, _dir, frasi, regalo = TESTI[chiave]
+    evento = pbMapInterpreter&.get_self
+    MuiaStoria.gira_verso_zogador(evento) if evento
+    if chiave == :osmizer
+      pbMessage(_INTL("{1}", _INTL(frasi[0])))
+      pbMEPlay("Pkmn healing")
+      $player.heal_party
+      pbWait(1.5)
+      pbMessage(_INTL("{1}", _INTL(frasi[1])))
+      frasi = frasi[2..]
+      return if ciapai[[:mar, chiave]]
+    elsif regalo && ciapai[[:mar, chiave]]
+      pbMessage(_INTL("{1}", _INTL(frasi[0])))
+      return
+    end
+    frasi.each { |f| pbMessage(_INTL("{1}", _INTL(f))) }
+    return if !regalo
+    ogeto, quanti = regalo
+    ciapai[[:mar, chiave]] = true if pbReceiveItem(ogeto, quanti || 1)
+  end
+
+  # El pirata te dà la ciave del baul se te sa cossa che xe un capo in b
+  def pirata
+    if ciapai[[:mar, :ciave]]
+      MuiaStoria.dì("PIRATA", _INTL("La ciave te la ga, no? Alora verzi! Mi son in pension."))
+      return
+    end
+    MuiaStoria.dì("PIRATA", _INTL("Alto là! Son l'ultimo pirata del Golfo. El baul xe mio. Cioè, el iera de un altro."))
+    MuiaStoria.dì("PIRATA", _INTL("Te dago la ciave solo se te son de 'ste parti. Rispondi: cossa xe un CAPO IN B?"))
+    risposte = [_INTL("El comandante dela barca"), _INTL("Un cafè macià in bicer"), _INTL("El secondo capo palestra")]
+    if pbMessage(_INTL("PIRATA: Alora?"), risposte, -1) == 1
+      MuiaStoria.dì("PIRATA", _INTL("Bravo! Te son dei nostri. Ciol la ciave, e se te torni portime un capo in b."))
+      ciapai[[:mar, :ciave]] = true
+    else
+      MuiaStoria.dì("PIRATA", _INTL("Foresto! Va' in un bar, ordina un cafè e torna co te ga capì."))
+    end
+  end
+
+  def baul(id)
+    if !ciapai[[:mar, :ciave]]
+      pbMessage(_INTL("El baul xe serà a ciave. Sora xe scrito: \"DOMANDIGHE AL PIRATA\"."))
+      return
+    end
+    pbMessage(_INTL("Clac! El baul se verzi."))
+    return if !pbReceiveItem(:AMULETCOIN)
+    pbReceiveItem(:NUGGET, 3)
+    $game_self_switches[[$game_map.map_id, id, "A"]] = true
+    $game_map.need_refresh = true
+  end
+
+  # Memo el Ricordamosse: el ghe fa tornar in mente ai Pokémon le mosse desmentigade
+  def ricordamosse
+    MuiaStoria.dì("MEMO", _INTL("Son Memo, el Ricordamosse! Ghe fazo tornar in mente ai Pokémon le mosse che i ga dismentigà. No costa gnente: me basta la compagnia."))
+    loop do
+      break if !pbConfirmMessage(_INTL("MEMO: Te vol che un tuo Pokémon se ricordi una mossa?"))
+      pbChoosePokemon(1, 3, proc { |p| p.can_relearn_move? }, true)
+      quala = pbGet(1)
+      break if quala < 0
+      pkmn = $player.party[quala]
+      if pkmn.egg?
+        MuiaStoria.dì("MEMO", _INTL("Quel xe un ovo, mulo. Cossa te vol che el se ricordi?"))
+      elsif !pkmn.can_relearn_move?
+        MuiaStoria.dì("MEMO", _INTL("{1} se ricorda za tuto. Beato lu.", pkmn.name))
+      elsif pbRelearnMoveScreen(pkmn)
+        MuiaStoria.dì("MEMO", _INTL("Ecco! Visto? Bastava pensarghe un poco."))
+      end
+    end
+    MuiaStoria.dì("MEMO", _INTL("Torna quando te vol. E se te vedi i mii ociai, dimelo."))
+  end
+
   def zonta(map_id, map)
-    OGETI.each do |id, m, x, y, ogeto|
+    (OGETI + MEGA).each do |id, m, x, y, ogeto|
       next if m != map_id
       MuiaStoria.metti(map, MuiaStoria.evento(id, x, y, [{ gfx: "Object ball", cmd: "MuiaStoria.ogeto(#{id}, :#{ogeto})", fix: true },
                                                          { self: "A", through: true }]))
@@ -263,8 +360,21 @@ module MuiaMar
       next if m != map_id || !MuiaStoria.bestia_in_giro?(id)
       MuiaStoria.metti(map, evento_bestia(id, x, y, specie, bolli))
     end
-    return if map_id != FARO[0]
-    MuiaStoria.metti(map, MuiaStoria.evento(2060, FARO[1], FARO[2], [{ gfx: "trainer_SAILOR", cmd: "MuiaMar.guardian_faro" }], "Guardian del faro"))
+    ZENTE.each do |id, m, x, y, chi|
+      next if m != map_id
+      gfx, dir = { guardian_faro: ["trainer_SAILOR", 2], pirata: ["trainer_BIKER", 2] }[chi] || TESTI[chi]
+      cmd = chi == :guardian_faro ? "MuiaMar.guardian_faro" : "MuiaMar.conta(:#{chi})"
+      MuiaStoria.metti(map, MuiaStoria.evento(id, x, y, [{ gfx: gfx, dir: dir, cmd: cmd }], "Zente del mar"))
+    end
+    PORTE.each do |id, m, x, y, chi|
+      next if m != map_id
+      MuiaStoria.metti(map, MuiaStoria.evento(id, x, y, [{ trig: 1, through: true, cmd: "MuiaStoria.entra(:#{chi}, #{m}, #{x}, #{y})" }], "Porta"))
+    end
+    BAULI.each do |id, m, x, y, _chi|
+      next if m != map_id
+      MuiaStoria.metti(map, MuiaStoria.evento(id, x, y, [{ gfx: "Muia Baul", fix: true, cmd: "MuiaMar.baul(#{id})" },
+                                                         { self: "A", gfx: "Muia Baul", dir: 4, fix: true }], "Baul del pirata"))
+    end
   end
 end
 

@@ -402,6 +402,15 @@ SaveData.register_conversion(:muia_2_36_mar) do
   end
 end
 
+# 2.37: isolete nove in mezo al mar, anca le mape 163-181 va rifate.
+SaveData.register_conversion(:muia_2_37_isolete) do
+  game_version "2.37"
+  display_title "2.37: isolete nel mar"
+  to_value :global_metadata do |global|
+    global.safesave = true
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

@@ -128,7 +128,22 @@ module MuiaStoria
       "Son vignuda in vacanza a Porto San Rocco. Me ga dito che xe 'Muia ma più elegante'.",
       "Go magnà sardoni impanai per tre giorni. Son felice."]]]],
     castel_custode: [123, [[8, 6, "NPC 13", 2, [
-      "Son el custode del Castel. Le ciavi? Le ga i Mandrioi. I fantasmi? Anca quei xe dei Mandrioi."]]]]
+      "Son el custode del Castel. Le ciavi? Le ga i Mandrioi. I fantasmi? Anca quei xe dei Mandrioi."]]]],
+    # --- Isolete nel mar (035_Mar.rb) ---
+    ricordamosse: [123, [[8, 6, "NPC 11", 2, [
+      "Son Memo, el Ricordamosse!"]]]],
+    osmiza: [126, [[4, 3, "NPC 24", 2, [
+      "Mi son in cusina. Lu xe de fora che ciacola. Xe cussì de quaranta ani."]],
+      [9, 9, "NPC 13", 4, ["Go ordinà un persuto. El xe rivà in barca. Desso go el mal de mar mi e anca lu."]]]],
+    pescador_mar: [124, [[7, 6, "trainer_FISHERMAN", 4, [
+      "Go fato la casa qua per star vizin al pesse. El pesse se ga spostà.",
+      "Ciol 'ste bale: le va ben per i Pokémon che sta in aqua."], [:DIVEBALL, 5]]]],
+    casa_faro: [125, [[2, 6, "trainer_LADY", 6, [
+      "Mio marì xe el guardian del faro. De note el fa ciaro a tuti, a casa el lassa sempre la luse impizada.",
+      "Ciol 'sta sfera. La fa forza, ma la te consuma. Come el faro."], [:LIFEORB, 1, 6]]]],
+    zia_mar: [124, [[5, 6, "NPC 24", 8, [
+      "Son la zia de Muia! De tuti, sì. Anca tua, desso.",
+      "Con 'sto vento te se ciapa un mal! Metighe 'sta siarpa al tuo Pokémon, che el cori più svelto."], :CHOICESCARF]]]
   }
 
   # Porte che verzi: [mapa, x, y] => chiave in CASE (o :bar_* in 006_Bar.rb)
@@ -250,6 +265,7 @@ module MuiaStoria
   def self.parla_casa(chiave, i)
     dati = CASE[chiave]
     return if !dati || !dati[1][i]
+    return MuiaMar.ricordamosse if chiave == :ricordamosse
     _x, _y, _g, _d, frasi, regalo = dati[1][i]
     evento = pbMapInterpreter&.get_self
     gira_verso_zogador(evento) if evento

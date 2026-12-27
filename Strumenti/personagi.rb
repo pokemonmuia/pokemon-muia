@@ -63,13 +63,14 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final 035_Mar]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final 035_Mar 036_Dati_Mar]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
 module MuiaStoria
   def self.aggiorna(*) = nil
   def self.telefonada_da_far? = true
+  def self.bestia_in_giro?(_id) = true
   def self.imboscada_da_far(m) = IMBOSCADE.find { |d| d[0] == m }
 end
 
@@ -164,6 +165,7 @@ def frasi(cmd)
   when :entra then ["Porta: #{a[0].to_s.tr('_', ' ')}", []]
   when :esci then ["Uscida", []]
   when :parla_casa
+    return ["Memo el Ricordamosse", testi_de(:ricordamosse)] if a[0] == :ricordamosse
     d = MS::CASE[a[0]][1][a[1]]
     [nil, c.(nil, d[4])]
   when :bar_parla
@@ -185,6 +187,8 @@ def frasi(cmd)
   when :bestia
     m = MuiaMar::BESTIE.find { |v| v[0] == a[0] }   # quei del mar (035_Mar.rb)
     [nil, c.(nil, m ? MuiaMar::FRASI[m[4]] : MS::BESTIE_SLUCIA.find { |v| v[0] == a[0] }[8])]
+  when :conta        # zente sule isolete del mar
+    a[0] == :pirata ? ["Pirata", testi_de(:pirata)] : [nil, c.(nil, MuiaMar::TESTI[a[0]][2])]
   when :parla        # gente su le isole, nei Centri e nei Market
     [nil, c.(nil, MI::GENTE[$mapa][a[0]][4])]
   when :cartel then ["Cartel", c.(nil, MI::CARTEI[$mapa][2])]
@@ -253,7 +257,7 @@ zonta = lambda do |id_mapa, casa|
   map = Marshal.load(File.binread(File.join(RAD, "Data", format("Map%03d.rxdata", id_mapa))))
   veci = map.events.keys.to_set
   $mapa = id_mapa
-  [MuiaMondo, MuiaStoria, MuiaPesca, MuiaIsole].each { |m| m.zonta(id_mapa, map) }
+  [MuiaMondo, MuiaStoria, MuiaPesca, MuiaIsole, MuiaMar].each { |m| m.zonta(id_mapa, map) }
   map.events.each do |id, ev|
     next if veci.include?(id)
     next if casa && id == 1290 && casa != MS::CASE.keys.concat(MS::BAR.keys).find { |k| (MS::CASE[k] || MS::BAR[k])[0] == id_mapa }
