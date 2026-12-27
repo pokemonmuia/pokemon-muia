@@ -23,15 +23,17 @@ module MuiaStoria
   # Pokemon che se vedi in piazza: te ghe parli e parti la lota.
   # Se te li ciapi o te li bati i torna el giorno dopo; quei "unici", una volta
   # ciapai, no i torna più.
+  # Grafica: i fogli "Pokemon 01-12" ga quatro pokemon diversi, un per colona, e
+  # caminando i se cambia. Qua servi un foglio col stesso pokemon in tute le colone.
   # [ID, x, y, specie, grafica, unico?, bolli minimi, se movi?, frase]
   BESTIE_SLUCIA = [
-    [1460,  5, 21, :PIDGEY,  "Pokemon 02", false, 0, true,
+    [1460,  5, 21, :PIDGEY,  "Muia Pidgey", false, 0, true,
      "Un Pidgey sta becolando le fregole soto i ombreloni. El te varda storto!"],
-    [1461, 12, 25, :PIDGEY,  "Pokemon 02", false, 0, true,
+    [1461, 12, 25, :PIDGEY,  "Muia Pidgey", false, 0, true,
      "Un Pidgey ga puntà el to panin. El riva!"],
-    [1462,  4,  3, :PIKACHU, "Pokemon 01", true, 0, false,
+    [1462,  4,  3, :PIKACHU, "Muia Pikachu", true, 0, false,
      "Un Pikachu! El rosiga i fili dela luce del rion. El te ga visto!"],
-    [1463,  3, 31, :SNORLAX, "Pokemon 11", true, 3, false,
+    [1463,  3, 31, :SNORLAX, "Muia Snorlax", true, 3, false,
      "Un Snorlax dormi in cale, pien de jota e de spritz. Te lo ga sveià!"]
   ]
 

@@ -336,6 +336,16 @@ SaveData.register_conversion(:muia_2_25_santa_lucia) do
   end
 end
 
+# 2.26: grafica giusta dei pokemon in Piazza Santa Lucia: la mapa salvada vien
+# rifata, senò chi gaveva salvà in piazza vedi ancora quela vecia.
+SaveData.register_conversion(:muia_2_26_grafica_pokemon) do
+  game_version "2.26"
+  display_title "2.26: pokemon de Piazza Santa Lucia"
+  to_value :global_metadata do |global|
+    global.safesave = true
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

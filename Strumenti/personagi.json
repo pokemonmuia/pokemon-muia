@@ -411,8 +411,8 @@
 {"m":132,"id":1456,"n":"Ogeto per tera","x":15,"y":15,"d":2,"g":"Object ball","t":0,"testi":[]},
 {"m":132,"id":1457,"n":"Ogeto per tera","x":7,"y":32,"d":2,"g":"Object ball","t":0,"testi":[]},
 {"m":132,"id":1458,"n":"Ogeto per tera","x":3,"y":6,"d":2,"g":"Object ball","t":0,"testi":[]},
-{"m":132,"id":1460,"n":"Pidgey selvadego","x":5,"y":21,"d":2,"g":"Pokemon 02","t":0,"testi":[[null,"Un Pidgey sta becolando le fregole soto i ombreloni. El te varda storto!"]]},
-{"m":132,"id":1461,"n":"Pidgey selvadego","x":12,"y":25,"d":2,"g":"Pokemon 02","t":0,"testi":[[null,"Un Pidgey ga puntà el to panin. El riva!"]]},
-{"m":132,"id":1462,"n":"Pikachu selvadego","x":4,"y":3,"d":2,"g":"Pokemon 01","t":0,"testi":[[null,"Un Pikachu! El rosiga i fili dela luce del rion. El te ga visto!"]],"q":"fin che no te lo ciapi"},
-{"m":132,"id":1463,"n":"Snorlax selvadego","x":3,"y":31,"d":2,"g":"Pokemon 11","t":0,"testi":[[null,"Un Snorlax dormi in cale, pien de jota e de spritz. Te lo ga sveià!"]],"q":"con 3 bolli, fin che no te lo ciapi"}
+{"m":132,"id":1460,"n":"Pidgey selvadego","x":5,"y":21,"d":2,"g":"Muia Pidgey","t":0,"testi":[[null,"Un Pidgey sta becolando le fregole soto i ombreloni. El te varda storto!"]]},
+{"m":132,"id":1461,"n":"Pidgey selvadego","x":12,"y":25,"d":2,"g":"Muia Pidgey","t":0,"testi":[[null,"Un Pidgey ga puntà el to panin. El riva!"]]},
+{"m":132,"id":1462,"n":"Pikachu selvadego","x":4,"y":3,"d":2,"g":"Muia Pikachu","t":0,"testi":[[null,"Un Pikachu! El rosiga i fili dela luce del rion. El te ga visto!"]],"q":"fin che no te lo ciapi"},
+{"m":132,"id":1463,"n":"Snorlax selvadego","x":3,"y":31,"d":2,"g":"Muia Snorlax","t":0,"testi":[[null,"Un Snorlax dormi in cale, pien de jota e de spritz. Te lo ga sveià!"]],"q":"con 3 bolli, fin che no te lo ciapi"}
 ]
