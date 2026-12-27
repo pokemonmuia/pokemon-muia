@@ -182,11 +182,13 @@ module MuiaStoria
       end
     elsif !sindaco_batù?
       dì("DEI IAN", _INTL("Oto bolli! Desso va' su al Castel: i Super 4 e el sindaco te speta. Mi fazo el tifo per ti!"))
+    elsif $game_switches[SW_FINAL]
+      dì("DEI IAN", _INTL("Oh, varda chi che xe restà! E desso, sindaco, Muia xe tuta tua: gira, zoga, magna. No te ga più nissuna scusa per andar via."))
+      return
     else
       dì("DEI IAN", _INTL("Sindaco! Ciò, ma te va via sul serio? El Delfin Verde xe in Molo dei Bersaglieri..."))
       return
     end
-    return if $game_switches[SW_FINAL]
     if t >= 7 && !$game_self_switches[[MAPA_PIAZZA, EV_DEI_IAN, "B"]]
       dì("DEI IAN", _INTL("Ah, e un'altra roba: no sta dirme che anche ti te va fin in Piazza Unità con l'auto?"))
       sc = pbMessage(_INTL("Alora?"), [_INTL("Ma cossa te scherzi?"), _INTL("Ovvio ah")], 0)
@@ -291,8 +293,8 @@ module MuiaStoria
       return
     end
     if $game_switches[SW_FINAL]
-      dì("CONTROLOR", _INTL("Siòr sindaco! Ancora qua? El Delfin Verde parti quando el vol Lei."))
-      if pbConfirmMessage(_INTL("Te vol rivedar el viagio de ritorno?"))
+      dì("CONTROLOR", _INTL("A Trieste? Ancora?! Siòr sindaco, l'ultima volta no xe smontà nissun."))
+      if pbConfirmMessage(_INTL("Te vol rifar el giro del golfo con Tubo?"))
         finale
       end
       return
@@ -303,25 +305,7 @@ module MuiaStoria
     finale
   end
 
-  def self.finale
-    pbBGMFade(1.0) rescue nil
-    pbMessage(_INTL("Su la passerela, una vose conossuda..."))
-    dì("DEI IAN", _INTL("Speta! SPETA! Te va via cussì, senza saludar?"))
-    dì("DEI IAN", _INTL("Te son rivà foresto e te va via sindaco. A Muia no se la dismentigherà più nissun."))
-    dì("TUBO", _INTL("...E mi go perso con un triestin. Ma solo perché el mio can gaveva fame."))
-    dì("TUBO", _INTL("Ciò... bon viagio, foresto. Cioè... sindaco. Va ben, foresto."))
-    dì("SINDACO POCHIBORI", _INTL("Ricordite: el Delfin Verde va e vien. E a Muia un caffè per ti se trova sempre."))
-    dì("SINDACO POCHIBORI", _INTL("...Ma paghilo, eh."))
-    pbFadeOutIn do
-      pbMessage(_INTL("El Delfin Verde se stacca dal molo. Muia se fa picia picia, col Castel in alto e el Duomo in piazza."))
-      pbMessage(_INTL("Dopo mezora de onde, el Molo Audace, Piazza Unità, i Topolini..."))
-      pbMessage(_INTL("Te son a casa. Ma qualcossa te disi che a Muia te tornerà presto."))
-      pbMessage(_INTL("POKÉMON MUIA\nFIN"))
-      pbMessage(_INTL("Grazie de gaver zogà! Muia te speta ancora: el Delfin Verde te riporta indrio."))
-    end
-    $game_switches[SW_FINAL] = true
-    aggiorna
-  end
+  # El final (def self.finale) xe in 034_Final.rb
 
   # 1.54: tolta la scena de la mama che dava la MAPA DE MUIA dopo el primo KO
   # (no serviva e la ocupava un posto nel menu de pausa)

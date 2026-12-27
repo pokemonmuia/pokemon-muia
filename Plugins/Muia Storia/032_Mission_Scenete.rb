@@ -96,7 +96,7 @@ module MuiaStoria
   end
 
   def self.scena_falzeto
-    Pokemon.play_cry(:MEOWTH) rescue nil
+    GameData::Species.play_cry(:MEOWTH) rescue nil
     pbMessage(_INTL("Un Meowth se specia in te un falzeto grando el dopio de lu. Co el te vedi, el lo strenzi forte e el sofia!"))
     setBattleRule("single")
     return false if !WildBattle.start(:MEOWTH, [livel_max - 1, 5].max)
@@ -154,7 +154,7 @@ module MuiaStoria
       [vecio, "VECIO", "Xe sempre lui. Noi lo ciamemo 'el Finanzier', perché el ciol tuto e nol disi grazie."],
       [siora, "SIORA", "Eco che el torna! Foresto, fa' qualcossa! EL TE GA PUNTÀ LA SACOCIA!"]
     ])
-    Pokemon.play_cry(:PELIPPER) rescue nil
+    GameData::Species.play_cry(:PELIPPER) rescue nil
     setBattleRule("single")
     return false if !WildBattle.start(:PELIPPER, livel_max + 1)
     return false if $game_variables[1] == 3

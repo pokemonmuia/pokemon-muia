@@ -61,7 +61,7 @@ module MuiaStoria
     _id, _x, _y, specie, _gfx, unico, _bolli, _movi, frase = dati
     evento_bestia = $game_map.events[id]
     pbMessage(_INTL("{1}", _INTL(frase)))
-    Pokemon.play_cry(specie) rescue nil
+    GameData::Species.play_cry(specie) rescue nil
     livel = MuiaLivelliSelvatici.livello || 5
     return if !WildBattle.start(specie, livel)
     esito = $game_variables[1]   # 1 = batù, 4 = ciapà, el resto = scampai

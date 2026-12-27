@@ -235,7 +235,7 @@ module MuiaStoria
     ])
     return false if !pbConfirmMessage(_INTL("Te ghe dà una man al Delfin Verde?"))
     pbMessage(_INTL("L'aqua boi. Un tentacolo, do, diese... e do oci rossi grandi come piati!"))
-    Pokemon.play_cry(:TENTACRUEL) rescue nil
+    GameData::Species.play_cry(:TENTACRUEL) rescue nil
     setBattleRule("cannotRun")
     setBattleRule("single")
     return false if !WildBattle.start(:TENTACRUEL, livel_max + 1)
@@ -308,7 +308,7 @@ module MuiaStoria
       aspetta(tubo)
     end
     if argo
-      Pokemon.play_cry(:GROWLITHE) rescue nil
+      GameData::Species.play_cry(:GROWLITHE) rescue nil
       passi(argo, PBMoveRoute::THROUGH_ON, PBMoveRoute::CHANGE_SPEED, 5, *([PBMoveRoute::DOWN] * 9), PBMoveRoute::OPACITY, 0)
       aspetta(argo)
     end
@@ -352,7 +352,7 @@ module MuiaStoria
 
   def self.scena_argo
     can, = gente(:argo)
-    Pokemon.play_cry(:GROWLITHE) rescue nil
+    GameData::Species.play_cry(:GROWLITHE) rescue nil
     pbMessage(_INTL("Un Growlithe tremante, sconto in te l'erba. Sul colar xe scrito: \"ARGO - Polizia Locale - Se perso, xe colpa mia. T.\""))
     pbMessage(_INTL("El te ringa contro, ma pian. El ga più paura che rabia. El vol veder se de ti se pol fidar."))
     return false if !pbConfirmMessage(_INTL("Te ghe fa veder che te son un bon alenador?"))
@@ -374,7 +374,7 @@ module MuiaStoria
       # el va de l'altra parte de Tubo, no in te i tui pie
       camina(can, $game_player.x == 51 ? 49 : 51, 3, corri: true)
     end
-    Pokemon.play_cry(:GROWLITHE) rescue nil
+    GameData::Species.play_cry(:GROWLITHE) rescue nil
     ciacole([
       [tubo, "TUBO", "ARGO! Bruta bestia! Vien qua! Vien qua de mi!"],
       [nil, nil, "Argo ghe salta adosso. Tubo casca per tera e el ridi. No te lo gavevi mai visto rider sul serio."],
@@ -568,16 +568,6 @@ module MuiaStoria
         ["Te son forte, foresto. ...Mi gaverio de zercarme un'altra parola, me sa.",
          "Varda che in Piazza dela Repubblica xe un remitur. Mi vado avanti. No sta farme spetar!"]
       ]
-    end
-
-    # Prima volta del finale: el primo ato del novo sindaco
-    alias muia_copa_finale finale unless method_defined?(:muia_copa_finale)
-    def finale
-      if !$game_switches[SW_FINAL] && scena_fata?(:tavolada)
-        pbMessage(_INTL("Prima de partir te firmi el primo ato de sindaco: l'ordinanza sui foresti xe cavada. In fondo al folio: \"A Muia semo tuti foresti. Qualchedun xe solo rivà prima.\""))
-        pbMessage(_INTL("Nona Gigia ga batù le man. Tubo disi che ghe xe andada la bora in te i oci."))
-      end
-      muia_copa_finale
     end
   end
 

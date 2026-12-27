@@ -61,7 +61,7 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end

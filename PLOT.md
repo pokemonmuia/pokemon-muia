@@ -59,8 +59,14 @@ Numeri doprai: eventi 1601-1799, interutori 91-122 (liberi fin a 129), variabile
 ### SCENA 6. (FATTA) - Super 4 e sindaco
 Location = Castello di Muggia (Map131), soto el muro del Castel. In ordine: Nerina, Capitan Ugo, Nona Gigia e TUBO (el più forte, livei 56-58). Dopo, el sindaco Pochibori.
 
-### FINALE (FATTA)
-Location = Molo dei Bersaglieri (Map022): el CONTROLOR del Delfin Verde. Prima el te ricorda l'ordinanza; dopo el sindaco te pol partir: saludi de Dei ian, Tubo e Pochibori, el viagio verso Trieste, "FIN". Se pol continuar a zogar e rivedar el finale.
+### FINALE "TORNA CASA" (FATTA, 2.33, plugin Muia Storia/034_Final.rb)
+Location = Molo dei Bersaglieri (Map022), CONTROLOR del Delfin Verde, dopo el sindaco.
+1. Molo: te firmi la fin dela ordinanza, Dei ian e Pochibori te saluda. Tubo riva de corsa col biglieto: el vien con ti, con Argo.
+2. In golfo, al tramonto: Tubo in vintido ani no xe mai montà in barca. El te conta de quela sera a Punta Molo, co te son andà a zercarlo.
+3. Davanti a Trieste, de note: "Chi smonta?" Sul Castel de Muia le oto compagnie scrivi TORNA CASA coi lumini. MORALE: "De dove che te son no xe dove che te nassi. Xe dove che, se te manchi, i te tien la carega." Nissun smonta (anca se te scegli "Smonto", Argo te tien la manega) e el Delfin torna indrio.
+4. Festa al molo: Ornella scrivi in te el registro "Tubo. Nato a Trieste. De Muia." e la stessa riga per ti. Tubo no te ciama più foresto: "Amigo."
+5. Titoli, "FIN.", e dopo i titoli el gancio per el secondo zogo: le Cope xe do, una de Muia e una de Trieste, e fin che le xe al suo posto LEI dormi. I ga ciolto la seconda, Trieste se distuda, dal Carso vien su un'ombra coi oci che lusi. "La storia continua de l'altra parte del golfo."
+Dopo: Tubo e Argo resta sul molo, se zoga liberi a Muia e se pol rifar el giro col controlor.
 
 ### ROBE DE CONTORNO
 - Mapa de Muia: tolta (1.54), la mama no la dà più: tuti sa come che xe fata Muia.
