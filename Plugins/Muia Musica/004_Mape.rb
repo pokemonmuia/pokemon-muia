@@ -17,7 +17,10 @@ module MuiaMusica
     :casa    => ["Lappet Town",   nil],
     :bar     => ["Safari Zone",   nil],
     :comun   => ["Lab",           nil],
-    :palestra => ["Gym",          nil]
+    :palestra => ["Gym",          nil],
+    :isole   => ["Islands",       nil],
+    :centro  => ["Poke Center",   nil],
+    :market  => ["Poke Mart",     nil]
   }
 
   # numero mapa => zona
@@ -41,6 +44,12 @@ module MuiaMusica
     80 => :bar, 126 => :bar, 127 => :bar,
     4 => :comun, 115 => :palestra
   }
+
+  # Isole dele palestre (028_Isole.rb): isola, palestra, Centro e Market
+  (135..141).each { |m| MAPE[m] = :isole }
+  (142..148).each { |m| MAPE[m] = :palestra }
+  (149..155).each { |m| MAPE[m] = :centro }
+  (156..162).each { |m| MAPE[m] = :market }
 
   def self.zona(map_id)
     z = MAPE[map_id]

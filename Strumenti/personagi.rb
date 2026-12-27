@@ -61,7 +61,7 @@ $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete]
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete]
 FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
 FILES.each { |f| load File.join(RAD, f) }
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
@@ -129,6 +129,7 @@ def testi_scena(nome) = RIGHE[nome] || []
 #--- cossa che el disi, dal comando del'evento --------------------------------
 MM = MuiaMondo
 MS = MuiaStoria
+MI = MuiaIsole
 def frasi(cmd)
   return [nil, []] if !cmd || cmd !~ /\A(\w+)\.([^(\s]+)(?:\((.*)\))?\z/m
   met = $2.to_sym
@@ -180,6 +181,11 @@ def frasi(cmd)
     sup = d[5] == :SUPERROD
     [d[7], base.map { |_, t| [d[7], t] }]
   when :bestia then [nil, c.(nil, MS::BESTIE_SLUCIA.find { |v| v[0] == a[0] }[8])]
+  when :parla        # gente su le isole, nei Centri e nei Market
+    [nil, c.(nil, MI::GENTE[$mapa][a[0]][4])]
+  when :cartel then ["Cartel", c.(nil, MI::CARTEI[$mapa][2])]
+  when :guardian then ["Guardian", c.("Guardian", MI::GUARDIANI[$mapa]) + base]
+  when :tomba then ["Tomba", c.(nil, MI::TOMBE[a[0]])]
   when :telefonada then ["Telefonada dopo ogni bollo", base + MS::TELEFONADE.compact.flatten(1)]
   when :imboscada
     [nil, []]
@@ -193,7 +199,7 @@ def frasi(cmd)
 end
 
 NOMI = { 1001 => "Scena in piazza (parti da sola)", 1010 => "Tubo (riva nela scena)", 1011 => "Mama (riva nela scena)",
-         1020 => "Siora Ornella", 1080 => "Tubo (posto de bloco)", 1081 => "Transenna de Tubo", 1085 => "Controlor del Delfin Verde",
+         1020 => "Siora Ornella", 1080 => "Tubo (posto de bloco)", 1081 => "Transenna de Tubo", 1085 => "Controlor del Delfin Verde", 1802 => "Controlor del Delfin Verde",
          1090 => "Tubo (imboscada)" }
 (1002..1009).each { |i| NOMI[i] = "Folla in piazza" }
 [1061, 1062, 1064, 1065, 1066].each { |i| NOMI[i] = "Mulo del rion" }
@@ -201,7 +207,7 @@ NOMI[1063] = "Capo del rion"
 [1171, 1174].each { |i| NOMI[i] = "Pescador sul molo" }
 [1172, 1173].each { |i| NOMI[i] = "Transenna dei pescadori" }
 [*1181..1183, *1431..1435].each { |i| NOMI[i] = "Corda del Castel" }
-NOMI.update(1440 => "Gigi (in giro)", 1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Panchina con vista",
+NOMI.update(1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Panchina con vista",
             1444 => "Panchina con vista", 1445 => "Turista", 1446 => "Custode del Castel")
 (1191..1194).each { |i| NOMI[i] = "Frana per Lazzareto" }
 (1411..1414).each { |i| NOMI[i] = "Bariera per Muggia Vecia" }
@@ -210,6 +216,7 @@ NOMI.update(1440 => "Gigi (in giro)", 1441 => "Porton del Castel", 1442 => "Targ
 def fisso(id)
   case id
   when 1001, 1010, 1011, 1090, 1420 then "scena"
+  when 1804, 1805, 1820..1999 then "mapa"
   when 1290, 1300..1399 then "porta"
   end
 end
@@ -221,7 +228,6 @@ def quando(id, ev)
   end
   case id
   when 961..965 then "con 8 bolli"
-  when 1440 then "dopo 4 bolli, fin che no te ghe parli"
   when 1002..1011 then "solo durante la scena in piazza"
   when 1080, 1081, 1101..1170 then "fin che no te passi Tubo"
   when 1171..1180 then "prima dela 3a medaja"
@@ -234,7 +240,7 @@ def quando(id, ev)
   when 1640..1799
     d = MS::SCENE.values.find { |v| v[:gente].any? { |g| g[0] == id } }
     "scena dela storia, dopo #{d[:bolli]} boll#{d[:bolli] == 1 ? 'o' : 'i'}" if d
-  when 1500..1599 then "con #{(id - 1500) / 2} boll#{(id - 1500) / 2 == 1 ? 'o' : 'i'}"
+  when 1500, 1501 then "prima del primo bollo"
   end
 end
 
@@ -242,7 +248,8 @@ lista = []
 zonta = lambda do |id_mapa, casa|
   map = Marshal.load(File.binread(File.join(RAD, "Data", format("Map%03d.rxdata", id_mapa))))
   veci = map.events.keys.to_set
-  [MuiaMondo, MuiaStoria, MuiaPesca].each { |m| m.zonta(id_mapa, map) }
+  $mapa = id_mapa
+  [MuiaMondo, MuiaStoria, MuiaPesca, MuiaIsole].each { |m| m.zonta(id_mapa, map) }
   map.events.each do |id, ev|
     next if veci.include?(id)
     next if casa && id == 1290 && casa != MS::CASE.keys.concat(MS::BAR.keys).find { |k| (MS::CASE[k] || MS::BAR[k])[0] == id_mapa }

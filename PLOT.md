@@ -24,10 +24,10 @@ Location = Via Roma_2 (Map092, 53-54,14), in cima a Calle Puccini, soto la Salit
 Plot = per la sfilata del Carneval Via Roma xe transennada (spetadori e transenne in Map086 e Map088). L'unico passagio xe el posto de bloco de Tubo: te ghe mostri el Libreto, el disi che el timbro xe storto e te sfida. Se te vinci la sfilata finissi e le transenne sparissi. Var 27 = 7.
 
 ### SCENA 5. (FATTA) - I bolli
-Le 8 sfide xe sempre nela Palestra del Pacco (Map115). Ogni capopalestra xe in giro e te ga de andarlo a ciamar (vedi tabela soto). Lungo la strada:
+La prima sfida (Bepi) xe nela Palestra del Pacco (Map115). Le altre sete xe su le isole dele compagnie: te ghe porta el controlor del Delfin Verde dal Molo dei Bersaglieri (vedi tabela soto). Un'isola nova se verzi con ogni bollo, dopo che te ga visto el capitolo dela storia. Lungo la strada:
 - dopo 2 bolli Tubo te ferma al Vecio Squero (cantier soto sequestro)
-- con 3 bolli i pescadori te lassa passar sul molo C. Colombo (Nane)
-- con 4 bolli se toia la corda sule strade del Castel (Gigi) e Tubo te ferma su al Castel
+- con 3 bolli i pescadori te lassa passar sul molo C. Colombo
+- con 4 bolli se toia la corda sule strade del Castel e Tubo te ferma su al Castel
 - dopo 6 bolli Tubo te ferma in Via Roma
 - facoltativo: i MULI DEL RION in Piazza S. Lucia (Map132: davanti al bar e nela strada de sora) no lassa passar fin che no te bati el capo; dentro ghe xe el Bar Santa Lucia (pokemon più rari)
 
@@ -74,16 +74,16 @@ In ordine de come che le se affronta: dall'ultima classificada alla vincitrice d
 
 | N. | Compagnia (posto 2026) | Tipo | Capopalestra | Livei | Dove (mapa) | Premio |
 |---|---|---|---|---|---|---|
-| 1 | La Bora (8°) | Volante | Bepi | 12-14 | Caliterna, edificio zalo/rosso: seconda porta venendo dal Mandracchio (Map081, 57,10) | MT40 Aeroassalto |
-| 2 | Bellezze Naturali (7°) | Erba | Nives | 17-19 | Giardinetti D'Europa (Map096) | MT09 Semitraglia |
-| 3 | Lampo (6°) | Elettro | Marieta | 22-24 | Vecchio Squero (Map083) | MT34 Ondashock |
-| 4 | Brivido (5°) | Ghiaccio | Nane | 27-29 | Ricreatorio F. Penso (Map094) | MT72 Slavina |
-| 5 | Mandrioi (4°) | Spettro | Gigi | 32-34 | Caliterna (Map081) | MT30 Palla Ombra |
-| 6 | Ongia (3°) | Fuoco | Toni | 37-39 | Piazza della Repubblica (Map085) | MT35 Lanciafiamme |
-| 7 | Trottola (2°) | Psico | Licia | 42-44 | Via Roma, vizin al museo Carà (Map086) | MT29 Psichico |
-| 8 | Bulli e Pupe (1°) | Lotta | Pina | 47-50 | Mandracchio (Map076) | MT52 Focalcolpo |
+| 1 | La Bora (8°) | Volante | Bepi | 12-14 | Palestra Pacco (Map115) | MT40 Aeroassalto |
+| 2 | Bellezze Naturali (7°) | Erba | Nives | 17-19 | Isola Bellezze Naturali (135, palestra 142) | MT09 Semitraglia |
+| 3 | Lampo (6°) | Elettro | Marieta | 22-24 | Isola Lampo (136, palestra 143) | MT34 Ondashock |
+| 4 | Brivido (5°) | Ghiaccio | Nane | 27-29 | Isola Brivido (137, palestra 144) | MT72 Slavina |
+| 5 | Mandrioi (4°) | Spettro | Gigi | 32-34 | Isola Mandrioi (138, palestra 145) | MT30 Palla Ombra |
+| 6 | Ongia (3°) | Fuoco | Toni | 37-39 | Isola Ongia (139, palestra 146) | MT35 Lanciafiamme |
+| 7 | Trottola (2°) | Psico | Licia | 42-44 | Isola Trottola (140, palestra 147) | MT29 Psichico |
+| 8 | Bulli e Pupe (1°) | Lotta | Pina | 47-50 | Isola Bulli e Pupe (141, palestra 148) | MT52 Focalcolpo |
 
-Mape de dentro: Map115-Map122 (copia della palestra de esempio, con guida e capopalestra). Dopo l'ottava se impiza el switch 64 "Lega sbloccada".
+Su ogni isola ghe xe anca el Centro Pokémon (149-155) e el Market (156-162). Enigmi, gente e alenadori: `Plugins/Muia Storia/028_Isole.rb`, `033_Dati_Palestre.rb` e `014_Palestra.rb`. Le mape 116-122 xe le vecie copie, no se le dopra più. Dopo l'ottava se impiza el switch 64 "Lega sbloccada".
 I tipi xe sta sceglidi per compagnia (19/10). Nei PBS i capipalestra se ciama col nome della compagnia: LEADER_BORA, LEADER_BELLEZZE, LEADER_LAMPO, LEADER_BRIVIDO, LEADER_MANDRIOI, LEADER_ONGIA, LEADER_TROTTOLA, LEADER_BULLI.
 
 ### CASTEL

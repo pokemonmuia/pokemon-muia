@@ -169,13 +169,13 @@ module MuiaMondo
   BANDITOR = [966, 42, 29, 10, "NPC 01"]
   CONSIGLI = [
     "La prima sfida xe nela Palestra Pacco, in Via Gabriele D'annunzio. Bepi dela Bora te speta dentro.",
-    "Nives dele Bellezze Naturali la xe ai Giardinetti D'Europa: trovila e la tornerà in palestra.",
-    "Marieta dela Lampo la xe al Vecio Squero, a cercar dove che ga saltà la corente.",
-    "Nane del Brivido el pesca in Punta Molo C. Colombo: i pescadori desso te lassa passar.",
-    "Gigi dei Mandrioi el se sconde al Castel de Muia, su per le scale tra Mandracchio e Circolo dela Vela.",
-    "Toni dela Ongia el bevi el spritz in Piazza dela Repubblica.",
-    "Licia dela Trottola la xe in Via Roma, vizin al museo Carà.",
-    "Pina dei Bulli e Pupe la se alena al Mandracchio.",
+    "Nives te speta su l'Isola Bellezze Naturali. Va' al Molo dei Bersaglieri: el controlor del Delfin Verde te porta su le isole.",
+    "Marieta te speta su l'Isola Lampo. El Delfin Verde parti dal Molo dei Bersaglieri.",
+    "Nane te speta su l'Isola Brivido, in cima al giazaio. El Delfin Verde parti dal Molo dei Bersaglieri.",
+    "Gigi te speta su l'Isola Mandrioi, tra tombe e zuche. El Delfin Verde parti dal Molo dei Bersaglieri.",
+    "Toni te speta su l'Isola Ongia, soto el vulcan. El Delfin Verde parti dal Molo dei Bersaglieri.",
+    "Licia te speta su l'Isola Trottola. El Delfin Verde parti dal Molo dei Bersaglieri.",
+    "Pina te speta su l'Isola Bulli e Pupe, l'ultima. El Delfin Verde parti dal Molo dei Bersaglieri.",
     "Te ga tuti e oto i bolli! Va' al Castel de Muia: là te speta i Super 4 e el sindaco Pochibori."
   ]
 

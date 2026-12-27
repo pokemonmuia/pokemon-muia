@@ -5,22 +5,13 @@ module MuiaStoria
   # Castello di Muggia: i personagi che iera sula vecia mapa Castel de Muia (114).
   # I Super 4 e el sindaco xe in Muia Mondo.
   def self.zonta_castel(map)
-    metti(map, evento(1440, 23, 3, [{}, { var: [VAR_MEDAJE, 4], gfx: "trainer_LEADER_MANDRIOI", cmd: "MuiaStoria.gigi_in_giro" },
-                                    { sw: 69 }], "Capopalestra Gigi (in giro)"))
+    # 1440 iera Gigi in giro: desso el xe su la sua isola (028_Isole.rb). No riusar l'ID.
     metti(map, evento(1441, 20, 1, [{ cmd: "MuiaStoria.porton_castel" }], "Porton castel"))
     metti(map, evento(1442, 22, 1, [{ cmd: "MuiaStoria.targa_castel" }], "Targa castel"))
     metti(map, evento(1443, 15, 13, [{ cmd: "MuiaStoria.panorama_castel" }], "Panchina punto panoramico"))
     metti(map, evento(1444, 18, 13, [{ cmd: "MuiaStoria.panorama_castel" }], "Panchina punto panoramico"))
     metti(map, evento(1445, 24, 12, [{ gfx: "NPC 11", cmd: "MuiaStoria.turista_castel" }], "Turista"))
     metti(map, evento(1446, 28, 2, [{ gfx: "NPC 13", cmd: "MuiaStoria.parla_casa(:castel_custode, 0)" }], "Custode del Castel"))
-  end
-
-  def self.gigi_in_giro
-    dì("GIGI", _INTL("Uuuh! Te go fato paura? Va ben, va ben, torno in palestra."))
-    pbFadeOutIn do
-      $game_switches[69] = true
-      $game_map.need_refresh = true
-    end
   end
 
   def self.porton_castel

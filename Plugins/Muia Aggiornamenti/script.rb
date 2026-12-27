@@ -381,6 +381,17 @@ SaveData.register_conversion(:muia_2_27_edifici_novi) do
   end
 end
 
+# 2.32: i capipalestra (de Nives in poi) xe andai su le isole. Chi gaveva salvà nela
+# Palestra Pacco, o dove che i iera in giro, li gavessi visti ancora là: la mapa
+# salvada vien rifata.
+SaveData.register_conversion(:muia_2_32_isole_palestre) do
+  game_version "2.32"
+  display_title "2.32: isole dele palestre"
+  to_value :global_metadata do |global|
+    global.safesave = true
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

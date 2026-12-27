@@ -515,3 +515,80 @@ LandNight,25
     15,STUNKY,3,6
     5,MISDREAVUS,3,6
     5,EEVEE,3,6
+#-------------------------------
+[135] # Isola Bellezze Naturali
+Land,10
+    20,ODDISH,3,6
+    20,BELLSPROUT,3,6
+    15,HOPPIP,3,6
+    15,ROSELIA,3,6
+    12,SHROOMISH,3,6
+    8,CHERUBI,3,6
+    6,PETILIL,3,6
+    4,TANGELA,3,6
+#-------------------------------
+[136] # Isola Lampo
+Land,10
+    20,MAREEP,3,6
+    20,SHINX,3,6
+    15,VOLTORB,3,6
+    15,MAGNEMITE,3,6
+    12,ELECTRIKE,3,6
+    8,HELIOPTILE,3,6
+    6,JOLTIK,3,6
+    4,ELEKID,3,6
+#-------------------------------
+[137] # Isola Brivido
+Land,10
+    20,SWINUB,3,6
+    20,SNORUNT,3,6
+    15,SNOVER,3,6
+    15,VANILLITE,3,6
+    12,CUBCHOO,3,6
+    8,SNEASEL,3,6
+    6,BERGMITE,3,6
+    4,CRYOGONAL,3,6
+#-------------------------------
+[138] # Isola Mandrioi
+Land,10
+    20,GASTLY,3,6
+    20,SHUPPET,3,6
+    15,DUSKULL,3,6
+    12,MISDREAVUS,3,6
+    12,PUMPKABOO,3,6
+    10,LITWICK,3,6
+    7,PHANTUMP,3,6
+    4,GOLETT,3,6
+#-------------------------------
+[139] # Isola Ongia
+Land,10
+    20,GROWLITHE,3,6
+    20,SLUGMA,3,6
+    15,PONYTA,3,6
+    15,NUMEL,3,6
+    12,HOUNDOUR,3,6
+    8,SALANDIT,3,6
+    6,MAGBY,3,6
+    4,LARVESTA,3,6
+#-------------------------------
+[140] # Isola Trottola
+Land,10
+    20,DROWZEE,3,6
+    15,ABRA,3,6
+    15,SPOINK,3,6
+    15,RALTS,3,6
+    12,NATU,3,6
+    10,GOTHITA,3,6
+    9,SOLOSIS,3,6
+    4,ESPURR,3,6
+#-------------------------------
+[141] # Isola Bulli e Pupe
+Land,10
+    20,MACHOP,3,6
+    20,MANKEY,3,6
+    15,MAKUHITA,3,6
+    15,MEDITITE,3,6
+    12,TIMBURR,3,6
+    8,TYROGUE,3,6
+    6,MIENFOO,3,6
+    4,RIOLU,3,6

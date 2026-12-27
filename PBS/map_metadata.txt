@@ -372,3 +372,164 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,10,3
+#-------------------------------
+[135]   # Isola Bellezze Naturali
+Name = Isola Bellezze Naturali
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[136]   # Isola Lampo
+Name = Isola Lampo
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[137]   # Isola Brivido
+Name = Isola Brivido
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[138]   # Isola Mandrioi
+Name = Isola Mandrioi
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[139]   # Isola Ongia
+Name = Isola Ongia
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[140]   # Isola Trottola
+Name = Isola Trottola
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[141]   # Isola Bulli e Pupe
+Name = Isola Bulli e Pupe
+Outdoor = true
+ShowArea = true
+Bicycle = true
+SnapEdges = true
+MapPosition = 0,15,11
+#-------------------------------
+[142]   # Palestra Bellezze Naturali
+Name = Palestra Bellezze Naturali
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[143]   # Palestra Lampo
+Name = Palestra Lampo
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[144]   # Palestra Brivido
+Name = Palestra Brivido
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[145]   # Palestra Mandrioi
+Name = Palestra Mandrioi
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[146]   # Palestra Ongia
+Name = Palestra Ongia
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[147]   # Palestra Trottola
+Name = Palestra Trottola
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[148]   # Palestra Bulli e Pupe
+Name = Palestra Bulli e Pupe
+BattleBack = indoor3
+Environment = Rock
+Flags = DisableBoxLink
+MapPosition = 0,15,11
+#-------------------------------
+[149]   # Centro Pokémon (Isola Bellezze Naturali)
+Name = Centro Pokémon (Isola Bellezze Naturali)
+MapPosition = 0,15,11
+#-------------------------------
+[150]   # Centro Pokémon (Isola Lampo)
+Name = Centro Pokémon (Isola Lampo)
+MapPosition = 0,15,11
+#-------------------------------
+[151]   # Centro Pokémon (Isola Brivido)
+Name = Centro Pokémon (Isola Brivido)
+MapPosition = 0,15,11
+#-------------------------------
+[152]   # Centro Pokémon (Isola Mandrioi)
+Name = Centro Pokémon (Isola Mandrioi)
+MapPosition = 0,15,11
+#-------------------------------
+[153]   # Centro Pokémon (Isola Ongia)
+Name = Centro Pokémon (Isola Ongia)
+MapPosition = 0,15,11
+#-------------------------------
+[154]   # Centro Pokémon (Isola Trottola)
+Name = Centro Pokémon (Isola Trottola)
+MapPosition = 0,15,11
+#-------------------------------
+[155]   # Centro Pokémon (Isola Bulli e Pupe)
+Name = Centro Pokémon (Isola Bulli e Pupe)
+MapPosition = 0,15,11
+#-------------------------------
+[156]   # Market (Isola Bellezze Naturali)
+Name = Market (Isola Bellezze Naturali)
+MapPosition = 0,15,11
+#-------------------------------
+[157]   # Market (Isola Lampo)
+Name = Market (Isola Lampo)
+MapPosition = 0,15,11
+#-------------------------------
+[158]   # Market (Isola Brivido)
+Name = Market (Isola Brivido)
+MapPosition = 0,15,11
+#-------------------------------
+[159]   # Market (Isola Mandrioi)
+Name = Market (Isola Mandrioi)
+MapPosition = 0,15,11
+#-------------------------------
+[160]   # Market (Isola Ongia)
+Name = Market (Isola Ongia)
+MapPosition = 0,15,11
+#-------------------------------
+[161]   # Market (Isola Trottola)
+Name = Market (Isola Trottola)
+MapPosition = 0,15,11
+#-------------------------------
+[162]   # Market (Isola Bulli e Pupe)
+Name = Market (Isola Bulli e Pupe)
+MapPosition = 0,15,11

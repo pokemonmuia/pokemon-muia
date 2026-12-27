@@ -140,7 +140,10 @@ module MuiaStoria
     :mar     => [:FLYING, :GROUND],                          # uceli, sabia, sassi
     :zentro  => [:NORMAL, :DARK, :ELECTRIC],                 # cani, gati, ratti, lampioni
     :verde   => [:GRASS, :BUG, :FAIRY],                      # fiori, insetti, fate
-    :storico => [:GHOST, :ROCK, :STEEL, :DRAGON, :FIGHTING]  # fantasmi e muri vecii
+    :storico => [:GHOST, :ROCK, :STEEL, :DRAGON, :FIGHTING], # fantasmi e muri vecii
+    # isole dele palestre: solo el tipo dela compagnia
+    :erba    => [:GRASS], :lampo => [:ELECTRIC], :giazo => [:ICE], :spetri => [:GHOST],
+    :fogo    => [:FIRE], :psico => [:PSYCHIC], :lota => [:FIGHTING]
   }
   TEMI_NOTE = [:GHOST, :DARK]
   ZONE = {
@@ -155,7 +158,9 @@ module MuiaStoria
     103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,
     109 => :verde, 130 => :verde,
     # Castel e Muia Vecia
-    131 => :storico, 129 => :storico
+    131 => :storico, 129 => :storico,
+    # Isole dele palestre
+    135 => :erba, 136 => :lampo, 137 => :giazo, 138 => :spetri, 139 => :fogo, 140 => :psico, 141 => :lota
   }
 
   # Lista dei foresti par 'sta mapa e 'sto tipo de incontro
@@ -166,7 +171,8 @@ module MuiaStoria
     tema = ZONE[map_id]
     return SELVADEGHI_TERA if !tema
     tipi = TEMI_ZONA[tema]
-    tipi += TEMI_NOTE if tipo.include?("Night")
+    isola = MuiaIsole.isola(map_id)   # su le isole anca de note solo el suo tipo
+    tipi += TEMI_NOTE if tipo.include?("Night") && !isola
     @foresti_cache ||= {}
     chiave = [tema, tipo.include?("Night")]
     @foresti_cache[chiave] ||= SELVADEGHI_TERA.select do |sp|

@@ -174,8 +174,12 @@ module MuiaStoria
     elsif t < 7
       dì("DEI IAN", _INTL("Col Libreto in scarsela va' al posto de bloco de Tubo, in cima a Calle Puccini. Soto la Salita dele Mure."))
     elsif medaje < 8
-      dì("DEI IAN", _INTL("Te ga {1} bolli su oto. La palestra xe al Pacco, in Via D'Annunzio.", medaje))
-      dì("DEI IAN", _INTL("Se el capopalestra no xe in palestra, el guardian te disi dove trovarlo. E el Banditor in piazza sa sempre tuto."))
+      if medaje == 0
+        dì("DEI IAN", _INTL("Te ga ancora de ciapar el primo bollo. La palestra xe al Pacco, in Via D'Annunzio: là xe Bepi dela Bora."))
+      else
+        dì("DEI IAN", _INTL("Bolli ciapai: {1} su oto. El prossimo capopalestra te speta su {2}.", medaje, _INTL(MuiaIsole::ISOLE[medaje - 1][0].sub("Isola", "l'Isola"))))
+        dì("DEI IAN", _INTL("Te ghe va col Delfin Verde, dal Molo dei Bersaglieri. E el Banditor in piazza sa sempre tuto."))
+      end
     elsif !sindaco_batù?
       dì("DEI IAN", _INTL("Oto bolli! Desso va' su al Castel: i Super 4 e el sindaco te speta. Mi fazo el tifo per ti!"))
     else
@@ -258,7 +262,28 @@ module MuiaStoria
   #-----------------------------------------------------------------------------
   # Delfin Verde: el controlor al Molo dei Bersaglieri
   #-----------------------------------------------------------------------------
+  # Fin che no te son sindaco no el te porta a Trieste, ma dopo el primo bollo el
+  # te porta su le isole dele palestre (028_Isole.rb)
   def self.controlor
+    if medaje >= 1
+      dì("CONTROLOR", _INTL("Biglieti, prego! ...Ah, te son ti, mulo. Libreto ala man, te viagi gratis."))
+      if !$game_self_switches[[MuiaIsole::PRIMA_ISOLA, 1801, "A"]] && medaje == 1
+        dì("CONTROLOR", _INTL("A Trieste no te porto: ordinanza del sindaco Pochibori. Ma le isole dele compagnie xe roba de Muia, e là se pol!"))
+        dì("CONTROLOR", _INTL("Ogni bollo che te ciapi, el Delfin riva un'isola più lontan. E mi te speto sul molo per tornar indrio."))
+      end
+      if sindaco_batù?
+        dove = pbMessage(_INTL("CONTROLOR: Dove andemo?"),
+                         [_INTL("Su le isole"), _INTL("A Trieste"), _INTL("Resto qua")], 3)
+        return if dove == 2
+        if dove == 0
+          MuiaIsole.scegli_isola
+          return
+        end
+      else
+        MuiaIsole.scegli_isola
+        return
+      end
+    end
     if !sindaco_batù?
       dì("CONTROLOR", _INTL("Biglieti, prego! ...Ah, un foresto. Gnente da far, mulo."))
       dì("CONTROLOR", _INTL("Ordinanza del sindaco Pochibori: el Delfin Verde no ciol foresti senza i oto bolli del Carneval e senza aver batù i Super 4 e el sindaco."))
