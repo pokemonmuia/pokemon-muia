@@ -431,7 +431,7 @@ LandNight,25
     5,GASTLY,3,6
 #-------------------------------
 #-------------------------------
-[128] # Porto San Rocco
+[128] # Lungomare Venezia
 Land,25
     25,WINGULL,3,6
     20,HOPPIP,3,6

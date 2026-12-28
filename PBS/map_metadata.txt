@@ -324,8 +324,8 @@ Name = INTERNO: Bar Jimmy / Casa granda
 MapPosition = 0,14,7
 Name = INTERNO: Bar (do tavole)
 #-------------------------------
-[128]   # Porto San Rocco
-Name = Porto San Rocco
+[128]   # Lungomare Venezia
+Name = Lungomare Venezia
 Outdoor = true
 ShowArea = true
 Bicycle = true

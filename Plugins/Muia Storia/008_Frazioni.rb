@@ -1,6 +1,6 @@
 #===============================================================================
 # Muia - Storia: le frazioni
-#   - Porto San Rocco (mapa 128): dopo el Circolo dela Vela, lungo la strada
+#   - Lungomare Venezia (mapa 128): dopo el Circolo dela Vela, lungo la strada
 #     per Lazzareto (serada per frana). Vedi 004_Barriere.rb.
 #   - Muggia Vecia (mapa 129): su la colina sora Via D'Annunzio, con la basilica.
 #     La strada se verzi col secondo bollo.

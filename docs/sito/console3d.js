@@ -62,9 +62,9 @@ const Console3D = (() => {
     const fondo = [0, z - alto + b, 1, 0]; fascia(G[4], fondo, lato, 0, 1);
     if (dietro) { uv = dietro; const D = G.map(g => [g[0], 2 * z - alto - g[1], g[2], -g[3]]); for (let j = 0; j < 4; j++) fascia(D[j], D[j + 1], 0); tappo(D[0], -1); }
   }
-  function rullo(x0, x1, y, z, r, m) { const K = 18; for (let i = 0; i < K; i++) { const q = j => { const a = (i + j) / K * 2 * PI; return [Math.cos(a), Math.sin(a)]; }, a = q(0), b = q(1), P = (x, s) => [x, y + s[0] * r, z + s[1] * r], n = s => [0, s[0], s[1]];
-    for (const [x, s] of [[x0, a], [x1, a], [x1, b], [x0, a], [x1, b], [x0, b]]) metti(P(x, s), n(s), [0, 0, m]);
-    for (const [x, d] of [[x0, -1], [x1, 1]]) { metti([x, y, z], [d, 0, 0], [0, 0, m]); metti(P(x, a), [d, 0, 0], [0, 0, m]); metti(P(x, b), [d, 0, 0], [0, 0, m]); } } }
+  function rullo(x0, x1, y, z, r, m, ombra = 0) { const K = 18; for (let i = 0; i < K; i++) { const q = j => { const a = (i + j) / K * 2 * PI; return [Math.cos(a), Math.sin(a)]; }, a = q(0), b = q(1), P = (x, s) => [x, y + s[0] * r, z + s[1] * r], n = s => [0, s[0], s[1]];
+    for (const [x, s] of [[x0, a], [x1, a], [x1, b], [x0, a], [x1, b], [x0, b]]) metti(P(x, s), n(s), [0, ombra, m]);
+    for (const [x, d] of [[x0, -1], [x1, 1]]) { metti([x, y, z], [d, 0, 0], [0, ombra, m]); metti(P(x, a), [d, 0, 0], [0, ombra, m]); metti(P(x, b), [d, 0, 0], [0, ombra, m]); } } }
 
   let M = null;
   function disegna(o) {                            // o: forma, x, y, k, W, H, gx, gy, d (apertura 0..1), viva, colori
@@ -100,12 +100,15 @@ const Console3D = (() => {
       ferma('base', () => piastra(tondo(0, piega, 400, 430.9, [[r / 2, r / 2], [r / 2, r / 2], [1.7 * r, 1.7 * r], [1.7 * r, 1.7 * r]]), 0, 46, 7, uv, 1), 'base', o.scrittaScocca);
       ferma('tasti', () => pulsanti({ croce: [16, 419.9, 160], a: [304, 423.9, 80], b: [220, 488, 80], select: [112, 667, 72, 25.9], start: [216, 667, 72, 25.9] }, uv, q), 'tasti', o.scrittaTasti);
       ombra();
-      // sportello: v va dalla cerniera al bordo libero, fuori è il lato col castello
+      // sportello: v va dalla cerniera al bordo libero, fuori è il lato col castello, che porta anche il fianco: arriva fino allo smusso dell'altra faccia, così lo spessore è chiuso
       const lid = (s, faccia, uvF) => { const P = tondo(0, 0, 400, lungo, [[r / 2, r / 2], [r / 2, r / 2], [rc, rc], [rc, rc]]);
         const tf = (p, n) => { const f = s * p[2] + (s > 0 ? 0 : 0), nn = s * n[2]; return [[p[0], piega + ct * p[1] - st * f, zc + st * p[1] + ct * f], [n[0], ct * n[1] - st * nn, st * n[1] + ct * nn]]; };
-        piastra(P, s > 0 ? 24 : 0, 12, 6, uvF, 1, tf); via(faccia, '#ffffff'); };
-      lid(1, 'dorso', (x, y) => [x / 400, y / lungo]); lid(-1, 'fronte', (x, y) => [x / 400, 1 - y / lungo]);
-      for (const [a0, a1] of [[12, 78], [80, 320], [322, 388]]) rullo(a0, a1, piega, zc, 12, 3); via('base');
+        piastra(P, s > 0 ? 24 : 0, s > 0 ? 24 : 12, 6, uvF, 1, tf); via(faccia, '#ffffff'); };
+      lid(1, 'dorso', (x, y) => [x / 400, y / lungo]); // mentre gira, lo smusso prende la plastica e non il filo di luce che la pagina ha sul bordo (diventava una striscia bianca)
+      const m = .02 * o.viva; lid(-1, 'fronte', (x, y) => [lim(x / 400, m, 1 - m), lim(1 - y / lungo, m, 1 - m)]);
+      const l = mix(12, 3, o.viva);                // la cerniera arriva ai bordi, così agli angoli non si vede lo sfondo
+      for (const [a0, a1] of [[l, 78], [80, 320], [322, 400 - l]]) rullo(a0, a1, piega, zc, 12, 3);
+      rullo(l + 4, 396 - l, piega, zc, 11, 3, .5); via('base');   // il perno: più scuro, chiude le due fessure
     } else {
       const uv = (x, y) => [x / 1200, y / 615.4], r = 24;
       for (const [x, R1, R2] of [[3.6, 2.9, .7], [908.4, .7, 2.9]]) piastra(tondo(x, -13.5, 288, 184, [[R1 * r, (R1 > 1 ? 2 : .5) * r], [R2 * r, (R2 > 1 ? 2 : .5) * r], [6, 6], [6, 6]]), -14, 46, 8, null, 2);

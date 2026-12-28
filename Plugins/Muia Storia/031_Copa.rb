@@ -468,7 +468,7 @@ module MuiaStoria
     nona, tubo = gente(:basilica)
     pbMessage(_INTL("Davanti ala basilica xe un baul verto, una candela e una siora picia, col bastòn. In man la ga la Copa."))
     ciacole([
-      [nona, "NONA GIGIA", "Toc, toc, toc. Te go sentì rivar de Porto San Rocco, mulo. Te cori come un caval."],
+      [nona, "NONA GIGIA", "Toc, toc, toc. Te go sentì rivar del Lungomare Venezia, mulo. Te cori come un caval."],
       [nona, "NONA GIGIA", "Sì, son stada mi. No sta far quela facia. Prima però fame veder se te meriti de saver perché."]
     ])
     return false if !pbConfirmMessage(_INTL("Te sfidi Nona Gigia?"))

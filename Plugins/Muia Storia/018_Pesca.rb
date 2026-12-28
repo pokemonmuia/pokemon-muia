@@ -128,7 +128,7 @@ module MuiaPesca
       if amo == :SUPERROD
         pbMessage(_INTL("{1}: I Magikarp dorai se fa veder più spesso a chi che ga el Super Amo. Pazienza, mulo!", nome))
       else
-        pbMessage(_INTL("{1}: Più bon xe l'amo, più rara xe la roba che vien su. Prova anca in Porto San Rocco!", nome))
+        pbMessage(_INTL("{1}: Più bon xe l'amo, più rara xe la roba che vien su. Prova anca sul Lungomare Venezia!", nome))
       end
       return
     end

@@ -261,6 +261,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **28122026** **El sono come che te vol**: sul sito el boton del sono ga desso quatro posizion: forte, medio, pian e distudà. Val pel zogo, pel teaser e pei bip del menu. Versione 2.49.
 - **28122026** **Anca rosa**: in Impostazion del sito te pol far rosa la scoca dela console, i tasti e la schedina. Versione 2.50.
 - **28122026** **Lungomare Venezia novo**: case nove, piazeta in riva e banco del marcà dove che iera Porto San Rocco, e el Porto al Circolo dela Vela. Porte e zente ga trovà casa nova. Versione 2.52.
+- **28122026** **Cartel novo e console serada ben**: el cartel e la mapa disi Lungomare Venezia, ala piazeta in riva se riva solo per mar col Surf, e sul telefono la console del sito se verzi senza busi. Versione 2.54.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

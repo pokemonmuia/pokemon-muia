@@ -449,6 +449,33 @@ SaveData.register_conversion(:muia_2_52_lungomare) do
   end
 end
 
+# 2.54: la piazeta in riva del Lungomare Venezia (mapa 128) se torna a rivarghe
+# solo per mar, come che la ga disegnada Man. Chi gaveva salvà là soto a pie, o in
+# una dele do case dela piazeta, vien messo su la strada: senza Surf el restaria
+# serà dentro.
+SaveData.register_conversion(:muia_2_54_piazeta) do
+  game_version "2.54"
+  display_title "2.54: la piazeta del Lungomare"
+  to_all do |save_data|
+    begin
+      porta = save_data[:variables] && save_data[:variables][30]
+      if porta.is_a?(Array) && porta[0] == 128 && porta[2] >= 14
+        save_data[:variables][30] = [128, 8, 6, porta[3]]
+      end
+      pl = save_data[:game_player]
+      global = save_data[:global_metadata]
+      if pl && !global&.surfing && save_data[:map_factory]&.map&.map_id == 128 &&
+         pl.y >= 14 && pl.x <= 22
+        { :@x => 9, :@y => 8, :@real_x => 9 * Game_Map::REAL_RES_X,
+          :@real_y => 8 * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      global.safesave = true if global
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

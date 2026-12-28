@@ -25,7 +25,7 @@ module MuiaStoria
     [88, 13, 19, nil, 565], [88, 14, 19, nil, 573], [88, 15, 19, nil, 565],
     [88, 16, 19, "NPC 18", nil], [88, 17, 19, nil, 565], [88, 18, 19, nil, 573],
     [88, 19, 19, nil, 565], [88, 20, 19, "NPC 20", nil], [88, 21, 19, nil, 565],
-    # strada per Porto San Rocco (fin del Circolo dela Vela)
+    # strada per el Lungomare Venezia (fin del Circolo dela Vela)
     [79, 44, 7, nil, 573], [79, 44, 8, "NPC 02", nil], [79, 44, 9, nil, 565], [79, 44, 10, nil, 573],
     # Coppa Rotatoria, rivando de Largo Caduti (se no se girava intorno a Tubo)
     [88, 5, 19, nil, 573], [88, 6, 19, nil, 565], [88, 7, 19, "NPC 22", nil], [88, 8, 19, nil, 565], [88, 9, 19, nil, 573],
@@ -75,7 +75,7 @@ module MuiaStoria
             [1431, 38, 8, 568], [1432, 39, 8, 570],
             [1433, 15, 2, 573], [1434, 15, 3, 565], [1435, 15, 4, 573]]
 
-  # Fondo dela strada per Lazzareto (Porto San Rocco, mapa 128): frana
+  # Fondo dela strada per Lazzareto (Lungomare Venezia, mapa 128): frana
   LAZZARETO = [[128, 39, 7, nil, 559], [128, 39, 8, "trainer_MANOVAL", nil], [128, 39, 9, nil, 559], [128, 39, 10, nil, 559]]
 
   def self.frana

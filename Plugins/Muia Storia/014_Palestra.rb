@@ -50,7 +50,7 @@ module MuiaStoria
     ],
     3 => [   # Nane, Brivido (giaccio)
       [:SWIMMER_M, "Bruno", [[:SEEL, 24], [:SNORUNT, 25]],
-       "Mi fazo el bagno a Porto San Rocco anca a genaio!",
+       "Mi fazo el bagno sul Lungomare Venezia anca a genaio!",
        "Brrr... desso go fredo anca mi."],
       [:SWIMMER_F, "Neve", [[:SPHEAL, 24], [:SWINUB, 25], [:SNOVER, 25]],
        "Qua dentro xe più fredo che in Val Rosandra de inverno!",

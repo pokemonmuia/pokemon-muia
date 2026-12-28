@@ -72,7 +72,7 @@ module MuiaStoria
       "Studio i pokemon de Muia. Teoria: i Rattata de Muia xe più grandi de quei de Trieste.",
       "Conferma: xe vero. Magna meio."], [:REPEL, 3]]]],
     dante_coppia: [125, [[2, 6, "trainer_YOUNGCOUPLE", 6, [
-      "Semo sposai da poco. Gavemo fato el viagio de nozze a Porto San Rocco.",
+      "Semo sposai da poco. Gavemo fato el viagio de nozze sul Lungomare Venezia.",
       "Iera tanto bel che no semo più tornai. Cioè, semo a cinquecento metri."]]]],
     mandracchio_cinese: [123, [[2, 6, "NPC 15", 6, [
       "Benvignù! Qua vendo de tuto: ombrele, lampadine, cover del telefono, e... lanterne cinesi.",
@@ -122,10 +122,10 @@ module MuiaStoria
       "Te zoghi anche ti al 'Pokémon Muia' sul telefono? I disi che ghe xe un fan game ambientà qua.",
       "Sì, va ben, ma chi xe che fa un zogo su Muia? Ahahah."]]]],
     psr_yacht: [126, [[4, 3, "trainer_GENTLEMAN", 2, [
-      "Benvignù al Yacht Club de Porto San Rocco. Qua le barche costa più dele case.",
-      "Un foresto che vien a piedi? Che roba esotica! Ciol, xe una cana bona: in marina ghe xe pessi de lusso."], :GOODROD]]],
+      "Benvignù al Yacht Club del Lungomare Venezia. Qua le barche costa più dele case.",
+      "Un foresto che riva nodando? Che roba esotica! Ciol, xe una cana bona: in marina ghe xe pessi de lusso."], :GOODROD]]],
     psr_turista: [125, [[2, 6, "trainer_LADY", 6, [
-      "Son vignuda in vacanza a Porto San Rocco. Me ga dito che xe 'Muia ma più elegante'.",
+      "Son vignuda in vacanza sul Lungomare Venezia. Me ga dito che xe 'Muia ma più elegante'.",
       "Go magnà sardoni impanai per tre giorni. Son felice."]]]],
     castel_custode: [123, [[8, 6, "NPC 13", 2, [
       "Son el custode del Castel. Le ciavi? Le ga i Mandrioi. I fantasmi? Anca quei xe dei Mandrioi."]]]],
@@ -175,7 +175,7 @@ module MuiaStoria
     "Te soni el campanel. Un can taca a baiar. Po' do. Po' tre. Meio andar.",
     "Xe serà. Una vose da dentro: \"Mama, xe quel foresto! Sera i scuri!\"",
     "Xe serà. Sul zerbin xe scrito BENVIGNUDI, ma la porta no la xe d'acordo.",
-    "Xe serà. Un bigliet: \"Semo al mar a Porto San Rocco, tornemo dopo le sie\".",
+    "Xe serà. Un bigliet: \"Semo al mar sul Lungomare Venezia, tornemo dopo le sie\".",
     "Te bati. \"Se te son del Comun, no son in casa!\"",
     "Xe serà. Qualchedun dentro zoga a briscola e el bestemia in tre lingue.",
     "Xe serà. Un bigliet: \"Ciave soto el vaso\". Soto el vaso ghe xe un altro bigliet: \"Ciapà!\"",
