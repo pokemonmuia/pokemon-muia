@@ -356,7 +356,7 @@
 102,North,30,101,South,0
 # Piazzale Foschiatti (102) - Via Mazzarei_2 (105)
 102,East,0,105,West,50
-# Circolo della Vela_2 (79) - Porto San Rocco (128)
+# Circolo della Vela_2 (79) - Lungomare Venezia (128)
 79,East,0,128,West,0
 # Via Gabriele D'annunzio (110) - Muggia Vecia (129)
 110,North,0,129,South,0
@@ -374,7 +374,7 @@
 131,South,0,79,North,0
 # Castello di Muggia (131) - Mandracchio_2 (43)
 131,West,27,43,East,0
-# Castello di Muggia (131) - Porto San Rocco (128)
+# Castello di Muggia (131) - Lungomare Venezia (128)
 131,East,27,128,West,0
 # Piazza S. Lucia (132) - Calle G. Puccini (Bassa) (90)
 132,West,3,90,East,0
@@ -392,185 +392,219 @@
 133,South,0,132,North,0
 # C. Volta Alessandro (133) - Calle G. Puccini (Bassa) (90)
 133,West,33,90,East,0
-# --- Mar e isole
-# Molo dei Bersaglieri (22) - Valon de Muia (173)
+# Molo dei Bersaglieri (22) - Valon de Muia 1 (173)
 22,South,40,173,North,0
-# Molo dei Bersaglieri (22) - Valon de Muia (177)
+# Molo dei Bersaglieri (22) - Valon de Muia 2 (177)
 22,South,68,177,North,0
-# Molo dei Bersaglieri (22) - Valon de Muia (178)
+# Molo dei Bersaglieri (22) - Valon de Muia 3 (178)
 22,East,0,178,West,20
-# Circolo della Vela_2 (79) - Valon de Muia (178)
+# Circolo della Vela_2 (79) - Valon de Muia 3 (178)
 79,East,40,178,West,0
-# Mar de Caliterna (165) - Solo_Molo (48)
+# Mar de Caliterna 3 (165) - Solo_Molo (48)
 165,East,0,48,West,0
-# Mar de Caliterna (166) - Solo_Molo (48)
+# Mar de Caliterna 4 (166) - Solo_Molo (48)
 166,East,0,48,West,55
-# Mar de Caliterna (166) - Punta Molo C.Colombo (78)
+# Mar de Caliterna 4 (166) - Punta Molo C.Colombo (78)
 166,East,25,78,West,0
-# Punta Molo C.Colombo (78) - Canal dei Mandrioi (170)
+# Punta Molo C.Colombo (78) - Canal dei Mandrioi 1 (170)
 78,South,0,170,North,0
-# Punta Molo C.Colombo (78) - Canal dei Mandrioi (172)
+# Punta Molo C.Colombo (78) - Canal dei Mandrioi 3 (172)
 78,South,22,172,North,0
-# Punta Molo C.Colombo (78) - Valon de Muia (173)
+# Punta Molo C.Colombo (78) - Valon de Muia 1 (173)
 78,East,0,173,West,0
 # Caliterna (81) - Isola Bellezze Naturali (135)
 81,South,0,135,North,0
-# Mar de Caliterna (163) - Caliterna (81)
+# Mar de Caliterna 1 (163) - Caliterna (81)
 163,East,0,81,West,0
-# Caliterna (81) - Mar de Caliterna (165)
+# Caliterna (81) - Mar de Caliterna 3 (165)
 81,South,44,165,North,0
-# Porto San Rocco (128) - Valon de Muia (178)
+# Lungomare Venezia (128) - Valon de Muia 3 (178)
 128,South,0,178,North,0
-# Mar de Caliterna (163) - Isola Bellezze Naturali (135)
+# Mar de Caliterna 1 (163) - Isola Bellezze Naturali (135)
 163,East,20,135,West,0
-# Isola Bellezze Naturali (135) - Mar de Caliterna (164)
+# Isola Bellezze Naturali (135) - Mar de Caliterna 2 (164)
 135,South,0,164,North,0
-# Isola Bellezze Naturali (135) - Mar de Caliterna (165)
+# Isola Bellezze Naturali (135) - Mar de Caliterna 3 (165)
 135,East,0,165,West,0
-# Mar de Caliterna (163) - Isola Lampo (136)
+# Mar de Caliterna 1 (163) - Isola Lampo (136)
 163,East,75,136,West,0
-# Mar de Caliterna (164) - Isola Lampo (136)
+# Mar de Caliterna 2 (164) - Isola Lampo (136)
 164,South,0,136,North,0
-# Mar de Caliterna (165) - Isola Lampo (136)
+# Mar de Caliterna 3 (165) - Isola Lampo (136)
 165,South,0,136,North,44
-# Isola Lampo (136) - Mar de Caliterna (166)
+# Isola Lampo (136) - Mar de Caliterna 4 (166)
 136,East,0,166,West,0
-# Isola Lampo (136) - Mar de Caliterna (167)
+# Isola Lampo (136) - Mar de Caliterna 5 (167)
 136,South,0,167,North,0
-# Mar de Caliterna (166) - Isola Brivido (137)
+# Mar de Caliterna 4 (166) - Isola Brivido (137)
 166,South,0,137,North,33
-# Mar de Caliterna (167) - Isola Brivido (137)
+# Mar de Caliterna 5 (167) - Isola Brivido (137)
 167,South,15,137,North,0
-# Mar del Giazo (168) - Isola Brivido (137)
+# Mar del Giazo 1 (168) - Isola Brivido (137)
 168,East,0,137,West,0
-# Isola Brivido (137) - Mar del Giazo (169)
+# Isola Brivido (137) - Mar del Giazo 2 (169)
 137,South,0,169,North,0
-# Isola Brivido (137) - Canal dei Mandrioi (170)
+# Isola Brivido (137) - Canal dei Mandrioi 1 (170)
 137,East,0,170,West,12
-# Isola Brivido (137) - Canal dei Mandrioi (171)
+# Isola Brivido (137) - Canal dei Mandrioi 2 (171)
 137,East,60,171,West,0
-# Canal dei Mandrioi (170) - Isola Mandrioi (138)
+# Canal dei Mandrioi 1 (170) - Isola Mandrioi (138)
 170,East,15,138,West,0
-# Canal dei Mandrioi (172) - Isola Mandrioi (138)
+# Canal dei Mandrioi 3 (172) - Isola Mandrioi (138)
 172,South,0,138,North,0
-# Valon de Muia (173) - Isola Mandrioi (138)
+# Valon de Muia 1 (173) - Isola Mandrioi (138)
 173,South,0,138,North,38
-# Isola Mandrioi (138) - Largo de Punta Sotil (174)
+# Isola Mandrioi (138) - Largo de Punta Sotil 1 (174)
 138,East,0,174,West,0
-# Isola Mandrioi (138) - Canal dei Mandrioi (175)
+# Isola Mandrioi (138) - Canal dei Mandrioi 4 (175)
 138,South,0,175,North,0
-# Canal dei Mandrioi (170) - Isola Ongia (139)
+# Canal dei Mandrioi 1 (170) - Isola Ongia (139)
 170,South,20,139,North,0
-# Canal dei Mandrioi (171) - Isola Ongia (139)
+# Canal dei Mandrioi 2 (171) - Isola Ongia (139)
 171,East,0,139,West,0
-# Isola Ongia (139) - Largo de Punta Sotil (174)
+# Isola Ongia (139) - Largo de Punta Sotil 1 (174)
 139,East,0,174,West,57
-# Canal dei Mandrioi (175) - Isola Ongia (139)
+# Canal dei Mandrioi 4 (175) - Isola Ongia (139)
 175,South,0,139,North,2
-# Isola Ongia (139) - Canal dei Mandrioi (176)
+# Isola Ongia (139) - Canal dei Mandrioi 5 (176)
 139,South,0,176,North,0
-# Valon de Muia (173) - Isola Trottola (140)
+# Valon de Muia 1 (173) - Isola Trottola (140)
 173,East,20,140,West,0
-# Largo de Punta Sotil (174) - Isola Trottola (140)
+# Largo de Punta Sotil 1 (174) - Isola Trottola (140)
 174,East,0,140,West,15
-# Valon de Muia (177) - Isola Trottola (140)
+# Valon de Muia 2 (177) - Isola Trottola (140)
 177,South,0,140,North,0
-# Isola Trottola (140) - Largo de Punta Sotil (179)
+# Isola Trottola (140) - Largo de Punta Sotil 2 (179)
 140,South,0,179,North,0
-# Isola Trottola (140) - Largo de Punta Sotil (180)
+# Isola Trottola (140) - Largo de Punta Sotil 3 (180)
 140,East,0,180,West,0
-# Largo de Punta Sotil (174) - Isola Bulli e Pupe (141)
+# Largo de Punta Sotil 1 (174) - Isola Bulli e Pupe (141)
 174,East,50,141,West,0
-# Largo de Punta Sotil (179) - Isola Bulli e Pupe (141)
+# Largo de Punta Sotil 2 (179) - Isola Bulli e Pupe (141)
 179,South,0,141,North,0
-# Isola Bulli e Pupe (141) - Largo de Punta Sotil (180)
+# Isola Bulli e Pupe (141) - Largo de Punta Sotil 3 (180)
 141,East,0,180,West,65
-# Isola Bulli e Pupe (141) - Largo de Punta Sotil (181)
+# Isola Bulli e Pupe (141) - Largo de Punta Sotil 4 (181)
 141,South,0,181,North,0
-# Mar de Caliterna (163) - Mar de Caliterna (164)
+# Mar de Caliterna 1 (163) - Mar de Caliterna 2 (164)
 163,East,60,164,West,0
-# Mar de Caliterna (163) - Mar de Caliterna (167)
+# Mar de Caliterna 1 (163) - Mar de Caliterna 5 (167)
 163,East,117,167,West,0
-# Mar de Caliterna (163) - Mar del Giazo (168)
+# Mar de Caliterna 1 (163) - Mar del Giazo 1 (168)
 163,South,0,168,North,0
-# Mar de Caliterna (164) - Mar de Caliterna (165)
+# Mar de Caliterna 2 (164) - Mar de Caliterna 3 (165)
 164,East,0,165,West,40
-# Mar de Caliterna (165) - Mar de Caliterna (166)
+# Mar de Caliterna 3 (165) - Mar de Caliterna 4 (166)
 165,South,4,166,North,0
-# Mar de Caliterna (167) - Mar de Caliterna (166)
+# Mar de Caliterna 5 (167) - Mar de Caliterna 4 (166)
 167,East,0,166,West,42
-# Mar de Caliterna (166) - Canal dei Mandrioi (170)
+# Mar de Caliterna 4 (166) - Canal dei Mandrioi 1 (170)
 166,East,45,170,West,0
-# Mar de Caliterna (167) - Mar del Giazo (168)
+# Mar de Caliterna 5 (167) - Mar del Giazo 1 (168)
 167,South,0,168,North,20
-# Mar del Giazo (168) - Mar del Giazo (169)
+# Mar del Giazo 1 (168) - Mar del Giazo 2 (169)
 168,East,70,169,West,0
-# Mar del Giazo (169) - Canal dei Mandrioi (171)
+# Mar del Giazo 2 (169) - Canal dei Mandrioi 2 (171)
 169,East,0,171,West,10
-# Canal dei Mandrioi (170) - Canal dei Mandrioi (171)
+# Canal dei Mandrioi 1 (170) - Canal dei Mandrioi 2 (171)
 170,South,0,171,North,0
-# Canal dei Mandrioi (170) - Canal dei Mandrioi (172)
+# Canal dei Mandrioi 1 (170) - Canal dei Mandrioi 3 (172)
 170,East,0,172,West,0
-# Canal dei Mandrioi (170) - Canal dei Mandrioi (175)
+# Canal dei Mandrioi 1 (170) - Canal dei Mandrioi 4 (175)
 170,East,57,175,West,0
-# Canal dei Mandrioi (171) - Canal dei Mandrioi (176)
+# Canal dei Mandrioi 2 (171) - Canal dei Mandrioi 5 (176)
 171,East,42,176,West,0
-# Canal dei Mandrioi (172) - Valon de Muia (173)
+# Canal dei Mandrioi 3 (172) - Valon de Muia 1 (173)
 172,East,0,173,West,20
-# Valon de Muia (173) - Largo de Punta Sotil (174)
+# Valon de Muia 1 (173) - Largo de Punta Sotil 1 (174)
 173,South,8,174,North,0
-# Valon de Muia (173) - Valon de Muia (177)
+# Valon de Muia 1 (173) - Valon de Muia 2 (177)
 173,East,0,177,West,0
-# Canal dei Mandrioi (175) - Largo de Punta Sotil (174)
+# Canal dei Mandrioi 4 (175) - Largo de Punta Sotil 1 (174)
 175,East,0,174,West,42
-# Canal dei Mandrioi (176) - Largo de Punta Sotil (174)
+# Canal dei Mandrioi 5 (176) - Largo de Punta Sotil 1 (174)
 176,East,0,174,West,99
-# Largo de Punta Sotil (174) - Largo de Punta Sotil (179)
+# Largo de Punta Sotil 1 (174) - Largo de Punta Sotil 2 (179)
 174,East,29,179,West,0
-# Largo de Punta Sotil (174) - Largo de Punta Sotil (181)
+# Largo de Punta Sotil 1 (174) - Largo de Punta Sotil 4 (181)
 174,East,94,181,West,0
-# Valon de Muia (178) - Valon de Muia (177)
+# Valon de Muia 3 (178) - Valon de Muia 2 (177)
 178,South,0,177,North,22
-# Valon de Muia (177) - Largo de Punta Sotil (180)
+# Valon de Muia 2 (177) - Largo de Punta Sotil 3 (180)
 177,South,46,180,North,0
-# Largo de Punta Sotil (179) - Largo de Punta Sotil (180)
+# Largo de Punta Sotil 2 (179) - Largo de Punta Sotil 3 (180)
 179,East,0,180,West,44
-# Largo de Punta Sotil (181) - Largo de Punta Sotil (180)
+# Largo de Punta Sotil 4 (181) - Largo de Punta Sotil 3 (180)
 181,East,0,180,West,109
-# --- Bordi: mape de chiusura, no se ghe va dentro
+# Bordo Zindis (182) - Via Bembo (108)
 182,East,2,108,West,0
+# Bordo Zindis (182) - Via Mazzarei (104)
 182,East,17,104,West,0
+# Bordo Zindis (182) - Piazzale Foschiatti (102)
 182,South,14,102,North,0
+# Bordo Foschiatti (183) - Via Mazzarei (104)
 183,North,10,104,South,0
+# Bordo Foschiatti (183) - Piazzale Curriel (103)
 183,East,15,103,West,0
+# Bordo Foschiatti (183) - Piazzale Foschiatti (102)
 183,East,0,102,West,0
+# Bordo Rotatoria (184) - Coppa Rotatoria (88)
 184,East,0,88,West,0
+# Bordo Rotatoria (184) - Largo Caduti per la Libertà (130)
 184,South,0,130,North,0
+# Bordo Rotatoria (184) - Piazzale Curriel (103)
 184,North,10,103,South,0
+# Bordo Largo Caduti (185) - Largo Caduti per la Libertà (130)
 185,East,8,130,West,0
+# Bordo Caliterna (186) - Caliterna (81)
 186,East,26,81,West,0
+# Bordo Caliterna (186) - Caliterna (P) (82)
 186,East,0,82,West,0
+# Bordo Caliterna (186) - Mar de Caliterna 1 (163)
 186,South,8,163,North,0
+# Bordo Caliterna (186) - Largo Caduti per la Libertà (130)
 186,North,7,130,South,0
+# Bordo D'Annunzio (187) - Via Gabriele D'Annunzio (97)
 187,West,53,97,East,0
+# Bordo D'Annunzio (187) - Salita delle Mura / Via della Torre (93)
 187,West,98,93,East,0
+# Bordo D'Annunzio (187) - Via Gabriele D'annunzio (110)
 187,West,0,110,East,0
+# Bordo D'Annunzio (187) - C. Volta Alessandro (133)
 187,South,0,133,North,0
+# Bordo D'Annunzio (187) - Muggia Vecia (129)
 187,West,0,129,East,36
+# Bordo Muggia Vecia 1 (188) - Via Gabriele D'annunzio (110)
 188,East,36,110,West,0
+# Bordo Muggia Vecia 1 (188) - Via Borgolauro (109)
 188,South,0,109,North,14
+# Bordo Muggia Vecia 1 (188) - Muggia Vecia (129)
 188,East,0,129,West,0
+# Bordo Muggia Vecia 2 (189) - Via Gabriele D'annunzio (110)
 189,West,36,110,East,0
+# Bordo Muggia Vecia 2 (189) - Muggia Vecia (129)
 189,West,0,129,East,0
+# Bordo Muggia Vecia 3 (190) - Muggia Vecia (129)
 190,South,12,129,North,0
+# Bordo Castello (191) - Circolo della Vela_2 (79)
 191,West,27,79,East,0
+# Bordo Castello (191) - Castello di Muggia (131)
 191,West,0,131,East,0
+# Bordo Castello (191) - Piazza S. Lucia (132)
 191,North,0,132,South,45
+# Bordo Castello (191) - Lungomare Venezia (128)
 191,South,0,128,North,0
+# Bordo Porto San Rocco (192) - Lungomare Venezia (128)
 192,West,0,128,East,0
+# Bordo Porto San Rocco (192) - Valon de Muia 3 (178)
 192,South,0,178,North,40
+# Bordo Valon (193) - Lungomare Venezia (128)
 193,North,0,128,South,44
+# Bordo Valon (193) - Valon de Muia 3 (178)
 193,West,0,178,East,0
+# C. Volta Alessandro (133) - Via Gabriele D'Annunzio (97)
 133,West,0,97,East,47
+# Muggia Vecia (129) - Via Borgolauro (109)
 129,West,36,109,East,0
+# Canal dei Mandrioi 4 (175) - Canal dei Mandrioi 2 (171)
 175,South,0,171,North,22
