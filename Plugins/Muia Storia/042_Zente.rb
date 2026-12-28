@@ -94,7 +94,7 @@ module MuiaStoria
     return if !dati
     specie, testo = dati[5], dati[6]
     return lota_bestia(id, specie, testo) if specie
-    evento = $game_map.events[id]
+    evento = ev(id)
     gira_verso_zogador(evento) if evento
     nome, frase = testo.split(": ", 2)
     dì(nome, _INTL(frase))

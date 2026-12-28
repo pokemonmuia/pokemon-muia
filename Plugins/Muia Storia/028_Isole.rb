@@ -241,7 +241,7 @@ module MuiaIsole
   # Gente, Centri e Market
   #-----------------------------------------------------------------------------
   def parla(i)
-    map_id = $game_map.map_id
+    map_id = MuiaPersonagi.mapa_vera
     _x, _y, _gfx, _dir, frasi, regalo = GENTE[map_id][i]
     evento = pbMapInterpreter&.get_self
     chiave = [map_id, 1810 + i, "A"]
@@ -257,7 +257,7 @@ module MuiaIsole
   end
 
   def cartel
-    pbMessage(_INTL("{1}", _INTL(CARTEI[$game_map.map_id][2])))
+    pbMessage(_INTL("{1}", _INTL(CARTEI[MuiaPersonagi.mapa_vera][2])))
   end
 
   def infermiera
@@ -275,14 +275,14 @@ module MuiaIsole
 
   def venditor
     MuiaStoria.dì("VENDITOR", _INTL("Bondì! Tuta roba bona, vignuda col Delfin Verde."))
-    pbPokemonMart(MuiaMondo.roba(:grande) + (PIETRE[$game_map.map_id] || []))
+    pbPokemonMart(MuiaMondo.roba(:grande) + (PIETRE[MuiaPersonagi.mapa_vera] || []))
   end
 
   #-----------------------------------------------------------------------------
   # Palestre: robe comuni
   #-----------------------------------------------------------------------------
   def dati
-    return PALESTRE[$game_map.map_id]
+    return PALESTRE[MuiaPersonagi.mapa_vera]
   end
 
   def stato(id, map_id = $game_map.map_id)
@@ -305,11 +305,11 @@ module MuiaIsole
       MuiaStoria.dì("GUARDIAN", _INTL("Te ga za vinto qua, campion! El Delfin Verde te speta al molo."))
       return
     end
-    GUARDIANI[$game_map.map_id].each { |f| MuiaStoria.dì("GUARDIAN", _INTL(f)) }
+    GUARDIANI[MuiaPersonagi.mapa_vera].each { |f| MuiaStoria.dì("GUARDIAN", _INTL(f)) }
   end
 
   def cartel_palestra
-    case $game_map.map_id
+    case MuiaPersonagi.mapa_vera
     when 145
       pbMessage(_INTL("Sul cartel xe scrito: \"I mandrioi vol la luce uno ala volta, dal più vecio al più giovine.\""))
     when 146
@@ -471,9 +471,16 @@ module MuiaIsole
   end
 
   def rimeti_pesi
-    dati[:pesi].each_with_index { |(x, y), i| $game_map.events[1840 + i]&.moveto(x, y) }
+    # dove che i nassi, anca se qualchedun li ga spostai col editor
+    posti = dati[:pesi].each_index.filter_map do |i|
+      evento = $game_map.events[1840 + i]
+      nassi = evento&.instance_variable_get(:@event)
+      next if !nassi
+      evento.moveto(nassi.x, nassi.y)
+      [nassi.x, nassi.y]
+    end
     # el zogador podessi esser proprio su una de quele casele
-    $game_player.moveto(10, dati[:spazio][3]) if dati[:pesi].include?([$game_player.x, $game_player.y])
+    $game_player.moveto(10, dati[:spazio][3]) if posti.include?([$game_player.x, $game_player.y])
   end
 
   #-----------------------------------------------------------------------------

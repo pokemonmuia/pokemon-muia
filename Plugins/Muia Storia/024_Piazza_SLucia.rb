@@ -50,7 +50,7 @@ module MuiaStoria
   # Anca per i Pokémon del mar (035_Mar.rb) e dela cità (042_Zente.rb).
   # Se li varda e basta: i Pokémon che se vedi in giro no parti mai in lota.
   def self.lota_bestia(id, specie, frase, _unico = false)
-    evento_bestia = $game_map.events[id]
+    evento_bestia = ev(id)
     evento_bestia&.lock
     GameData::Species.play_cry(specie) rescue nil
     pbMessage(_INTL("{1}", _INTL(frase)))

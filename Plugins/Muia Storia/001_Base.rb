@@ -131,7 +131,7 @@ module MuiaStoria
   # Robe utili per le scene
   #-----------------------------------------------------------------------------
   def self.ev(id)
-    return $game_map.events[id]
+    return MuiaPersonagi.ev(id)
   end
 
   # Speta che i personagi gabi finì de caminar (massimo 8 secondi)

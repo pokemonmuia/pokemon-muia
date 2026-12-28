@@ -57,21 +57,43 @@ class PokemonEncounters
 end
 class Zogador; def badge_count = 8; def party = []; end
 def _INTL(s, *a) = s.gsub(/\{(\d+)\}/) { a[$1.to_i - 1].to_s }
+class Game_SelfSwitches; def [](_k) = nil; def []=(_k, v); v; end; end
+def load_data(_f) = raise("no")
+module MenuHandlers; def self.add(*) = nil; end
+class Battle; def self.method_missing(*) = nil; end
 def pbResolveBitmap(f) = File.file?(File.join(RAD, f + ".png"))
 $player = Zogador.new
 $game_variables = Hash.new(0)
 $game_switches = {}
 $game_self_switches = {}
 
-STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final 035_Mar 036_Dati_Mar]
-FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" }
-FILES.each { |f| load File.join(RAD, f) }
+STORIA = %w[001_Base 002_Tubo 003_Scene 004_Barriere 005_Porte 006_Bar 007_Soldi 008_Frazioni 009_Eventi 011_Campari 014_Palestra 018_Pesca 024_Piazza_SLucia 033_Dati_Palestre 028_Isole 029_Motor_Scene 030_Scout 031_Copa 032_Mission_Scenete 034_Final 035_Mar 036_Dati_Mar 037_Squadre 038_Sindaco 039_Marea 041_Isoloto 042_Zente]
+FILES = ["Plugins/Muia Mondo/script.rb"] + STORIA.map { |f| "Plugins/Muia Storia/#{f}.rb" } + ["Plugins/Muia Componenti/005_Mega.rb"]
+# i plugin rifà anca metodi de Essentials che qua no ghe xe: se ne meti de finti
+$VERBOSE = nil
+FILES.each do |f|
+  load File.join(RAD, f)
+rescue NameError => e
+  raise if e.message !~ /undefined method [`'](\S+)' for class [`'](\S+)'/
+  Object.const_get($2).define_method($1.to_sym) { |*| nil }
+  retry
+end
+load File.join(RAD, "Plugins/Muia Personagi/001_Personagi.rb")
 module MuiaMondo; def self.alenador_visibile?(_c) = true; end
 module MuiaStoria
   def self.aggiorna(*) = nil
   def self.telefonada_da_far? = true
   def self.bestia_in_giro?(_id) = true
   def self.imboscada_da_far(m) = IMBOSCADE.find { |d| d[0] == m }
+  # el final: tuti quei che ghe xe solo co la marea xe su e sul isoloto
+  def self.marea? = false
+  def self.marea_alta? = $marea ? true : false
+  def self.isoloto_su?(m) = $marea && m == MAPA_MOLO
+  def self.scena_fata?(c) = $marea && c == :isoloto
+  def self.leggendario? = false
+  def self.capi_de_ciamar? = false
+  def self.squadra = "cinghio"
+  def self.zonta_amici(*) = nil
 end
 
 #--- testi scriti nei metodi: { "metodo" => [[chi, testo] o :altro_metodo] } ---
@@ -193,6 +215,16 @@ def frasi(cmd)
     [nil, c.(nil, MI::GENTE[$mapa][a[0]][4])]
   when :cartel then ["Cartel", c.(nil, MI::CARTEI[$mapa][2])]
   when :guardian then ["Guardian", c.("Guardian", MI::GUARDIANI[$mapa]) + base]
+  when :zente
+    d = MS::ZENTE_VIE.find { |v| v[0] == a[0] }
+    chi, frase = d[5] ? [nil, d[6]] : d[6].split(": ", 2)
+    [chi ? chi.capitalize : "#{d[5].to_s.capitalize} selvadego", c.(chi, frase)]
+  when :cartel_sportelo then ["Sportelo", base]
+  when :gasparo then ["Profesor Gasparo", base]
+  when :balon then ["Megapietra per tera", []]
+  when :capo_isoloto then [a[0] ? "El tuo capo (isoloto)" : "El altro capo (isoloto)", base]
+  when :leggendario then ["Leggendario (isoloto)", base]
+  when :ogeto then ["Ogeto: #{a[1]}", []]
   when :tomba then ["Tomba", c.(nil, MI::TOMBE[a[0]])]
   when :telefonada then ["Telefonada dopo ogni bollo", base + MS::TELEFONADE.compact.flatten(1)]
   when :imboscada
@@ -217,6 +249,7 @@ NOMI[1063] = "Capo del rion"
 [*1181..1183, *1431..1435].each { |i| NOMI[i] = "Corda del Castel" }
 NOMI.update(1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Panchina con vista",
             1444 => "Panchina con vista", 1445 => "Turista", 1446 => "Custode del Castel")
+NOMI.update(2237 => "Pescador col canoto", 2243 => "Pescador col canoto (isoloto)", 2255 => "Dei ian (riva al Castel)")
 (1191..1194).each { |i| NOMI[i] = "Frana per Lazzareto" }
 (1411..1414).each { |i| NOMI[i] = "Bariera per Muggia Vecia" }
 [1404, 1405, *1455..1458].each { |i| NOMI[i] = "Ogeto per tera" }
@@ -224,7 +257,8 @@ NOMI.update(1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Pa
 def fisso(id)
   case id
   when 1001, 1010, 1011, 1090, 1420 then "scena"
-  when 1804, 1805, 1820..1999 then "mapa"
+  when 2231..2239, 2243..2249, 2255 then "scena"
+  when 1820..1999 then "mapa"          # i enigmi dele palestre: i funziona solo in te la sua mapa
   when 1290, 1300..1399 then "porta"
   end
 end
@@ -243,6 +277,8 @@ def quando(id, ev)
   when 1411..1414 then "prima del 2o bollo"
   when 1463 then "con 3 bolli, fin che no te lo ciapi"
   when 1462 then "fin che no te lo ciapi"
+  when 2237 then "co la marea xe su"
+  when 2243..2247 then "sul isoloto, al final"
   when 1061..1066 then "fin che no te bati el capo del rion"
   when 1601..1621 then "fin che se zoga coi scout (dopo 1 bollo)"
   when 1640..1799
@@ -257,9 +293,16 @@ zonta = lambda do |id_mapa, casa|
   map = Marshal.load(File.binread(File.join(RAD, "Data", format("Map%03d.rxdata", id_mapa))))
   veci = map.events.keys.to_set
   $mapa = id_mapa
-  [MuiaMondo, MuiaStoria, MuiaPesca, MuiaIsole, MuiaMar].each { |m| m.zonta(id_mapa, map) }
+  [MuiaMondo, MuiaStoria, MuiaPesca, MuiaIsole, MuiaMar, MuiaMega].each { |m| m.zonta(id_mapa, map) }
+  $marea = true
+  MuiaStoria.zonta_marea(id_mapa, map)
+  MuiaStoria.zonta_isoloto(id_mapa, map)
+  $marea = false
   map.events.each do |id, ev|
     next if veci.include?(id)
+    # le porte serade le trova l'editor de solo, vardando el disegno dela mapa
+    ciave = ev.name[/\APorta (p\d+_\d+)\z/, 1]
+    next if ciave && ev.pages[0].list[0].parameters[0].include?("porta_serada")
     next if casa && id == 1290 && casa != MS::CASE.keys.concat(MS::BAR.keys).find { |k| (MS::CASE[k] || MS::BAR[k])[0] == id_mapa }
     pag = ev.pages.find { |p| p.graphic.character_name != "" || p.graphic.tile_id > 0 } || ev.pages.find { |p| p.list.length > 1 } || ev.pages[0]
     # tuti i comandi dele pagine, senza dopi
@@ -267,19 +310,22 @@ zonta = lambda do |id_mapa, casa|
     nome = nil
     testi = []
     cmds.each { |c| n, t = frasi(c); nome ||= n; testi.concat(t) }
-    if id == 1001 then testi = testi_de(:scena_piazza) + MS::BISBIGLI
+    mega = ev.name.start_with?("Muia Mega")     # 976-1018: i stessi numeri dela piazza, in altre mape
+    if id == 1001 && !mega then testi = testi_de(:scena_piazza) + MS::BISBIGLI
     elsif id == 1090
       d = MS::IMBOSCADE.find { |v| v[0] == id_mapa }
       testi = d[3].map { |t| ["prima dela lota", t] } + d[4].map { |t| ["dopo la lota", t] }
     end
     testi = testi.compact.reject { |_, t| t.nil? || t.empty? || t =~ /\A[\s{}\d:().\\n]*\z/ }.uniq { |_, t| t }
-    nome = NOMI[id] || nome || (testi.map(&:first).compact.tally.max_by(&:last)&.first) || ev.name
+    nome = (NOMI[id] unless mega) || nome || (testi.map(&:first).compact.tally.max_by(&:last)&.first) || ev.name
     nome = ev.name if nome.start_with?("Muia ") && !ev.name.start_with?("Muia ")
     nome = casa.to_s.tr("_", " ").capitalize if nome.start_with?("Muia ") && casa
-    r = { m: id_mapa, id: id, n: nome, x: ev.x, y: ev.y, d: pag.graphic.direction, g: pag.graphic.character_name, t: pag.graphic.tile_id, testi: testi }
+    r = { m: id_mapa, id: ciave || id, n: nome, x: ev.x, y: ev.y, d: pag.graphic.direction, g: pag.graphic.character_name, t: pag.graphic.tile_id, testi: testi }
     r[:casa] = casa if casa && id != 1290
-    r[:q] = quando(id, ev) if quando(id, ev)
-    r[:f] = fisso(id) if fisso(id)
+    r[:q] = quando(id, ev) if !mega && quando(id, ev)
+    f = (fisso(id) unless mega) || ("porta" if cmds.any? { |c| c.start_with?("MuiaStoria.entra(") })
+    r[:f] = f if f
+    r[:s] = 1 if MuiaPersonagi.storia?(id_mapa, id)
     lista << r
   end
 end
@@ -295,5 +341,13 @@ Dir[File.join(RAD, "Data", "Map[0-9][0-9][0-9].rxdata")].sort.each do |f|
     zonta.(id, nil)
   end
 end
+# le porte che verzi ma che no ga più el disegno: se pol tirarle sula porta nova
+MS::PORTE_VERTE.each do |(m, x, y), chi|
+  next if lista.any? { |r| r[:m] == m && r[:id] == "p#{x}_#{y}" }
+  lista << { m: m, id: "p#{x}_#{y}", n: "Porta: #{chi.to_s.tr('_', ' ')}", x: x, y: y, d: 2, g: "", t: 0, testi: [], f: "porta", persa: 1 }
+end
+# per l'editor: come trovar le porte serade e chi che ghe disi cossa
+lista.unshift({ m: 0, porte: { tile: MS::TILE_PORTE, mape: MS::MAPE_FORA, frasi: MS::FRASI_PORTE }, stanze: MS::INTERNI.keys })
 File.write(File.join(__dir__, "personagi.json"), "[\n" + lista.map { |r| JSON.generate(r) }.join(",\n") + "\n]\n")
+lista.shift
 puts "personagi.json: #{lista.length} personagi, #{lista.sum { |r| r[:testi].length }} testi"

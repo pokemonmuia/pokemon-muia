@@ -84,9 +84,13 @@ module MuiaStoria
     d[:svelta] ? fin.call : pbFadeOutIn(&fin)   # svelta: niente schermo nero
   end
 
-  # I personagi dela scena, in ordine
+  # I personagi dela scena, in ordine. Chi che manca (la scena xe stada copiada in
+  # te n'altra mapa) ga un segnaposto che no se vedi: cussì la scena va avanti.
   def self.gente(ciave)
-    return SCENE[ciave][:gente].map { |g| ev(g[0]) }.compact
+    return SCENE[ciave][:gente].map do |id, _x, _y, _gfx, dir|
+      ev(id) || ($game_map.events[id] = Game_Event.new($game_map.map_id,
+        evento(id, $game_player.x, $game_player.y, [{ through: true, dir: dir }], "Segnaposto"), $game_map))
+    end
   end
 
   # Un dialogo intiero: [[personagio o nil, "NOME", "frase"], ...]
@@ -143,6 +147,9 @@ EventHandlers.add(:on_player_step_taken, :muia_scene,
     MuiaStoria::SCENE.each do |ciave, d|
       next if !d[:zona] || d[:mapa] != $game_map.map_id || !$game_switches[d[:sw]]
       x, y, dist = d[:zona]
+      dx, dy = MuiaPersonagi.mosso(d[:mapa], *d[:gente][0][0, 3])   # spostada col editor
+      x += dx
+      y += dy
       # tuta_mapa: la parti pena che te entri in mapa (a pìe, no nodando o svolando)
       if d[:tuta_mapa]
         next if $PokemonGlobal.surfing || (defined?(MuiaVolo) && MuiaVolo.in_volo?)

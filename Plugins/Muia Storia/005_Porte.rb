@@ -204,11 +204,10 @@ module MuiaStoria
     # Porte sule mape de fora
     occupade = {}
     map.events.each_value { |e| occupade[[e.x, e.y]] = true }
-    porte_dela_mapa(map_id, map).each_with_index do |(x, y), i|
-      next if occupade[[x, y]]
-      chiave = PORTE_VERTE[[map_id, x, y]]
-      cmd = chiave ? "MuiaStoria.entra(:#{chiave}, #{map_id}, #{x}, #{y})" : "MuiaStoria.porta_serada(#{map_id}, #{x}, #{y})"
-      metti(map, evento(1301 + i, x, y, [{ trig: 1, through: true, cmd: cmd }], "Porta"))
+    mosse = defined?(MuiaPersonagi) ? MuiaPersonagi.porte_mosse(map_id) : []
+    (porte_dela_mapa(map_id, map) | mosse).each_with_index do |(x, y), i|
+      next if occupade[[x, y]] && !mosse.include?([x, y])
+      metti(map, porta_evento(map_id, x, y, 1301 + i))
     end
     # Interni: porta de uscida e personagi
     dati = INTERNI[map_id]
@@ -224,6 +223,13 @@ module MuiaStoria
     zonta_bar_interno(map_id, map, chiave) if respond_to?(:zonta_bar_interno)
   end
 
+  # El nome dela porta ("Porta p8_20") xe la so ciave per i spostamenti (Muia Personagi)
+  def self.porta_evento(map_id, x, y, id)
+    chiave = PORTE_VERTE[[map_id, x, y]]
+    cmd = chiave ? "MuiaStoria.entra(:#{chiave}, #{map_id}, #{x}, #{y})" : "MuiaStoria.porta_serada(#{map_id}, #{x}, #{y})"
+    return evento(id, x, y, [{ trig: 1, through: true, cmd: cmd }], "Porta p#{x}_#{y}")
+  end
+
   def self.casa_atual
     v = $game_variables[VAR_PORTA]
     return v.is_a?(Array) ? v[3] : nil
@@ -236,7 +242,8 @@ module MuiaStoria
     $game_player.move_down rescue nil
   end
 
-  def self.entra(chiave, map_id, x, y)
+  # origine: ciave in Muia Personagi, se la porta xe stada spostada o copiada
+  def self.entra(chiave, map_id, x, y, origine = nil)
     interno = chiave.to_s.start_with?("bar_") ? (BAR[chiave] ? BAR[chiave][0] : nil) : (CASE[chiave] ? CASE[chiave][0] : nil)
     if !interno || !INTERNI[interno]
       porta_serada(map_id, x, y)
@@ -247,7 +254,7 @@ module MuiaStoria
       $game_player.move_down rescue nil
       return
     end
-    $game_variables[VAR_PORTA] = [map_id, x, y, chiave]
+    $game_variables[VAR_PORTA] = [map_id, x, y, chiave, origine].compact
     ex, ey = INTERNI[interno]
     pbSEPlay("Door enter") rescue nil
     trasferisci(interno, ex, ey, 8, false)
@@ -259,6 +266,8 @@ module MuiaStoria
       trasferisci(MAPA_PIAZZA, 26, 10, 2)   # no dovessi mai suceder
       return
     end
+    # se la porta xe stada spostada dopo che te ga salvà drento la casa
+    v = MuiaPersonagi.porta_desso(v[4] || "#{v[0]}/p#{v[1]}_#{v[2]}") || v
     trasferisci(v[0], v[1], v[2] + 1, 2)
   end
 

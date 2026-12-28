@@ -364,7 +364,10 @@ module MuiaStoria
 
   def self.zonta_capi(map_id, map)
     return if map_id != 76
-    CAPI_FERMI.each do |chi, (id, x, y, dir)|
+    CAPI_FERMI.each do |chi, (id, _x, _y, dir)|
+      vero = map.events[id]
+      next if !vero                 # cancelà col editor
+      x, y = vero.x, vero.y         # el posto xe quel dela mapa
       # fin che i do lota in strada (interutor dela scena), o i xe in mezo al
       # mar, qua no ghe xe nissun
       pagine = [{ gfx: SQUADRE[chi][:grafica], dir: dir, cmd: "MuiaStoria.capo(\"#{chi}\")" }, { sw: SCENE[:squadre][:sw], through: true }]

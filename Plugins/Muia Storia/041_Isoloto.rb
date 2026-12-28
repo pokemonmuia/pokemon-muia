@@ -187,6 +187,7 @@ module MuiaStoria
     prima = $game_map.events.keys
     dati = $game_map.instance_variable_get(:@map)
     zonta_isoloto(MAPA_MOLO, dati)
+    MuiaPersonagi.sposta(MAPA_MOLO, dati, dati.events.keys - prima)
     [EV_LEGGENDARIO, 2246, 2247].each do |id|
       next if prima.include?(id) || !dati.events[id]
       $game_map.events[id] = Game_Event.new($game_map.map_id, dati.events[id], $game_map)
