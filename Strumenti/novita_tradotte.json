@@ -1,4 +1,14 @@
 {
+  "2.49": {
+    "it": [
+      "Il volume che vuoi",
+      "Sul sito il pulsante del suono ha ora quattro posizioni: forte, medio, piano e spento. Vale per il gioco, per il teaser e per i suoni del menu."
+    ],
+    "en": [
+      "Pick your volume",
+      "The sound button on the website now has four settings: loud, medium, low and off. It applies to the game, the teaser and the menu sounds."
+    ]
+  },
   "2.48": {
     "it": [
       "Supporta, presto",

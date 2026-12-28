@@ -15,9 +15,9 @@ const TESTI = {
     nw: { nuova: 'Nuova', versione: 'Versione', carico: 'Carico le novità…', errore: 'Non riesco a caricare le novità, riprova più tardi.', altre: '◀ ▶ altre versioni · B elenco' },
     su: { presto: 'presto', chiusoTitolo: 'Non ancora disponibile', chiuso: 'Presto potrai scriverci da qui le tue idee e quello che non va. Pokémon Muia è gratis e lo resta.', intro: 'Pokémon Muia è gratis e lo resta. Hai un\'idea o qualcosa non va? Scrivicelo.', nome: 'Nome (facoltativo)', testo: 'Cosa vorresti migliorare?', manda: 'Manda la richiesta', vuoto: 'Scrivi prima la tua richiesta.', invio: 'La mando…', fatta: 'Ricevuta, grazie!', aspetta: 'Aspetta qualche secondo prima di mandarne un\'altra.', errore: 'Non sono riuscito a mandarla. Il testo resta scritto qui: riprova più tardi.', crediti: 'Fatto dalla Cypress Hill Crew. Fan game non ufficiale, non affiliato a Nintendo, Creatures o Game Freak.' },
     im: { scocca: 'Colore scocca', tasti: 'Colore tasti', schedina: 'Colore schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', sposta: 'Tasti e schermo', azzera: 'Ripristina tutto', apri: 'Sposta', ok: 'Vai',
-      forme: { auto: 'Automatica', v: 'Verticale', o: 'Orizzontale' }, si: 'Sì', no: 'No', altro: 'Scegli un altro colore' },
+      forme: { auto: 'Automatica', v: 'Verticale', o: 'Orizzontale' }, altro: 'Scegli un altro colore' },
     esci: 'Esci', modifica: 'Sposta i tasti', fatto: 'Fatto', reset: 'Ripristina',
-    servizio: { suonoSi: 'Togli i suoni', suonoNo: 'Attiva i suoni', luce: 'Luminosità', intero: 'Schermo intero', ruota: 'Gira la console', riduci: 'Torna alla console' },
+    servizio: { suono: 'Suono', livelli: ['Spento', 'Piano', 'Medio', 'Forte'], luce: 'Luminosità', intero: 'Schermo intero', ruota: 'Gira la console', riduci: 'Torna alla console' },
     parti: { schermo: 'Schermo', croce: 'Croce', a: 'Tasto A', b: 'Tasto B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Altoparlante', griglia2: 'Altoparlante' },
     carica: 'Muia si sveglia…'
   },
@@ -36,9 +36,9 @@ const TESTI = {
     nw: { nuova: 'Nova', versione: 'Version', carico: 'Speta, ciapo le novità…', errore: 'No rivo a ciapar le novità, prova più tardi.', altre: '◀ ▶ altre version · B lista' },
     su: { presto: 'presto', chiusoTitolo: 'No xe ancora pronto', chiuso: 'Presto te poderà scriverne de qua le tue idee e quel che no va. Pokémon Muia xe gratis e el resta gratis.', intro: 'Pokémon Muia xe gratis e el resta gratis. Te ga un\'idea o qualcossa no va? Scrivine.', nome: 'Nome (se te vol)', testo: 'Cossa te vol che meioremo?', manda: 'Manda la richiesta', vuoto: 'Scrivi prima la tua richiesta.', invio: 'La mando…', fatta: 'Rivada, grazie!', aspetta: 'Speta un poco prima de mandarne un\'altra.', errore: 'No son riussì a mandarla. El testo resta scrito qua: prova più tardi.', crediti: 'Fato dala Cypress Hill Crew. Fan game no uficial, che no ga gnente a che far con Nintendo, Creatures o Game Freak.' },
     im: { scocca: 'Color dela scoca', tasti: 'Color dei tasti', schedina: 'Color dela schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', sposta: 'Tasti e schermo', azzera: 'Torna come prima', apri: 'Sposta', ok: 'Va',
-      forme: { auto: 'De sola', v: 'In pie', o: 'Longa' }, si: 'Sì', no: 'No', altro: 'Scegli un altro color' },
+      forme: { auto: 'De sola', v: 'In pie', o: 'Longa' }, altro: 'Scegli un altro color' },
     esci: 'Va fora', modifica: 'Sposta i tasti', fatto: 'Fato', reset: 'Come prima',
-    servizio: { suonoSi: 'Distuda i suoni', suonoNo: 'Impiza i suoni', luce: 'Luminosità', intero: 'Schermo intiero', ruota: 'Gira la console', riduci: 'Torna ala console' },
+    servizio: { suono: 'Sono', livelli: ['Distudà', 'Pian', 'Medio', 'Forte'], luce: 'Luminosità', intero: 'Schermo intiero', ruota: 'Gira la console', riduci: 'Torna ala console' },
     parti: { schermo: 'Schermo', croce: 'Crose', a: 'Tasto A', b: 'Tasto B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Altoparlante', griglia2: 'Altoparlante' },
     carica: 'Muia se sveia…'
   },
@@ -57,9 +57,9 @@ const TESTI = {
     nw: { nuova: 'New', versione: 'Version', carico: 'Loading news…', errore: 'Could not load the news, try again later.', altre: '◀ ▶ other versions · B list' },
     su: { presto: 'soon', chiusoTitolo: 'Not available yet', chiuso: 'Soon you will be able to send us your ideas and report problems from here. Pokémon Muia is free and stays free.', intro: 'Pokémon Muia is free and stays free. Got an idea, or found something wrong? Tell us.', nome: 'Name (optional)', testo: 'What should we improve?', manda: 'Send your request', vuoto: 'Write your request first.', invio: 'Sending…', fatta: 'Got it, thank you!', aspetta: 'Wait a few seconds before sending another one.', errore: 'It could not be sent. Your text stays here: try again later.', crediti: 'Made by the Cypress Hill Crew. Unofficial fan game, not affiliated with Nintendo, Creatures or Game Freak.' },
     im: { scocca: 'Shell colour', tasti: 'Button colour', schedina: 'Cartridge colour', lingua: 'Language', forma: 'Console', suoni: 'Sounds', sposta: 'Buttons and screen', azzera: 'Reset everything', apri: 'Move', ok: 'Go',
-      forme: { auto: 'Automatic', v: 'Upright', o: 'Wide' }, si: 'On', no: 'Off', altro: 'Pick another colour' },
+      forme: { auto: 'Automatic', v: 'Upright', o: 'Wide' }, altro: 'Pick another colour' },
     esci: 'Exit', modifica: 'Move buttons', fatto: 'Done', reset: 'Reset',
-    servizio: { suonoSi: 'Mute', suonoNo: 'Unmute', luce: 'Brightness', intero: 'Full screen', ruota: 'Rotate the console', riduci: 'Back to the console' },
+    servizio: { suono: 'Sound', livelli: ['Off', 'Low', 'Medium', 'Loud'], luce: 'Brightness', intero: 'Full screen', ruota: 'Rotate the console', riduci: 'Back to the console' },
     parti: { schermo: 'Screen', croce: 'D-pad', a: 'Button A', b: 'Button B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Speaker', griglia2: 'Speaker' },
     carica: 'Muia is waking up…'
   }

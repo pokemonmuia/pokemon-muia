@@ -94,13 +94,15 @@ html.fermo, html.fermo body { overflow: hidden; }
 #servizio #luce { width: calc(var(--d) * 1.18); height: calc(var(--d) * 1.18); }
 #servizio svg { position: absolute; inset: 20%; width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #servizio .muto { color: #ff9d8f; } #servizio .onde, #servizio .muto .barra { display: inline; } #servizio .barra, #servizio .muto .onde { display: none; }
+#servizio [data-livello='2'] .lontane { opacity: .35; } #servizio [data-livello='1'] .lontane { display: none; }
 #servizio .ruota { display: none; }
 @media (pointer: coarse) { #servizio .ruota { display: inline; } #servizio .lente { display: none; } }
 @media (pointer: coarse) and (orientation: landscape) { html #servizio #intero { visibility: hidden; } }   /* telefono già di traverso: non serve */
 #esci, #sposta { visibility: hidden; } .gioca #esci, .gioca #sposta { visibility: visible; } .modifica #servizio { opacity: .35; pointer-events: none; }
 #buio { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: #000; opacity: 0; transition: opacity .2s; }
-#tacche { position: absolute; z-index: 8; left: 50%; top: 7cqh; transform: translateX(-50%); display: flex; gap: 1.2cqw; padding: 1.6cqh 2cqw; border-radius: 1.6cqw; background: rgba(8, 12, 30, .8); opacity: 0; transition: opacity .25s; pointer-events: none; }
-#tacche.su { opacity: 1; } #tacche i { width: 5cqw; height: 2.6cqh; border-radius: .6cqw; background: #46506e; } #tacche i.si { background: #ffd54a; }
+#tacche { position: absolute; z-index: 8; left: 50%; top: 7cqh; transform: translateX(-50%); padding: 1.6cqh 2cqw; text-align: center; color: #fff; white-space: nowrap; border-radius: 1.6cqw; background: rgba(8, 12, 30, .8); opacity: 0; transition: opacity .25s; pointer-events: none; }
+#tacche b { display: block; margin-bottom: 1.2cqh; font: 400 max(15px, 4.8cqw)/1 "Power Green", monospace; } #tacche span { display: flex; justify-content: center; gap: 1.2cqw; }
+#tacche.su { opacity: 1; } #tacche i[hidden] { display: none; } #tacche i { width: 5cqw; height: 2.6cqh; border-radius: .6cqw; background: #46506e; } #tacche i.si { background: #ffd54a; }
 /* schermo intero: resta solo lo schermo, si gioca con tastiera o controller */
 .pieno #palco { background: #000; z-index: 2; } .pieno #citta, .pieno #nuvole, .pieno #velo, .pieno #ombra, .pieno .spalla, .pieno #base, .pieno .guscio, .pieno #cerniera, .pieno #tasti, .pieno #marchio, .pieno #spia, .pieno .stampa { display: none; }
 .pieno #schermo { background: #000; box-shadow: none; border-radius: 0; } .pieno #lcd, .pieno #riflesso { box-shadow: none; border-radius: 0; }

@@ -9,9 +9,11 @@ const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), 
 
 /* ---------- impostazioni salvate nel browser ---------- */
 const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#c9ced8', '#262932'];
-const BASE = { lingua: 'it', scocca: COLORI[0], tasti: COLORI[2], schedina: COLORI[2], forma: 'auto', suoni: true, luce: 0, pezzi: { v: {}, o: {} }, bozza: {} };
+const BASE = { lingua: 'it', scocca: COLORI[0], tasti: COLORI[2], schedina: COLORI[2], forma: 'auto', suono: 3, luce: 0, pezzi: { v: {}, o: {} }, bozza: {} };
 let S = structuredClone(BASE);
 try { S = { ...S, ...JSON.parse(localStorage.getItem('muia-sito') || '{}') }; } catch {}
+if ('suoni' in S) { if (!S.suoni) S.suono = 0; delete S.suoni; }   // prima della 2.49 i suoni erano solo accesi o spenti
+if (![0, 1, 2, 3].includes(S.suono)) S.suono = 3;
 const chiesta = new URLSearchParams(location.search).get('lingua');
 if (TESTI[chiesta]) S.lingua = chiesta;
 if (!TESTI[S.lingua]) S.lingua = 'it';
@@ -34,30 +36,37 @@ function scritte() {
 }
 
 /* ---------- pulsantini: suoni, luminosità, schermo intero ---------- */
-const BUIO = [0, .28, .52, .72];
+const BUIO = [0, .28, .52, .72], VOLUME = [0, .16, .42, 1];   // suono: 3 forte, 2 medio, 1 piano, 0 spento
 function servizio() {
   const t = T(), n = t.servizio, dai = (id, x) => { const b = $(id); b.title = x; b.setAttribute('aria-label', x); };
-  dai('#esci', t.esci); dai('#sposta', t.modifica); dai('#suono', S.suoni ? n.suonoSi : n.suonoNo); dai('#luce', n.luce); dai('#intero', dito.matches ? n.ruota : n.intero); dai('#riduci', n.riduci);
-  $('#suono').classList.toggle('muto', !S.suoni); $('#buio').style.opacity = BUIO[S.luce] || 0;
-  if (!S.suoni) video.muted = true;
-  if (vista === 'gioco') motore()?.volume(S.suoni ? 1 : 0);
+  dai('#esci', t.esci); dai('#sposta', t.modifica); dai('#suono', `${n.suono}: ${n.livelli[S.suono]}`); dai('#luce', n.luce); dai('#intero', dito.matches ? n.ruota : n.intero); dai('#riduci', n.riduci);
+  $('#suono').dataset.livello = S.suono; $('#suono').classList.toggle('muto', !S.suono); $('#buio').style.opacity = BUIO[S.luce] || 0;
+  video.volume = VOLUME[S.suono]; if (!S.suono) video.muted = true;
+  if (vista === 'gioco') motore()?.volume(VOLUME[S.suono]);
 }
 let spegniTacche = 0;
+function tacche(accese, quante, nome) {      // la barretta che compare sullo schermo per suono e luminosità
+  $$('#tacche i').forEach((e, i) => { e.hidden = i >= quante; e.classList.toggle('si', i < accese); });
+  $('#tacche b').textContent = nome; $('#tacche').classList.add('su');
+  clearTimeout(spegniTacche); spegniTacche = setTimeout(() => $('#tacche').classList.remove('su'), 1100);
+}
 $('#luce').onclick = () => {
   S.luce = (S.luce + 1) % 4; salva(); servizio(); bip(600 - S.luce * 60);
-  $$('#tacche i').forEach((e, i) => e.classList.toggle('si', i < 4 - S.luce)); $('#tacche').classList.add('su');
-  clearTimeout(spegniTacche); spegniTacche = setTimeout(() => $('#tacche').classList.remove('su'), 1100);
+  tacche(4 - S.luce, 4, T().servizio.luce);
 };
-$('#suono').onclick = () => { S.suoni = !S.suoni; salva(); servizio(); voceAudio(); bip(740); if (vista === 'impostazioni') rifai(); };
+$('#suono').onclick = () => {               // forte, medio, piano, spento
+  S.suono = (S.suono + 3) % 4; salva(); servizio(); voceAudio(); bip(740);
+  tacche(S.suono, 3, $('#suono').title); if (vista === 'impostazioni') rifai();
+};
 
 /* ---------- suoni ---------- */
 let audio;
 function bip(f = 660, d = .06, tipo = 'square') {
-  if (!S.suoni) return;
+  if (!S.suono) return;
   try {
     audio ||= new AudioContext(); audio.resume();
     const o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime;
-    o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(.035, n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+    o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(.035 * VOLUME[S.suono], n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
     o.connect(g).connect(audio.destination); o.start(n); o.stop(n + d);
   } catch {}
 }
@@ -285,7 +294,7 @@ function guarda(si) {
   if (si) { delete video.dataset.fermo; if (!finito && !calmo) video.play().catch(() => {}); } else { video.dataset.fermo = 1; video.pause(); }
 }
 const voceAudio = () => { $('#audio').textContent = finito ? T().rivedi : video.muted ? T().senti : T().zitto; };
-$('#audio').onclick = () => { if (finito) { video.currentTime = 0; finito = false; video.muted = false; } else video.muted = !video.muted; if (!video.muted && !S.suoni) { S.suoni = true; salva(); servizio(); } video.play().catch(() => {}); voceAudio(); };
+$('#audio').onclick = () => { if (finito) { video.currentTime = 0; finito = false; video.muted = false; } else video.muted = !video.muted; if (!video.muted && !S.suono) { S.suono = 3; salva(); servizio(); } video.play().catch(() => {}); voceAudio(); };
 video.onended = () => { finito = true; voceAudio(); setTimeout(() => { if (finito && !calmo && quanto() < .02) infila(); }, 700); };   // finito il teaser la cartuccia si infila da sola, se nessuno ha già iniziato a scorrere
  video.onplay = () => { finito = false; voceAudio(); };
 
@@ -384,7 +393,7 @@ const VISTE = {
   },
   impostazioni: {
     html() {
-      const t = T().im, val = { lingua: T().nome, forma: t.forme[S.forma], suoni: S.suoni ? t.si : t.no };
+      const t = T().im, val = { lingua: T().nome, forma: t.forme[S.forma], suoni: T().servizio.livelli[S.suono] };
       const palla = (k, c) => `<button type="button" data-col="${k}" data-v="${c}" style="background:${c}" class="${S[k] === c ? 'si' : ''}" aria-label="${c}"></button>`;
       return `<div class="vista fondo">${cima(5)}<div class="corre">${RIGHE.map((r, i) => `<div class="riga" data-i="${i}">` + (i < 3
         ? `<div><span>${t[r]}</span>${r === 'schedina' ? MINI : ''}</div><div class="colori">${COLORI.map(c => palla(r, c)).join('')}<label class="${COLORI.includes(S[r]) ? '' : 'si'}"><span class="nascosto">${t.altro}</span><input type="color" id="col-${r}" data-r="${r}" value="${S[r]}"></label></div>`
@@ -399,7 +408,7 @@ const VISTE = {
       if (cur < 3) S[r] = ciclo(COLORI, S[r]);
       else if (r === 'lingua') S.lingua = ciclo(['it', 'vec', 'en'], S.lingua);
       else if (r === 'forma') S.forma = ciclo(['auto', 'v', 'o'], S.forma);
-      else S.suoni = !S.suoni;
+      else S.suono = ciclo([3, 2, 1, 0], S.suono);
       salva(); vesti(); scritte(); bip(740); if (r === 'forma') misura(); rifai();
     },
     a() {
@@ -460,7 +469,7 @@ const motore = () => { try { return riquadro?.contentWindow.muiaGioco; } catch {
 const daSola = () => { location.href = 'gioca/'; };   // se nel riquadro non va, il gioco si apre a pagina intera
 const fuoco = () => { if (vista === 'gioco' && !html.classList.contains('modifica')) riquadro?.contentWindow.focus(); };
 window.muiaCornice = {               // quello che il gioco può chiedere alla console (web/gioca/index.html e main.ts)
-  vivo() { vivo = true; }, volume: () => S.suoni ? 1 : 0, daSola,
+  vivo() { vivo = true; }, volume: () => VOLUME[S.suono], daSola,
   tasto: (k, si) => si ? abbassa(k) : alza(k),
   intiero: () => { if (!dito.matches) intero(!pieno); },
   fora() { setTimeout(() => { riquadro?.remove(); riquadro = null; if (vista === 'gioco') esci(); }, 1200); }   // il tempo di mettere via il salvataggio
