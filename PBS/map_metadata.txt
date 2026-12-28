@@ -652,21 +652,6 @@ Name = Muggia
 Outdoor = true
 MapPosition = 0,14,7
 #-------------------------------
-[188]   # Bordo Muggia Vecia 1
-Name = Muggia
-Outdoor = true
-MapPosition = 0,14,7
-#-------------------------------
-[189]   # Bordo Muggia Vecia 2
-Name = Muggia
-Outdoor = true
-MapPosition = 0,14,7
-#-------------------------------
-[190]   # Bordo Muggia Vecia 3
-Name = Muggia
-Outdoor = true
-MapPosition = 0,14,7
-#-------------------------------
 [191]   # Bordo Castello
 Name = Muggia
 Outdoor = true
