@@ -48,9 +48,10 @@ permalink: /
     <rect x="50" y="48" width="320" height="170" rx="8" fill="#000" fill-opacity=".34"/><path d="M52 213 Q53 218.500 58 218.500 H362 Q368 218.500 369 213" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
     <path d="M166 224 H254 L216 240 Q210 243 204 240Z" fill="url(#ca)"/><path d="M254 225 L216 241 Q210 244 204 241 L166 225" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
   </svg></div>
-  <div id="filmato" aria-hidden="true">
-    <video muted playsinline autoplay preload="auto"></video>
-    <img src="sito/img/etichetta.webp" alt="">
+  <div id="apertura" aria-hidden="true">
+    <img class="fondale" src="sito/img/fondo-logo.webp" alt=""><i class="ombre"></i>
+    <div class="logo"><i class="alone"></i><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt=""><div class="lustro"><i></i></div></div>
+    <img class="etichetta" src="sito/img/etichetta.webp" alt="">
   </div>
 
   <canvas id="tela3d" aria-hidden="true"></canvas>
@@ -92,7 +93,7 @@ permalink: /
     </div>
   </div>
 
-  <button id="audio" type="button"></button>
+  <button id="accendi" type="button"><span></span><i aria-hidden="true">▼</i></button>
   <button id="invito" type="button"><i></i><span></span></button>
   <button id="riduci" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
   <div id="attrezzi" role="toolbar">
@@ -100,6 +101,7 @@ permalink: /
     <button id="azzera" type="button"></button><button id="fatto" type="button"></button>
   </div>
 </main>
+<dialog id="trailer"><video playsinline controls preload="none"></video><button id="chiudi" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog>
 <script src="sito/testi.js?v={{ v }}"></script>
 <script src="sito/console3d.js?v={{ v }}"></script>
 <script src="sito/sito.js?v={{ v }}"></script>

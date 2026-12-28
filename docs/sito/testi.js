@@ -1,7 +1,7 @@
 // Tutti i testi del sito, nelle tre lingue
 const TESTI = {
   it: {
-    nome: 'Italiano', scorri: 'Scorri per inserire la cartuccia', spazio: 'Scorri o premi Spazio', senti: '🔊 Attiva la musica', zitto: '🔇 Togli la musica', rivedi: '↻ Rivedi il trailer',
+    nome: 'Italiano', scorri: 'Scorri per inserire la cartuccia', spazio: 'Scorri o premi Spazio', accendi: 'Scorri per accendere', info: ['La trama', 'Il trailer'], chiudi: 'Chiudi il trailer',
     menu: ['Info', 'Gioca', 'News', 'Classifica', 'Supporta', 'Impostazioni'], continua: 'Continua',
     aiuto: '▲▼ scegli · A apri', dialogo: 'A avanti · B indietro',
     trama: [
@@ -22,7 +22,7 @@ const TESTI = {
     carica: 'Muia si sveglia…'
   },
   vec: {
-    nome: 'Triestin', scorri: 'Scori per infilar la cassetta', spazio: 'Scori o fraca Spazio', senti: '🔊 Impiza la musica', zitto: '🔇 Distuda la musica', rivedi: '↻ Varda de novo',
+    nome: 'Triestin', scorri: 'Scori per infilar la cassetta', spazio: 'Scori o fraca Spazio', accendi: 'Scori per impizar', info: ['La storia', 'El trailer'], chiudi: 'Sera el trailer',
     menu: ['Info', 'Zoga', 'Novità', 'Classifica', 'Dà na man', 'Impostazion'], continua: 'Va avanti',
     aiuto: '▲▼ scegli · A verzi', dialogo: 'A avanti · B indrio',
     trama: [
@@ -43,7 +43,7 @@ const TESTI = {
     carica: 'Muia se sveia…'
   },
   en: {
-    nome: 'English', scorri: 'Scroll to insert the cartridge', spazio: 'Scroll or press Space', senti: '🔊 Turn music on', zitto: '🔇 Turn music off', rivedi: '↻ Watch again',
+    nome: 'English', scorri: 'Scroll to insert the cartridge', spazio: 'Scroll or press Space', accendi: 'Scroll to turn on', info: ['The story', 'The trailer'], chiudi: 'Close the trailer',
     menu: ['Info', 'Play', 'News', 'Leaderboard', 'Support', 'Settings'], continua: 'Resume',
     aiuto: '▲▼ choose · A open', dialogo: 'A next · B back',
     trama: [

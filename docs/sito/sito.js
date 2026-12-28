@@ -5,7 +5,7 @@ const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const tratto = (p, a, b) => { const t = lim((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), video = $('video'), film = $('#filmato'), tela3d = $('#tela3d'), cart = $('#cartuccia');
+const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), video = $('#trailer video'), film = $('#apertura'), tela3d = $('#tela3d'), cart = $('#cartuccia');
 
 /* ---------- impostazioni salvate nel browser ---------- */
 const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#ee6fa6', '#c9ced8', '#262932'];
@@ -30,7 +30,8 @@ function scritte() {
   const t = T();
   html.lang = S.lingua === 'en' ? 'en' : 'it';
   $('#invito span').textContent = matchMedia('(pointer: coarse)').matches ? t.scorri : t.spazio;
-  voceAudio(); servizio(); $('#fatto').textContent = t.fatto; $('#azzera').textContent = t.reset;
+  $('#accendi span').textContent = t.accendi; $('#chiudi').title = t.chiudi; $('#chiudi').setAttribute('aria-label', t.chiudi);
+  servizio(); $('#fatto').textContent = t.fatto; $('#azzera').textContent = t.reset;
   $('#attrezzi output').textContent = t.parti[scelta];
   $$('#tasti button').forEach(b => b.setAttribute('aria-label', { su: '▲', giu: '▼', sx: '◀', dx: '▶' }[b.dataset.k] || b.textContent));
 }
@@ -41,7 +42,6 @@ function servizio() {
   const t = T(), n = t.servizio, dai = (id, x) => { const b = $(id); b.title = x; b.setAttribute('aria-label', x); };
   dai('#esci', t.esci); dai('#sposta', t.modifica); dai('#suono', `${n.suono}: ${n.livelli[S.suono]}`); dai('#luce', n.luce); dai('#intero', dito.matches ? n.ruota : n.intero); dai('#riduci', n.riduci);
   $('#suono').dataset.livello = S.suono; $('#suono').classList.toggle('muto', !S.suono); $('#buio').style.opacity = BUIO[S.luce] || 0;
-  video.volume = VOLUME[S.suono]; if (!S.suono) video.muted = true;
   if (vista === 'gioco') motore()?.volume(VOLUME[S.suono]);
 }
 let spegniTacche = 0;
@@ -55,7 +55,7 @@ $('#luce').onclick = () => {
   tacche(4 - S.luce, 4, T().servizio.luce);
 };
 $('#suono').onclick = () => {               // forte, medio, piano, spento
-  S.suono = (S.suono + 3) % 4; salva(); servizio(); voceAudio(); bip(740);
+  S.suono = (S.suono + 3) % 4; salva(); servizio(); bip(740);
   tacche(S.suono, 3, $('#suono').title); if (vista === 'impostazioni') rifai();
 };
 
@@ -202,23 +202,43 @@ function misura() {
   W = html.clientWidth; H = so.offsetHeight || innerHeight; tetto = parseFloat(cs.paddingTop) || 0;
   orient = modo === 'gioca' ? versoGioco() : S.forma === 'auto' ? (innerWidth > innerHeight * 1.05 ? 'o' : 'v') : S.forma;
   con.classList.toggle('oriz', orient === 'o');
-  $('#spazio').style.height = H * 5.6 + 'px';
-  scegliFilm(); basi(); Console3D.carica?.(orient, () => scena());
+  $('#spazio').style.height = H * 6.75 + 'px';
+  basi(); Console3D.carica?.(orient, () => scena());
   if (!anim) { const q = posti(orient, modo); box = q.box; parti = q.parti; gira = modo === 'gioca' && girata(orient) ? 90 : 0; scalaGiro = 1; disegna(); }
+  const s = parti.schermo, sw = s.w * .912; Object.assign($('#accendi').style, { width: sw + 'px', height: sw * .75 + 'px', fontSize: Math.max(15, sw * .075) + 'px' });
   scena();
 }
 
-/* ---------- lo scroll: filmato, cartuccia, console ---------- */
+/* ---------- lo scroll: logo, cartuccia, console ---------- */
 let acceso = false, avviso = 0;
 const palco = $('#palco'), quanto = () => lim(scrollY / Math.max(1, html.scrollHeight - palco.offsetHeight), 0, 1);
 let qui = 0, base = {};
+const logo = $('.logo', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
+const ZL = .2, FERMO = .932;         // la prima parte dello scroll è il logo; a FERMO la console è pronta, spenta
+/* il logo: tre colpi (Pokémon, Muia, Caput Mundi), poi un riflesso. l va da 0 a 1 */
+const COLPI = [.2, .4, .6], VOLO = .15;
+const scossa = q => q <= 0 ? 0 : Math.sin(q * 28) * Math.exp(-q * 17);   // il rimbalzo dopo un colpo
+function animaLogo(l) {
+  const h = base.lw * 844 / 1100, pezzo = (e, n, da, y0, giro) => {
+    const k = lim((l - COLPI[n] + VOLO) / VOLO, 0, 1), c = k * k * k;
+    let s = mix(da, 1, c) - .07 * scossa(l - COLPI[n]), y = mix(y0 * h, 0, c);
+    for (let i = n + 1; i < 3; i++) { const q = scossa(l - COLPI[i]); s -= .022 * q; y += (n - i) * -.006 * h * q; }   // chi c'è già sente i colpi dopo
+    e.style.opacity = lim(k * 2.4, 0, 1);
+    e.style.transform = `translate(0, ${y}px) rotate(${mix(giro, 0, c)}deg) scale(${s})`;
+  };
+  pezzo(lPoke, 0, 2.3, -.5, -7); pezzo(lMuia, 1, 2.9, 0, 0); pezzo(lCaput, 2, 2.3, .5, 5);
+  const q = lim((l - COLPI[1]) / .3, 0, 1); alone.style.opacity = q > 0 ? (1 - q) ** 2 : 0; alone.style.transform = `scale(${.7 + .5 * q})`;
+  const r = lim((l - .68) / .24, 0, 1), si = r > 0 && r < 1; lustro.style.display = si ? 'block' : 'none'; if (si) lustro.firstChild.style.transform = `translateX(${mix(-110, 300, r)}%) skewX(-16deg)`;
+  return COLPI.reduce((a, c) => a + scossa(l - c), 0);
+}
 function basi() {                    // misure fisse: con lo scroll cambiano solo posizione e scala, così resta fluido
-  const HL = palco.offsetHeight, cw = Math.min(W * .84, H * .8), asp = formato === 'v' ? 9 / 16 : 16 / 9, iw = cw * 314 / 420;
-  base = { HL, cw, asp, vh: W / asp, iw, ih: iw * 600 / 1150 };
+  const HL = palco.offsetHeight, cw = Math.min(W * .84, H * .8), lw = Math.min(W * .92, H * .84 * 1100 / 844, 1150);
+  base = { HL, cw, lw };              // lw: il logo grande dell'apertura
   cart.style.width = cw + 'px'; cart.style.height = cw * .6 + 'px';
   film.style.width = W + 'px'; film.style.height = HL + 'px';
-  video.style.width = W + 'px'; video.style.height = base.vh + 'px'; video.style.top = (HL - base.vh) / 2 + 'px';
-  Object.assign($('img', film).style, { width: iw + 'px', height: base.ih + 'px', left: (W - iw) / 2 + 'px', top: (HL - base.ih) / 2 + 'px' });
+  const metti = (e, w, h) => Object.assign(e.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (HL - h) / 2 + 'px' });
+  const fw = base.fw = Math.max(W, HL * 1150 / 600), iw = base.iw = cw * 314 / 420;
+  metti(fondale, fw, fw * 600 / 1150); metti(logo, lw, lw * 844 / 1100); metti(etich, iw, iw * 600 / 1150);
 }
 let aperto = -1;
 function sportello(d) {              // 0 chiuso, 1 aperto: si muove solo lui, la scocca resta ferma
@@ -236,8 +256,8 @@ function ferma() {                   // console nel gioco: al centro della fines
   a.style.transform = `translate(${innerWidth / 2}px, ${innerHeight / 2}px) rotate(${gira}deg) translate(${-a.offsetWidth / 2}px, ${orient === 'v' ? 14 - F.h / 2 + box.w * .3 : F.h / 2 - a.offsetHeight - 10}px)`;   // in verticale sta sopra allo schermo, così non copre i tasti
 }
 function scena() {
-  if (modo === 'gioca' || anim) { ferma(); tela3d.style.visibility = 'hidden'; con.style.opacity = 1; sportello(1); return; }
-  const p = qui, v = orient === 'v', A = tratto(p, .03, .3), B = tratto(p, .33, .52), C = tratto(p, .53, .66), D = tratto(p, .68, .88), M = box;
+  if (modo === 'gioca' || anim) { ferma(); tela3d.style.visibility = 'hidden'; con.style.opacity = 1; sportello(1); $('#accendi').style.visibility = $('#invito').style.visibility = 'hidden'; return; }
+  const L = calmo ? 1 : lim(qui / ZL, 0, 1), p = Math.max(0, (qui - ZL) / (1 - ZL)), v = orient === 'v', A = tratto(p, .03, .3), B = tratto(p, .33, .52), C = tratto(p, .53, .66), D = tratto(p, .68, .88), M = box;
   const HV = H, HL = base.HL, piega = $('#coperchio').offsetHeight;
 
   // console: arriva chiusa dall'alto (verticale) o da sotto (orizzontale), girando nello spazio; dal menu in poi resta ferma
@@ -265,47 +285,71 @@ function scena() {
   cart.style.transform = `translate(${x}px, ${y}px) scale(${cw / base.cw})`; cart.style.opacity = tratto(p, .16, .27); cart.classList.toggle('gira', v);
   if (modo === 'menu') cart.style.visibility = film.style.visibility = 'visible';
 
-  // filmato, dalla finestra intera all'etichetta
-  const lw = cw * 314 / 420, lh = ch * 164 / 252, ly = ch * (v ? 252 - 215 : 51) / 252, asp = base.asp;
+  // il logo: prima a tutta finestra, poi rimpicciolisce fino a diventare l'etichetta
+  const lw = cw * 314 / 420, lh = ch * 164 / 252, ly = ch * (v ? 252 - 215 : 51) / 252;
   const fw = mix(W, lw, A), fh = mix(HL, lh, A), fx = mix(0, x + (cw - lw) / 2, A), fy = mix(0, y + ly, A), mx = (W - fw) / 2, my = (HL - fh) / 2;
   film.style.transform = `translate(${fx - mx}px, ${fy - my}px)`;
   film.style.clipPath = `inset(${my}px ${mx}px round ${A * 9}px)`;
-  // il logo del teaser non va tagliato: se la finestra è troppo stretta restano due fasce scure
-  const vh = Math.min(fh, mix(fw / (asp * .884), fh, A)), nat = vh * asp, vw = nat > fw ? Math.max(fw, nat * .95) : formato === 'v' ? fw : mix(Math.min(fw, nat * 1.06), fw, A);
-  let sx = vw / W, sy = vh / base.vh; if (nat <= fw) sx = sy = Math.max(sx, sy);
-  video.style.transform = `scale(${sx}, ${sy})`;
-  $('img', film).style.transform = `scale(${Math.max(fw / base.iw, fh / base.ih)})`;
-  film.classList.toggle('fisso', A > .5); guarda(A < .75);
-  $('#audio').style.opacity = 1 - tratto(p, .02, .1); $('#audio').style.visibility = p > .1 ? 'hidden' : 'visible';
-  $('#invito').style.opacity = 1 - tratto(p, .02, .1); $('#invito').style.visibility = p > .1 ? 'hidden' : 'visible';
-  
-  if (p > .9 && !acceso) accendi(); else if (p < .84 && acceso) spegni();
-}
-/* ---------- il trailer in apertura ---------- */
-let formato = '', finito = false;
-function scegliFilm() {              // orizzontale o verticale, secondo la finestra
-  const f = W > innerHeight ? 'o' : 'v'; if (f === formato) return;
-  const t = video.currentTime || 0; formato = f; video.poster = `sito/img/teaser-${f}.webp`; video.src = `sito/img/teaser-${f}.mp4`;
-  if (t) video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
-  if (!calmo) video.play().catch(() => {});
-}
-function guarda(si) {
-  if (si === !video.dataset.fermo) return;
-  if (si) { delete video.dataset.fermo; if (!finito && !calmo) video.play().catch(() => {}); } else { video.dataset.fermo = 1; video.pause(); }
-}
-const voceAudio = () => { $('#audio').textContent = finito ? T().rivedi : video.muted ? T().senti : T().zitto; };
-$('#audio').onclick = () => { if (finito) { video.currentTime = 0; finito = false; video.muted = false; } else video.muted = !video.muted; if (!video.muted && !S.suono) { S.suono = 3; salva(); servizio(); } video.play().catch(() => {}); voceAudio(); };
-video.onended = () => { finito = true; voceAudio(); setTimeout(() => { if (finito && !calmo && quanto() < .02) infila(); }, 700); };   // finito il teaser la cartuccia si infila da sola, se nessuno ha già iniziato a scorrere
- video.onplay = () => { finito = false; voceAudio(); };
+  const copre = Math.max(fw, fh * 1150 / 600), colpo = A < 1 ? animaLogo(L) : 0;   // quanto è largo il fondo per coprire il riquadro
+  fondale.style.transform = `scale(${copre / base.fw * (1.06 - .06 * A) - .012 * colpo})`; $('.ombre', film).style.opacity = 1 - A;
+  const grande = mix(base.lw * (1 + .035 * lim((L - .6) / .4, 0, 1)), copre * 730 / 1150, A);
+  logo.style.transform = `scale(${Math.min(grande, fw * .96, fh * .9334 * 1100 / 844) / base.lw})`;   // sempre intero dentro al riquadro
+  etich.style.opacity = tratto(A, .9, 1); etich.style.transform = `scale(${copre / base.iw})`;
+  const inv = $('#invito'), mostraInvito = calmo ? p < .1 : partita && !corsa && verso < 0 && qui < ZL * 1.1;
+  inv.style.visibility = mostraInvito ? 'visible' : 'hidden';
 
-let corsa = 0;
-function infila() {                  // fa lo scroll da solo fino al menu
-  cancelAnimationFrame(corsa);
-  let n; const da = scrollY, a = html.scrollHeight - innerHeight, d = calmo ? 1 : 4600 * (1 - quanto()) + 300;
-  const passo = t => { n ??= t; const k = lim((t - n) / d, 0, 1); scrollTo(0, da + (a - da) * k); if (k < 1) corsa = requestAnimationFrame(passo); };
-  corsa = requestAnimationFrame(passo);
+  // "Scorri per accendere", finché lo schermo si vede ed è spento
+  const acc = $('#accendi'), luce = acceso || p > .965 ? 0 : v ? tratto(D, .86, 1) : tratto(p, .6, .66), sc = parti.schermo;
+  acc.style.visibility = luce ? 'visible' : 'hidden'; acc.style.opacity = luce;
+  acc.style.transform = `translate(${M.x + sc.x - sc.w * .456}px, ${cy + sc.y - sc.w * .342}px)`;
+
+  if (p > .965 && !acceso) accendi(); else if (p < .9 && acceso) spegni();
 }
-for (const e of ['wheel', 'touchstart']) addEventListener(e, () => cancelAnimationFrame(corsa), { passive: true });
+/* ---------- va da sola ---------- */
+let corsa = 0, partita = false, verso = 1, segnata = -1, pausa = 0;
+function infila(fino = 1, svelta = 1) {   // porta avanti lo scroll da sola: il logo in 3,4 secondi, poi cartuccia e console
+  fermaCorsa();
+  const alto = html.scrollHeight - palco.offsetHeight;
+  if (calmo) { scrollTo(0, alto * fino); return; }
+  let s = quanto(), n = 0; verso = 1;
+  const passo = t => {
+    if (n && Math.abs(scrollY - segnata) > 3) { corsa = 0; return muove(); }   // ha scorso chi guarda: comanda lui
+    s = Math.min(fino, s + Math.min(50, n ? t - n : 0) * svelta * (s < ZL ? ZL / 3400 : (1 - ZL) / 4600)); n = t; qui = s;
+    scrollTo(0, alto * s); segnata = scrollY; scena();
+    corsa = s < fino ? requestAnimationFrame(passo) : 0;
+  };
+  segnata = scrollY; corsa = requestAnimationFrame(passo);
+}
+function fermaCorsa() { cancelAnimationFrame(corsa); corsa = 0; clearTimeout(pausa); }
+function muove() {                   // chi guarda scorre: se poi si ferma a metà, dopo un attimo si va avanti da soli; non se è tornato indietro
+  clearTimeout(pausa); atteso ||= requestAnimationFrame(insegue);
+  if (!partita || calmo || tocco || acceso || modo !== 'menu' || verso < 0) return;
+  const s = quanto(), fino = s < FERMO ? FERMO : s > FERMO + .008 ? 1 : 0;   // oltre al punto di sosta basta poco: finisce lei e si accende
+  if (fino) pausa = setTimeout(() => { if (!acceso && modo === 'menu' && !tocco) infila(fino); }, fino === 1 ? 160 : 900);
+}
+let tocco = false;
+addEventListener('wheel', e => { if (e.deltaY) verso = Math.sign(e.deltaY); if (corsa) { fermaCorsa(); muove(); } }, { passive: true });
+addEventListener('touchstart', () => { tocco = true; fermaCorsa(); }, { passive: true });
+for (const e of ['touchend', 'touchcancel']) addEventListener(e, () => { tocco = false; muove(); }, { passive: true });
+async function apriDaSola() {        // appena il logo è pronto; se la pagina è già a metà (ricaricata) si resta lì
+  const pronte = Promise.all($$('img', film).map(i => i.decode().catch(() => {})));
+  await Promise.race([pronte, new Promise(r => setTimeout(r, 4000))]);
+  if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
+  partita = true; if (!calmo && !acceso && modo === 'menu' && quanto() < ZL && !tocco) infila(FERMO);
+}
+$('#accendi').onclick = () => infila();
+
+/* ---------- il trailer: da Info, grande quanto la finestra ---------- */
+const cinema = $('#trailer');
+function trailer() {                 // in piedi sul telefono, largo sul computer
+  if (cinema.open) return;
+  const f = innerWidth > innerHeight ? 'o' : 'v'; molla();
+  video.poster = `sito/img/teaser-${f}.webp`; video.src = `sito/img/teaser-${f}.mp4`; video.volume = VOLUME[S.suono]; video.muted = !S.suono;
+  html.classList.add('fermo'); cinema.showModal(); video.focus();
+  video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
+}
+$('#chiudi').onclick = () => cinema.close(); video.onended = () => cinema.close();
+cinema.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); sblocca(); });
 
 /* ---------- viste dentro lo schermo ---------- */
 let vista = null, cur = 0, dati = {}, timer = [];
@@ -354,9 +398,14 @@ const VISTE = {
     vai(d) { const n = dati.n + d; if (n < 0 || n >= novita.length) return bip(220); bip(600); nuove.delete(novita[n].v); mostra('notizia', { n }, false); },
     su: () => corri(-1), giu: () => corri(1), sx() { this.vai(-1); }, dx() { this.vai(1); }, a() { this.vai(1); }, b() { bip(330); mostra('news', { cur: dati.n }); }
   },
-  info: {
+  info: {                            // la storia o il trailer
+    html: () => `<div class="vista fondo">${cima(0)}<div class="carte">${T().info.map((x, i) => `${scatole(i ? 'carta film' : 'carta', i)}><span style="background-image:url(sito/img/${i ? 'teaser-o' : 't1'}.webp)"></span><b>${x}</b></button>`).join('')}</div></div>`,
+    pronto: segna, su: () => muovi(-1, 2), giu: () => muovi(1, 2), sx: () => muovi(-1, 2), dx: () => muovi(1, 2), start() { this.a(); }, b: tornaMenu(0),
+    a() { bip(880, .09); cur ? trailer() : mostra('trama'); }
+  },
+  trama: {
     html() { const n = dati.n || 0; return `<div class="vista scena" style="background-image:url(sito/img/t${n + 1}.webp)"><div class="quadro">${T().trama[n]}<span class="giu">▼</span><span class="conto">${n + 1}/5</span></div></div>`; },
-    vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n > 4) return tornaMenu(0)(); bip(600); mostra('info', { n }, false); },
+    vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n > 4) { bip(330); return mostra('info'); } bip(600); mostra('trama', { n }, false); },
     a() { this.vai(1); }, dx() { this.vai(1); }, giu() { this.vai(1); }, sx() { if (dati.n) this.vai(-1); }, su() { this.sx(); }, b() { this.vai(-1); }, tocca() { this.vai(1); }
   },
   classifica: {
@@ -630,6 +679,7 @@ for (const n of ['pointerup', 'pointercancel']) con.addEventListener(n, e => { i
 const giu = new Set();
 function premi(k) {
   if (giu.has(k)) return; giu.add(k); abbassa(k);
+  if (cinema.open) { if (k === 'b') cinema.close(); else if (k === 'a') video.paused ? video.play() : video.pause(); return; }
   if (html.classList.contains('modifica') || !vista || anim) return;
   if (vista === 'gioco') return motore()?.schicia(k);
   VISTE[vista][k]?.();
@@ -653,7 +703,7 @@ con.addEventListener('contextmenu', e => e.preventDefault());
 
 const TASTIERA = { ArrowUp: 'su', ArrowDown: 'giu', ArrowLeft: 'sx', ArrowRight: 'dx', Enter: 'a', ' ': 'a', z: 'a', x: 'b', Backspace: 'b', Escape: 'b', Shift: 'select', p: 'start' };
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || cinema.open) return;
   const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key], f = document.activeElement;
   if (pieno && e.key === 'Escape') { e.preventDefault(); return intero(false); }
   if (e.key.toLowerCase() === 'f' && modo === 'gioca' && !dito.matches && !f?.matches('input, textarea')) return intero(!pieno);
@@ -665,7 +715,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (!k || (f?.matches('button') && f.matches(':focus-visible') && (e.key === 'Enter' || e.key === ' '))) return;
-  if (!acceso && modo === 'menu') { if (k === 'a') { e.preventDefault(); infila(); } return; }
+  if (!acceso && modo === 'menu') { if (k === 'a') { e.preventDefault(); infila(1, qui < FERMO - .01 ? 2 : 1); } return; }
   e.preventDefault(); if (!e.repeat || (vista !== 'gioco' && 'su giu'.includes(k))) { giu.delete(k); premi(k); }
 });
 addEventListener('keyup', e => { const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) lascia(k); if (!giu.size) fuoco(); });
@@ -678,13 +728,13 @@ function joystick() {
   if (vista === 'gioco' && vivo) { pad.clear(); ascolta = requestAnimationFrame(joystick); return; }   // mentre si gioca il controller lo legge il gioco
   const ora = new Set(), c = g[0], q = i => c.buttons[i]?.pressed, [x = 0, y = 0] = c.axes;
   for (const [k, si] of [['a', q(0)], ['b', q(1)], ['select', q(8)], ['start', q(9)], ['su', q(12) || y < -.5], ['giu', q(13) || y > .5], ['sx', q(14) || x < -.5], ['dx', q(15) || x > .5]]) if (si) ora.add(k);
-  for (const k of ora) if (!pad.has(k)) { pad.add(k); if (!acceso && modo === 'menu') { if (k === 'a') infila(); } else premi(k); }
+  for (const k of ora) if (!pad.has(k)) { pad.add(k); if (!acceso && modo === 'menu') { if (k === 'a') infila(1, qui < FERMO - .01 ? 2 : 1); } else premi(k); }
   for (const k of [...pad]) if (!ora.has(k)) { pad.delete(k); lascia(k); }
   ascolta = requestAnimationFrame(joystick);
 }
 let ascolta = 0;
 addEventListener('gamepadconnected', () => { ascolta ||= requestAnimationFrame(joystick); });
-$('#invito').onclick = infila;
+$('#invito').onclick = () => infila();
 for (const b of $$('#palco > button, #servizio button, #attrezzi button')) b.addEventListener('click', () => { b.blur(); fuoco(); });
 
 /* ---------- via ---------- */
@@ -700,12 +750,15 @@ function insegue(t) {                // segue lo scroll con dolcezza, anche con 
   scena();
   atteso = qui === m ? 0 : requestAnimationFrame(insegue);
 }
-addEventListener('scroll', () => { atteso ||= requestAnimationFrame(insegue); }, { passive: true });
+let prec = scrollY;
+addEventListener('scroll', () => {
+  const d = scrollY - prec; prec = scrollY; if (corsa) return;
+  if (d) verso = d; muove();
+}, { passive: true });
 let larga = innerWidth, alta = innerHeight;
 addEventListener('resize', () => {
   if (modo === 'menu' && innerWidth === larga && matchMedia('(pointer: coarse)').matches && Math.abs(innerHeight - alta) < 160) return;
   larga = innerWidth; alta = innerHeight; misura();
 });
-if (calmo) { video.autoplay = false; video.pause(); }
-riparti();
+riparti(); apriDaSola();
 }

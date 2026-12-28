@@ -41,3 +41,5 @@ La cartella `server/` fa girare il server del plugin *Voltseon's Multiplayer Sol
 ## Sito
 
 La pagina principale (`docs/index.html`, `docs/sito/`) è una console disegnata in HTML, CSS e JS semplici. "Gioca" apre `/gioca/` in un riquadro dentro lo schermo, stessa origine e stessi salvataggi: le due pagine si parlano con `window.muiaCornice` (docs/sito/sito.js) e `window.muiaGioco` (web/gioca/main.ts), descritti in cima a `web/gioca/index.html`. `/gioca/` deve continuare a funzionare anche aperta da sola (app installata, e ripiego se il riquadro non parte). `docs/sw.js` mette le intestazioni COOP/COEP che servono al motore.
+
+Apertura: tutto dipende dalla posizione dello scroll (`scena()` in `docs/sito/sito.js`): prima il logo (`animaLogo`), poi cartuccia e console. `infila()` manda avanti lo scroll da sola fino a `FERMO`, dove la console è pronta ma spenta ("Scorri per accendere"); chi scorre comanda lui. Il trailer (`docs/sito/img/teaser-*`) si apre solo da Info.

@@ -31,8 +31,8 @@ html.fermo, html.fermo body { overflow: hidden; }
 .nuvola { position: absolute; background: url("img/nuvole.png"); image-rendering: pixelated; animation: passa linear infinite; opacity: .95; }
 @keyframes passa { from { transform: translateX(-320px) scale(var(--s)); } to { transform: translateX(calc(100vw + 320px)) scale(var(--s)); } }
 
-/* ---------- filmato ed etichetta ---------- */
-#cartuccia, #filmato, #console { position: absolute; left: 0; top: 0; will-change: transform; }
+/* ---------- logo d'apertura ed etichetta ---------- */
+#cartuccia, #apertura, #console { position: absolute; left: 0; top: 0; will-change: transform; }
 #cartuccia { transform-origin: 0 0; }
 /* cartuccia trasparente, del colore scelto: si intravedono la scheda e i contatti */
 .corpo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 22px 20px rgba(4, 10, 34, .5)); }
@@ -41,16 +41,31 @@ html.fermo, html.fermo body { overflow: hidden; }
 .corpo .scheda { fill: #0f5a3c; fill-opacity: .3; } .corpo .scheda rect + rect { fill: #0b0d14; fill-opacity: .5; }
 .corpo .contatti { fill: #fff3b0; fill-opacity: .7; }
 #cartuccia.gira .corpo { transform: scaleY(-1); filter: drop-shadow(0 -22px 20px rgba(4, 10, 34, .5)); }
-#filmato { background: #0a0a18; }
-#filmato video, #filmato img { position: absolute; left: 0; top: 0; object-fit: fill; will-change: transform; }
-#filmato img { opacity: 0; transition: opacity .4s; }
-#filmato.fisso img { opacity: 1; }
-#audio { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: calc(16px + env(safe-area-inset-top)); min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(8, 14, 44, .72); color: #fff; font-weight: 750; white-space: nowrap; }
-#invito { position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px; min-height: 48px; white-space: nowrap; border: 0; border-radius: 999px; background: #ffd54a; color: #14234f; font-weight: 800; box-shadow: 0 4px 0 #b57b10, 0 12px 28px rgba(0, 0, 0, .35); }
+#apertura { background: #14162e; pointer-events: none; }
+#apertura img, #apertura .logo, #apertura .ombre { position: absolute; left: 0; top: 0; will-change: transform; }
+#apertura .ombre { inset: 0; background: radial-gradient(70% 62% at 50% 48%, rgba(8, 9, 30, .1), rgba(6, 7, 24, .74)); }
+#apertura .logo > img { width: 100%; height: 100%; }
+/* il chiarore dorato dietro a MUIA quando arriva, e il riflesso che passa sulle lettere */
+.alone { position: absolute; inset: -6% -14%; background: radial-gradient(closest-side, rgba(255, 201, 60, .5), rgba(255, 160, 40, .16) 55%, transparent); opacity: 0; will-change: transform, opacity; }
+.lustro { position: absolute; inset: 0; overflow: hidden; display: none; -webkit-mask: url("img/logo-muia.webp") 0 0 / 100% 100%, url("img/logo-pokemon.webp") 0 0 / 100% 100%, url("img/logo-caput.webp") 0 0 / 100% 100%; mask: url("img/logo-muia.webp") 0 0 / 100% 100%, url("img/logo-pokemon.webp") 0 0 / 100% 100%, url("img/logo-caput.webp") 0 0 / 100% 100%; }
+.lustro i { position: absolute; top: -10%; bottom: -10%; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .62) 50%, transparent); will-change: transform; }
+#invito { visibility: hidden; position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px; min-height: 48px; white-space: nowrap; border: 0; border-radius: 999px; background: #ffd54a; color: #14234f; font-weight: 800; box-shadow: 0 4px 0 #b57b10, 0 12px 28px rgba(0, 0, 0, .35); }
 #invito:active { translate: 0 3px; box-shadow: 0 1px 0 #b57b10; }
 #invito i { width: 14px; height: 22px; border: 2.5px solid currentColor; border-radius: 9px; position: relative; }
 #invito i::after { content: ""; position: absolute; left: 50%; top: 3px; width: 3px; height: 5px; margin-left: -1.5px; border-radius: 2px; background: currentColor; animation: rotella 1.5s var(--molla) infinite; }
 @keyframes rotella { 70%, 100% { transform: translateY(7px); opacity: 0; } }
+
+/* la scritta sullo schermo spento */
+#accendi { position: absolute; left: 0; top: 0; visibility: hidden; display: grid; place-content: center; justify-items: center; gap: .5em; padding: 0; border: 0; background: none; color: #e8eefc; font-family: "Power Green", monospace; font-weight: 400; line-height: 1; white-space: nowrap; }
+#accendi i { font-style: normal; font-size: .8em; color: #ffd54a; animation: giu-giu 1s steps(2) infinite; }
+@keyframes giu-giu { 50% { transform: translateY(.32em); } }
+#accendi:focus-visible { outline-offset: -8px; }
+/* il trailer, grande quanto la finestra */
+#trailer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; overflow: hidden; }
+#trailer::backdrop { background: #000; }
+#trailer video { display: block; width: 100%; height: 100%; object-fit: contain; }
+#chiudi { position: absolute; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(12, 18, 44, .78); color: #fff; }
+#chiudi svg { position: absolute; inset: 30%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
 /* ---------- console ---------- */
 #tela3d { position: absolute; left: 0; top: 0; pointer-events: none; }
@@ -207,6 +222,14 @@ html.fermo, html.fermo body { overflow: hidden; }
 .voce::before { content: ""; flex: none; width: .82em; height: .82em; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff 18%, #22283c 20% 30%, transparent 32%), linear-gradient(#e3402b 42%, #22283c 42% 58%, #fff 58%); box-shadow: 0 0 0 max(1px, .3cqw) #22283c; }
 .voce.qui { background: #ffe08a; } .voce.qui::before { opacity: 1; }
 .aiuto { position: absolute; left: 0; right: 0; bottom: 0; height: 11cqh; display: flex; align-items: center; justify-content: center; background: rgba(12, 24, 66, .86); color: #fff; font-size: max(13px, .82em); }
+/* Info: trama o trailer */
+.carte { position: absolute; inset: 15cqh 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.4cqw; align-content: center; padding: 0 4.4cqw; }
+.carta { position: relative; border: max(2px, .8cqw) solid #2c4687; border-radius: 2.4cqw; background: #fff; padding: 1.4cqw 1.4cqw 0; overflow: hidden; text-align: center; font-size: 1.1em; }
+.carta b { display: block; font-weight: 400; padding: 2.6cqh 0; }
+.carta span { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 1.2cqw; background: 50% 50% / cover; }
+.carta.film span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 11cqw; height: 11cqw; border-radius: 50%; background: #d8432b; box-shadow: 0 0 0 max(2px, .6cqw) #fff; }
+.carta.film span::before { content: ""; position: absolute; z-index: 1; inset: 0; margin: auto; width: 4.4cqw; height: 5cqw; translate: .5cqw 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.carta.qui { background: #ffe08a; border-color: #d8432b; }
 .scena { background-size: cover; background-position: center top; image-rendering: pixelated; }
 .scena .quadro { position: absolute; left: 2cqw; right: 2cqw; bottom: 2.6cqh; min-height: 37cqh; padding: 3cqh 4.4cqw 7cqh; }
 .scena .conto { position: absolute; right: 4cqw; bottom: 2.4cqh; font-size: max(13px, .8em); color: #5a6485; }
