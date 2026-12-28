@@ -252,6 +252,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **28122026** **La lota al Mandracchio se vedi**: pena che te entri al Mandracchio, de qualunque parte te rivi, el tuo personagio va de solo soto Cinghio e Henry. Cussì el riquadro dei dialoghi no li coverzi più. Versione 2.40.
 - **28122026** **Sindaco e marea sistemai**: dopo che te ga el primo Pokémon se entra in Comun senza domande; co te cori al Mandracchio no te passi più sora el teto del Comun; Dei ian riva sul serio al Castel; Pochibori se vedi sempre; e la gente scampa prima che rivi l'aqua. Versione 2.41.
 - **28122026** **Classifica dei tempi**: co te finissi la storia el zogo te disi quanto tempo che te ga messo, e se te vol el mete el to nome in classifica sul sito, soto "Classifica". Cussì se vedi chi xe el più svelto de Muia. Versione 2.42.
+- **28122026** **El zogo no se incanta più**: ogni tanto, sora tuto in dialogo all'inizio, se fermava tuto e bisognava serar la pagina. No iera colpa dei dialoghi: iera un intopo drento del motor dela versione online, e desso xe giustà. Versione 2.43.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

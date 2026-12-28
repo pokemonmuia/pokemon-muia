@@ -18,6 +18,8 @@ cd "$TMP"
 for f in mkxp-z_libretro.js mkxp-z_libretro.wasm; do
   curl -fL --retry 3 -o "$f" "$URL/$f"
 done
+# Corregge il blocco totale della pagina (vedi Strumenti/coreggi_motore.py)
+python3 "$DEST/../../Strumenti/coreggi_motore.py" mkxp-z_libretro.wasm
 sha256sum mkxp-z_libretro.js mkxp-z_libretro.wasm > SHA256SUMS
 if cmp -s SHA256SUMS "$DEST/SHA256SUMS"; then
   echo "Il motore è già l'ultimo: non cambia niente."
