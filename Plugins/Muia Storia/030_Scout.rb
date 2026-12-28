@@ -38,7 +38,7 @@ module MuiaStoria
      "Un ga caminà su un pontil fin che xe finì el pontil.",
      "In fondo al pontil no vien mai nissun! Cossa te fa qua?", "Desso me toca far tuto el pontil indrio."],
     [1607, 128,  0, 37, 6, :PICNICKER, "Caterina", [:MARILL, :PSYDUCK],
-     "Una xe rivada fin a Porto San Rocco, in fondo ai pontili dele barche.",
+     "Una xe rivada fin a Porto San Rocco, in te la piazeta in riva al mar.",
      "Go caminà un'ora per sconderme qua! No xe giusto!", "Un'ora per rivar e un'ora per tornar. Go i pie in fiame."],
     [1608,  81, 17,  1, 8, :CAMPER,    "Erik",     [:GEODUDE],
      "Un se ga rampigà sora i sassi de Caliterna.",

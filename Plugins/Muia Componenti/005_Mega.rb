@@ -61,7 +61,7 @@ module MuiaMega
     [1006, 131,  8,  9, :TYRANITARITE],   # Castello di Muggia (prati soto i muri)
     [1007, 131, 39, 21, :SALAMENCITE],    # Castello di Muggia (in fondo a destra)
     [1008, 128,  4, 26, :SLOWBRONITE],    # Porto San Rocco
-    [1009, 128, 31, 28, :BEEDRILLITE],    # Porto San Rocco
+    [1009, 128, 38, 14, :BEEDRILLITE],    # Porto San Rocco
     [1010,  76,  9,  8, :MAWILITE],       # Mandracchio
     [1011,  97,  3, 27, :PINSIRITE],      # Via D'Annunzio
     [1012, 104, 18, 11, :SABLENITE],      # Via Mazzarei

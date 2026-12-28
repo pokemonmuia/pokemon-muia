@@ -44,7 +44,7 @@ module MuiaPokegear
     108 => [8, 36, 72, 15, "Via Bembo"],
     109 => [100, 36, 26, 53, "Via Borgolauro"],
     110 => [126, 36, 33, 53, "Via Gabriele D'annunzio"],
-    128 => [204, 230, 40, 40, "Porto San Rocco"],
+    128 => [204, 230, 40, 40, "Lungomare Venezia"],
     129 => [126, 0, 33, 36, "Muggia Vecia"],
     130 => [0, 154, 30, 30, "Largo Caduti per la Libertà"],
     131 => [159, 203, 45, 27, "Castello di Muggia"],

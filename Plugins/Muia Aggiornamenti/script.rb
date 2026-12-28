@@ -421,6 +421,34 @@ SaveData.register_conversion(:muia_2_38_squadre) do
   end
 end
 
+# 2.52: Lungomare Venezia (mapa 128, ex Porto San Rocco) xe tuto novo e do porte
+# del Circolo dela Vela ga cambià posto. Chi gaveva salvà là vien messo su la
+# strada (o in mar, se el stava nodando); chi iera drento una dele case spostade
+# vien fora dala porta nova; le mape salvade va rifate.
+MUIA_PORTE_2_52 = { [128, 8, 20] => [9, 20], [128, 28, 20] => [19, 14], [79, 28, 18] => [37, 18] }
+
+SaveData.register_conversion(:muia_2_52_lungomare) do
+  game_version "2.52"
+  display_title "2.52: Lungomare Venezia novo"
+  to_all do |save_data|
+    begin
+      porta = save_data[:variables] && save_data[:variables][30]
+      nova = porta.is_a?(Array) ? MUIA_PORTE_2_52[porta[0, 3]] : nil
+      save_data[:variables][30] = [porta[0], *nova, porta[3]] if nova
+      pl = save_data[:game_player]
+      global = save_data[:global_metadata]
+      if pl && save_data[:map_factory]&.map&.map_id == 128
+        x, y = global&.surfing ? [30, 30] : [pl.x.clamp(0, 38), 8]
+        { :@x => x, :@y => y, :@real_x => x * Game_Map::REAL_RES_X,
+          :@real_y => y * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      global.safesave = true if global
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

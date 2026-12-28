@@ -12,7 +12,7 @@
 # Nei file dele mape i scoi intorno ale isole NO ghe xe: li meti el zogo.
 #===============================================================================
 module MuiaMar
-  SCOIO     = 335   # scoio in mezo al mar, no se passa gnanca con Surf
+  SCOIO     = 1532  # scoio singolo (tileset 1), sul livel 3: soto resta el mar
   DISTANZA  = 3     # quante casele de aqua resta tra la riva e i scoi
 
   # Zente sule isolete (posti in 036_Dati_Mar.rb):
@@ -181,8 +181,8 @@ module MuiaMar
     anel(map, tileset).each do |i|
       x = i % map.width
       y = i / map.width
-      veci[[x, y]] = data[x, y, 0]
-      data[x, y, 0] = SCOIO
+      veci[[x, y]] = data[x, y, 2]
+      data[x, y, 2] = SCOIO
     end
     map.data = data
     map.instance_variable_set(:@muia_scoi, veci)
@@ -197,7 +197,7 @@ module MuiaMar
       map = gm.instance_variable_get(:@map)
       veci = n && map&.instance_variable_get(:@muia_scoi)
       next if !veci || !verta?(n)
-      veci.each { |(x, y), id| map.data[x, y, 0] = id }
+      veci.each { |(x, y), id| map.data[x, y, 2] = id }
       map.instance_variable_set(:@muia_scoi, nil)
       cambià = true
     end

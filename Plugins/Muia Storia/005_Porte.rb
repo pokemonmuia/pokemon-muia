@@ -157,12 +157,12 @@ module MuiaStoria
     [90, 24, 11] => :cale_balon, [93, 18, 10] => :cale_televisor,
     [32, 6, 11] => :dante_professor, [84, 7, 11] => :dante_coppia,
     [76, 10, 1] => :mandracchio_cinese, [76, 23, 1] => :mandracchio_nuotador,
-    [79, 11, 6] => :vela_skipper, [79, 28, 18] => :vela_mula,
+    [79, 11, 6] => :vela_skipper, [79, 37, 18] => :vela_mula,
     [132, 6, 14] => :bar_slucia, [132, 1, 14] => :slucia_capo_casa, [132, 11, 14] => :slucia_vecia_gati,
     [132, 9, 35] => :slucia_studioso, [132, 4, 35] => :slucia_ragazzo,
     [97, 7, 40] => :nord_infermiera, [98, 41, 8] => :nord_bambin, [104, 24, 21] => :nord_nono_guera,
     [106, 17, 8] => :nord_ciclista, [109, 17, 8] => :nord_fan_tubo, [107, 15, 5] => :nord_osmiza,
-    [105, 9, 8] => :nord_sposa, [128, 8, 20] => :psr_yacht, [128, 28, 20] => :psr_turista, [107, 16, 17] => :nord_gamer
+    [105, 9, 8] => :nord_sposa, [128, 9, 20] => :psr_yacht, [128, 19, 14] => :psr_turista, [107, 16, 17] => :nord_gamer
   }
 
   FRASI_PORTE = [

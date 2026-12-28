@@ -9,6 +9,8 @@ Dir.chdir(File.expand_path("../..", __dir__))
 righe = File.readlines("PBS/map_connections.txt", encoding: "bom|utf-8")
             .reject { |l| l.start_with?("#") || l.strip.empty? }
 conns = righe.map { |l| a = l.strip.split(","); [a[0].to_i, a[1].strip, a[2].to_i, a[3].to_i, a[4].strip, a[5].to_i] }
+BORDI = (182..193).to_a   # mape de chiusura: no se ghe va, sula mapa del Pokégear no le servi
+conns.reject! { |c| BORDI.include?(c[0]) || BORDI.include?(c[3]) }
 mape = {}
 carica_mapa = ->(id) { mape[id] ||= carica(format("Data/Map%03d.rxdata", id)) }
 partenza = 22   # Molo dei Bersaglieri
