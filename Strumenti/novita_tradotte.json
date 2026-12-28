@@ -1,4 +1,14 @@
 {
+  "2.48": {
+    "it": [
+      "Supporta, presto",
+      "Sul sito la voce Supporta non è ancora disponibile. Presto da lì potrai mandarci le tue idee."
+    ],
+    "en": [
+      "Support, coming soon",
+      "The Support section of the website is not available yet. Soon you will be able to send us your ideas from there."
+    ]
+  },
   "2.47": {
     "it": [
       "Un solo Gioca",
@@ -22,11 +32,11 @@
   "2.45": {
     "it": [
       "Il sito nuovo",
-      "Il sito adesso è una console: il trailer diventa una cartuccia, si infila e si accende. Dentro ci sono Info, Gioca, News, Classifica, Supporta e Impostazioni, e il gioco parte nello schermo, coi tuoi salvataggi di sempre. Tasti, schermo e colori si spostano e si cambiano come vuoi. Dalla voce Supporta puoi mandarci una richiesta."
+      "Il sito adesso è una console: il trailer diventa una cartuccia, si infila e si accende. Dentro ci sono Info, Gioca, News, Classifica, Supporta e Impostazioni, e il gioco parte nello schermo, coi tuoi salvataggi di sempre. Tasti, schermo e colori si spostano e si cambiano come vuoi."
     ],
     "en": [
       "The new website",
-      "The website is now a console: the trailer turns into a cartridge, slides in and boots up. Inside you will find Info, Play, News, Leaderboard, Support and Settings, and the game runs on its screen with the saves you already have. You can move the buttons and the screen and change the colours. From Support you can send us a request."
+      "The website is now a console: the trailer turns into a cartridge, slides in and boots up. Inside you will find Info, Play, News, Leaderboard, Support and Settings, and the game runs on its screen with the saves you already have. You can move the buttons and the screen and change the colours."
     ]
   },
   "2.44": {

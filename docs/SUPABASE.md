@@ -73,7 +73,9 @@ grant execute on function public.manda_tempo(text, text, integer, text, text) to
 
 # Richieste dal sito
 
-Stesso progetto. La voce "Supporta" del sito (`docs/sito/sito.js`) manda qui quello che scrivono i giocatori. Dal sito si può solo scrivere: le richieste si leggono in **Table Editor → richieste**. Finché la tabella non c'è, il sito dice che la richiesta non è partita.
+Stesso progetto. La voce "Supporta" del sito (`docs/sito/sito.js`) manda qui quello che scrivono i giocatori. Dal sito si può solo scrivere: le richieste si leggono in **Table Editor → richieste**.
+
+Per ora la voce è segnata come non disponibile (`RICHIESTE = false` in `docs/sito/sito.js`): si riaccende mettendo `true`, quando le email qui sotto funzionano.
 
 ```sql
 -- Pokémon Muia: richieste mandate dal sito. Si incolla una volta sola nel SQL Editor.
@@ -106,4 +108,62 @@ revoke all on function public.limite_richieste() from public;
 drop trigger if exists limite_richieste on public.richieste;
 create trigger limite_richieste before insert on public.richieste
   for each row execute function public.limite_richieste();
+```
+
+## Richieste anche per email (da fare)
+
+Il database manda ogni richiesta nuova a [Resend](https://resend.com), che la spedisce. Gratis fino a 100 email al giorno; senza un dominio proprio Resend spedisce solo all'indirizzo con cui ci si iscrive. Indirizzo e chiave restano in Supabase (Vault): **non vanno mai scritti qui**, il repo è pubblico.
+
+1. Iscriversi su https://resend.com/signup con l'indirizzo che deve ricevere le richieste.
+2. Su https://resend.com/api-keys premere **Create API Key**, permesso **Sending access**, e copiare la chiave (`re_...`): si vede una volta sola.
+3. Nel SQL Editor del progetto incollare il codice qui sotto con l'indirizzo e la chiave nelle due righe in alto, poi **Run**.
+4. Mandare una richiesta di prova. Se non arriva (guardare anche lo spam), la risposta di Resend si legge entro 6 ore con `select status_code, content, error_msg from net._http_response order by created desc limit 5;`
+5. Mettere `RICHIESTE = true` in `docs/sito/sito.js` e pubblicare.
+
+```sql
+-- Pokémon Muia: ogni richiesta del sito arriva anche per email.
+-- Cambia solo le due righe qui sotto. Si può rilanciare senza danni.
+create extension if not exists pg_net with schema extensions;
+do $$
+declare
+  indirizzo text := 'INDIRIZZO';
+  chiave    text := 'INCOLLA_QUI_LA_CHIAVE';
+  v record;
+begin
+  if btrim(chiave) not like 're\_%' then
+    raise exception 'Manca la chiave di Resend: comincia con re_';
+  end if;
+  for v in select * from (values ('richieste_indirizzo', btrim(indirizzo)), ('richieste_chiave', btrim(chiave))) x(nome, valore) loop
+    if exists (select 1 from vault.secrets where name = v.nome) then
+      perform vault.update_secret((select id from vault.secrets where name = v.nome), v.valore);
+    else
+      perform vault.create_secret(v.valore, v.nome);
+    end if;
+  end loop;
+end $$;
+
+create or replace function public.email_richieste() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  chi text := coalesce(nullif(btrim(regexp_replace(new.nome, '\s+', ' ', 'g')), ''), 'senza nome');
+begin
+  perform net.http_post(
+    url := 'https://api.resend.com/emails',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization',
+      'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'richieste_chiave')),
+    body := jsonb_build_object(
+      'from', 'Pokemon Muia <onboarding@resend.dev>',
+      'to', jsonb_build_array((select decrypted_secret from vault.decrypted_secrets where name = 'richieste_indirizzo')),
+      'subject', 'Richiesta dal sito: ' || chi,
+      'text', new.testo || E'\n\nDa: ' || chi || E'\nRicevuta: ' || to_char(new.creato at time zone 'Europe/Rome', 'DD/MM/YYYY HH24:MI')),
+    timeout_milliseconds := 10000);
+  return null;
+exception when others then
+  raise warning 'email non partita: %', sqlerrm;  -- la richiesta resta comunque in archivio
+  return null;
+end $$;
+revoke all on function public.email_richieste() from public, anon, authenticated;
+drop trigger if exists email_richieste on public.richieste;
+create trigger email_richieste after insert on public.richieste
+  for each row execute function public.email_richieste();
 ```

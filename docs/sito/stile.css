@@ -235,6 +235,7 @@ tr.podio td { background: #ffe9a8; }
 .avvio ul { translate: -64cqw 0; } .avvio .aiuto { translate: 0 12cqh; }
 .carica { background: #000; color: #fff; display: grid; align-content: center; justify-items: center; gap: 6cqh; }
 .pallino { flex: none; width: .62em; height: .62em; border-radius: 50%; background: #e3301c; box-shadow: 0 0 0 max(1.5px, .35cqw) #fff, 0 0 0 max(2.5px, .6cqw) #a01808; margin-left: auto; margin-right: .3em; }
+.presto { flex: none; margin-left: auto; margin-right: .3em; font-size: .68em; font-style: normal; opacity: .62; }
 .versione { display: flex; align-items: center; gap: .7em; }
 .versione b { flex: none; font-weight: 400; background: #2c4687; color: #fff; border-radius: 1.2cqw; padding: .12em .45em; }
 .versione small { display: block; font-size: max(12px, .78em); color: #5a6485; }

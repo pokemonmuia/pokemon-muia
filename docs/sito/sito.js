@@ -318,6 +318,7 @@ const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'spost
 
 const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt=""></div>';
 const MINI = `<svg class="mini" viewBox="-2 -3 424 256" aria-hidden="true"><path d="${$('.corpo .plastica').getAttribute('d')}"/><image href="sito/img/etichetta.webp" x="53" y="51" width="314" height="164"/></svg>`;
+const RICHIESTE = false;            // true quando le richieste arrivano anche per email (docs/SUPABASE.md): riaccende il modulo in Supporta
 const VISTE = {
   spento: { html: () => '' },
   avvio: {                           // il logo al centro, poi va a destra mentre il menu entra da sinistra
@@ -326,7 +327,7 @@ const VISTE = {
     a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); }
   },
   menu: {
-    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
+    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
     pronto: segna, su: () => muovi(-1, 6), giu: () => muovi(1, 6), start: () => VISTE.menu.a(),
     a() { bip(880, .09); [() => mostra('info'), gioca, () => mostra('news'), () => mostra('classifica'), () => mostra('supporta'), () => mostra('impostazioni')][cur](); }
   },
@@ -359,10 +360,15 @@ const VISTE = {
     su: () => corri(-1), giu: () => corri(1), a: () => corri(1), b: tornaMenu(3)
   },
   supporta: {
-    html() { const s = T().su; return `<div class="vista fondo">${cima(4)}<div class="corre"><p class="avviso" role="status" hidden></p><p>${s.intro}</p><label for="chi">${s.nome}</label><input type="text" id="chi" maxlength="40" value="${esc(S.bozza.chi || '')}"><label for="cosa">${s.testo}</label><textarea id="cosa" rows="3" maxlength="600">${esc(S.bozza.cosa || '')}</textarea><button type="button" class="bottone qui" data-fa="manda">${s.manda}</button><p class="nota">${s.crediti}</p></div></div>`; },
+    html() {
+      const s = T().su;
+      if (!RICHIESTE) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${s.chiusoTitolo}</h3><p>${s.chiuso}</p><p class="nota">${s.crediti}</p></div></div>`;
+      return `<div class="vista fondo">${cima(4)}<div class="corre"><p class="avviso" role="status" hidden></p><p>${s.intro}</p><label for="chi">${s.nome}</label><input type="text" id="chi" maxlength="40" value="${esc(S.bozza.chi || '')}"><label for="cosa">${s.testo}</label><textarea id="cosa" rows="3" maxlength="600">${esc(S.bozza.cosa || '')}</textarea><button type="button" class="bottone qui" data-fa="manda">${s.manda}</button><p class="nota">${s.crediti}</p></div></div>`;
+    },
     pronto() { $$('input, textarea', lcd).forEach(e => e.oninput = () => { S.bozza[e.id] = e.value; salva(); }); },
     su: () => corri(-1), giu: () => corri(1), b: tornaMenu(4),
     async a() {
+      if (!RICHIESTE) return corri(1);
       const s = T().su, testo = $('#cosa').value.trim(), nome = $('#chi').value.trim(), b = $('[data-fa=manda]', lcd);
       if (b.disabled) return;
       bip(880);
