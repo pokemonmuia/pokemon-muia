@@ -327,12 +327,13 @@ LandNight,12
 #-------------------------------
 [104] # Via Mazzarei
 Land,25
-    30,RATTATA,3,6
-    20,MEOWTH,3,6
-    20,SPEAROW,3,6
-    15,POOCHYENA,3,6
-    10,ZIGZAGOON,3,6
-    5,GRIMER,3,6
+    25,PIDGEY,3,6
+    20,SENTRET,3,6
+    15,NIDORANfE,3,6
+    15,NIDORANmA,3,6
+    10,STARLY,3,6
+    10,PINECO,3,6
+    5,BONSLY,3,6
 LandNight,25
     35,ZUBAT,3,6
     25,HOOTHOOT,3,6
@@ -459,16 +460,6 @@ SuperRod
     30,LUMINEON,3,6
     20,SEADRA,3,6
     10,LANTURN,3,6
-#-------------------------------
-[129] # Muggia Vecia
-Land,28
-    25,PIDGEY,3,6
-    20,SENTRET,3,6
-    15,NIDORANfE,3,6
-    15,NIDORANmA,3,6
-    10,STARLY,3,6
-    10,PINECO,3,6
-    5,BONSLY,3,6
 #-------------------------------
 [130] # Largo Caduti per la Libertà
 Land,12

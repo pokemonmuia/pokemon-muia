@@ -42,7 +42,7 @@ Un capitolo dopo ogni bollo, sempre in ordine (el prossimo no parti se no te ga 
 | 4 | Molo dei Bersaglieri (22) | Un Tentacruel blocca l'elica del Delfin Verde. In te l'elica xe el capel de Tubo | Surf |
 | 5 | Piazza Marconi, Punta Molo (78), Giardinetti (96) | Tubo xe nato a Trieste: sospeso. El te conta la verità e te ghe trovi Argo, el suo can | Volo |
 | 6 | Piazza dela Repubblica (85) | Dopo la lota in Via Roma: do contro do con Tubo de parte tua contro le bande de Cinghio e Henry, per un baul | Forza |
-| 7 | Muggia Vecia (129) | La Copa la ga Nona Gigia, che xe la nona de Tubo | |
+| 7 | Piazza S. Lucia (132) | La Copa la ga Nona Gigia, che xe la nona de Tubo | |
 | 8 | Piazza Marconi | Le oto compagnie a una tavola sola. Tubo entra in te i Super 4 | |
 
 La sagoma in nero (Nona Gigia) se vedi tre volte: Via Roma_2 (92), Giardinetti (96), Viale (106).

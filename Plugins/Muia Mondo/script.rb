@@ -102,13 +102,13 @@ module MuiaMondo
     [949, 96, 20,  6, :BUGCATCHER, "Tommaso", [:BUTTERFREE, :COMBEE, :NINCADA],
      "I Giardinetti xe pieni de bestie: le go ciapade tute! Manca solo un foresto.",
      "Torno a cercarghe nel'erba.", [7, 1]],
-    # --- Muggia Vecia (dopo el secondo bollo) ---
-    [971, 129,  5, 11, :HIKER,      "Escursionista Bruno", [:GEODUDE, :NIDORANmA, :SANDSHREW],
-     "Son vignù su a piedi da Muia. Tre ore. Ma te vol meter la vista? E la lota dopo?",
-     "Desso me toca tornar zo. A piedi. Altre tre ore.", [7, 2]],
-    [972, 129, 24, 11, :BIRDKEEPER, "Ornitologa Lia", [:PIDGEOTTO, :STARLY, :HOOTHOOT],
-     "Qua su i usei vola sora la basilica da mile ani. I mii, da tre settimane.",
-     "I mii usei va a riposarse sul campanil.", [7, 2]],
+    # --- Prima a Muggia Vecia, desso al bloco e al Castel (dopo el secondo bollo) ---
+    [971, 110, 12,  8, :HIKER,      "Escursionista Bruno", [:GEODUDE, :NIDORANmA, :SANDSHREW],
+     "Volevo andar su a Muggia Vecia a piedi, e i ga serà la strada! Alora lotemo, che son za scaldà.",
+     "Go i scarponi novi e nissuna colina. Che vita.", [7, 2]],
+    [972, 131, 29, 13, :BIRDKEEPER, "Ornitologa Lia", [:PIDGEOTTO, :STARLY, :HOOTHOOT],
+     "Qua su i usei vola sora el Castel da sete secoli. I mii, da tre setimane.",
+     "I mii usei va a riposarse sula tore.", [7, 2]],
     # --- Dopo el secondo: Vecio Squero (Marieta) ---
     [950, 83, 10,  6, :SAILOR,     "Bruno",   [:TENTACOOL, :KRABBY, :WINGULL],
      "Al Squero se riparava le barche. Mi riparo i foresti dopo che li bato!",

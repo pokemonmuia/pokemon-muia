@@ -358,8 +358,6 @@
 102,East,0,105,West,50
 # Circolo della Vela_2 (79) - Lungomare Venezia (128)
 79,East,0,128,West,0
-# Via Gabriele D'annunzio (110) - Muggia Vecia (129)
-110,North,0,129,South,0
 # Largo Caduti per la Libertà (130) - Caliterna (P) (82)
 130,South,21,82,North,0
 # Largo Caduti per la Libertà (130) - Piazza Della Repubblica (85)
@@ -551,9 +549,9 @@
 # Bordo Rotatoria (184) - Coppa Rotatoria (88)
 184,East,0,88,West,0
 # Bordo Rotatoria (184) - Largo Caduti per la Libertà (130)
-184,South,0,130,North,0
+184,South,1,130,North,0
 # Bordo Rotatoria (184) - Piazzale Curriel (103)
-184,North,10,103,South,0
+184,North,11,103,South,0
 # Bordo Largo Caduti (185) - Largo Caduti per la Libertà (130)
 185,East,8,130,West,0
 # Bordo Caliterna (186) - Caliterna (81)
@@ -572,8 +570,6 @@
 187,West,0,110,East,0
 # Bordo D'Annunzio (187) - C. Volta Alessandro (133)
 187,South,0,133,North,0
-# Bordo D'Annunzio (187) - Muggia Vecia (129)
-187,West,0,129,East,36
 # Bordo Castello (191) - Circolo della Vela_2 (79)
 191,West,27,79,East,0
 # Bordo Castello (191) - Castello di Muggia (131)
@@ -592,7 +588,13 @@
 193,West,0,178,East,0
 # C. Volta Alessandro (133) - Via Gabriele D'Annunzio (97)
 133,West,0,97,East,47
-# Muggia Vecia (129) - Via Borgolauro (109)
-129,West,36,109,East,0
 # Canal dei Mandrioi 4 (175) - Canal dei Mandrioi 2 (171)
 175,South,0,171,North,22
+# Bordo Foschiatti (183) - Bordo Zindis (182)
+183,North,0,182,South,2
+# Bordo Rotatoria (184) - Bordo Foschiatti (183)
+184,North,0,183,South,1
+# Mar de Caliterna 1 (163) - Caliterna (P) (82)
+163,North,20,82,South,0
+# Bordo 185 - Bordo Rotatoria (184)
+185,North,9,184,West,12

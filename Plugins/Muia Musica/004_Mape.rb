@@ -13,7 +13,6 @@ module MuiaMusica
     :zentro  => ["Cedolan City",  "Lappet Town"],
     :fora    => ["Route 1",       "Lappet Town"],
     :castel  => ["Tiall",         nil],
-    :vecia   => ["Natural Park",  "Lappet Town"],
     :casa    => ["Lappet Town",   nil],
     :bar     => ["Safari Zone",   nil],
     :comun   => ["Lab",           nil],
@@ -38,7 +37,7 @@ module MuiaMusica
     103 => :fora, 104 => :fora, 105 => :fora, 106 => :fora, 107 => :fora,
     108 => :fora, 109 => :fora, 110 => :fora, 134 => :fora,
     # Posti speciali
-    131 => :castel, 129 => :vecia,
+    131 => :castel,
     # Dentro
     3 => :casa, 123 => :casa, 124 => :casa, 125 => :casa,
     80 => :bar, 126 => :bar, 127 => :bar,

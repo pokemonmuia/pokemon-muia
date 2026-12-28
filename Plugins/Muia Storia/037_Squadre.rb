@@ -459,7 +459,7 @@ end
 # un'altra mapa, in un posto a caso (mai davanti ale porte). Massimo tre al giorno.
 #===============================================================================
 module MuiaStoria
-  MAPE_AMICI = [42, 76, 81, 85, 86, 92, 93, 95, 96, 97, 98, 99, 101, 103, 104, 106, 107, 109, 110, 129, 130, 131, 132, 133]
+  MAPE_AMICI = [42, 76, 81, 85, 86, 92, 93, 95, 96, 97, 98, 99, 101, 103, 104, 106, 107, 109, 110, 130, 131, 132, 133]
   AMICI_AL_GIORNO = 3
   # [nome, maschio?, frase, scusa per scampar]
   AMICI = [
@@ -485,12 +485,13 @@ module MuiaStoria
   # Mete i diese ognidun in te la sua mapa (i posti xe scelti co te rivi là)
   def self.prepara_amici
     libere = MAPE_AMICI.shuffle
+    amici.delete_if { |_i, a| !MAPE_AMICI.include?(a[0]) }   # chi iera su una mapa tolta
     AMICI.each_index { |i| amici[i] ||= [libere[i % libere.length], nil, nil] }
   end
 
   def self.zonta_amici(map_id, map)
     return if squadra.nil? || marea?
-    prepara_amici if amici.length < AMICI.length
+    prepara_amici if amici.length < AMICI.length || amici.values.any? { |a| !MAPE_AMICI.include?(a[0]) }
     AMICI.each_with_index do |(nome, maschio, *_r), i|
       m, x, y = amici[i]
       next if m != map_id

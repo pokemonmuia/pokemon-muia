@@ -12,7 +12,7 @@
 #             Trieste: anca lu xe un foresto. El sindaco lo sospendi.
 #             Po' in fondo a Punta Molo: Tubo conta la verità.
 #   6 bolli   Piazza dela Repubblica: lota in copia con Tubo contro le do bande.
-#   7 bolli   Muggia Vecia: la Copa la ga Nona Gigia.
+#   7 bolli   Piazza S. Lucia: la Copa la ga Nona Gigia.
 #   8 bolli   Piazza Marconi: le oto compagnie a una tavola sola.
 # Prima del primo bollo no cambia niente. Dei ian te disi sempre dove andar.
 #===============================================================================
@@ -87,9 +87,9 @@ module MuiaStoria
     indizio: "In PIAZZA DELA REPUBBLICA le bande de Cinghio e de Henry sta barufando per un baul. Un baul che spuza de canfora."
   }
   SCENE[:basilica] = {
-    sw: 110, mapa: 129, bolli: 7, dopo: :bande, zona: [19, 11, 4],
-    gente: [[1725, 19, 10, "trainer_ELITEFOUR_Agatha", 8], [1726, 17, 11, "", 6]],
-    indizio: "Su ala basilica de MUGGIA VECIA, de note, xe una luse impizada. El baul de canfora xe andà là. Va' su."
+    sw: 110, mapa: 132, bolli: 7, dopo: :bande, zona: [9, 25, 4],
+    gente: [[1725, 9, 24, "trainer_ELITEFOUR_Agatha", 8], [1726, 7, 25, "", 6]],
+    indizio: "In PIAZZA SANTA LUCIA, de note, xe una candela impizada. El baul de canfora xe andà là. Va' a veder."
   }
   SCENE[:tavolada] = {
     sw: 111, mapa: MAPA_PIAZZA, bolli: 8, dopo: :basilica, zona: [21, 9, 4],
@@ -425,12 +425,12 @@ module MuiaStoria
     return false if !lota_con_tubo
     ciacole([
       [rm,  a[:mulo], "Basta, basta! Tignìve el baul! Cioè... dove xe el baul?"],
-      [nil, nil, "Intanto che lotavi, el baul xe sparì. Per tera resta una striscia de naftalina bianca, che va su per la colina."],
+      [nil, nil, "Intanto che lotavi, el baul xe sparì. Per tera resta una striscia de naftalina bianca, che va su verso Santa Lucia."],
       [nf,  d[:mula], "Mi no go visto niente. E no go un caciavide in scarsela."],
       [rf,  a[:mula], "Gnanca mi! ...Cossa te vardi? Xe la mia scarsela che lusi. Go el telefonin."],
-      [cinghio, "MULO DE CINGHIO", "La siora ga dito 'portèmelo ala basilica, prima dela oto'. Picia, col bastòn. La ne ga dado anca una caramela al rabarbaro."],
+      [cinghio, "MULO DE CINGHIO", "La siora ga dito 'portèmelo a Santa Lucia, prima dele oto'. Picia, col bastòn. La ne ga dado anca una caramela al rabarbaro."],
       [tubo, "TUBO", "Rabarbaro. ...Orpo. ORPO. Mi so chi xe."],
-      [tubo, "TUBO", "No te lo digo. Se me sbaglio fazo una figura de... de foresto. Prima fa' el setimo bollo, dopo se vedemo su a MUGGIA VECIA."],
+      [tubo, "TUBO", "No te lo digo. Se me sbaglio fazo una figura de... de foresto. Prima fa' el setimo bollo, dopo se vedemo in PIAZZA SANTA LUCIA."],
       [nm,  d[:mulo], "E noi scampemo, che el capo ne speta. Ciapa questa, dai, e no sta contar dele scarsele."]
     ])
     dai_ogeto(:HM04)
@@ -462,11 +462,11 @@ module MuiaStoria
   end
 
   #-----------------------------------------------------------------------------
-  # Sete bolli: ala basilica
+  # Sete bolli: in Piazza S. Lucia (fin ala 2.55 iera ala basilica de Muggia Vecia)
   #-----------------------------------------------------------------------------
   def self.scena_basilica
     nona, tubo = gente(:basilica)
-    pbMessage(_INTL("Davanti ala basilica xe un baul verto, una candela e una siora picia, col bastòn. In man la ga la Copa."))
+    pbMessage(_INTL("In mezo ala cale xe un baul verto, una candela e una siora picia, col bastòn. In man la ga la Copa."))
     ciacole([
       [nona, "NONA GIGIA", "Toc, toc, toc. Te go sentì rivar del Lungomare Venezia, mulo. Te cori come un caval."],
       [nona, "NONA GIGIA", "Sì, son stada mi. No sta far quela facia. Prima però fame veder se te meriti de saver perché."]
@@ -476,7 +476,7 @@ module MuiaStoria
     [[:MISMAGIUS, 0], [:DUSCLOPS, 0], [:GENGAR, 1]].each { |sp, l| alenador.party.push(fa_pokemon(sp, livel_max + l, alenador)) }
     alenador.lose_text = _INTL("Ah, i giovini... E no gavemo gnanca impizà le luci del Castel!")
     return false if !TrainerBattle.start(alenador)
-    riva(tubo, TUBO_GRAFICA, 14, 11, 17, 11) if tubo
+    riva(tubo, TUBO_GRAFICA, 4, 25, 7, 25) if tubo
     ciacole([
       [tubo, "TUBO", "Nona! Lo savevo! El rabarbaro!"],
       [nona, "NONA GIGIA", "Ciao, picio mio. Te son dimagrì."],
@@ -604,7 +604,7 @@ module MuiaStoria
     4 => [:foto, "MARINAIO", "Mulo, el Delfin Verde xe piantà al MOLO DEI BERSAGLIERI. Qualcossa lo tien soto. Qualcossa de grando."],
     5 => [:elica, "SIORA ORNELLA", "Go trovà la pagina del'Anagrafe. Vien in PIAZZA MARCONI. ...No xe quel che pensavo. Xe pezo."],
     6 => [:volo, "SIORA ORNELLA", "Tubo gira col capuz in VIA ROMA, i disi. E in PIAZZA DELA REPUBBLICA le bande se barufa per un baul."],
-    7 => [:bande, "TUBO", "Son Tubo. Vien su a MUGGIA VECIA, ala basilica. Mi no go cuor de andar solo. Se te lo conti in giro nego tuto."],
+    7 => [:bande, "TUBO", "Son Tubo. Vien in PIAZZA SANTA LUCIA. Mi no go cuor de andar solo. Se te lo conti in giro nego tuto."],
     8 => [:basilica, "TUBO", "Prima del Castel passa in PIAZZA MARCONI. Go messo zo quarantaoto careghe. A MAN."]
   }
 

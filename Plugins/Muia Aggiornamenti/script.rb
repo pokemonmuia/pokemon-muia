@@ -476,6 +476,38 @@ SaveData.register_conversion(:muia_2_54_piazeta) do
   end
 end
 
+# 2.56: Muggia Vecia (mapa 129) no ghe xe più (Man): chi che stava là xe sparpaià
+# tra Via D'Annunzio (110), el Castel (131) e Piazza S. Lucia (132). Chi gaveva
+# salvà là su se trova in Via D'Annunzio, davanti ai New Jersey. Lote vinte, scout
+# trovada e ogeti za ciapadi resta validi. Le mape salvade va rifate.
+MUIA_VECIA_2_56 = { 971 => 110, 972 => 131, 1621 => 131, 1404 => 131, 1405 => 110 }
+
+SaveData.register_conversion(:muia_2_56_muggia_vecia) do
+  game_version "2.56"
+  display_title "2.56: Muggia Vecia serada"
+  to_all do |save_data|
+    begin
+      dati = save_data[:self_switches]&.instance_variable_get(:@data)
+      if dati.is_a?(Hash)
+        MUIA_VECIA_2_56.each { |id, m| dati[[m, id, "A"]] = true if dati[[129, id, "A"]] }
+      end
+      mf = save_data[:map_factory]
+      if mf&.map&.map_id == 129
+        gm = Game_Map.new
+        gm.map_id = 110
+        mf.instance_variable_set(:@maps, [gm])
+        mf.instance_variable_set(:@mapIndex, 0)
+        pl = save_data[:game_player]
+        { :@x => 11, :@y => 10, :@real_x => 11 * Game_Map::REAL_RES_X,
+          :@real_y => 10 * Game_Map::REAL_RES_Y }.each { |k, v| pl.instance_variable_set(k, v) }
+      end
+      save_data[:global_metadata].safesave = true if save_data[:global_metadata]
+    rescue StandardError
+      # se no riessi, el salvataggio resta come che el iera
+    end
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

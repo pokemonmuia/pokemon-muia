@@ -251,7 +251,6 @@ NOMI.update(1441 => "Porton del Castel", 1442 => "Targa del Castel", 1443 => "Pa
             1444 => "Panchina con vista", 1445 => "Turista", 1446 => "Custode del Castel")
 NOMI.update(2237 => "Pescador col canoto", 2243 => "Pescador col canoto (isoloto)", 2255 => "Dei ian (riva al Castel)")
 (1191..1194).each { |i| NOMI[i] = "Frana per Lazzareto" }
-(1411..1414).each { |i| NOMI[i] = "Bariera per Muggia Vecia" }
 [1404, 1405, *1455..1458].each { |i| NOMI[i] = "Ogeto per tera" }
 # no se move: i posti xe decisi dala scena, dala mapa o dal zogo
 def fisso(id)

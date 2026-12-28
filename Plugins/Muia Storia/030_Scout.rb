@@ -79,9 +79,9 @@ module MuiaStoria
     [1620,  92, 34,  1, 6, :CAMPER,    "Kristian", [:SHROOMISH, :NINCADA],
      "Un xe sora Via Roma, tacà al muro in mezo al verde.",
      "Alt! Parola d'ordine! ...No la so gnanca mi, la go dismentigada.", "La parola d'ordine iera 'jota'. Me xe tornada desso."],
-    [1621, 129,  0, 35, 8, :PICNICKER, "Aurora",   [:EEVEE],
-     "La più brava de tuti la xe andada su, a Muggia Vecia.",
-     "Do bolli te servi solo per rivar fin qua! Son la regina del sconderse!", "La regina te saluda. Che fadiga tornar zo, desso."]
+    [1621, 131,  4, 13, 2, :PICNICKER, "Aurora",   [:EEVEE],
+     "La più brava de tuti la xe andada su, soto el Castel, drio la scarpada.",
+     "Go fato tuta la salita per sconderme qua! Son la regina del sconderse!", "La regina te saluda. Che fadiga tornar zo, desso."]
   ]
 
   PREMI_SCOUT = { 7 => [:GREATBALL, 5], 14 => [:RARECANDY, 3], 21 => [:LUCKYEGG, 1] }
@@ -212,7 +212,6 @@ module MuiaStoria
     end
     dì(nome, _INTL("Te ghe ne ga trovà {1} su {2}.", trovai, SCOUT.length))
     manca = SCOUT.reject { |d| scout_batù?(d) }
-    manca.reject! { |d| d[1] == MAPA_COLINA } if medaje < 2 && manca.length > 1
     dì(nome, _INTL("Una drita, ma no sta dirghe che son stà mi. {1}", _INTL(manca.sample[8])))
   end
 

@@ -163,8 +163,8 @@ module MuiaStoria
     95 => :verde, 96 => :verde, 98 => :verde, 99 => :verde, 101 => :verde,
     103 => :verde, 104 => :verde, 105 => :verde, 107 => :verde, 108 => :verde,
     109 => :verde, 130 => :verde,
-    # Castel e Muia Vecia
-    131 => :storico, 129 => :storico,
+    # Castel
+    131 => :storico,
     # Isole dele palestre
     135 => :erba, 136 => :lampo, 137 => :giazo, 138 => :spetri, 139 => :fogo, 140 => :psico, 141 => :lota
   }
