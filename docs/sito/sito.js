@@ -8,7 +8,7 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), video = $('video'), film = $('#filmato'), tela3d = $('#tela3d'), cart = $('#cartuccia');
 
 /* ---------- impostazioni salvate nel browser ---------- */
-const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#c9ced8', '#262932'];
+const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#ee6fa6', '#c9ced8', '#262932'];
 const BASE = { lingua: 'it', scocca: COLORI[0], tasti: COLORI[2], schedina: COLORI[2], forma: 'auto', suono: 3, luce: 0, pezzi: { v: {}, o: {} }, bozza: {} };
 let S = structuredClone(BASE);
 try { S = { ...S, ...JSON.parse(localStorage.getItem('muia-sito') || '{}') }; } catch {}
