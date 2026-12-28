@@ -51,8 +51,7 @@ module MuiaFile
   def semplice(v, prof = 0)
     return nil if prof > 6
     case v
-    when Integer, Float, String, TrueClass, FalseClass, NilClass then return v
-    when Symbol then return v.to_s
+    when Integer, Float, String, Symbol, TrueClass, FalseClass, NilClass then return v
     when Array then return v.map { |x| semplice(x, prof + 1) }
     when Hash
       h = {}
@@ -484,6 +483,24 @@ module MuiaFile
     usa_dati(dati, _INTL("File caricà! Scegli Continua per zogar."))
   end
 
+  # 2.44: Essentials lezi el tempo de zogo ($stats) e $game_system solo al'avvio,
+  # dal salvataggio che ghe iera PRIMA del file, e "Continua" no li rilezi più:
+  # su un dispositivo novo el tempo ripartiva de zero. Qua se li rilezi dal file.
+  # Le opzioni ($PokemonSystem) resta quele del dispositivo.
+  def carica_valori_avvio
+    dati = SaveData.read_from_file(SaveData::FILE_PATH)
+    musica = $game_system
+    SaveData.instance_variable_get(:@values).each do |valor|
+      valor.load(dati[valor.id]) if [:stats, :game_system].include?(valor.id) && dati[valor.id]
+    end
+    # la musica che sona adesso (titolo) la resta quela
+    musica.instance_variables.each do |v|
+      $game_system.instance_variable_set(v, musica.instance_variable_get(v)) if v[/bgm|bgs/]
+    end
+  rescue StandardError => e
+    echoln("Muia File: valori de avvio: #{e.message}") rescue nil
+  end
+
   # Mete i dati del file al posto del salvataggio. Se el salvataggio intiero no
   # va, tien el riassunto per dopo. Torna :caricà, :riassunto o nil.
   def usa_dati(dati, messagio_ok)
@@ -501,6 +518,7 @@ module MuiaFile
       end
       File.binwrite(SaveData::FILE_PATH, File.binread(prova_file))
       File.delete(prova_file) rescue nil
+      carica_valori_avvio
       pbMessage(messagio_ok)
       return :caricà
     end
@@ -639,6 +657,8 @@ module MuiaFile
     pbMapInterpreter&.setup(nil, 0, 0)
     SaveData.load_new_game_values
     $game_temp.begun_new_game = false
+    # 2.44: el tempo de zogo continua (prima qua el ripartiva de zero)
+    $stats.play_time = [r["tempo"].to_i, 0].max
     $game_temp.last_uptime_refreshed_play_time = System.uptime
     $stats.play_sessions += 1
     prova { pbChangePlayer(r["personagio"]) } if r["personagio"]
@@ -651,6 +671,12 @@ module MuiaFile
     prova { $player.has_running_shoes = r["scarpe"] } unless r["scarpe"].nil?
     (r["switch"] || []).each_with_index { |v, i| $game_switches[i] = v if [true, false].include?(v) && i > 0 }
     (r["variabili"] || []).each_with_index { |v, i| $game_variables[i] = v if i > 0 && !v.nil? }
+    # I file fati prima dela 2.44 ga i nomi dele scene come testo: senza sto giro
+    # el zogo se dismentigava dei capitoli za visti
+    prova do
+      viste = MuiaStoria.scene
+      MuiaStoria::SCENE.each_key { |k| viste[k] = viste.delete(k.to_s) if viste.key?(k.to_s) }
+    end
     (r["self"] || []).each do |m, e, l, v|
       prova { $game_self_switches[[m, e, l]] = v } if m && e && l
     end
