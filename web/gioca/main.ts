@@ -3,6 +3,7 @@ import { Dexie, type EntityTable } from "dexie";
 import fetchProgress from "fetch-progress";
 import { toBase64 } from "js-base64";
 import { Nostalgist } from "nostalgist";
+import { avviaController } from "./controller";
 import { avviaPonte, bottonePerTasto, nomeTasto } from "./ponte";
 import {
   avviaSpecchio,
@@ -1653,6 +1654,9 @@ window.addEventListener("blur", () => {
   }
   keyHeld.clear();
 });
+
+// Controller (Bluetooth o USB): vedi controller.ts
+avviaController({ press, release, aviso: mostraAviso });
 
 // ---------------------------------------------------------------------------
 // Multiplayer online: el zogo (che nel browser no gà socket) parla col server

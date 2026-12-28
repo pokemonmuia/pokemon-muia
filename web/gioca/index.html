@@ -415,6 +415,10 @@
         z-index: 5;
         pointer-events: none;
       }
+      /* Se zoga col controller: via i tasti a schermo (torna fora tocando) */
+      body.con-controller #controls {
+        opacity: 0;
+      }
       #controls > * {
         pointer-events: auto;
         touch-action: none;
@@ -612,9 +616,9 @@
       <span class="play"><span class="ball"></span>Gioca</span>
       <div id="save-msg" role="status"></div>
       <span class="hint only-desktop">
-        Frecce per muoverti · Z o Spazio = A · X = B · Esc menu · D menu rapido · I tasti si cambiano in "Conza el zogo" → Tasti
+        Frecce per muoverti · Z o Spazio = A · X = B · Esc menu · D menu rapido · I tasti si cambiano in "Conza el zogo" → Tasti · Va anca col controller
       </span>
-      <span class="hint only-touch">Se zoga in verticale o in orizzontale</span>
+      <span class="hint only-touch">Se zoga in verticale o in orizzontale, anca col controller</span>
     </div>
 
     <div id="save-tools">

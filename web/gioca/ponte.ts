@@ -378,6 +378,27 @@ const mostraTasto = (k: string | null) => {
   return nomi[k] ?? (k.length === 1 ? k.toUpperCase() : k);
 };
 
+/** "Menu / Esci": verzi el menu sula mapa, torna indrio dapertuto altro */
+export const bottoneMenu = (): BotonPad => (mappaLibera ? "x" : "b");
+
+/** Boton del controller mentre una finestra dela pagina xe verta: A conferma,
+ *  B e START anula, el resto gnente. Falso se no ghe xe finestre (va al zogo). */
+export const finestraConController = (a: BotonPad | "menu"): boolean => {
+  if (!finestraAperta) {
+    return false;
+  }
+  if (a === "a") {
+    const panel = document.querySelector<HTMLFormElement>(".muia-panel");
+    // La scelta dei file el browser la verzi solo con un clic vero
+    if (panel !== null && panel.dataset.clic === undefined) {
+      panel.requestSubmit();
+    }
+  } else if (a === "b" || a === "menu") {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
+  }
+  return true;
+};
+
 /** Boton del zogo par un tasto de la tastiera (o undefined se no xe usà) */
 export const bottonePerTasto = (k: string): BotonPad | undefined => {
   if (k === "Enter") {
@@ -401,7 +422,7 @@ export const bottonePerTasto = (k: string): BotonPad | undefined => {
       case "indietro":
         return "b";
       case "menu":
-        return mappaLibera ? "x" : "b";
+        return bottoneMenu();
       case "funzione":
         return "x";
       case "rapido":
@@ -575,6 +596,7 @@ const mostraDomanda = <T>(
   new Promise((resolve) => {
     finestraAperta = true;
     const { fondo, panel } = creaFinestra(titolo);
+    panel.dataset.clic = "1"; // vedi finestraConController
     const nota = document.createElement("p");
     nota.className = "muia-nota";
     nota.textContent = testo;
