@@ -51,7 +51,7 @@ module MuiaStoria
   #   Delfin Verde (la scena xe su l'isola nova)
   #-----------------------------------------------------------------------------
   SCENE[:squadre] = {
-    sw: 123, mapa: 76, bolli: 0, trama: 5, sindaco: :sempre, zona: [18, 4, 3],
+    sw: 123, mapa: 76, bolli: 0, trama: 5, sindaco: :sempre, zona: [18, 4, 3], tuta_mapa: true,
     se: proc { MuiaStoria.squadra.nil? },
     gente: [[2201, 16, 5, "trainer_CINGHIO", 6], [2202, 20, 5, "trainer_HENRY", 4],
             [2203, 17, 5, "Muia Marill", 6], [2204, 19, 5, "Muia Numel", 4],
@@ -156,7 +156,36 @@ module MuiaStoria
   #-----------------------------------------------------------------------------
   # 1. Mandracchio: Cinghio contro Henry
   #-----------------------------------------------------------------------------
+  # De qualunque parte te rivi al Mandracchio, te va de solo soto Cinghio e Henry:
+  # de là i se vedi ben, e el riquadro dei dialoghi no li coverzi.
+  POSTI_SOTO = [[18, 7], [19, 7], [17, 7]]
+
+  def self.va_soto_ai_do
+    qua = [$game_player.x, $game_player.y]
+    if !POSTI_SOTO.include?(qua)
+      x, y = POSTI_SOTO.find { |c| !ocupada?(*c) } || POSTI_SOTO[0]
+      aqua = []
+      $game_map.width.times do |i|
+        $game_map.height.times { |j| aqua.push([i, j]) if $game_map.terrain_tag(i, j).can_surf }
+      end
+      # Mai pasar in mezo ala lota (a meno che no te sii za là)
+      lota = (14..22).to_a.product((4..6).to_a)
+      cmd = strada(*qua, x, y, 2000, schiva: aqua + lota) || strada(*qua, x, y, 2000, schiva: aqua)
+      if cmd
+        pbMoveRoute($game_player, [PBMoveRoute::THROUGH_ON, PBMoveRoute::CHANGE_SPEED, cmd.length > 10 ? 5 : 4] +
+                                  cmd + [PBMoveRoute::CHANGE_SPEED, 3, PBMoveRoute::THROUGH_OFF])
+        aspetta($game_player)
+      end
+      if [$game_player.x, $game_player.y] != [x, y]
+        pbFadeOutIn { $game_player.moveto(x, y) }
+      end
+    end
+    $game_player.turn_up
+    pbWait(0.3)
+  end
+
   def self.scena_squadre
+    va_soto_ai_do
     cinghio, henry, marill, numel, cm, cf, hm, hf = gente(:squadre)
     if !scene["capi_visti"]
       GameData::Species.play_cry(:NUMEL) rescue nil

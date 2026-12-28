@@ -152,17 +152,18 @@ module MuiaStoria
 
   # Strada (BFS sule caselle passabili dela mapa) da (x0,y0) a (x1,y1):
   # torna la lista dei comandi PBMoveRoute, o nil se no ghe xe strada.
-  def self.strada(x0, y0, x1, y1, max = 400)
+  def self.strada(x0, y0, x1, y1, max = 400, schiva: [])
     pasi = { 2 => [0, 1, PBMoveRoute::DOWN], 4 => [-1, 0, PBMoveRoute::LEFT],
              6 => [1, 0, PBMoveRoute::RIGHT], 8 => [0, -1, PBMoveRoute::UP] }
     prima = { [x0, y0] => nil }
+    schiva = schiva.to_h { |c| [c, true] }   # casele de no pestar
     coda = [[x0, y0]]
     until coda.empty?
       c = coda.shift
       break if c == [x1, y1]
       pasi.each do |d, (dx, dy, _m)|
         n = [c[0] + dx, c[1] + dy]
-        next if prima.key?(n) || !$game_map.valid?(n[0], n[1])
+        next if prima.key?(n) || schiva[n] || !$game_map.valid?(n[0], n[1])
         next if !$game_map.passable?(c[0], c[1], d) || !$game_map.passable?(n[0], n[1], 10 - d)
         next if ocupada?(n[0], n[1]) && n != [x1, y1]
         prima[n] = [c, pasi[d][2]]

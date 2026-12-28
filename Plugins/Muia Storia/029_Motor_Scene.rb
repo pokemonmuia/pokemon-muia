@@ -143,9 +143,16 @@ EventHandlers.add(:on_player_step_taken, :muia_scene,
     MuiaStoria::SCENE.each do |ciave, d|
       next if !d[:zona] || d[:mapa] != $game_map.map_id || !$game_switches[d[:sw]]
       x, y, dist = d[:zona]
-      next if ($game_player.x - x).abs > dist || ($game_player.y - y).abs > dist
+      # tuta_mapa: la parti pena che te entri in mapa (a pìe, no nodando o svolando)
+      if d[:tuta_mapa]
+        next if $PokemonGlobal.surfing || (defined?(MuiaVolo) && MuiaVolo.in_volo?)
+      elsif ($game_player.x - x).abs > dist || ($game_player.y - y).abs > dist
+        next
+      end
       primo = MuiaStoria.ev(d[:gente][0][0])
       next if !primo || !MuiaStoria.scena_da_far?(ciave)
+      primo.refresh if primo.list.nil?       # mapa vizina za cargada prima che la scena se verzi
+      next if primo.list.nil?
       primo.start
       break
     end
