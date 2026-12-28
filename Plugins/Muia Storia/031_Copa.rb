@@ -32,25 +32,25 @@ module MuiaStoria
             [1645, 23, 12, COMPAGNIE[4][1], 8], [1646, 24, 11, COMPAGNIE[5][1], 4],
             [1647, 24, 9, COMPAGNIE[6][1], 4], [1648, 22, 8, "trainer_POLIDORI", 2],
             [1649, 24, 7, "", 2]],                           # Tubo (el riva dopo)
-    indizio: "In piazza xe un remitur che no te digo: xe tuti davanti al Comun che ziga. Va' a veder!"
+    indizio: "In PIAZZA MARCONI xe un remitur che no te digo: xe tuti davanti al Comun che ziga. Va' a veder!"
   }
   SCENE[:baseto] = {
     sw: 95, mapa: 76, bolli: 2, dopo: :copa_sparida, zona: [15, 8, 4],
     gente: [[1660, 15, 7, "trainer_FISHERMAN", 2], [1661, 13, 7, "NPC 17", 6],
             [1662, 14, 8, "NPC 11", 6], [1663, 17, 7, "NPC 13", 4], [1664, 18, 8, "NPC 26", 4]],
-    indizio: "Al Mandracchio i pescadori ga tirà su qualcossa de strano. No xe un pesse. Va' a dar un'ociada."
+    indizio: "Al MANDRACCHIO i pescadori ga tirà su qualcossa de strano. No xe un pesse. Va' a dar un'ociada."
   }
   SCENE[:foto] = {
     sw: 96, mapa: 130, bolli: 3, dopo: :baseto, zona: [11, 17, 4],
     gente: [[1670, 11, 15, "trainer_MANOVAL", 2], [1671, 9, 16, "NPC 07", 6],
             [1672, 13, 16, "NPC 22", 4], [1673, 9, 18, "NPC 03", 6], [1674, 13, 18, "NPC 19", 4]],
-    indizio: "In Largo Caduti de note qualchedun ga scavà soto el monumento. Desso xe pien de gente che varda el buso."
+    indizio: "In LARGO CADUTI de note qualchedun ga scavà soto el monumento. Desso xe pien de gente che varda el buso."
   }
   SCENE[:elica] = {
     sw: 97, mapa: MAPA_MOLO, bolli: 4, dopo: :foto, zona: [65, 11, 5],
     gente: [[1680, 66, 12, "trainer_SAILOR", 8], [1681, 62, 11, "NPC 09", 6], [1682, 64, 10, "NPC 13", 2],
             [1683, 68, 11, "NPC 28", 4], [1684, 69, 12, "NPC 04", 4]],
-    indizio: "El Delfin Verde no parti! Al Molo dei Bersaglieri xe la fila, e i disi che soto la barca xe una bestia."
+    indizio: "El Delfin Verde no parti! Al MOLO DEI BERSAGLIERI xe la fila, e i disi che soto la barca xe una bestia."
   }
   SCENE[:verita] = {
     sw: 98, mapa: MAPA_PIAZZA, bolli: 5, dopo: :elica, zona: [21, 9, 4],
@@ -58,12 +58,12 @@ module MuiaStoria
             [1693, 18, 10, "NPC 11", 6], [1694, 18, 12, "NPC 26", 6], [1695, 20, 12, "NPC 13", 8],
             [1696, 22, 12, "NPC 22", 8], [1697, 24, 11, "NPC 07", 4], [1698, 24, 9, "NPC 03", 4],
             [1699, 20, 9, "Muia Growlithe", 6]],                # Argo
-    indizio: "La Ornella ga trovà la pagina che mancava. El sindaco ga ciamà tuti in piazza... anca Tubo. Tira una bruta aria."
+    indizio: "La Ornella ga trovà la pagina che mancava. El sindaco ga ciamà tuti in PIAZZA MARCONI... anca Tubo. Tira una bruta aria."
   }
   SCENE[:punta_molo] = {
     sw: 99, mapa: 78, bolli: 5, dopo: :verita, zona: [50, 3, 3],
     gente: [[1710, 50, 3, TUBO_GRAFICA, 6]],
-    indizio: "Tubo no torna a casa de ieri. Un pescador lo ga visto sentà in fondo a Punta Molo, solo. Mi andassi a veder."
+    indizio: "Tubo no torna a casa de ieri. Un pescador lo ga visto sentà in fondo a PUNTA MOLO, el molo C. Colombo, solo. Mi andassi a veder."
   }
   # Fin che Argo xe perso Tubo speta là; col can indrio el te dà la MN del Volo
   SCENE[:speta_argo] = { sw: 115, mapa: 78, bolli: 5, dopo: :punta_molo, se: proc { !MuiaStoria.scena_fata?(:argo) },
@@ -71,12 +71,12 @@ module MuiaStoria
   SCENE[:argo] = {
     sw: 116, mapa: 96, bolli: 5, dopo: :punta_molo,
     gente: [[1712, 20, 2, "Muia Growlithe", 2]],
-    indizio: "Go visto el can de Tubo ai Giardinetti, in te l'erba alta. El pianzeva, povera bestia. Portighelo indrio, dai."
+    indizio: "Go visto el can de Tubo ai GIARDINETTI, in te l'erba alta. El pianzeva, povera bestia. Portighelo indrio, dai."
   }
   SCENE[:volo] = {
     sw: 117, mapa: 78, bolli: 5, dopo: :argo,
     gente: [[1713, 50, 3, TUBO_GRAFICA, 6], [1714, 49, 3, "", 6]],
-    indizio: "Te ga trovà Argo? Alora cori in fondo a Punta Molo, che Tubo xe ancora là che speta."
+    indizio: "Te ga trovà Argo? Alora cori in fondo a PUNTA MOLO, el molo C. Colombo, che Tubo xe ancora là che speta."
   }
   SCENE[:bande] = {
     sw: 100, mapa: 85, bolli: 6, dopo: :volo, zona: [16, 5, 4],
@@ -84,12 +84,12 @@ module MuiaStoria
     gente: [[1715, 14, 5, "trainer_TEAM_CINGHIO_M", 6], [1716, 18, 5, "trainer_TEAM_HENRY_M", 4],
             [1717, 16, 7, "", 8],                            # Tubo (el riva dopo)
             [1718, 13, 4, "trainer_TEAM_CINGHIO_F", 6], [1719, 19, 4, "trainer_TEAM_HENRY_F", 4]],
-    indizio: "In Piazza dela Repubblica le bande de Cinghio e de Henry sta barufando per un baul. Un baul che spuza de canfora."
+    indizio: "In PIAZZA DELA REPUBBLICA le bande de Cinghio e de Henry sta barufando per un baul. Un baul che spuza de canfora."
   }
   SCENE[:basilica] = {
     sw: 110, mapa: 129, bolli: 7, dopo: :bande, zona: [19, 11, 4],
     gente: [[1725, 19, 10, "trainer_ELITEFOUR_Agatha", 8], [1726, 17, 11, "", 6]],
-    indizio: "Su ala basilica de Muggia Vecia, de note, xe una luse impizada. El baul de canfora xe andà là. Va' su."
+    indizio: "Su ala basilica de MUGGIA VECIA, de note, xe una luse impizada. El baul de canfora xe andà là. Va' su."
   }
   SCENE[:tavolada] = {
     sw: 111, mapa: MAPA_PIAZZA, bolli: 8, dopo: :basilica, zona: [21, 9, 4],
@@ -99,7 +99,7 @@ module MuiaStoria
             [1736, 23, 12, COMPAGNIE[4][1], 8], [1737, 24, 11, COMPAGNIE[5][1], 4],
             [1738, 24, 9, COMPAGNIE[6][1], 4], [1739, 22, 8, "trainer_POLIDORI", 2],
             [1740, 17, 10, "trainer_LEADER_BORA", 6]],
-    indizio: "In piazza i ga messo zo una tavola longa longa. Le oto compagnie xe tute là, e i speta solo ti."
+    indizio: "In PIAZZA MARCONI i ga messo zo una tavola longa longa. Le oto compagnie xe tute là, e i speta solo ti."
   }
 
   # La sagoma che se vedi de lontan e sparissi: odor de canfora
@@ -156,6 +156,14 @@ module MuiaStoria
       [ornella, "SIORA ORNELLA", "Setantado ani de Carneval, e no li go mai visti cussì. Scolta, {NOME}: ti te giri per tute le compagnie, coi bolli."],
       [ornella, "SIORA ORNELLA", "Tien le orece verte. Quel che ga ciolto la Copa e quel che ga ciolto la pagina... mi no son sicura che sia el stesso."]
     ])
+    if squadra
+      ciacole([
+        [nil, nil, "In fondo ala piazza do omini se varda storti. Un ga l'ombrela verta, l'altro i ociai de sol. Xe nuvolo."],
+        [nil, nil, "CINGHIO: Xe stà Henry! El ga la cantina piena de robe dei altri!"],
+        [nil, nil, "HENRY: Xe stà Cinghio! De mi in cantina xe solo spritz!"],
+        [nil, nil, "I te varda tuti e do, i se varda, e i scampa un per parte. Pensierosi. No xe un bon segno."]
+      ])
+    end
     return true
   end
 
@@ -179,6 +187,7 @@ module MuiaStoria
       [zovine,   "GIOVINE",   "De tuti? Ma la Copa la vinzi una compagnia sola!"],
       [vecio,    "VECIO",    "Desso sì. Nel '54... boh. Mi gavevo do ani e magnavo sabia."],
       [siora,    "SIORA",    "E senti che odor che ga 'sto legno. Canfora! Come i armadi dela nona."],
+      [mula,     "MULA",     "E varda qua soto: do busi, tondi. Un xe dipinto de blu e un de rosso. Come se iera tacade do pietre."],
       [pescador, "PESCADOR", "Tientilo ti, foresto. Se lo trova Tubo a casa mia, el me sequestra anca la barca."]
     ])
     pbMEPlay("Key item get") rescue nil
@@ -210,6 +219,7 @@ module MuiaStoria
       [mula,  "MULA",  "Verzi, verzi!"],
       [nil, nil, "Dentro xe una foto vecia. Piazza Marconi, 1954: tuta Muia in costume, una compagnia sola, grandissima."],
       [vecio, "VECIO", "Quela xe la prima sfilata! No ghe iera le compagnie. Se iera tuti insieme!"],
+      [vecio, "VECIO", "E varda la Copa: do pietre, una blu e una rossa. Mia nona diseva che una ciama la piova e una ciama el sol. E che xe meio no doprarle."],
       [nil, nil, "In mezo ala foto una muleta de diese ani tien su la Copa. La facia xe stada piegada tante volte che no se la vedi più."],
       [mula,  "MULA",  "Drio xe scrito: 'Me go promesso che no li lassavo barufar.' E basta. Niente nome."],
       [siora, "SIORA", "E chi sepelissi una foto? Chi che no vol che i la trovi... o chi che no ga cuor de butarla via."],
@@ -391,29 +401,37 @@ module MuiaStoria
   # Sie bolli: le bande e el baul. Lota do contro do con Tubo de parte tua.
   #-----------------------------------------------------------------------------
   def self.scena_bande
-    cinghio, henry, tubo = gente(:bande)
+    cinghio, henry, tubo, mula_c, mula_h = gente(:bande)
+    # rivali: la squadra che no te ga scelto; i nostri varda
+    rm, rf, nm, nf = squadra == "henry" ? [cinghio, mula_c, henry, mula_h] : [henry, mula_h, cinghio, mula_c]
+    a = altra
+    d = mia
     ciacole([
       [cinghio, "MULO DE CINGHIO", "Mola el baul! La siora ne ga pagà NOI per portarlo su!"],
       [henry,   "MULO DE HENRY",   "Busiaro! La ne ga pagà NOI! In bori vecii, de carta, ma pagà!"],
       [cinghio, "MULO DE CINGHIO", "E cossa te vol che sia drento, che lusi cussì de una sfessa?"],
-      [henry,   "MULO DE HENRY",   "Cossa te vardi ti, foresto? El baul no xe afar tuo!"]
+      [rm, a[:mulo], "Ocio, el foresto! El xe del'altra squadra! Do contro un, dai!"]
     ])
     pbSEPlay("Exclaim") rescue nil
     pbMessage(_INTL("???: Fermi tuti! Poliz... cioè. Fermi e basta!"))
     riva(tubo, TUBO_GRAFICA, 16, 12, 16, 7) if tubo
     ciacole([
       [tubo, "TUBO", "No go più la divisa, ma go ancora un can. E un amigo. Cioè, un conossente. Un foresto come mi, insoma."],
-      [tubo, "TUBO", "Do contro do, {NOME}. Ti a sinistra, mi a destra. E no sta dirghe a nissun che te go dà una man!"]
+      [tubo, "TUBO", "Do contro do, {NOME}. Ti a sinistra, mi a destra. E no sta dirghe a nissun che te go dà una man!"],
+      [nm, d[:mulo], "Noi te fazemo el tifo! No podemo lotar: gavemo el certificato medico."],
+      [nf, d[:mula], "Dai {NOME}! ...Intanto noi demo un'ociada al baul. Cussì, per sicureza."]
     ])
     return false if !pbConfirmMessage(_INTL("Te loti insieme a Tubo?"))
     return false if !lota_con_tubo
     ciacole([
-      [henry,   "MULO DE HENRY",   "Basta, basta! Tignìve el baul! Cioè... dove xe el baul?"],
+      [rm,  a[:mulo], "Basta, basta! Tignìve el baul! Cioè... dove xe el baul?"],
       [nil, nil, "Intanto che lotavi, el baul xe sparì. Per tera resta una striscia de naftalina bianca, che va su per la colina."],
+      [nf,  d[:mula], "Mi no go visto niente. E no go un caciavide in scarsela."],
+      [rf,  a[:mula], "Gnanca mi! ...Cossa te vardi? Xe la mia scarsela che lusi. Go el telefonin."],
       [cinghio, "MULO DE CINGHIO", "La siora ga dito 'portèmelo ala basilica, prima dela oto'. Picia, col bastòn. La ne ga dado anca una caramela al rabarbaro."],
       [tubo, "TUBO", "Rabarbaro. ...Orpo. ORPO. Mi so chi xe."],
-      [tubo, "TUBO", "No te lo digo. Se me sbaglio fazo una figura de... de foresto. Prima fa' el setimo bollo, dopo se vedemo su a Muggia Vecia."],
-      [cinghio, "MULO DE CINGHIO", "E noi? Ciapa questa e no sta dirghe a Cinghio che gavemo perso, dai."]
+      [tubo, "TUBO", "No te lo digo. Se me sbaglio fazo una figura de... de foresto. Prima fa' el setimo bollo, dopo se vedemo su a MUGGIA VECIA."],
+      [nm,  d[:mulo], "E noi scampemo, che el capo ne speta. Ciapa questa, dai, e no sta contar dele scarsele."]
     ])
     dai_ogeto(:HM04)
     dì("TUBO", _INTL("Forza. Bona per spostar i massi. O i bauli, a saverlo prima."))
@@ -426,12 +444,13 @@ module MuiaStoria
     amigo = NPCTrainer.new(TUBO_NOME, TUBO_TIPO)
     st = (TUBO_STARTER[$game_variables[VAR_STARTER]] || TUBO_STARTER[2])[2]
     [[:ARCANINE, 0], [:MAGNEZONE, -1], [st, 0]].each { |sp, l| amigo.party.push(fa_pokemon(sp, max + l, amigo)) }
-    un  = NPCTrainer.new(_INTL("Mulo de Cinghio"), :BIKER)
-    do_ = NPCTrainer.new(_INTL("Mulo de Henry"), :ROCKER)
+    # do rivali: tuti e do dela squadra che no te ga scelto
+    un  = NPCTrainer.new(_INTL(in_lota(altra[:mulo])), altra[:tipo_mulo])
+    do_ = NPCTrainer.new(_INTL(in_lota(altra[:mula])), altra[:tipo_mulo])
     [[:PILOSWINE, 0], [:TAUROS, 1], [:GRUMPIG, 1]].each { |sp, l| un.party.push(fa_pokemon(sp, max + l, un)) }
     [[:SCRAFTY, 0], [:EXPLOUD, 1], [:TOXICROAK, 1]].each { |sp, l| do_.party.push(fa_pokemon(sp, max + l, do_)) }
-    un.lose_text  = _INTL("Cinghio me copa...")
-    do_.lose_text = _INTL("Henry no me ofri più niente...")
+    un.lose_text  = _INTL("El capo me copa...")
+    do_.lose_text = _INTL("Mi vardavo el baul, no la lota!")
     prima = $PokemonGlobal.partner
     $PokemonGlobal.partner = [TUBO_TIPO, TUBO_NOME, amigo.id, amigo.party]
     begin
@@ -469,6 +488,9 @@ module MuiaStoria
       [nona, "NONA GIGIA", "Savevo? Ghe iero, mona! Te son nato in ambulanza davanti al Burlo, e la prima roba che te ga visto xe el mio muso."],
       [nona, "NONA GIGIA", "E sa cossa? Mia mama iera de Capodistria. E el pare de Pochibori de Servola. A Muia semo tuti foresti, picio: qualchedun xe solo rivà prima."],
       [nil, nil, "Tubo no disi niente. El se sofia el naso cola maniga. \"Xe la bora\", el disi. No tira un fil de vento."],
+      [tubo, "TUBO", "Speta. Ma le pietre dela Copa xe... una balina de vetro e un tapo de Campari?"],
+      [nona, "NONA GIGIA", "Cossa?! Orpo! In te la piazza, co le do bande se barufava per el baul! I me le ga gratade soto el naso!"],
+      [nona, "NONA GIGIA", "Speremo che i le dopri come fermacarte. Mia nona diseva che quele do, messe vizin al mar, sveia chi che dormi."],
       [nona, "NONA GIGIA", "La Copa la torna in piazza el giorno che le oto compagnie se senta a una tavola sola. {NOME}, ti te le ga conossude tute: portimele."],
       [tubo, "TUBO", "Ghe penso mi ale careghe. Ti pensa al otavo bollo."]
     ])
@@ -499,6 +521,8 @@ module MuiaStoria
       [sindaco, "SINDACO POCHIBORI", "La pol cavar solo un sindaco novo. E mi no go nissuna voia de perder, savè?"],
       [tubo,    "TUBO",    "Go fato anca mi i miei oto bolli, de scondon. Son foresto regolamentar! E i me ga ciolto in te i Super 4."],
       [tubo,    "TUBO",    "Al Castel no te farò la multa, {NOME}. Te farò veder chi che xe el meio foresto de Muia."],
+      [nil, nil, "In fondo ala tavola CINGHIO e HENRY se dà la man. \"Pase! Niente più pietre!\" Drio la schena i tien tuti e do i dedi incrosai."],
+      [nil, nil, "Una goza de piova casca su metà tavola. Su l'altra metà, sol. Nissun ghe bada: a Muia el tempo xe sempre stà cussì."],
       [nona,    "NONA GIGIA", "Magna, prima. Al Castel no se va cola panza svoda."]
     ])
     pbMEPlay("Pkmn healing") rescue nil
@@ -574,14 +598,14 @@ module MuiaStoria
   # Un colpo de telefono in più dopo ogni bollo: dove che xe el casin.
   # [bolli] => [capitolo che ga de esser za fato, chi, frase]
   TELEFONADE_COPA = {
-    1 => [nil, "SIORA ORNELLA", "Xe la Ornella! Prima de tuto vien in piazza, subito. In Comun xe sucesso un disastro. No, no xe Pochibori. Pezo."],
-    2 => [:copa_sparida, "PESCADOR", "Pronto? Me ga dà el numero la Ornella. Al Mandracchio gavemo tirà su una roba. Vien a veder, e no sta dirghe a Tubo."],
-    3 => [:baseto, "CAPO CANTIER", "Son el capo cantier de Largo Caduti. Qua xe un buso, una piera e do Machop in siopero. Te servi lavor?"],
-    4 => [:foto, "MARINAIO", "Mulo, el Delfin Verde xe piantà al Molo dei Bersaglieri. Qualcossa lo tien soto. Qualcossa de grando."],
-    5 => [:elica, "SIORA ORNELLA", "Go trovà la pagina del'Anagrafe. Vien in piazza. ...No xe quel che pensavo. Xe pezo."],
-    6 => [:volo, "SIORA ORNELLA", "Tubo gira col capuz in Via Roma, i disi. E in Piazza dela Repubblica le bande se barufa per un baul."],
-    7 => [:bande, "TUBO", "Son Tubo. Vien su a Muggia Vecia, ala basilica. Mi no go cuor de andar solo. Se te lo conti in giro nego tuto."],
-    8 => [:basilica, "TUBO", "Prima del Castel passa in piazza. Go messo zo quarantaoto careghe. A MAN."]
+    1 => [nil, "SIORA ORNELLA", "Xe la Ornella! Prima de tuto vien in PIAZZA MARCONI, subito. In Comun xe sucesso un disastro. No, no xe Pochibori. Pezo."],
+    2 => [:copa_sparida, "PESCADOR", "Pronto? Me ga dà el numero la Ornella. Al MANDRACCHIO gavemo tirà su una roba. Vien a veder, e no sta dirghe a Tubo."],
+    3 => [:baseto, "CAPO CANTIER", "Son el capo cantier de LARGO CADUTI. Qua xe un buso, una piera e do Machop in siopero. Te servi lavor?"],
+    4 => [:foto, "MARINAIO", "Mulo, el Delfin Verde xe piantà al MOLO DEI BERSAGLIERI. Qualcossa lo tien soto. Qualcossa de grando."],
+    5 => [:elica, "SIORA ORNELLA", "Go trovà la pagina del'Anagrafe. Vien in PIAZZA MARCONI. ...No xe quel che pensavo. Xe pezo."],
+    6 => [:volo, "SIORA ORNELLA", "Tubo gira col capuz in VIA ROMA, i disi. E in PIAZZA DELA REPUBBLICA le bande se barufa per un baul."],
+    7 => [:bande, "TUBO", "Son Tubo. Vien su a MUGGIA VECIA, ala basilica. Mi no go cuor de andar solo. Se te lo conti in giro nego tuto."],
+    8 => [:basilica, "TUBO", "Prima del Castel passa in PIAZZA MARCONI. Go messo zo quarantaoto careghe. A MAN."]
   }
 
   class << self
@@ -595,6 +619,13 @@ module MuiaStoria
       pbSEPlay("Battle recall") rescue nil
       pbMessage(_INTL("Drin drin! Ancora el telefonin!"))
       dì(chi, _INTL(frase))
+      pbMessage(_INTL("Clic."))
+      return if medaje != 7 || !squadra
+      pbWait(0.5)
+      pbSEPlay("Battle recall") rescue nil
+      pbMessage(_INTL("Drin drin! E tre!"))
+      dì(mia[:capo], _INTL("Pronto? Son mi. Tuto a posto! Cussì, volevo dirte che xe tuto a posto."))
+      dì(mia[:capo], _INTL("NO STA VARDAR EL MAR! ...Ciao!"))
       pbMessage(_INTL("Clic."))
     end
   end

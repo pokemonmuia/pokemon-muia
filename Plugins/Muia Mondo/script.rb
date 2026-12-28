@@ -141,6 +141,31 @@ module MuiaMondo
     [956, 76, 45, 10, :BLACKBELT,  "Nino",    [:MACHOP, :TYROGUE, :MANKEY],
      "Pina me ga alenà: prima de ela te ga de passar de mi! Zento flessioni e una lota.",
      "Va', che Pina te speta.", [7, 7]],
+    # --- Vie che prima iera vode (ID 2350-2357) ---
+    [2350, 77, 30, 10, :SAILOR, "Marinaio Ezio", [:KRABBY, :WINGULL],
+     "Per passar sul mio pontil se paga l'ormegio. O se lota. De solito i lota.",
+     "Va ben, ormegio gratis. Ma no sta lassar la cana in giro.", [7, 0]],
+    [2351, 79, 41, 36, :FISHERMAN, "Pescador Nereo", [:MAGIKARP, :GOLDEEN],
+     "Son qua de tre ore e go ciapà solo un stival. Dame almeno una lota!",
+     "Bon. El stival iera più fortunà de mi.", [7, 0]],
+    [2352, 99, 17, 3, :SUPERNERD, "Primo dela clase", [:ABRA, :NATU],
+     "Go studià tute le debolezze a memoria! La tua se vedi za in fazza.",
+     "Questa no iera sul libro...", [7, 0]],
+    [2353, 103, 16, 4, :BIKER, "Willy", [:KOFFING, :PONYTA],
+     "Go el motorin in ofizina, cussì son nervoso. Molila de vardarme e lota!",
+     "Desso son nervoso e go anca perso.", [7, 0]],
+    [2354, 104, 9, 45, :LADY, "Siora Contessa", [:SKITTY, :SNUBBULL],
+     "Mi no loto con chi che ga le scarpe sporche. ...Bon, per ogi fazo eccezion.",
+     "I mii Pokémon xe de raza. No i xe abituai a perder, poveri.", [7, 0]],
+    [2355, 107, 8, 27, :CRUSHGIRL, "Vanda", [:MACHOP, :MEDITITE],
+     "Sul campeto comando mi! Chi perdi va a cior el balon in strada.",
+     "Va ben, vado mi a cior el balon.", [7, 0]],
+    [2356, 110, 8, 29, :RUINMANIAC, "Scavador Ottone", [:SANDSHREW, :GEODUDE],
+     "Sto zercando i Romani. Go trovà do bulloni e una forchetta. E desso ti!",
+     "Torno a scavar. Forsi soto la forchetta ghe xe el cortel.", [7, 0]],
+    [2357, 109, 8, 37, :PICNICKER, "Marisa", [:SENTRET, :ODDISH],
+     "Me go sentà sul erba un momento solo. Iera le nove de matina. Lotemo, che me sveio!",
+     "Son sveia. Pecà.", [7, 0]],
     # --- In mar tra le isole (035_Mar.rb): nodadori e gente sui banchi de sabia ---
     [2001, 165, 21, 29, :SWIMMER2_M, "Dario", [:STARYU, :KRABBY, :HORSEA],
      "Te son vignù fin qua nodando? Bravo. Mi son partì de Punta Oltra e no me ricordo più perché.",
@@ -229,7 +254,7 @@ module MuiaMondo
     elsif $game_variables[27] < 7
       pbMessage(_INTL("BANDITOR: Per via dela sfilata Via Roma xe transennada. Siora Ornella del Comun xe in Bar de Zuppo, e Tubo fa el posto de bloco in cima a Calle Puccini."))
     elsif batù?(SINDACO[0], LEGA_MAPA)
-      pbMessage(_INTL("BANDITOR: Viva el novo sindaco de Muia! Viva! E el Delfin Verde xe pronto in Molo dei Bersaglieri!"))
+      pbMessage(_INTL("BANDITOR: {1}", _INTL(MuiaStoria.dove_andar)))
     else
       pbMessage(_INTL("BANDITOR: {1}", CONSIGLI[[$player.badge_count, 8].min]))
       pbMessage(_INTL("BANDITOR: Se te ga i pokemon strachi, le vecie de Muia te li cura. Per comprar roba ghe xe el tabachin qua de fronte."))
@@ -428,7 +453,7 @@ module MuiaMondo
   def self.sindaco
     id, _x, _y, tipo, nome, squadra, prima, dopo = SINDACO
     if batù?(id, LEGA_MAPA)
-      pbMessage(_INTL("{1}: Desso el sindaco de Muia te son ti. Trieste te speta, se te vol tornar.", nome))
+      pbMessage(_INTL("{1}: {2}", nome, _INTL(MuiaStoria.pochibori_al_castel)))
       return
     end
     if !lega_verta? || !LEGA.all? { |a| batù?(a[0], LEGA_MAPA) }
@@ -443,10 +468,11 @@ module MuiaMondo
       segna_batù(id)
       pbMessage(_INTL("{1}: Va ben, va ben. Muia xe tua.", nome))
       pbMessage(_INTL("DEI IAN: Te ghe la ga fata! Te son el novo sindaco de Muia!"))
-      pbMessage(_INTL("SINDACO POCHIBORI: Firma qua... e qua. L'ordinanza xe tua: el Delfin Verde te speta in Molo dei Bersaglieri."))
+      pbMessage(_INTL("SINDACO POCHIBORI: Ma no xe finida. Un sindaco no xe sindaco fin che no el se senta su la carega. Te speto in COMUN, in PIAZZA MARCONI."))
+      pbMessage(_INTL("SINDACO POCHIBORI: Porta una pena. Anzi, do. E un panin, che la fila xe longa."))
       MuiaStoria.aggiorna rescue nil
       pbHallOfFameEntry
-      pbMessage(_INTL("Desso te pol tornar a Trieste col Delfin Verde... o restar a Muia quanto che te vol."))
+      pbMessage(_INTL("Va' in COMUN, in PIAZZA MARCONI: la carega de sindaco xe tua."))
     end
   end
 end

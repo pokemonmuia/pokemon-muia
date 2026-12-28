@@ -66,23 +66,21 @@ module MuiaStoria
   VAR_BOLLI_VISTI = 32
   MAPA_PACCO_FORA = 110
 
+  # Qua solo i complimenti: dove andar lo disi la seconda ciamada (031_Copa.rb)
   TELEFONADE = [
     nil,
     [["SINDACO POCHIBORI", "Pronto? Xe el sindaco. Go savù che te ga batù Bepi dela Bora. Fortuna, sicuro."],
-     ["SINDACO POCHIBORI", "Desso te toca Nives dele Bellezze Naturali, su la sua isola. Va' al Molo dei Bersaglieri: el Delfin Verde te porta. A le isole, no a Trieste! E ocio: col secondo bollo se verzi anca la strada per Muggia Vecia, su in colina."]],
+     ["SINDACO POCHIBORI", "Col primo bollo el Delfin Verde te porta su le isole. A le isole, no a Trieste! Ma prima scolta chi che te ciama desso, che qua xe un casin."]],
     [["SINDACO POCHIBORI", "Do bolli? Ciò, no xe che te me diventi simpatico, eh."],
-     ["SINDACO POCHIBORI", "Marieta te speta su l'Isola Lampo, tra scintile e tralici. Monta sul Delfin Verde. E go sentì che Tubo xe in giro col bloco dele multe..."]],
+     ["SINDACO POCHIBORI", "Go fato verzer la strada per Muggia Vecia, su in colina. E go sentì che Tubo xe in giro col bloco dele multe..."]],
     [["DEI IAN", "Pronto, xe Dei ian! Tre bolli! In piazza no se parla d'altro. La siora del tabachin ga anca scomesso su de ti."],
-     ["DEI IAN", "Nane del Brivido xe su la sua isola, che xe tuta un giazaio. Vestite pesante! E al molo C. Colombo i pescadori desso te lassa passar."]],
+     ["DEI IAN", "E al molo C. Colombo i pescadori desso te lassa passar."]],
     [["SINDACO POCHIBORI", "Quatro bolli. Metà strada. A metà strada, de solito, i foresti torna indrio. Ti?"],
-     ["SINDACO POCHIBORI", "Gigi te speta su l'Isola Mandrioi. Salutime i fantasmi. Ah, e la corda sule scale del Castel i la ga tolta."]],
-    [["SIORA ORNELLA", "Xe la Ornella del Comun. Go dovù zontar una pagina al tuo Libreto: i timbri no ghe stava più!"],
-     ["SIORA ORNELLA", "Toni te speta su l'Isola Ongia, soto el vulcan. El disi che là el spritz se scalda subito. Va' prima che el ghe ne bevi un altro."]],
-    [["SINDACO POCHIBORI", "Sie bolli... Go fato rifar la serada dela porta del Comun. Cussì, per sicureza."],
-     ["SINDACO POCHIBORI", "Licia te speta su l'Isola Trottola. Ela sa za che te rivi: la lo ga visto nele carte. Mi inveze no lo gavevo previsto."]],
-    [["DEI IAN", "Sete bolli! Mulo, te son una leggenda. Al bar i ga za fato el panin col tuo nome: el 'Foresto', con persuto e cren."],
-     ["DEI IAN", "L'ultima xe Pina, su l'Isola Bulli e Pupe. La fa zento flessioni prima de colazion. Ocio."]],
-    [["SINDACO POCHIBORI", "...Oto bolli. Va ben. Te speto al Castel. I Super 4 xe pronti. Anca Tubo, che el se ga stirà la divisa."],
+     ["SINDACO POCHIBORI", "...Lo savevo. Bon, la corda sule scale del Castel i la ga tolta."]],
+    [["SIORA ORNELLA", "Xe la Ornella del Comun. Go dovù zontar una pagina al tuo Libreto: i timbri no ghe stava più!"]],
+    [["SINDACO POCHIBORI", "Sie bolli... Go fato rifar la serada dela porta del Comun. Cussì, per sicureza."]],
+    [["DEI IAN", "Sete bolli! Mulo, te son una leggenda. Al bar i ga za fato el panin col tuo nome: el 'Foresto', con persuto e cren."]],
+    [["SINDACO POCHIBORI", "...Oto bolli. Va ben. Te speto al CASTEL. I Super 4 xe pronti. Anca Tubo, che el se ga stirà la divisa."],
      ["SINDACO POCHIBORI", "E se te me bati... l'ordinanza la firmi ti. Ma no te me baterà. Credo. Spero."]]
   ]
 

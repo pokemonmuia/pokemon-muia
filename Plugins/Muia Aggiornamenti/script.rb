@@ -411,6 +411,16 @@ SaveData.register_conversion(:muia_2_37_isolete) do
   end
 end
 
+# 2.38: le squadre de Cinghio e Henry, mape de fora e interni sistemai: le mape
+# salvade va rifate.
+SaveData.register_conversion(:muia_2_38_squadre) do
+  game_version "2.38"
+  display_title "2.38: le do squadre"
+  to_value :global_metadata do |global|
+    global.safesave = true
+  end
+end
+
 #===============================================================================
 # 1.74: la versione nel menu de pausa (dala 1.76 in alto a sinistra)
 #===============================================================================

@@ -74,12 +74,16 @@ module MuiaVolo
     return true
   end
 
+  # Mape de chiusura ai bordi (piante, scoi, coni): se le vedi, ma no se ghe va
+  BORDI = (182..193)
+
   # Casela sotto el zogador dove se pol caminar?
   def self.puo_aterar?
     x = $game_player.x
     y = $game_player.y
     mapa = $game_map
     return false if !mapa.valid?(x, y)
+    return false if BORDI.include?(mapa.map_id)
     return false if defined?(MuiaMar) && MuiaMar.serada?(mapa.map_id)
     tag = $game_player.pbTerrainTag
     return false if tag.can_surf || tag.waterfall || tag.waterfall_crest || tag.ledge

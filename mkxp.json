@@ -140,6 +140,12 @@
     //
     "subImageFix": true,
 
+    // Bordi lisci per le figure ingrandie o rimpicinide (serve ala scena del
+    // risveglio, Plugins/Muia Storia/040_Risveglio.rb).
+    //
+    "bitmapSmoothScaling": 1,
+    "bitmapSmoothScalingDown": 1,
+
     // Sync screen redraws to the monitor refresh rate, to reduce screen
     // tearing.
     //

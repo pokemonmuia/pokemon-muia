@@ -65,8 +65,15 @@ Location = Molo dei Bersaglieri (Map022), CONTROLOR del Delfin Verde, dopo el si
 2. In golfo, al tramonto: Tubo in vintido ani no xe mai montà in barca. El te conta de quela sera a Punta Molo, co te son andà a zercarlo.
 3. Davanti a Trieste, de note: "Chi smonta?" Sul Castel de Muia le oto compagnie scrivi TORNA CASA coi lumini. MORALE: "De dove che te son no xe dove che te nassi. Xe dove che, se te manchi, i te tien la carega." Nissun smonta (anca se te scegli "Smonto", Argo te tien la manega) e el Delfin torna indrio.
 4. Festa al molo: Ornella scrivi in te el registro "Tubo. Nato a Trieste. De Muia." e la stessa riga per ti. Tubo no te ciama più foresto: "Amigo."
-5. Titoli, "FIN.", e dopo i titoli el gancio per el secondo zogo: le Cope xe do, una de Muia e una de Trieste, e fin che le xe al suo posto LEI dormi. I ga ciolto la seconda, Trieste se distuda, dal Carso vien su un'ombra coi oci che lusi. "La storia continua de l'altra parte del golfo."
+5. El Sindaco te nomina Citadin onorario de Muia. Titoli, "FIN." e zogo libero.
 Dopo: Tubo e Argo resta sul molo, se zoga liberi a Muia e se pol rifar el giro col controlor.
+
+### LE SQUADRE DE CINGHIO E HENRY (FATTA, 2.38, plugin Muia Storia/037-042)
+1. Al Mandracchio, subito dopo la piaza, Cinghio (squadra blu, Kyogre) e Henry (squadra rossa, Groudon) i se peta. Te scegli con chi star, per sempre.
+2. Dopo de quel te incontri i rivali su posti de passagio obligai, soli o in do. I compagni in giro (massimo tre al giorno) te cura o te regala qualcossa.
+3. Finida la Lega te son sindaco per un giorno: bolete, fila in Comun, po' el ziel se dividi e la marea vien su.
+4. Con Surf (o col canoto a forma de Lapras) te rivi sul isoloto: ti e el tuo capo contro quel'altro. Le do bestie se sveia, resta quela dela tua squadra e te la pol ciapar. El capo te regala la Master Ball e la pietra.
+5. El mar torna zo, i do capi fa pase, e parti el final "Torna casa".
 
 ### ROBE DE CONTORNO
 - Mapa de Muia: tolta (1.54), la mama no la dà più: tuti sa come che xe fata Muia.

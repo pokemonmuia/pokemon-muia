@@ -13,11 +13,11 @@ module MuiaStoria
 
   # Interni: [mapa, x de entrada, y de entrada, x porta de uscida, y porta de uscida]
   INTERNI = {
-    123 => [3, 8, 3, 9],
-    124 => [6, 7, 6, 8],
-    125 => [4, 7, 4, 8],
-    126 => [5, 10, 5, 11],
-    127 => [6, 9, 6, 10]
+    123 => [3, 7, 3, 8],
+    124 => [6, 6, 6, 7],
+    125 => [4, 6, 4, 7],
+    126 => [5, 9, 5, 10],
+    127 => [6, 8, 6, 9]
   }
 
   # Personagi dentro le case: chiave => [interno, [[x, y, grafica, dir, [frasi], regalo], ...]]

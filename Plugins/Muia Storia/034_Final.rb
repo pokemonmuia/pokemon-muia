@@ -6,7 +6,7 @@
 #   3. Davanti a Trieste, de note: "Chi smonta?" Nissun. Sul Castel i lumini
 #      dele oto compagnie scrivi TORNA CASA, e el Delfin gira indrio.
 #   4. De novo al molo: la riga nova in te el registro del'Anagrafe.
-#   5. Titoli, e dopo i titoli Punta Molo de note: le luci de Trieste se distuda.
+#   5. Titoli, e po' zogo libero.
 #
 # Le figure xe Graphics/Pictures/final_*.png (512x384, zontade una sora l'altra).
 # Dopo el final Tubo e Argo resta sul molo. Eventi 1765-1769 e 1773-1779, mapa 22.
@@ -309,7 +309,6 @@ module MuiaStoria
   #-----------------------------------------------------------------------------
   def self.finale
     pbBGMFade(1.0) rescue nil
-    final_ordinanza if !$game_switches[SW_FINAL]
     final_saludi
     f = nil
     pbFadeOutIn { f = MuiaFinal.new }
@@ -327,7 +326,6 @@ module MuiaStoria
       f.nero(true, 1.5)
       $game_switches[SW_FINAL] = true   # de qua in avanti el final xe visto
       final_titoli(f)
-      final_dopo_titoli(f)
       final_cava_festa
       f.nero(true, 0.1)
       f.nero(false, 1.0)
@@ -338,20 +336,10 @@ module MuiaStoria
     $game_map.autoplay rescue nil
   end
 
-  def self.final_ordinanza
-    if scena_fata?(:tavolada)
-      pbMessage(_INTL("Prima de partir te firmi el primo ato de sindaco: l'ordinanza sui foresti xe cavada. In fondo al folio: \"A Muia semo tuti foresti. Qualchedun xe solo rivà prima.\""))
-    else
-      # Chi che iera za sindaco prima dela storia dela Copa: la conta in do righe
-      pbMessage(_INTL("(Intanto che te bativi capipalestra e Super 4, a Muia xe nate anca altre robe: la Copa sparida e ritrovada, Tubo scoverto foresto anca lu, nato a Trieste, e el suo can Argo perso e trovà.)"))
-      pbMessage(_INTL("Prima de partir te firmi el primo ato de sindaco: l'ordinanza sui foresti xe cavada."))
-    end
-  end
-
   def self.final_saludi
     pbMessage(_INTL("Su la passerela, una vose conossuda..."))
     dì("DEI IAN", _INTL("Speta! SPETA! Te va via cussì, senza saludar?"))
-    dì("DEI IAN", _INTL("Te son rivà foresto e te va via sindaco. A Muia no se la dismentigherà più nissun."))
+    dì("DEI IAN", _INTL("Te son rivà foresto e te va via dopo gaver fato el sindaco e fermà el mar. A Muia no se la dismentigherà più nissun."))
     dì("SINDACO POCHIBORI", _INTL("Ricordite: el Delfin Verde va e vien. E a Muia un caffè per ti se trova sempre."))
     dì("SINDACO POCHIBORI", _INTL("...Ma paghilo, eh."))
     dì("CONTROLOR", _INTL("Ultima ciamada per Trieste! Se parti!"))
@@ -452,7 +440,7 @@ module MuiaStoria
     f.movi(:luci, :opacity, 255, 4.0)
     f.speta(1.5)
     f.di(nil, "Po' se impiza una luce. Po' diese. Po' tute.")
-    f.di(nil, "Sora le mure del Castel xe le oto compagnie, tute in fila, ognuna coi suoi lumini. I sta scrivendo una roba.")
+    f.di(nil, "Sora le mure del Castel xe le oto compagnie, tute in fila, ognuna coi suoi lumini. E in fondo le do bande de Cinghio e Henry. Quei de Henry se distuda per primi: i ga doprà i zerini del bar.")
     f.musica("Hall of Fame", 90)
     f.movi(:luci, :opacity, 130, 3.0)
     f[:tera].tone = Tone.new(-40, -40, -30)   # cussì la scrita se lezi meio
@@ -526,6 +514,8 @@ module MuiaStoria
       [ornella, "SIORA ORNELLA", "E go scrito do righe nove. Lezi ti, Tubo, che mi no go i ociai. ...Va ben, li go. Ma lezi ti."],
       [tubo,    "TUBO",  "\"Tubo. Nato a Trieste. De Muia.\""],
       [tubo,    "TUBO",  "\"{NOME}. Vien de Trieste. De Muia.\""],
+      [sindaco, "SINDACO POCHIBORI", "Un momento, che son sindaco ancora mi. Per i poteri che me dà la lege, e per quei che me son ciolto da solo, te nomino CITADIN ONORARIO DE MUIA!"],
+      [sindaco, "SINDACO POCHIBORI", "No te speta gnente, eh. No xe bori, no xe parchegio. Però desso, co te se lamenti, te ga ragion."],
       [nil, nil, "Nissun disi niente. Anca la bora se ferma un momento a scoltar."],
       [sindaco, "SINDACO POCHIBORI", "Go controlà. Xe tuto in regola. Purtropo xe anca bel."],
       [nona,    "NONA GIGIA", "Foresti se riva, picio. De Muia se diventa. E desso tuti a tavola, che la jota no speta nissun!"],
@@ -533,7 +523,8 @@ module MuiaStoria
       [tubo,    "TUBO",  "No. Speta. Go zercà un'altra parola per tuta la storia, e la iera cussì curta."],
       [tubo,    "TUBO",  "Amigo."]
     ])
-    pbMEPlay("Pkmn healing") rescue nil
+    pbMEPlay("Key item get") rescue nil
+    pbMessage(_INTL("{1} xe CITADIN ONORARIO DE MUIA!", $player.name))
     $player.heal_party
   end
 
@@ -597,74 +588,5 @@ module MuiaStoria
     f.musica(nil)
     f.nero(true, 2.0)
     f.speta(1.5)
-  end
-
-  #-----------------------------------------------------------------------------
-  # Dopo i titoli: Punta Molo, quela note
-  #-----------------------------------------------------------------------------
-  def self.final_dopo_titoli(f)
-    f.figura(:ciel, "ciel_note", 0, 0, 1)
-    f.figura(:lei, "ombra", 0, 150, 10)
-    f.figura(:oci, "oci", 0, -14, 11, 0)
-    f.figura(:tera, "trieste", 0, 0, 20)
-    (1..6).each { |i| f.figura(:"luci#{i}", "trieste_luci#{i}", 0, 0, 21) }
-    f.corente = 0
-    f.mar("mar_note")
-    f.figura(:molo, "molo", 0, 200, 40)
-    { tubo: [236, 6], nona: [190, 6], argo: [274, 6] }.each do |k, (x, dir)|
-      f.passegero(k, { tubo: TUBO_GRAFICA, nona: "trainer_ELITEFOUR_Agatha", argo: "Muia Growlithe" }[k])
-      f.varda(k, dir)
-      f[k].x = x
-      f[k].y = 220 - f[k].src_rect.height
-    end
-    f.nero(false, 2.0)
-    f.di(nil, "Quela note, co la festa xe finida...")
-    f.varda(:tubo, 4)
-    f.di("NONA GIGIA", "Picio. In te el baseto dela Copa xe un fondo dopio. Drento xe un bilieto del '54. No te lo go mai dito.")
-    f.di("TUBO", "Nona. Basta segreti. Go una certa età.")
-    f.di("NONA GIGIA", "Lezi.")
-    f.di("TUBO", "\"Le Cope xe do. Una la tien Muia. Una la tien Trieste.\"")
-    f.di("TUBO", "\"Fin che le xe tute e do al suo posto... LEI dormi.\"")
-    f.di("TUBO", "...Lei chi?")
-    GameData::Species.play_cry(:GROWLITHE, 90, 80) rescue nil
-    f.di(nil, "Argo ringa verso el mar.")
-    f.varda(:tubo, 6)
-    f.son("Anim/PRSFX- Ominous Wind", 80, 80)
-    f.speta(1.2)
-    # Trieste se distuda, un toco ala volta
-    [6, 1, 5, 2, 4, 3].each_with_index do |n, i|
-      f.son("Battle ball drop", 90, 60 - (i * 3))
-      f.cava(:"luci#{n}")
-      buio = (i + 1) * 20
-      f[:tera].tone = Tone.new(-buio, -buio, -buio)
-      f.speta(i < 4 ? 0.7 : 1.1)
-    end
-    f.di("TUBO", "Trieste... se ga distudà.")
-    f.di("NONA GIGIA", "I ga ciolto la seconda.")
-    f.son("Anim/Earth3", 100, 70)
-    f.trema(4, 3.5)
-    f.movi(:lei, :y, -14, 3.5)
-    f.speta(3.8)
-    f.movi(:oci, :opacity, 255, 0.25)
-    GameData::Species.play_cry(:LUGIA, 100, 50) rescue nil
-    f.speta(2.2)
-    f.varda(:tubo, 2)
-    f.di("TUBO", "{NOME}...")
-    f.di("TUBO", "...el Delfin Verde, a che ora parti?")
-    f.son("Vs flash", 100, 80)
-    f[:nero].opacity = 255
-    f.speta(1.5)
-    f.cava(*f.ciavi)
-    b = Bitmap.new(Graphics.width, 80)
-    pbSetSystemFont(b)
-    pbDrawTextPositions(b, [[_INTL("La storia continua"), b.width / 2, 4, :center, Color.new(248, 248, 248), Color.new(60, 60, 90)],
-                            [_INTL("DE L'ALTRA PARTE DEL GOLFO"), b.width / 2, 40, :center, Color.new(255, 222, 120), Color.new(90, 60, 20)]])
-    f.figura(:fin, b, 0, 150, 950, 0)
-    f.musica("Title", 90)
-    f.movi(:fin, :opacity, 255, 1.5)
-    f.speta(6.0)
-    f.movi(:fin, :opacity, 0, 1.5)
-    f.musica(nil)
-    f.speta(1.8)
   end
 end

@@ -183,10 +183,10 @@ module MuiaStoria
     elsif !sindaco_batù?
       dì("DEI IAN", _INTL("Oto bolli! Desso va' su al Castel: i Super 4 e el sindaco te speta. Mi fazo el tifo per ti!"))
     elsif $game_switches[SW_FINAL]
-      dì("DEI IAN", _INTL("Oh, varda chi che xe restà! E desso, sindaco, Muia xe tuta tua: gira, zoga, magna. No te ga più nissuna scusa per andar via."))
+      dì("DEI IAN", _INTL("Oh, varda chi che xe restà! E desso Muia xe tuta tua: gira, zoga, magna. No te ga più nissuna scusa per andar via."))
       return
     else
-      dì("DEI IAN", _INTL("Sindaco! Ciò, ma te va via sul serio? El Delfin Verde xe in Molo dei Bersaglieri..."))
+      dì("DEI IAN", _INTL("Ciò, ma te va via sul serio? El Delfin Verde xe in Molo dei Bersaglieri..."))
       return
     end
     if t >= 7 && !$game_self_switches[[MAPA_PIAZZA, EV_DEI_IAN, "B"]]
@@ -262,18 +262,29 @@ module MuiaStoria
   end
 
   #-----------------------------------------------------------------------------
+  # Trieste se verzi co xe finida la storia dele pietre (chi ga za visto el final
+  # la ga sempre verta)
+  def self.trieste_verta?
+    return $game_switches[SW_FINAL] || leggendario?
+  end
+
   # Delfin Verde: el controlor al Molo dei Bersaglieri
   #-----------------------------------------------------------------------------
   # Fin che no te son sindaco no el te porta a Trieste, ma dopo el primo bollo el
   # te porta su le isole dele palestre (028_Isole.rb)
   def self.controlor
+    if marea?
+      dì("CONTROLOR", _INTL("El Delfin no parti: el ga paura. E mi anca. Le isole xe tute soto, e Trieste xe sconta drio la piova."))
+      dì("CONTROLOR", _INTL("Go visto Cinghio e Henry su un isoloto, in fondo a sinistra del molo. Ghe vol un Pokémon che sa SURF. O el pescador col canoto, al MANDRACCHIO."))
+      return
+    end
     if medaje >= 1
       dì("CONTROLOR", _INTL("Bilieti, prego! ...Ah, te son ti, mulo. Libreto ala man, te viagi gratis."))
       if !$game_self_switches[[MuiaIsole::PRIMA_ISOLA, 1801, "A"]] && medaje == 1
         dì("CONTROLOR", _INTL("A Trieste no te porto: ordinanza del sindaco Pochibori. Ma le isole dele compagnie xe roba de Muia, e là se pol!"))
         dì("CONTROLOR", _INTL("Ogni bollo che te ciapi, el Delfin riva un'isola più lontan. E mi te speto sul molo per tornar indrio."))
       end
-      if sindaco_batù?
+      if sindaco_batù? && trieste_verta?
         dove = pbMessage(_INTL("CONTROLOR: Dove andemo?"),
                          [_INTL("Su le isole"), _INTL("A Trieste"), _INTL("Resto qua")], 3)
         return if dove == 2
@@ -292,6 +303,10 @@ module MuiaStoria
       dì("CONTROLOR", _INTL("Te ga {1} bolli su oto. Torna quando te ga finì, che el Delfin no scampa.", medaje)) if trama >= 6
       return
     end
+    if !trieste_verta?
+      dì("CONTROLOR", _INTL("A Trieste? Prima ghe vol la firma del sindaco novo: va' in COMUN, in PIAZZA MARCONI."))
+      return
+    end
     if $game_switches[SW_FINAL]
       dì("CONTROLOR", _INTL("A Trieste? Ancora?! Siòr sindaco, l'ultima volta no xe smontà nissun."))
       if pbConfirmMessage(_INTL("Te vol rifar el giro del golfo con Tubo?"))
@@ -299,8 +314,8 @@ module MuiaStoria
       end
       return
     end
-    dì("CONTROLOR", _INTL("Siòr... sindaco?! Ma Lei xe el foresto! Cioè, l'ex foresto!"))
-    dì("CONTROLOR", _INTL("L'ordinanza la ga firmada Lei: el Delfin Verde xe pronto. Trieste ve speta!"))
+    dì("CONTROLOR", _INTL("Eco l'ex sindaco! Cioè, l'ex foresto! Cioè... no so più come ciamarte."))
+    dì("CONTROLOR", _INTL("L'ordinanza no xe più, el mar xe calmo: el Delfin Verde xe pronto. Trieste te speta!"))
     return if !pbConfirmMessage(_INTL("Te monti sul Delfin Verde per tornar a Trieste?"))
     finale
   end

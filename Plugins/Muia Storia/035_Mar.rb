@@ -94,7 +94,7 @@ module MuiaMar
   FRASI = {
     MAGIKARP:  "Un Magikarp salta fora de l'aqua! El te ga sbrufà tuto.",
     GOLDEEN:   "Un Goldeen fa un salto de balerina! El vol i aplausi.",
-    REMORAID:  "Un Remoraid ga ciapà la mira. Proprio su de ti!",
+    REMORAID:  "Un Remoraid ga ciapà la mira. Proprio su de ti! Po' el cambia idea.",
     LUVDISC:   "Un Luvdisc salta pien de amor. Ma el morsiga!",
     HORSEA:    "Un Horsea te spuda aqua in tel ocio!",
     CARVANHA:  "Un Carvanha salta coi denti de fora. El ga fame!",
@@ -103,10 +103,10 @@ module MuiaMar
     WAILMER:   "Un Wailmer te varda. Xe come una boa, ma rabiada.",
     TENTACOOL: "Un Tentacool! Ocio che el brusa!",
     SEEL:      "Un Seel bati le pinne. El sburta l'aqua verso de ti!",
-    SPHEAL:    "Un Spheal gira su se stesso come una bala. El te vien indosso!",
+    SPHEAL:    "Un Spheal gira su se stesso come una bala. E el te varda contento.",
     CHINCHOU:  "Un Chinchou impiza la luse. No el xe un fanal!",
     WINGULL:   "Un Wingull svola basso. El vol el tuo panin!",
-    BUIZEL:    "Un Buizel fa le corse coi motoscafi. Desso el vol farle con ti!",
+    BUIZEL:    "Un Buizel fa le corse coi motoscafi. E el vinzi sempre lu.",
     STARYU:    "Un Staryu brila a pel de aqua. El bati come un cuor!"
   }
 
@@ -357,7 +357,7 @@ module MuiaMar
                                                          { self: "A", through: true }]))
     end
     BESTIE.each do |id, m, x, y, specie, bolli|
-      next if m != map_id || !MuiaStoria.bestia_in_giro?(id)
+      next if m != map_id
       MuiaStoria.metti(map, evento_bestia(id, x, y, specie, bolli))
     end
     ZENTE.each do |id, m, x, y, chi|

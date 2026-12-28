@@ -621,3 +621,63 @@ MapPosition = 0,15,11
 Name = Largo de Punta Sotil
 Outdoor = true
 MapPosition = 0,15,11
+#-------------------------------
+[182]   # Bordo Zindis
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[183]   # Bordo Foschiatti
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[184]   # Bordo Rotatoria
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[185]   # Bordo Largo Caduti
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[186]   # Bordo Caliterna
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[187]   # Bordo D'Annunzio
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[188]   # Bordo Muggia Vecia 1
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[189]   # Bordo Muggia Vecia 2
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[190]   # Bordo Muggia Vecia 3
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[191]   # Bordo Castello
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[192]   # Bordo Porto San Rocco
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
+#-------------------------------
+[193]   # Bordo Valon
+Name = Muggia
+Outdoor = true
+MapPosition = 0,14,7
