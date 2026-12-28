@@ -499,6 +499,71 @@
         color: rgba(255, 255, 255, 0.85);
         box-sizing: border-box;
       }
+      /* Drento la console del sito: tasti e invito xe za de fora */
+      .in-console #controls {
+        display: none !important;
+      }
+      .in-console .center {
+        gap: 5vh;
+        padding: 10px;
+        justify-content: flex-start;
+        padding-top: 27vh;
+      }
+      .in-console #start-button .hint {
+        display: none;
+      }
+      .in-console #start-button .play {
+        font-size: clamp(17px, 7vh, 34px);
+        padding: 3vh 8vh 3vh 4.5vh;
+      }
+      .in-console #start-button #save-msg {
+        font-size: 13px;
+        margin-top: 0;
+      }
+      .in-console #save-tools {
+        bottom: 3vh;
+        gap: 6px;
+        padding: 0 8px;
+      }
+      .in-console #save-tools .row {
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+      .in-console #save-tools button {
+        font-size: clamp(11px, 3.6vh, 15px);
+        padding: 7px 10px;
+      }
+      .in-console #save-tools .note {
+        display: none;
+      }
+      @media (min-height: 430px) {
+        .in-console #save-tools .note {
+          display: block;
+        }
+      }
+      /* drento el zogo la bara sta in alto anca sul telefono: soto ghe xe i dialoghi */
+      .in-console body #bar.in-zogo {
+        top: 8px;
+        bottom: auto;
+        padding-top: 30px;
+      }
+      .in-console #splash-caption {
+        top: 4vh;
+      }
+      @media (max-height: 400px) {
+        .in-console #bar-icon {
+          transform: scale(0.7);
+          transform-origin: 50% 100%;
+        }
+        .in-console .muia-fondo {
+          padding: 6px;
+        }
+        .in-console .muia-panel {
+          font-size: 20px;
+          padding: 8px 10px 10px;
+        }
+      }
+
       .round.pressed,
       .pill.pressed {
         background: rgba(255, 255, 255, 0.5);
@@ -533,6 +598,51 @@
   </head>
   <body>
     <script>
+      // Dentro la console del sito (docs/index.html, docs/sito/sito.js): la
+      // pagina gira in un riquadro grando come el schermo, i tasti li ga la
+      // console. window.parent.muiaCornice xe el filo tra le do.
+      //   cornice -> zogo: window.muiaGioco { schicia, mola, volume, ferma, riprendi }
+      //   zogo -> cornice: muiaCornice { vivo, tasto, intiero, fora, daSola, volume }
+      (() => {
+        let cornice = null;
+        try {
+          cornice = (window.parent !== window && window.parent.muiaCornice) || null;
+        } catch (err) {
+          // riquadro de un altro sito: come se no ghe fussi
+        }
+        window.muiaCornice = cornice;
+        if (cornice === null) {
+          return;
+        }
+        document.documentElement.classList.add("in-console");
+        cornice.vivo();
+        // Tuto l'audio passa per un volume solo, che el boton dei suoni pol
+        // portar a zero senza fermar el motor.
+        const volumi = [];
+        let quanto = cornice.volume();
+        const Vero = window.AudioContext;
+        if (Vero) {
+          window.AudioContext = class extends Vero {
+            constructor(...a) {
+              super(...a);
+              const g = this.createGain();
+              g.gain.value = quanto;
+              g.connect(super.destination);
+              volumi.push(g);
+              this.muiaVolume = g;
+            }
+            get destination() {
+              return this.muiaVolume ?? super.destination;
+            }
+          };
+        }
+        window.muiaVolume = (v) => {
+          quanto = v;
+          volumi.forEach((g) => (g.gain.value = v));
+        };
+      })();
+    </script>
+    <script>
       // Programma in background (sw.js): dà al motore le intestazioni COOP/COEP
       // che gli servono e tiene una copia della pagina per l'uso senza rete.
       (() => {
@@ -554,11 +664,18 @@
             if (window.crossOriginIsolated !== false) {
               return;
             }
+            // Nela console de solito la xe za isolada; se dopo una ricarica no
+            // la xe ancora, el zogo se verzi da solo a pagina intiera.
             let ricariche = 0;
             try {
               ricariche = Number(sessionStorage.getItem("muia-sw-ricariche") || 0);
             } catch (err) {
               // sessionStorage non disponibile: si va avanti senza contare
+            }
+            if (window.muiaCornice && ricariche >= 2) {
+              sessionStorage.removeItem("muia-sw-ricariche");
+              window.muiaCornice.daSola();
+              return;
             }
             if (ricariche >= 3) {
               return; // non girare all'infinito se qualcosa non va

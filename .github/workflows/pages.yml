@@ -295,7 +295,7 @@ jobs:
           retention-days: 3
 
   build:
-    needs: [gioco, prova-componenti]
+    needs: [versione, gioco, prova-componenti]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     defaults:
@@ -304,8 +304,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.versione.outputs.sha || github.sha }}
           sparse-checkout: |
             docs
+            Strumenti
           sparse-checkout-cone-mode: true
       - uses: ruby/setup-ruby@v1
         with:
@@ -315,6 +317,10 @@ jobs:
       - run: bundle exec jekyll build --destination _site
         env:
           JEKYLL_ENV: production
+      # Le News del sito: le ultime 5 versioni descritte nel README
+      - name: Prepara le News
+        continue-on-error: true
+        run: python3 ../Strumenti/novita.py _site/novita.json
       - name: Aggiunge il gioco in /gioca/
         if: needs.gioco.result == 'success'
         uses: actions/download-artifact@v4

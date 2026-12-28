@@ -92,14 +92,42 @@ const direzioniCroce = (v: number | undefined): BotonPad[] => {
   return Math.abs(i - Math.round(i)) < 0.15 ? giro[Math.round(i)] : [];
 };
 
-export const avviaController = (opz: {
+type Botoni = {
   press: (b: BotonPad) => unknown;
   release: (b: BotonPad) => unknown;
-  aviso: (testo: string) => void;
-}) => {
+};
+
+/** Tasti de un controller (vero, o quel dela console del sito) */
+export const creaTasti = (opz: Botoni) => {
   // Azion schiciada -> boton del zogo che la ga fato partir (el menu cambia
   // boton secondo dove che se xe: se mola sempre quel giusto)
   const tignudi = new Map<Azion, BotonPad | null>();
+  const schicia = (a: Azion) => {
+    if (tignudi.has(a)) {
+      return;
+    }
+    if (finestraConController(a)) {
+      tignudi.set(a, null);
+      return;
+    }
+    const b = a === "menu" ? bottoneMenu() : a;
+    tignudi.set(a, b);
+    if ([...tignudi.values()].filter((x) => x === b).length === 1) {
+      opz.press(b);
+    }
+  };
+  const mola = (a: Azion) => {
+    const b = tignudi.get(a) ?? null;
+    tignudi.delete(a);
+    if (b !== null && ![...tignudi.values()].includes(b)) {
+      opz.release(b);
+    }
+  };
+  return { tignudi, schicia, mola };
+};
+
+export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }) => {
+  const { tignudi, schicia: schiciaTasto, mola } = creaTasti(opz);
   const levete = new Map<number, BotonPad | null>();
   let schermoSveio: { release: () => Promise<void> } | null = null;
   let domandaSveia = false;
@@ -125,22 +153,7 @@ export const avviaController = (opz: {
   const schicia = (a: Azion) => {
     document.body.classList.add("con-controller");
     void tienSveio();
-    if (finestraConController(a)) {
-      tignudi.set(a, null);
-      return;
-    }
-    const b = a === "menu" ? bottoneMenu() : a;
-    tignudi.set(a, b);
-    if ([...tignudi.values()].filter((x) => x === b).length === 1) {
-      opz.press(b);
-    }
-  };
-  const mola = (a: Azion) => {
-    const b = tignudi.get(a) ?? null;
-    tignudi.delete(a);
-    if (b !== null && ![...tignudi.values()].includes(b)) {
-      opz.release(b);
-    }
+    schiciaTasto(a);
   };
 
   const leziTuto = () => {

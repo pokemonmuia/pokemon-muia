@@ -32,6 +32,12 @@ I file `.rxdata` non si possono unire. Prima di toccare una mappa, chiedi chi ci
 
 Ogni modifica che si vede nel gioco va aggiunta in fondo a `# AGGIORNAMENTI` nel README, in dialetto, con la data (formato `ggmmaaaa`).
 
+La riga deve finire con `Versione X.YY.`: da lì `Strumenti/novita.py` ricava le News del sito (ultime 5 versioni, col pallino rosso per chi non le ha ancora viste). Se puoi, aggiungi anche titolo e testo in italiano e inglese in `Strumenti/novita_tradotte.json`; senza, si vede il testo in dialetto.
+
 ## Server multiplayer
 
 La cartella `server/` fa girare il server del plugin *Voltseon's Multiplayer Solution* (file `001_Base/001_VMS_Config.rb` e `006_Integrated_Server/001_VMS_Integrated_Server.rb`) fuori dal gioco, per la versione web (vedi `server/LEGGIMI.md`). Se modifichi quei due file, tieni conto che il server li carica da solo con un piccolo adattamento (`server/muia_server.rb`). Il lato browser sta in `web/gioca/ponte.ts` e `Plugins/Voltseon's Multiplayer Solution/001_Base/004_VMS_Web_Bridge.rb`: il protocollo dei file è descritto in testa a entrambi e va tenuto uguale.
+
+## Sito
+
+La pagina principale (`docs/index.html`, `docs/sito/`) è una console disegnata in HTML, CSS e JS semplici. "Gioca" apre `/gioca/` in un riquadro dentro lo schermo, stessa origine e stessi salvataggi: le due pagine si parlano con `window.muiaCornice` (docs/sito/sito.js) e `window.muiaGioco` (web/gioca/main.ts), descritti in cima a `web/gioca/index.html`. `/gioca/` deve continuare a funzionare anche aperta da sola (app installata, e ripiego se il riquadro non parte). `docs/sw.js` mette le intestazioni COOP/COEP che servono al motore.

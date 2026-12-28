@@ -3,8 +3,8 @@ import { Dexie, type EntityTable } from "dexie";
 import fetchProgress from "fetch-progress";
 import { toBase64 } from "js-base64";
 import { Nostalgist } from "nostalgist";
-import { avviaController } from "./controller";
-import { avviaPonte, bottonePerTasto, nomeTasto } from "./ponte";
+import { avviaController, creaTasti } from "./controller";
+import { avviaPonte, bottonePerTasto, finestraConClic, nomeTasto } from "./ponte";
 import {
   avviaSpecchio,
   cartellaMemoria,
@@ -15,6 +15,26 @@ import {
 } from "./salvataggi";
 
 const CORE_NAME = "mkxp-z";
+
+// Drento la console del sito (vedi in cima a index.html); null se la pagina xe
+// verta da sola
+type TastoConsole = "su" | "giu" | "sx" | "dx" | "a" | "b" | "select" | "start";
+interface Cornice {
+  tasto(k: TastoConsole, schiciado: boolean): void;
+  intiero(): void;
+}
+const cornice =
+  (window as unknown as { muiaCornice?: Cornice | null }).muiaCornice ?? null;
+// Quel che la console pol domandar al zogo, anca prima che el parti
+const muiaGioco = {
+  schicia: (_k: TastoConsole) => {},
+  mola: (_k: TastoConsole) => {},
+  volume: (v: number) =>
+    (window as unknown as { muiaVolume?: (v: number) => void }).muiaVolume?.(v),
+  ferma: () => {},
+  riprendi: () => {},
+};
+(window as unknown as { muiaGioco: typeof muiaGioco }).muiaGioco = muiaGioco;
 
 // Log completi del motore solo con ?debug nell'indirizzo
 const DEBUG = new URLSearchParams(location.search).has("debug");
@@ -522,7 +542,11 @@ const nostalgist = await Nostalgist.prepare({
     input_state_slot_decrease: "nul",
     input_state_slot_increase: "nul",
     input_screenshot: "nul",
-    input_pause_toggle: "nul",
+    // La pausa dela console del sito (muiaGioco.ferma): nostalgist.pause() va
+    // in eror con sto motore, che disegna in un altro filo. El tasto Pause xe
+    // el modo sicuro; se lo schicia col boton A del zogador 2, che no esisti.
+    input_pause_toggle: cornice === null ? "nul" : "pause",
+    input_player2_a: cornice === null ? "nul" : "pause",
     input_exit_emulator: "nul",
     input_reset: "nul",
     input_toggle_fullscreen: "nul",
@@ -991,6 +1015,12 @@ if (startButton !== null) {
         go(ev);
       }
     };
+    muiaGioco.schicia = (k) => {
+      if (k === "a" || k === "start") {
+        muiaGioco.schicia = () => {};
+        startButton.click();
+      }
+    };
     startButton.addEventListener("click", go);
     document.addEventListener("keydown", onKey);
   });
@@ -1001,7 +1031,7 @@ if (startButton !== null) {
 }
 
 // Sul telefono: schermo intero (se zoga sia in verticale che in orizzontale)
-if (isTouch) {
+if (isTouch && cornice === null) {
   try {
     const el = document.documentElement;
     if (document.fullscreenElement === null && el.requestFullscreen) {
@@ -1103,6 +1133,10 @@ const markBooted = () => {
   }
   booted = true;
   motorePartio = true;
+  if (voiFermo) {
+    // intanto che el se caricava xe stà verto el menu dela console
+    setTimeout(() => void cambiaPausa(voiFermo), 500);
+  }
   clearInterval(bootTimer);
   measured[stage] = (performance.now() - stageStart) / 1000;
   while (measured.length < DEFAULT_DURATIONS.length) {
@@ -1502,10 +1536,75 @@ setTimeout(() => {
 // ---------------------------------------------------------------------------
 type PadButton = "a" | "b" | "x" | "r3" | "up" | "down" | "left" | "right";
 
-const press = (button: PadButton) => nostalgist.pressDown({ button });
+let voiFermo = false;
+// col menu dela console davanti (zogo fermo) i tasti no va al zogo
+const press = (button: PadButton) => {
+  if (!voiFermo) {
+    nostalgist.pressDown({ button });
+  }
+};
 const release = (button: PadButton) => nostalgist.pressUp({ button });
 
-if (isTouch) {
+// Tasti dela console del sito: i stessi del controller (START verzi el menu, e
+// torna indrio se xe za verto)
+if (cornice !== null) {
+  const AZION = {
+    su: "up", giu: "down", sx: "left", dx: "right",
+    a: "a", b: "b", select: "r3", start: "menu",
+  } as const;
+  const tasti = creaTasti({ press, release });
+  // Un toco sveltissimo, molà prima che el motor lezi el tasto, andaria perso:
+  // ogni tasto resta schiciado almeno par un per de fotogrammi.
+  const MINIMO_MS = 70;
+  const quando = new Map<TastoConsole, number>();
+  const drioMolar = new Map<TastoConsole, ReturnType<typeof setTimeout>>();
+  const molaSubito = (k: TastoConsole) => {
+    clearTimeout(drioMolar.get(k));
+    drioMolar.delete(k);
+    tasti.mola(AZION[k]);
+  };
+  // I tasti dela console i xe clic veri: A pol confermar anca le finestre che
+  // verzi un file. Se fa co' se mola, che col dito xe là che el clic conta.
+  let conClic: HTMLFormElement | null = null;
+  muiaGioco.schicia = (k) => {
+    if (k === "a") {
+      conClic = finestraConClic();
+    }
+    if (drioMolar.has(k)) {
+      molaSubito(k);
+    }
+    quando.set(k, performance.now());
+    tasti.schicia(AZION[k]);
+  };
+  muiaGioco.mola = (k) => {
+    if (k === "a" && conClic !== null) {
+      const finestra = conClic;
+      conClic = null;
+      const si = finestra.querySelector<HTMLButtonElement>("[type=submit]:enabled");
+      if (si !== null && finestra === finestraConClic() && navigator.userActivation?.isActive) {
+        finestra.requestSubmit(si);
+      }
+    }
+    const resta = MINIMO_MS - (performance.now() - (quando.get(k) ?? 0));
+    if (resta <= 0) {
+      molaSubito(k);
+    } else {
+      drioMolar.set(k, setTimeout(() => molaSubito(k), resta));
+    }
+  };
+}
+// Boton del zogo -> tasto dela console, par farlo veder schiciado
+const TASTO_CONSOLE: Partial<Record<PadButton, TastoConsole>> = {
+  up: "su", down: "giu", left: "sx", right: "dx", a: "a", b: "b", r3: "select", x: "start",
+};
+const mostraTasto = (button: PadButton, schiciado: boolean) => {
+  const k = TASTO_CONSOLE[button];
+  if (k !== undefined) {
+    cornice?.tasto(k, schiciado);
+  }
+};
+
+if (isTouch && cornice === null) {
   const controls = document.getElementById("controls");
   if (controls !== null) {
     controls.style.display = "block";
@@ -1611,6 +1710,10 @@ document.addEventListener(
       return;
     }
     const k = nomeTasto(ev);
+    if (k === "Pause") {
+      ev.stopImmediatePropagation(); // el ferma el motor (vedi cambiaPausa)
+      return;
+    }
     const held = keyHeld.get(k);
     const button = held ?? bottonePerTasto(k);
     if (button === undefined) {
@@ -1618,6 +1721,8 @@ document.addEventListener(
       if (k.startsWith("Arrow")) {
         ev.preventDefault();
         ev.stopImmediatePropagation();
+      } else if (k === "f" && !ev.repeat) {
+        cornice?.intiero();
       }
       return;
     }
@@ -1626,6 +1731,7 @@ document.addEventListener(
     if (held === undefined) {
       keyHeld.set(k, button);
       press(button);
+      mostraTasto(button, true);
     }
   },
   true,
@@ -1645,18 +1751,30 @@ document.addEventListener(
     ev.stopImmediatePropagation();
     keyHeld.delete(k);
     release(button);
+    mostraTasto(button, false);
   },
   true,
 );
 window.addEventListener("blur", () => {
   for (const button of keyHeld.values()) {
     release(button);
+    mostraTasto(button, false);
   }
   keyHeld.clear();
 });
 
 // Controller (Bluetooth o USB): vedi controller.ts
-avviaController({ press, release, aviso: mostraAviso });
+avviaController({
+  press: (b) => {
+    press(b);
+    mostraTasto(b, true);
+  },
+  release: (b) => {
+    release(b);
+    mostraTasto(b, false);
+  },
+  aviso: mostraAviso,
+});
 
 // ---------------------------------------------------------------------------
 // Multiplayer online: el zogo (che nel browser no gà socket) parla col server
@@ -1774,3 +1892,36 @@ if (opfs !== null && opfs !== undefined) {
 }
 
 await nostalgist.start();
+
+// Dal menu dela console el zogo resta verto ma fermo, e dopo el va avanti de
+// dove che el iera. Se ferma col tasto Pause (vedi input_pause_toggle), che el
+// motor lexe solo tra un fotograma e l'altro: per quel se spetta che el gabi finì
+// de caricar. Per ripartir ghe xe un comando sicuro, che va ben anca se no
+// el iera fermo: cussì no pol mai restar incantà.
+const speta = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+let motorFermo = false;
+let drioCambiar = false;
+const cambiaPausa = async (fermo: boolean) => {
+  voiFermo = fermo;
+  if (drioCambiar || !motorePartio) {
+    return;
+  }
+  drioCambiar = true;
+  while (motorFermo !== voiFermo) {
+    if (!voiFermo) {
+      (nostalgist.getEmscriptenModule() as unknown as { _cmd_unpause(): void })._cmd_unpause();
+      motorFermo = false;
+    } else if (caricamento !== null) {
+      await speta(300);
+    } else {
+      motorFermo = true;
+      nostalgist.pressDown({ button: "a", player: 2 });
+      await speta(150);
+      nostalgist.pressUp({ button: "a", player: 2 });
+      await speta(150);
+    }
+  }
+  drioCambiar = false;
+};
+muiaGioco.ferma = () => void cambiaPausa(true);
+muiaGioco.riprendi = () => void cambiaPausa(false);

@@ -1,0 +1,107 @@
+---
+permalink: /
+---
+{% assign v = site.time | date: "%s" %}<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Pokémon Muia</title>
+<meta name="description" content="Il primo fangame Pokémon ambientato a Muggia, da giocare gratis nel browser, sul computer e sul telefono.">
+<meta property="og:title" content="Pokémon Muia">
+<meta property="og:description" content="Il primo fangame Pokémon ambientato a Muggia, da giocare gratis nel browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ '/' | absolute_url }}">
+<meta property="og:image" content="{{ '/images/title.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a18">
+<link rel="icon" href="sito/img/icona.png">
+<link rel="preload" as="font" type="font/woff2" href="sito/img/archivo.woff2" crossorigin>
+<link rel="stylesheet" href="sito/stile.css?v={{ v }}">
+</head>
+<body>
+<h1 class="nascosto">Pokémon Muia</h1>
+<div id="sonda"></div>
+<div id="spazio"></div>
+<main id="palco">
+  <div id="citta"></div>
+  <div id="nuvole" aria-hidden="true"></div>
+  <div id="velo"></div>
+
+  <div id="cartuccia" aria-hidden="true"><svg class="corpo" viewBox="0 0 420 252" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".14" stop-color="#fff" stop-opacity=".1"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+      <linearGradient id="co" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".045" stop-color="#000" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset=".955" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+      <linearGradient id="ca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".72"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      <clipPath id="cc"><path d="M14 7 Q110 5 150 2.5 Q210 -1 270 2.5 Q310 5 406 7 Q420 8 420 22 V42 Q420 47 415 47 H409 V240 Q409 247 402 247 H18 Q11 247 11 240 V47 H5 Q0 47 0 42 V22 Q0 8 14 7Z"/></clipPath>
+    </defs>
+    <path class="fianco" d="M14 7 Q110 5 150 2.5 Q210 -1 270 2.5 Q310 5 406 7 Q420 8 420 22 V42 Q420 47 415 47 H409 V240 Q409 247 402 247 H18 Q11 247 11 240 V47 H5 Q0 47 0 42 V22 Q0 8 14 7Z" transform="translate(0 5)"/>
+    <path class="plastica" d="M14 7 Q110 5 150 2.5 Q210 -1 270 2.5 Q310 5 406 7 Q420 8 420 22 V42 Q420 47 415 47 H409 V240 Q409 247 402 247 H18 Q11 247 11 240 V47 H5 Q0 47 0 42 V22 Q0 8 14 7Z"/>
+    <g clip-path="url(#cc)">
+      <g class="scheda"><rect x="34" y="60" width="352" height="164" rx="3"/><rect x="128" y="78" width="164" height="74" rx="4"/><path d="M44 226h332v22H44z"/></g>
+      <g class="contatti"><rect x="52" y="230" width="6" height="18"/><rect x="62" y="230" width="6" height="18"/><rect x="72" y="230" width="6" height="18"/><rect x="82" y="230" width="6" height="18"/><rect x="92" y="230" width="6" height="18"/><rect x="102" y="230" width="6" height="18"/><rect x="112" y="230" width="6" height="18"/><rect x="122" y="230" width="6" height="18"/><rect x="132" y="230" width="6" height="18"/><rect x="142" y="230" width="6" height="18"/><rect x="152" y="230" width="6" height="18"/><rect x="162" y="230" width="6" height="18"/><rect x="172" y="230" width="6" height="18"/><rect x="182" y="230" width="6" height="18"/><rect x="192" y="230" width="6" height="18"/><rect x="202" y="230" width="6" height="18"/><rect x="212" y="230" width="6" height="18"/><rect x="222" y="230" width="6" height="18"/><rect x="232" y="230" width="6" height="18"/><rect x="242" y="230" width="6" height="18"/><rect x="252" y="230" width="6" height="18"/><rect x="262" y="230" width="6" height="18"/><rect x="272" y="230" width="6" height="18"/><rect x="282" y="230" width="6" height="18"/><rect x="292" y="230" width="6" height="18"/><rect x="302" y="230" width="6" height="18"/><rect x="312" y="230" width="6" height="18"/><rect x="322" y="230" width="6" height="18"/><rect x="332" y="230" width="6" height="18"/><rect x="342" y="230" width="6" height="18"/><rect x="352" y="230" width="6" height="18"/><rect x="362" y="230" width="6" height="18"/></g>
+      <path fill="url(#cv)" d="M0-5H420V252H0z"/><path fill="url(#co)" d="M0-5H420V252H0z"/>
+      <path d="M11 47V247M409 47V247" stroke="#000" stroke-opacity=".28" stroke-width="7"/>
+    </g>
+    <path d="M14 7 Q110 5 150 2.5 Q210 -1 270 2.5 Q310 5 406 7 Q420 8 420 22 V42 Q420 47 415 47 H409 V240 Q409 247 402 247 H18 Q11 247 11 240 V47 H5 Q0 47 0 42 V22 Q0 8 14 7Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" transform="translate(2.1 1.6) scale(.99 .988)"/>
+    <path d="M62 37 Q210 -7 358 37 Q210 15 62 37Z" fill="url(#ca)"/><path d="M62 38 Q210 16 358 38" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+    <rect x="50" y="48" width="320" height="170" rx="8" fill="#000" fill-opacity=".34"/><path d="M52 213 Q53 218.500 58 218.500 H362 Q368 218.500 369 213" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>
+    <path d="M166 224 H254 L216 240 Q210 243 204 240Z" fill="url(#ca)"/><path d="M254 225 L216 241 Q210 244 204 241 L166 225" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+  </svg></div>
+  <div id="filmato" aria-hidden="true">
+    <video muted playsinline autoplay preload="auto"></video>
+    <img src="sito/img/etichetta.webp" alt="">
+  </div>
+
+  <canvas id="tela3d" aria-hidden="true"></canvas>
+  <div id="console" class="chiuso">
+    <div id="ombra"></div>
+    <div id="spalla-l" class="spalla"><b>L</b></div><div id="spalla-r" class="spalla"><b>R</b></div>
+    <div id="base"><div class="guscio"><i class="vite" style="left:3.2%;bottom:5.5%"></i><i class="vite" style="right:3.2%;bottom:5.5%"></i><div class="luci"><i class="led"></i><i class="led carica"></i></div></div></div>
+    <div id="coperchio">
+      
+      <div id="fronte" class="faccia">
+        <div class="guscio"><i class="gomma" style="left:3.2%;top:2.2%"></i><i class="gomma" style="right:3.2%;top:2.2%"></i><i class="vite" style="left:3%;top:47%"></i><i class="vite" style="right:3%;top:47%"></i><i class="fessura"></i></div>
+        
+        <div id="schermo" class="parte" data-p="schermo">
+          <div id="spia"></div>
+          <div class="stampa">MUIA<b>CAPUT MUNDI</b></div>
+          <div id="lcd"><div id="dentro"></div><div id="gioco"></div><div id="buio"></div><div id="tacche" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="riflesso"></div></div>
+          <div class="maniglia"></div>
+        </div>
+      </div>
+      <div id="dorso" class="guscio"><i class="vite" style="left:5%;bottom:7%"></i><i class="vite" style="right:5%;bottom:7%"></i><i class="orlo"></i><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M4 84V34h6v7h7v-7h8v7h7v-7h6v16h6V14h6v8h7v-8h6v8h7v-8h6v36h6V34h6v7h7v-7h8v7h7v-7h6v50H72V66a12 12 0 0 0-24 0v18z"/></svg><em>MUIA</em></div>
+    </div>
+    <div id="cerniera"><i></i><i></i><i></i></div>
+    <i id="guida-x" class="guida"></i><i id="guida-y" class="guida"></i>
+    <div id="tasti">
+      <div id="vasca"></div><div id="griglia" class="parte altoparlante" data-p="griglia"><div class="fori"></div><div class="maniglia"></div></div><div id="griglia2" class="parte altoparlante" data-p="griglia2"><div class="fori"></div><div class="maniglia"></div></div>
+      <div id="servizio">
+        <button id="esci" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h8M10 12h11m-4-4 4 4-4 4"/></svg></button>
+        <button id="suono" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="onde" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="barra" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <button id="luce" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+        <button id="intero" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lente" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><g class="ruota"><rect x="8.5" y="6.500" width="7" height="11" rx="1.500"/><path d="M3 13a9 9 0 0 1 9-10l-2-1.500M21 11a9 9 0 0 1-9 10l2 1.500"/></g></svg></button>
+        <button id="sposta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9.500 5.500 12 3l2.500 2.500M9.500 18.500 12 21l2.500-2.500M5.500 9.500 3 12l2.500 2.500M18.500 9.500 21 12l-2.500 2.500"/></svg></button>
+      </div>
+      <div id="marchio" class="parte" data-p="marchio"><svg viewBox="-3 -2 126 109" aria-hidden="true"><g transform="translate(18 0) scale(.7)"><path d="M4 84V34h6v7h7v-7h8v7h7v-7h6v16h6V14h6v8h7v-8h6v8h7v-8h6v36h6V34h6v7h7v-7h8v7h7v-7h6v50H72V66a12 12 0 0 0-24 0v18z"/></g><text x="60" y="101" text-anchor="middle" textLength="112" lengthAdjust="spacingAndGlyphs">MUIA</text></svg><div class="maniglia"></div></div>
+      <div id="croce" class="parte" data-p="croce"><div class="sede"></div><div class="braccia"><button data-k="su" tabindex="-1"></button><button data-k="sx" tabindex="-1"></button><b></b><button data-k="dx" tabindex="-1"></button><button data-k="giu" tabindex="-1"></button></div><div class="maniglia"></div></div>
+      <div id="tasto-b" class="parte tondo" data-p="b"><div class="sede"></div><button data-k="b" tabindex="-1">B</button><div class="maniglia"></div></div>
+      <div id="tasto-a" class="parte tondo" data-p="a"><div class="sede"></div><button data-k="a" tabindex="-1">A</button><div class="maniglia"></div></div>
+      <div id="tasto-select" class="parte lungo" data-p="select"><div class="sede"></div><button data-k="select" tabindex="-1">SELECT</button><span>SELECT</span><div class="maniglia"></div></div>
+      <div id="tasto-start" class="parte lungo" data-p="start"><div class="sede"></div><button data-k="start" tabindex="-1">START</button><span>START</span><div class="maniglia"></div></div>
+    </div>
+  </div>
+
+  <button id="audio" type="button"></button>
+  <button id="invito" type="button"><i></i><span></span></button>
+  <button id="riduci" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+  <div id="attrezzi" role="toolbar">
+    <button id="meno" type="button">−</button><output></output><button id="piu" type="button">+</button>
+    <button id="azzera" type="button"></button><button id="fatto" type="button"></button>
+  </div>
+</main>
+<script src="sito/testi.js?v={{ v }}"></script>
+<script src="sito/console3d.js?v={{ v }}"></script>
+<script src="sito/sito.js?v={{ v }}"></script>
+</body>
+</html>

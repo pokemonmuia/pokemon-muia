@@ -70,3 +70,40 @@ end $$;
 revoke all on function public.manda_tempo(text, text, integer, text, text) from public;
 grant execute on function public.manda_tempo(text, text, integer, text, text) to anon;
 ```
+
+# Richieste dal sito
+
+Stesso progetto. La voce "Supporta" del sito (`docs/sito/sito.js`) manda qui quello che scrivono i giocatori. Dal sito si può solo scrivere: le richieste si leggono in **Table Editor → richieste**. Finché la tabella non c'è, il sito dice che la richiesta non è partita.
+
+```sql
+-- Pokémon Muia: richieste mandate dal sito. Si incolla una volta sola nel SQL Editor.
+-- Non tocca diario e classifica. Si può rilanciare senza danni.
+create table if not exists public.richieste (
+  id bigint generated always as identity primary key,
+  nome text not null default '' check (char_length(nome) <= 40),
+  testo text not null check (char_length(btrim(testo)) between 1 and 600),
+  creato timestamptz not null default now()
+);
+
+alter table public.richieste enable row level security;
+drop policy if exists "scrivi" on public.richieste;
+create policy "scrivi" on public.richieste for insert to anon with check (true);
+
+-- Dal sito si scrivono solo nome e testo, e non si legge niente
+revoke all on public.richieste from anon, authenticated;
+grant insert (nome, testo) on public.richieste to anon;
+
+-- Al massimo 60 richieste all'ora, contro chi ne manda a raffica
+create or replace function public.limite_richieste() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.richieste where creato > now() - interval '1 hour') >= 60 then
+    raise exception 'troppe richieste in un''ora, riprova dopo';
+  end if;
+  return new;
+end $$;
+revoke all on function public.limite_richieste() from public;
+drop trigger if exists limite_richieste on public.richieste;
+create trigger limite_richieste before insert on public.richieste
+  for each row execute function public.limite_richieste();
+```

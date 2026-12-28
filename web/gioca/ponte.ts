@@ -403,6 +403,10 @@ export const finestraConController = (a: BotonPad | "menu"): boolean => {
   return true;
 };
 
+/** Finestra che vol un clic vero (scelta dei file), se ghe ne xe una verta */
+export const finestraConClic = (): HTMLFormElement | null =>
+  finestraAperta ? document.querySelector<HTMLFormElement>(".muia-panel[data-clic]") : null;
+
 /** Boton del zogo par un tasto de la tastiera (o undefined se no xe usà) */
 export const bottonePerTasto = (k: string): BotonPad | undefined => {
   if (k === "Enter") {
@@ -549,6 +553,12 @@ const mostraTasti = (): Promise<string> =>
 // El zogador xe uscì dal zogo: se prova a serar la pagina, se no (el browser
 // no lo permette se la pagina no xe stada verta da un script) se torna al sito.
 const esciDalGioco = () => {
+  // drento la console del sito: se torna al menu dela console
+  const cornice = (window as unknown as { muiaCornice?: { fora(): void } | null }).muiaCornice;
+  if (cornice) {
+    cornice.fora();
+    return;
+  }
   try {
     window.close();
   } catch (err) {
@@ -708,9 +718,19 @@ const scaricaFile = (nome: string, testo: string) => {
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 };
 
+// Drento la console del sito (stessa origine) el browser lassa scegliere el file
+// come sempre; in un riquadro de un altro sito no.
+const cornicePropria = (): boolean => {
+  try {
+    return window.top !== null && window.top.location.origin === window.location.origin;
+  } catch (err) {
+    return false;
+  }
+};
+
 const salvaSuFile = async (chiave: string, nome: string, testo: string): Promise<string> => {
   const picker = (window as any).showSaveFilePicker;
-  if (typeof picker !== "function" || window.self !== window.top) {
+  if (typeof picker !== "function" || !cornicePropria()) {
     // Firefox, Safari, iPhone: se scarica (la prima volta se spiega)
     const visto = "muia-salva-file-visto:" + chiave;
     let primaVolta = true;

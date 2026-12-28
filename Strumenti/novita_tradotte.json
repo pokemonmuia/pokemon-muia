@@ -1,0 +1,52 @@
+{
+  "2.45": {
+    "it": [
+      "Il sito nuovo",
+      "Il sito adesso è una console: il trailer diventa una cartuccia, si infila e si accende. Dentro ci sono Info, Gioca, News, Classifica, Supporta e Impostazioni, e il gioco parte nello schermo, coi tuoi salvataggi di sempre. Tasti, schermo e colori si spostano e si cambiano come vuoi. Dalla voce Supporta puoi mandarci una richiesta."
+    ],
+    "en": [
+      "The new website",
+      "The website is now a console: the trailer turns into a cartridge, slides in and boots up. Inside you will find Info, Play, News, Leaderboard, Support and Settings, and the game runs on its screen with the saves you already have. You can move the buttons and the screen and change the colours. From Support you can send us a request."
+    ]
+  },
+  "2.44": {
+    "it": [
+      "Il tempo di gioco ti segue",
+      "Quando carichi il tuo file di salvataggio su un altro telefono o computer, il tempo continua da dove eri e non riparte più da zero. E se il file è di una versione vecchia, non perdi più i capitoli già visti."
+    ],
+    "en": [
+      "Your play time follows you",
+      "When you load your save file on another phone or computer, the clock carries on from where you were instead of starting from zero. And if the file comes from an old version, you no longer lose the chapters you have already seen."
+    ]
+  },
+  "2.43": {
+    "it": [
+      "Il gioco non si blocca più",
+      "Ogni tanto, soprattutto nei dialoghi all'inizio, si fermava tutto e bisognava chiudere la pagina. Non era colpa dei dialoghi: era un intoppo dentro il motore della versione online, e adesso è corretto."
+    ],
+    "en": [
+      "No more freezes",
+      "Every now and then, mostly during the first dialogues, everything stopped and you had to close the page. The dialogues were not to blame: it was a hitch inside the engine of the online version, and it is now fixed."
+    ]
+  },
+  "2.42": {
+    "it": [
+      "Classifica dei tempi",
+      "Quando finisci la storia il gioco ti dice quanto tempo ci hai messo e, se vuoi, mette il tuo nome in classifica sul sito, alla voce Classifica. Così si vede chi è il più svelto di Muggia."
+    ],
+    "en": [
+      "Leaderboard",
+      "When you finish the story the game tells you how long it took and, if you like, adds your name to the leaderboard on the website. That way everyone can see who is the fastest in Muggia."
+    ]
+  },
+  "2.41": {
+    "it": [
+      "Sindaco e marea sistemati",
+      "Dopo il primo Pokémon si entra in Comune senza domande; correndo al Mandracchio non si passa più sopra il tetto del Comune; Dei ian arriva davvero al Castello; Pochibori si vede sempre; e la gente scappa prima che arrivi l'acqua."
+    ],
+    "en": [
+      "Mayor and tide fixed",
+      "After your first Pokémon you can walk into the town hall without being asked; running at the Mandracchio no longer takes you over its roof; Dei ian really does reach the Castle; Pochibori is always visible; and people run away before the water arrives."
+    ]
+  }
+}
