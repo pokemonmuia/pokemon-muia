@@ -1,4 +1,14 @@
 {
+  "2.47": {
+    "it": [
+      "Un solo Gioca",
+      "Sul sito, quando premi Gioca, il gioco si carica e parte da solo, senza premere una seconda volta. Finito il teaser, la cartuccia entra da sola nella console e appare il menu. Nuova anche la seconda schermata dei titoli iniziali, con l'indirizzo del sito."
+    ],
+    "en": [
+      "Press Play just once",
+      "On the website, press Play and the game loads and starts by itself, with no second press. When the teaser ends, the cartridge slides into the console by itself and the menu appears. The second opening title screen is new too, and shows the website address."
+    ]
+  },
   "2.46": {
     "it": [
       "Il teaser sul sito",

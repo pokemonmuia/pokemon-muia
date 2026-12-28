@@ -503,44 +503,6 @@
       .in-console #controls {
         display: none !important;
       }
-      .in-console .center {
-        gap: 5vh;
-        padding: 10px;
-        justify-content: flex-start;
-        padding-top: 27vh;
-      }
-      .in-console #start-button .hint {
-        display: none;
-      }
-      .in-console #start-button .play {
-        font-size: clamp(17px, 7vh, 34px);
-        padding: 3vh 8vh 3vh 4.5vh;
-      }
-      .in-console #start-button #save-msg {
-        font-size: 13px;
-        margin-top: 0;
-      }
-      .in-console #save-tools {
-        bottom: 3vh;
-        gap: 6px;
-        padding: 0 8px;
-      }
-      .in-console #save-tools .row {
-        gap: 6px;
-        flex-wrap: nowrap;
-      }
-      .in-console #save-tools button {
-        font-size: clamp(11px, 3.6vh, 15px);
-        padding: 7px 10px;
-      }
-      .in-console #save-tools .note {
-        display: none;
-      }
-      @media (min-height: 430px) {
-        .in-console #save-tools .note {
-          display: block;
-        }
-      }
       /* drento el zogo la bara sta in alto anca sul telefono: soto ghe xe i dialoghi */
       .in-console body #bar.in-zogo {
         top: 8px;
@@ -630,12 +592,35 @@
               g.connect(super.destination);
               volumi.push(g);
               this.muiaVolume = g;
+              sveia(this);
             }
             get destination() {
               return this.muiaVolume ?? super.destination;
             }
           };
         }
+        // Drento la console el zogo parti da solo. Se la pagina se ga pena
+        // ricaricado, el browser tien muto l'audio fin al primo toco: lo
+        // riverzo co' se schicia qualcossa, anca sui tasti dela console.
+        const sveia = (ctx) => {
+          const tochi = ["pointerup", "touchend", "keydown"];
+          const pagine = [window, window.parent];
+          const prova = () => {
+            if (ctx.state === "suspended") {
+              void ctx.resume();
+            }
+          };
+          const mola = () => pagine.forEach((w) => tochi.forEach((t) => w.removeEventListener(t, prova, true)));
+          const basta = () => {
+            if (ctx.state !== "suspended") {
+              ctx.removeEventListener("statechange", basta);
+              mola();
+            }
+          };
+          ctx.addEventListener("statechange", basta);
+          window.addEventListener("pagehide", mola);
+          pagine.forEach((w) => tochi.forEach((t) => w.addEventListener(t, prova, true)));
+        };
         window.muiaVolume = (v) => {
           quanto = v;
           volumi.forEach((g) => (g.gain.value = v));

@@ -987,10 +987,11 @@ if (saveToolsEl !== null) {
   }
 }
 
-// Schermata "Gioca": serve un tocco/clic per l'audio e per lo schermo intero
+// Schermata "Gioca": serve un tocco/clic per l'audio e per lo schermo intero.
+// Dentro la console del sito no: "Gioca" xe za stà schiciado nel menu.
 const startButton = document.getElementById("start-button");
 setStatus(null);
-if (startButton !== null) {
+if (startButton !== null && cornice === null) {
   startButton.style.display = "flex";
   if (saveToolsEl !== null) {
     saveToolsEl.style.display = "flex";
@@ -1013,12 +1014,6 @@ if (startButton !== null) {
       }
       if (ev.key === "Enter" || ev.key === " " || ev.key === "c") {
         go(ev);
-      }
-    };
-    muiaGioco.schicia = (k) => {
-      if (k === "a" || k === "start") {
-        muiaGioco.schicia = () => {};
-        startButton.click();
       }
     };
     startButton.addEventListener("click", go);

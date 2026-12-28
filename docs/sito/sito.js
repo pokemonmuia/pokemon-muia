@@ -286,13 +286,14 @@ function guarda(si) {
 }
 const voceAudio = () => { $('#audio').textContent = finito ? T().rivedi : video.muted ? T().senti : T().zitto; };
 $('#audio').onclick = () => { if (finito) { video.currentTime = 0; finito = false; video.muted = false; } else video.muted = !video.muted; if (!video.muted && !S.suoni) { S.suoni = true; salva(); servizio(); } video.play().catch(() => {}); voceAudio(); };
-video.onended = () => { finito = true; voceAudio(); }; video.onplay = () => { finito = false; voceAudio(); };
+video.onended = () => { finito = true; voceAudio(); setTimeout(() => { if (finito && !calmo && quanto() < .02) infila(); }, 700); };   // finito il teaser la cartuccia si infila da sola, se nessuno ha già iniziato a scorrere
+ video.onplay = () => { finito = false; voceAudio(); };
 
 let corsa = 0;
 function infila() {                  // fa lo scroll da solo fino al menu
   cancelAnimationFrame(corsa);
-  const da = scrollY, a = html.scrollHeight - innerHeight, n = performance.now(), d = calmo ? 1 : 4600 * (1 - quanto()) + 300;
-  const passo = t => { const k = lim((t - n) / d, 0, 1); scrollTo(0, da + (a - da) * k); if (k < 1) corsa = requestAnimationFrame(passo); };
+  let n; const da = scrollY, a = html.scrollHeight - innerHeight, d = calmo ? 1 : 4600 * (1 - quanto()) + 300;
+  const passo = t => { n ??= t; const k = lim((t - n) / d, 0, 1); scrollTo(0, da + (a - da) * k); if (k < 1) corsa = requestAnimationFrame(passo); };
   corsa = requestAnimationFrame(passo);
 }
 for (const e of ['wheel', 'touchstart']) addEventListener(e, () => cancelAnimationFrame(corsa), { passive: true });
