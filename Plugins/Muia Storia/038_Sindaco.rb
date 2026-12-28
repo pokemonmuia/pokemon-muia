@@ -29,11 +29,11 @@ module MuiaStoria
     ])
     if poch
       poch.instance_variable_set(:@through, true)
-      camina(poch, 9, 6)
+      camina(poch, 9, 5)   # più in basso el riquadro dei dialoghi lo coverzi
       pbTurnTowardEvent(poch, $game_player)
     end
     ciacole([
-      [nil, nil, "El se ferma vizin ala porta e el fis'cia. Un poco tropo contento."],
+      [nil, nil, "El se ferma vizin ale bale e el fis'cia. Un poco tropo contento."],
       [ornella, "SIORA ORNELLA", "El sta là per veder quanto che te duri. Mi go scomesso mezora."]
     ])
     camina($game_player, 6, 3)
@@ -105,6 +105,22 @@ module MuiaStoria
     return "Go ciolto indrio la carega, ma no l'ordinanza. Trieste xe là: se te vol andar, no te fermo più."
   end
 
+  # Dei ian riva de corsa al Castel co te bati el sindaco, e dopo el va via
+  def self.zonta_dei_ian_castel(map_id, map)
+    return if map_id != MAPA_CASTEL
+    metti(map, evento(2255, 30, 3, [{ through: true }], "Dei ian al Castel"))
+  end
+
+  def self.dei_ian_al_castel
+    d = ev(2255)
+    riva(d, "NPC 25", 30, 3, $game_player.x + 1, $game_player.y) if d
+    gira_zogador_verso(d) if d
+  end
+
+  def self.dei_ian_va_via
+    grafica(ev(2255), "", 2)
+  end
+
   def self.via_de_la_fila(chi)
     return if !chi
     camina(chi, 6, 11)
@@ -133,9 +149,35 @@ module MuiaStoria
     pbMessage(_INTL("El ziel sora la piazza xe spacà in do. De qua piovi. De là brusa el sol. In mezo xe un piccion che no sa cossa far."))
     pbSEPlay("Anim/PRSFX- Surf", 70, 70) rescue nil
     pbMessage(_INTL("Dal MANDRACCHIO vien su un rumor de aqua. Tanta aqua."))
-    passi($game_player, PBMoveRoute::CHANGE_SPEED, 5, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::LEFT, PBMoveRoute::LEFT)
+    # intorno al Comun, no sora el teto: tuto a sinistra e po' zo
+    passi($game_player, PBMoveRoute::THROUGH_ON, PBMoveRoute::CHANGE_SPEED, 5,
+          [PBMoveRoute::LEFT] * 8, [PBMoveRoute::DOWN] * 4, PBMoveRoute::THROUGH_OFF)
     aspetta($game_player)
     va_ala_marea
+  end
+
+  # Porta del Comun: la domanda solo fin che no te ga el primo Pokémon, dopo se
+  # entra e basta (i comandi xe quei dela mapa, dopo "Daghe!")
+  PORTA_COMUN = 11
+
+  def self.porta_comun(map_id, map)
+    return if map_id != MAPA_PIAZZA
+    porta = map.events[PORTA_COMUN]
+    return if !porta || porta.pages.length != 1
+    lista = porta.pages[0].list
+    inizio = lista.index { |c| c.code == 402 && c.parameters[0] == 0 }
+    return if !inizio
+    drento = lista[(inizio + 1)..].take_while { |c| c.code != 402 && c.code != 404 }
+    return if drento.none? { |c| c.code == 201 }
+    pagina_nova = Marshal.load(Marshal.dump(porta.pages[0]))
+    pagina_nova.condition.variable_valid = true
+    pagina_nova.condition.variable_id    = VAR_STARTER
+    pagina_nova.condition.variable_value = 1
+    pagina_nova.list = drento.reject { |c| c.code == 0 }.map do |c|
+      RPG::EventCommand.new(c.code, 0, c.parameters)
+    end
+    pagina_nova.list.push(RPG::EventCommand.new(0, 0, []))
+    porta.pages.push(pagina_nova)
   end
 
   # Al Mandracchio, davanti al mar che vien su
@@ -189,6 +231,8 @@ module MuiaStoria
       muia_sindaco_zonta_scene(map_id, map)
       zonta_ziel(map_id, map)
       zonta_comun(map_id, map)
+      porta_comun(map_id, map)
+      zonta_dei_ian_castel(map_id, map)
       zonta_marea(map_id, map)
       zonta_isoloto(map_id, map)
     end

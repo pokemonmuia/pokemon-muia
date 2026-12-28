@@ -467,11 +467,13 @@ module MuiaMondo
     if TrainerBattle.start(alenador)
       segna_batù(id)
       pbMessage(_INTL("{1}: Va ben, va ben. Muia xe tua.", nome))
+      MuiaStoria.dei_ian_al_castel
       pbMessage(_INTL("DEI IAN: Te ghe la ga fata! Te son el novo sindaco de Muia!"))
       pbMessage(_INTL("SINDACO POCHIBORI: Ma no xe finida. Un sindaco no xe sindaco fin che no el se senta su la carega. Te speto in COMUN, in PIAZZA MARCONI."))
       pbMessage(_INTL("SINDACO POCHIBORI: Porta una pena. Anzi, do. E un panin, che la fila xe longa."))
       MuiaStoria.aggiorna rescue nil
       pbHallOfFameEntry
+      MuiaStoria.dei_ian_va_via
       pbMessage(_INTL("Va' in COMUN, in PIAZZA MARCONI: la carega de sindaco xe tua."))
     end
   end

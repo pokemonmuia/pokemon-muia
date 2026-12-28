@@ -40,7 +40,7 @@ module MuiaStoria
       metti(map, evento(2236, 0, 0, [{ trig: 3, through: true, cmd: "MuiaStoria.scena_marea" }], "La marea sali"))
     end
     if marea_alta? || scene["marea"] == "sali"
-      metti(map, evento(2237, 30, 4, [{ gfx: "trainer_FISHERMAN", dir: 2, cmd: "MuiaStoria.canoto" }], "Pescador col canoto"))
+      metti(map, evento(2237, 30, 4, [{ gfx: "trainer_SAILOR", dir: 2, cmd: "MuiaStoria.canoto" }], "Pescador col canoto"))
     end
   end
 
@@ -50,6 +50,20 @@ module MuiaStoria
       Graphics.update
       Input.update
       $scene.miniupdate
+    end
+  end
+
+  # Chi che xe sul bordo cori verso le case prima che rivi l'aqua: [evento, x, y]
+  SCAMPA = [[955, 31, 3], [8, 24, 3]]
+
+  def self.scampa_dela_marea
+    SCAMPA.each do |id, x, y|
+      e = ev(id)
+      next if !e || e.character_name == ""
+      cmd = strada(e.x, e.y, x, y)
+      next if !cmd
+      passi(e, PBMoveRoute::THROUGH_ON, PBMoveRoute::CHANGE_SPEED, 4, cmd,
+            PBMoveRoute::THROUGH_OFF, PBMoveRoute::TURN_DOWN)
     end
   end
 
@@ -65,6 +79,7 @@ module MuiaStoria
     aspetta($game_player)
     pbSEPlay("Anim/PRSFX- Surf", 80, 80) rescue nil
     pbExclaim($game_player)
+    scampa_dela_marea
     # l'aqua vien su e te va indrio, senza molar el mar coi oci
     $muia_marea_moto = :sali
     speta_mapa(0.8)
