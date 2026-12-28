@@ -2,15 +2,18 @@ main:
   vec:
     - {name: "El zogo", url: "/gioco/", weight: 1}
     - {name: "Palestre", url: "/palestre/", weight: 2}
-    - {name: "Dà na man", url: "/contribuisci/", weight: 3}
+    - {name: "Classifica", url: "/classifica/", weight: 3}
+    - {name: "Dà na man", url: "/contribuisci/", weight: 4}
   it:
     - {name: "Il gioco", url: "/it/gioco/", weight: 1}
     - {name: "Palestre", url: "/it/palestre/", weight: 2}
-    - {name: "Contribuisci", url: "/it/contribuisci/", weight: 3}
+    - {name: "Classifica", url: "/it/classifica/", weight: 3}
+    - {name: "Contribuisci", url: "/it/contribuisci/", weight: 4}
   en:
     - {name: "The game", url: "/en/game/", weight: 1}
     - {name: "Gyms", url: "/en/gyms/", weight: 2}
-    - {name: "Contribute", url: "/en/contribute/", weight: 3}
+    - {name: "Leaderboard", url: "/en/leaderboard/", weight: 3}
+    - {name: "Contribute", url: "/en/contribute/", weight: 4}
 footer:
   vec:
     - {name: "Home", url: "/", weight: 1}

@@ -1726,6 +1726,11 @@ const trovaCartellaPonte = async () => {
   return dir;
 };
 
+// Classifica dei tempi: stesso archivio del diario del sito (docs/SUPABASE.md).
+// La chiave xe publica (docs/_data/guestbook.yml): la sicureza sta nel database.
+const CLASSIFICA_URL = "https://ellahsesuazpqfjcwqyr.supabase.co/rest/v1/rpc/manda_tempo";
+const CLASSIFICA_CHIAVE = "sb_publishable_BHeU64bQJB5X8jXLKALP7g_1elUDjR5";
+
 const SERVER_MULTIPLAYER = "pokemon-muia-server-eu.onrender.com";
 if (opfs !== null && opfs !== undefined) {
   const locale = ["localhost", "127.0.0.1"].includes(location.hostname);
@@ -1744,6 +1749,18 @@ if (opfs !== null && opfs !== undefined) {
     },
     leggiFileSalvataggio: leggiFileSalvataggio,
     caricamento: caricamentoGioco,
+    mandaTempo: async (json) => {
+      const r = await fetch(CLASSIFICA_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: CLASSIFICA_CHIAVE },
+        body: json,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!r.ok) {
+        throw new Error(`classifica: ${r.status}`);
+      }
+      return Number(await r.json());
+    },
     erore: (e) => {
       const dettagli = `${e.tipo} (mapa ${e.mapa}, versione ${e.versione})\n${e.messagio}`;
       const c = spiegaErore(dettagli, e.grave);

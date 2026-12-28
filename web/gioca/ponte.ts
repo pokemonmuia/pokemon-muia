@@ -32,6 +32,8 @@
 //                                    el zogo ga avù un eror: la pagina lo mostra (Muia Erori, 1.79)
 //   muia_carica_<sigla>_<n>.bin     zogo -> pagina : "1\n<fase>" taca a caricar, "0" finì: la pagina
 //                                    mostra la bara de caricamento (Muia Caricamento, 1.79)
+//   muia_tempo_<sigla>_<n>.bin      zogo -> pagina : JSON col tempo per la classifica (043_Classifica.rb)
+//   muia_tempores_<sigla>_<n>.bin   pagina -> zogo : "ok\n<posto>" o "erore"
 
 type CartellaOpfs = any; // FileSystemDirectoryHandle (tipi non sempre presenti)
 
@@ -55,6 +57,8 @@ export interface OpzioniPonte {
   erore?: (e: { grave: boolean; tipo: string; versione: string; mapa: string; messagio: string }) => void;
   /** El zogo taca a caricar (fase) o el ga finì (null) (Muia Caricamento) */
   caricamento?: (fase: string | null) => void;
+  /** Manda el tempo finale ala classifica del sito e torna el posto (Muia Storia) */
+  mandaTempo?: (json: string) => Promise<number>;
 }
 
 const FINE = new TextEncoder().encode("MUIA");
@@ -1015,7 +1019,7 @@ export const avviaPonte = (opz: OpzioniPonte) => {
     nomi.sort();
     const adesso = Date.now();
     for (const nome of nomi) {
-      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|sceglifile|ripris|eror|carica)_([^_]+)_(\d+)\.bin$/.exec(nome);
+      const m = /^muia_(ctl|out|in|stato|txt|txtris|esci|tasti|tastiris|mappa|file|fileris|chiedifile|sceglifile|ripris|eror|carica|tempo)_([^_]+)_(\d+)\.bin$/.exec(nome);
       if (m === null) {
         continue;
       }
@@ -1034,6 +1038,22 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         await cartella.removeEntry(nome).catch(() => {});
         const testo = new TextDecoder().decode(dati);
         opz.caricamento?.(testo.startsWith("1") ? (testo.split("\n")[1] ?? "") : null);
+        continue;
+      }
+      if (tipo === "tempo") {
+        const dati = await leggi(nome);
+        if (dati === null) {
+          continue;
+        }
+        await cartella.removeEntry(nome).catch(() => {});
+        const dir = cartella;
+        void (opz.mandaTempo?.(new TextDecoder().decode(dati)) ?? Promise.reject(new Error("no se pol")))
+          .then((posto) => `ok\n${posto}`)
+          .catch((err) => {
+            log("ponte: classifica", err);
+            return "erore";
+          })
+          .then((esito) => scriviIn(dir, `${PREFISSO}tempores_${sigla}_${numero}.bin`, esito));
         continue;
       }
       if (tipo === "eror") {

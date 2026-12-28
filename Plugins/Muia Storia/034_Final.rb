@@ -324,6 +324,7 @@ module MuiaStoria
       f.speta(1.0)
       final_festa
       f.nero(true, 1.5)
+      MuiaClassifica.ferma_tempo
       $game_switches[SW_FINAL] = true   # de qua in avanti el final xe visto
       final_titoli(f)
       final_cava_festa
@@ -334,6 +335,7 @@ module MuiaStoria
     end
     aggiorna
     $game_map.autoplay rescue nil
+    MuiaClassifica.domanda
   end
 
   def self.final_saludi

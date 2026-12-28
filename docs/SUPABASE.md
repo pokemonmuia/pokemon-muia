@@ -22,3 +22,51 @@ grant select, insert on public.guestbook to anon;
 ```
 
 Per cancellare un messaggio sconveniente: **Table Editor → guestbook** nella dashboard di Supabase.
+
+# Classifica dei tempi
+
+Stesso progetto. Il gioco (`Plugins/Muia Storia/043_Classifica.rb`) manda il tempo con la funzione `manda_tempo`, la pagina `classifica` del sito legge la tabella. Per togliere un tempo falso: **Table Editor → classifica**.
+
+```sql
+-- Pokémon Muia: classifica dei tempi. Si incolla una volta sola nel SQL Editor.
+-- Non tocca il diario (tabella guestbook). Si può rilanciare senza danni.
+create table if not exists public.classifica (
+  id bigint generated always as identity primary key,
+  partita text not null unique check (partita ~ '^[a-z0-9]{16,40}$'),
+  nome text not null check (char_length(nome) between 1 and 12),
+  secondi integer not null check (secondi between 1800 and 3600000),
+  squadra text not null default '' check (squadra in ('', 'cinghio', 'henry')),
+  versione text not null check (versione ~ '^[0-9]{1,3}\.[0-9]{2}$'),
+  creato timestamptz not null default now()
+);
+create index if not exists classifica_secondi on public.classifica (secondi, creato);
+
+alter table public.classifica enable row level security;
+drop policy if exists "leggi" on public.classifica;
+create policy "leggi" on public.classifica for select to anon using (true);
+
+-- Dal sito si legge tutto tranne il codice della partita, e non si scrive
+revoke all on public.classifica from anon, authenticated;
+grant select (id, nome, secondi, squadra, versione, creato) on public.classifica to anon;
+
+-- Il gioco manda il tempo solo da qui: una riga per partita, la prima vale.
+-- Torna il posto in classifica.
+create or replace function public.manda_tempo(
+  p_partita text, p_nome text, p_secondi integer, p_squadra text, p_versione text
+) returns integer language plpgsql security definer set search_path = '' as $$
+declare
+  v_nome text := left(btrim(regexp_replace(p_nome, '[[:cntrl:]<>]', '', 'g')), 12);
+  v_secondi integer;
+begin
+  if (select count(*) from public.classifica where creato > now() - interval '1 hour') >= 60 then
+    raise exception 'troppi tempi in un''ora, riprova dopo';
+  end if;
+  insert into public.classifica (partita, nome, secondi, squadra, versione)
+  values (p_partita, v_nome, p_secondi, coalesce(p_squadra, ''), p_versione)
+  on conflict (partita) do nothing;
+  select secondi into v_secondi from public.classifica where partita = p_partita;
+  return (select count(*) + 1 from public.classifica where secondi < v_secondi);
+end $$;
+revoke all on function public.manda_tempo(text, text, integer, text, text) from public;
+grant execute on function public.manda_tempo(text, text, integer, text, text) to anon;
+```

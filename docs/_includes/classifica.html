@@ -1,0 +1,53 @@
+{% assign t = site.data.i18n[page.lang] %}
+<section id="classifica" data-url="{{ site.data.guestbook.url }}" data-key="{{ site.data.guestbook.anon_key }}">
+  <p id="cl-stato" role="status">{{ t.cl.load }}</p>
+  <div class="cl-scorri">
+    <table id="cl-tabela" class="cl-tabela" hidden>
+      <caption class="cl-nascosto">{{ page.title }}</caption>
+      <thead><tr><th scope="col">#</th><th scope="col">{{ t.cl.name }}</th><th scope="col">{{ t.cl.time }}</th><th scope="col">{{ t.cl.team }}</th><th scope="col" class="cl-largo">{{ t.cl.version }}</th><th scope="col" class="cl-largo">{{ t.cl.date }}</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+<style>
+  .cl-scorri { overflow-x: auto; }
+  .cl-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .cl-tabela th, .cl-tabela td { padding: .6rem .5rem; text-align: left; border-bottom: 1px solid rgba(128, 128, 128, .35); }
+  .cl-tabela td:nth-child(2) { overflow-wrap: anywhere; }
+  .cl-tabela td:nth-child(3) { white-space: nowrap; font-weight: 700; }
+  .cl-tabela tr.cl-podio td:nth-child(-n+2) { font-weight: 700; }
+  .cl-nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 575px) { .cl-largo { display: none; } }
+</style>
+<script>
+(function () {
+  var box = document.getElementById('classifica'), stato = document.getElementById('cl-stato');
+  var tabela = document.getElementById('cl-tabela'), corpo = tabela.querySelector('tbody');
+  var T = {{ t.cl | jsonify }}, LOCALE = {{ t.locale | jsonify }};
+  var SQUADRE = { cinghio: 'Cinghio', henry: 'Henry' };
+  function due(n) { return (n < 10 ? '0' : '') + n; }
+  function tempo(s) { return Math.floor(s / 3600) + 'h ' + due(Math.floor(s / 60) % 60) + 'm ' + due(s % 60) + 's'; }
+  function cela(riga, testo, largo) {
+    var td = document.createElement('td');
+    td.textContent = testo;
+    if (largo) td.className = 'cl-largo';
+    riga.appendChild(td);
+  }
+  fetch(box.dataset.url.replace(/\/+$/, '') + '/rest/v1/classifica?select=nome,secondi,squadra,versione,creato&order=secondi.asc,creato.asc&limit=100', { headers: { apikey: box.dataset.key } })
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (righe) {
+      if (!righe.length) { stato.textContent = T.empty; return; }
+      var posto = 0;
+      righe.forEach(function (r, i) {
+        if (!i || righe[i - 1].secondi !== r.secondi) posto = i + 1; // stesso tempo, stesso posto
+        var tr = document.createElement('tr');
+        if (posto <= 3) tr.className = 'cl-podio';
+        cela(tr, posto); cela(tr, r.nome); cela(tr, tempo(r.secondi)); cela(tr, SQUADRE[r.squadra] || '-');
+        cela(tr, r.versione, true); cela(tr, new Date(r.creato).toLocaleDateString(LOCALE), true);
+        corpo.appendChild(tr);
+      });
+      stato.hidden = true; tabela.hidden = false;
+    })
+    .catch(function () { stato.textContent = T.err; });
+})();
+</script>

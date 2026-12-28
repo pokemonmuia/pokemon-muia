@@ -251,6 +251,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **28122026** **Se zoga anca col controller**: online, sia sul computer che sul telefono. Conetilo per Bluetooth o USB e schicia un boton: el zogo lo riconossi de solo. Te camini cola croce o cola leveta, A conferma, B torna indrio e fa corer, START verzi el menu, Y o SELECT el menu rapido. Sul telefono i tasti a schermo sparissi fin che te zoghi col controller, e i torna co te tochi el schermo. Versione 2.39.
 - **28122026** **La lota al Mandracchio se vedi**: pena che te entri al Mandracchio, de qualunque parte te rivi, el tuo personagio va de solo soto Cinghio e Henry. Cussì el riquadro dei dialoghi no li coverzi più. Versione 2.40.
 - **28122026** **Sindaco e marea sistemai**: dopo che te ga el primo Pokémon se entra in Comun senza domande; co te cori al Mandracchio no te passi più sora el teto del Comun; Dei ian riva sul serio al Castel; Pochibori se vedi sempre; e la gente scampa prima che rivi l'aqua. Versione 2.41.
+- **28122026** **Classifica dei tempi**: co te finissi la storia el zogo te disi quanto tempo che te ga messo, e se te vol el mete el to nome in classifica sul sito, soto "Classifica". Cussì se vedi chi xe el più svelto de Muia. Versione 2.42.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

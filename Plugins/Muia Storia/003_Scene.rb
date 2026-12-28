@@ -308,6 +308,7 @@ module MuiaStoria
       return
     end
     if $game_switches[SW_FINAL]
+      MuiaClassifica.domanda
       dì("CONTROLOR", _INTL("A Trieste? Ancora?! Siòr sindaco, l'ultima volta no xe smontà nissun."))
       if pbConfirmMessage(_INTL("Te vol rifar el giro del golfo con Tubo?"))
         finale
