@@ -261,7 +261,7 @@ function scena() {
   const fw = mix(W, lw, A), fh = mix(HL, lh, A), fx = mix(0, x + (cw - lw) / 2, A), fy = mix(0, y + ly, A), mx = (W - fw) / 2, my = (HL - fh) / 2;
   film.style.transform = `translate(${fx - mx}px, ${fy - my}px)`;
   film.style.clipPath = `inset(${my}px ${mx}px round ${A * 9}px)`;
-  // le scritte del trailer non vanno tagliate: se la finestra è troppo stretta restano due fasce scure
+  // il logo del teaser non va tagliato: se la finestra è troppo stretta restano due fasce scure
   const vh = Math.min(fh, mix(fw / (asp * .884), fh, A)), nat = vh * asp, vw = nat > fw ? Math.max(fw, nat * .95) : formato === 'v' ? fw : mix(Math.min(fw, nat * 1.06), fw, A);
   let sx = vw / W, sy = vh / base.vh; if (nat <= fw) sx = sy = Math.max(sx, sy);
   video.style.transform = `scale(${sx}, ${sy})`;
@@ -276,7 +276,7 @@ function scena() {
 let formato = '', finito = false;
 function scegliFilm() {              // orizzontale o verticale, secondo la finestra
   const f = W > innerHeight ? 'o' : 'v'; if (f === formato) return;
-  const t = video.currentTime || 0; formato = f; video.poster = `sito/img/trailer-${f}.webp`; video.src = `sito/img/trailer-${f}.mp4`;
+  const t = video.currentTime || 0; formato = f; video.poster = `sito/img/teaser-${f}.webp`; video.src = `sito/img/teaser-${f}.mp4`;
   if (t) video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
   if (!calmo) video.play().catch(() => {});
 }

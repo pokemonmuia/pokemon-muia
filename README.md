@@ -255,6 +255,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **28122026** **El zogo no se incanta più**: ogni tanto, sora tuto in dialogo all'inizio, se fermava tuto e bisognava serar la pagina. No iera colpa dei dialoghi: iera un intopo drento del motor dela versione online, e desso xe giustà. Versione 2.43.
 - **28122026** **El tempo de zogo te vien drio**: co te carichi el tuo file de salvataggio su un altro telefono o computer, el tempo continua de dove che te iera e no riparti più de zero. E se el file xe de una version vecia, no se perdi più i capitoli za visti. Versione 2.44.
 - **28122026** **El sito novo**: el sito desso xe una console: el trailer diventa una cassetta, la se infila e la se impiza. Drento ghe xe Info, Zoga, Novità, Classifica, Dà na man e Impostazion, e el zogo parti nel schermo, coi tuoi salvataggi de sempre. Tasti, schermo e colori te li sposti e te li cambi come che te vol. In Dà na man te pol mandarne una richiesta. Versione 2.45.
+- **28122026** **El teaser sul sito**: verzendo el sito desso te vedi el teaser novo: le mape, le isole, Cinghio contro Henry e el temporal, tuto più svelto e senza scritte sora. Versione 2.46.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
