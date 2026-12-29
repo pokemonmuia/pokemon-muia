@@ -10,6 +10,9 @@
 //   B (Cerchio)              -> indrio, corer X (Quadrato)               -> funzion
 //   Y (Triangolo) / SELECT   -> menu rapido   START                      -> menu / esci
 //
+// Sti tasti se cambia nel sito: Impostazioni -> Joystick (docs/sito/sito.js),
+// che scrivi in localStorage "muia-joystick" una mapa par ogni modelo.
+//
 // El browser mostra el controller solo dopo che se schicia un boton.
 // ===========================================================================
 import { type BotonPad, bottoneMenu, finestraConController } from "./ponte";
@@ -47,21 +50,47 @@ if (typeof navigator.getGamepads === "function") {
 // sora el boton, cussì A conferma sempre.
 const xeNintendo = (id: string) => /057e|nintendo|joy-?con|switch/i.test(id);
 
-const azioniBotoni = (pad: Gamepad): [number, Azion][] => {
-  const n = xeNintendo(pad.id);
-  const azioni: [number, Azion][] = [
-    [0, n ? "b" : "a"],
-    [1, n ? "a" : "b"],
-    [2, n ? "r3" : "x"],
-    [3, n ? "x" : "r3"],
-    [8, "r3"],
-    [9, "menu"],
-  ];
-  if (pad.mapping === "standard") {
-    azioni.push([12, "up"], [13, "down"], [14, "left"], [15, "right"]);
-  }
-  return azioni;
+// Mapa scelta dal zogador: comando del sito -> tasti (numero del boton, o "4+" /
+// "4-" par una leveta). Stesso formato e stessi tasti de partenza in sito.js.
+type Tasto = number | string;
+const AZION_DE: Record<string, Azion> = {
+  a: "a", b: "b", x: "x", select: "r3", start: "menu",
+  su: "up", giu: "down", sx: "left", dx: "right",
 };
+let mape: Record<string, Record<string, Tasto[]>> = {};
+const leziMape = () => {
+  try {
+    mape = JSON.parse(localStorage.getItem("muia-joystick") ?? "{}") ?? {};
+  } catch (err) {
+    mape = {};
+  }
+};
+leziMape();
+// el sito la cambia col zogo za verto nel riquadro
+window.addEventListener("storage", (ev) => {
+  if (ev.key === "muia-joystick" || ev.key === null) {
+    leziMape();
+  }
+});
+
+const tastiDe = (pad: Gamepad): [Tasto, Azion][] => {
+  const n = xeNintendo(pad.id);
+  const base: Record<string, Tasto[]> = {
+    a: [n ? 1 : 0], b: [n ? 0 : 1], x: [n ? 3 : 2], select: [8, n ? 2 : 3], start: [9],
+  };
+  if (pad.mapping === "standard") {
+    Object.assign(base, { su: [12], giu: [13], sx: [14], dx: [15] });
+  }
+  const sue = mape[pad.id];
+  return Object.entries(AZION_DE).flatMap(([k, a]) => {
+    const tasti = Array.isArray(sue?.[k]) ? sue[k] : (base[k] ?? []);
+    return tasti.map((t): [Tasto, Azion] => [t, a]);
+  });
+};
+const tignudo = (pad: Gamepad, t: Tasto) =>
+  typeof t === "number"
+    ? pad.buttons[t]?.pressed === true
+    : (pad.axes[parseInt(t, 10)] ?? 0) * (t.endsWith("-") ? -1 : 1) > 0.5;
 
 const ACENDI = 0.5;
 const STUA = 0.35;
@@ -126,6 +155,8 @@ export const creaTasti = (opz: Botoni) => {
   return { tignudi, schicia, mola };
 };
 
+const CONESSO = "Controller conesso. I tasti se cambia nele Impostazioni del sito.";
+
 export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }) => {
   const { tignudi, schicia: schiciaTasto, mola } = creaTasti(opz);
   const levete = new Map<number, BotonPad | null>();
@@ -165,8 +196,8 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
       if (!pad?.connected) {
         continue;
       }
-      for (const [i, a] of azioniBotoni(pad)) {
-        if (pad.buttons[i]?.pressed) {
+      for (const [t, a] of tastiDe(pad)) {
+        if (tignudo(pad, t)) {
           desso.add(a);
         }
       }
@@ -220,7 +251,7 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
 
   cambiai = (ev) => {
     if (ev.type === "gamepadconnected") {
-      opz.aviso("Controller conesso: A conferma, B indrio e corer, START menu.");
+      opz.aviso(CONESSO);
       return;
     }
     levete.delete(ev.gamepad.index);
@@ -231,6 +262,6 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
   };
   // za tacà prima de "Gioca"
   if ([...leziControllerVeri()].some((p) => p?.connected)) {
-    opz.aviso("Controller conesso: A conferma, B indrio e corer, START menu.");
+    opz.aviso(CONESSO);
   }
 };

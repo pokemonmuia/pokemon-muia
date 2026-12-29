@@ -14,11 +14,13 @@ const TESTI = {
       punti: ['Basta giocare: il gioco conta il tempo da solo, dall\'inizio della partita.', 'Il tempo si ferma prima dei titoli di coda.', 'Dopo i titoli il gioco ti chiede se vuoi comparire qui, e con che nome. Se non vuoi, non si vede niente.', 'Ogni partita conta una volta sola.'] },
     nw: { nuova: 'Nuova', versione: 'Versione', carico: 'Carico le novità…', errore: 'Non riesco a caricare le novità, riprova più tardi.', altre: '◀ ▶ altre versioni · B elenco' },
     su: { presto: 'presto', chiusoTitolo: 'Non ancora disponibile', chiuso: 'Presto potrai scriverci da qui le tue idee e quello che non va. Pokémon Muia è gratis e lo resta.', intro: 'Pokémon Muia è gratis e lo resta. Hai un\'idea o qualcosa non va? Scrivicelo.', nome: 'Nome (facoltativo)', testo: 'Cosa vorresti migliorare?', manda: 'Manda la richiesta', vuoto: 'Scrivi prima la tua richiesta.', invio: 'La mando…', fatta: 'Ricevuta, grazie!', aspetta: 'Aspetta qualche secondo prima di mandarne un\'altra.', errore: 'Non sono riuscito a mandarla. Il testo resta scritto qui: riprova più tardi.', crediti: 'Fatto dalla Cypress Hill Crew. Fan game non ufficiale, non affiliato a Nintendo, Creatures o Game Freak.' },
-    im: { scocca: 'Colore scocca', tasti: 'Colore tasti', schedina: 'Colore schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', sposta: 'Tasti e schermo', azzera: 'Ripristina tutto', apri: 'Sposta', ok: 'Vai',
+    im: { scocca: 'Colore scocca', tasti: 'Colore tasti', schedina: 'Colore schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', joystick: 'Joystick', cambia: 'Cambia', sposta: 'Tasti e schermo', azzera: 'Ripristina tutto', apri: 'Sposta', ok: 'Vai',
       forme: { auto: 'Automatica', v: 'Verticale', o: 'Orizzontale' }, altro: 'Scegli un altro colore' },
     esci: 'Esci', modifica: 'Sposta i tasti', fatto: 'Fatto', reset: 'Ripristina',
     servizio: { suono: 'Suono', livelli: ['Spento', 'Piano', 'Medio', 'Forte'], luce: 'Luminosità', intero: 'Schermo intero', ruota: 'Gira la console', riduci: 'Torna alla console' },
     parti: { schermo: 'Schermo', croce: 'Croce', a: 'Tasto A', b: 'Tasto B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Altoparlante', griglia2: 'Altoparlante' },
+    joy: { a: 'Conferma (A)', b: 'Indietro e corri (B)', x: 'Funzione', select: 'Menu rapido', start: 'Menu', su: 'Su', giu: 'Giù', sx: 'Sinistra', dx: 'Destra', azzera: 'Rimetti i tasti di partenza',
+      scegli: 'Scegli un comando, poi premi il tasto', premi: 'Premi il tasto sul joystick…', nessuno: 'Collega il joystick e premi un suo tasto.', tasto: 'Tasto', leva: 'Levetta' },
     carica: 'Muia si sveglia…'
   },
   vec: {
@@ -35,11 +37,13 @@ const TESTI = {
       punti: ["Se zoga e basta: el zogo conta el tempo da solo, dal'inizio dela partita.", 'El tempo se ferma prima dei titoli de coda.', 'Dopo i titoli el zogo te domanda se te vol comparir qua, e con che nome. Se no te vol, no se vedi gnente.', 'Ogni partita conta una volta sola.'] },
     nw: { nuova: 'Nova', versione: 'Version', carico: 'Speta, ciapo le novità…', errore: 'No rivo a ciapar le novità, prova più tardi.', altre: '◀ ▶ altre version · B lista' },
     su: { presto: 'presto', chiusoTitolo: 'No xe ancora pronto', chiuso: 'Presto te poderà scriverne de qua le tue idee e quel che no va. Pokémon Muia xe gratis e el resta gratis.', intro: 'Pokémon Muia xe gratis e el resta gratis. Te ga un\'idea o qualcossa no va? Scrivine.', nome: 'Nome (se te vol)', testo: 'Cossa te vol che meioremo?', manda: 'Manda la richiesta', vuoto: 'Scrivi prima la tua richiesta.', invio: 'La mando…', fatta: 'Rivada, grazie!', aspetta: 'Speta un poco prima de mandarne un\'altra.', errore: 'No son riussì a mandarla. El testo resta scrito qua: prova più tardi.', crediti: 'Fato dala Cypress Hill Crew. Fan game no uficial, che no ga gnente a che far con Nintendo, Creatures o Game Freak.' },
-    im: { scocca: 'Color dela scoca', tasti: 'Color dei tasti', schedina: 'Color dela schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', sposta: 'Tasti e schermo', azzera: 'Torna come prima', apri: 'Sposta', ok: 'Va',
+    im: { scocca: 'Color dela scoca', tasti: 'Color dei tasti', schedina: 'Color dela schedina', lingua: 'Lingua', forma: 'Console', suoni: 'Suoni', joystick: 'Joystick', cambia: 'Cambia', sposta: 'Tasti e schermo', azzera: 'Torna come prima', apri: 'Sposta', ok: 'Va',
       forme: { auto: 'De sola', v: 'In pie', o: 'Longa' }, altro: 'Scegli un altro color' },
     esci: 'Va fora', modifica: 'Sposta i tasti', fatto: 'Fato', reset: 'Come prima',
     servizio: { suono: 'Sono', livelli: ['Distudà', 'Pian', 'Medio', 'Forte'], luce: 'Luminosità', intero: 'Schermo intiero', ruota: 'Gira la console', riduci: 'Torna ala console' },
     parti: { schermo: 'Schermo', croce: 'Crose', a: 'Tasto A', b: 'Tasto B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Altoparlante', griglia2: 'Altoparlante' },
+    joy: { a: 'Conferma (A)', b: 'Indrio e corer (B)', x: 'Funzion', select: 'Menu rapido', start: 'Menu', su: 'Su', giu: 'Zo', sx: 'Sinistra', dx: 'Destra', azzera: 'Rimeti i tasti de prima',
+      scegli: 'Scegli un comando, dopo fraca el tasto', premi: 'Fraca el tasto sul joystick…', nessuno: 'Taca el joystick e fraca un suo tasto.', tasto: 'Tasto', leva: 'Leveta' },
     carica: 'Muia se sveia…'
   },
   en: {
@@ -56,11 +60,13 @@ const TESTI = {
       punti: ['Just play: the game keeps the time by itself, from the start of your playthrough.', 'The clock stops before the credits.', "After the credits the game asks whether you want to appear here, and under which name. If you don't, nothing is shown.", 'Each playthrough counts once.'] },
     nw: { nuova: 'New', versione: 'Version', carico: 'Loading news…', errore: 'Could not load the news, try again later.', altre: '◀ ▶ other versions · B list' },
     su: { presto: 'soon', chiusoTitolo: 'Not available yet', chiuso: 'Soon you will be able to send us your ideas and report problems from here. Pokémon Muia is free and stays free.', intro: 'Pokémon Muia is free and stays free. Got an idea, or found something wrong? Tell us.', nome: 'Name (optional)', testo: 'What should we improve?', manda: 'Send your request', vuoto: 'Write your request first.', invio: 'Sending…', fatta: 'Got it, thank you!', aspetta: 'Wait a few seconds before sending another one.', errore: 'It could not be sent. Your text stays here: try again later.', crediti: 'Made by the Cypress Hill Crew. Unofficial fan game, not affiliated with Nintendo, Creatures or Game Freak.' },
-    im: { scocca: 'Shell colour', tasti: 'Button colour', schedina: 'Cartridge colour', lingua: 'Language', forma: 'Console', suoni: 'Sounds', sposta: 'Buttons and screen', azzera: 'Reset everything', apri: 'Move', ok: 'Go',
+    im: { scocca: 'Shell colour', tasti: 'Button colour', schedina: 'Cartridge colour', lingua: 'Language', forma: 'Console', suoni: 'Sounds', joystick: 'Controller', cambia: 'Change', sposta: 'Buttons and screen', azzera: 'Reset everything', apri: 'Move', ok: 'Go',
       forme: { auto: 'Automatic', v: 'Upright', o: 'Wide' }, altro: 'Pick another colour' },
     esci: 'Exit', modifica: 'Move buttons', fatto: 'Done', reset: 'Reset',
     servizio: { suono: 'Sound', livelli: ['Off', 'Low', 'Medium', 'Loud'], luce: 'Brightness', intero: 'Full screen', ruota: 'Rotate the console', riduci: 'Back to the console' },
     parti: { schermo: 'Screen', croce: 'D-pad', a: 'Button A', b: 'Button B', select: 'Select', start: 'Start', marchio: 'Logo', griglia: 'Speaker', griglia2: 'Speaker' },
+    joy: { a: 'Confirm (A)', b: 'Back and run (B)', x: 'Action', select: 'Quick menu', start: 'Menu', su: 'Up', giu: 'Down', sx: 'Left', dx: 'Right', azzera: 'Restore default buttons',
+      scegli: 'Pick a command, then press the button', premi: 'Press the button on the controller…', nessuno: 'Connect the controller and press any button on it.', tasto: 'Button', leva: 'Stick' },
     carica: 'Muia is waking up…'
   }
 };

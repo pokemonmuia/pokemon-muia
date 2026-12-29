@@ -1,4 +1,14 @@
 {
+  "2.59": {
+    "it": [
+      "Scegli i tasti del joystick",
+      "Nelle Impostazioni del sito, alla voce Joystick, scegli un comando e poi premi il tasto che vuoi dargli. Se quel tasto era già di un altro comando, i due si scambiano. Vale anche nel gioco."
+    ],
+    "en": [
+      "Choose your controller buttons",
+      "In the site's Settings, under Controller, pick a command and then press the button you want for it. If another command was using that button, the two swap. It works in the game too."
+    ]
+  },
   "2.58": {
     "it": [
       "Schermo più grande sul telefono",

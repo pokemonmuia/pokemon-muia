@@ -355,6 +355,29 @@ function trailer() {                 // in piedi sul telefono, largo sul compute
 $('#chiudi').onclick = () => cinema.close(); video.onended = () => cinema.close();
 cinema.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); sblocca(); });
 
+/* ---------- tasti del joystick ---------- */
+/* Una mappa per ogni modello: comando -> tasti (numero del tasto, o "4+" / "4-" per una levetta). La legge anche il gioco (web/gioca/controller.ts): tenere uguali formato e tasti di partenza */
+const COMANDI = ['a', 'b', 'x', 'select', 'start', 'su', 'giu', 'sx', 'dx'];
+let mappe = {}, usato = '', attesa = null, zitto = false;
+try { mappe = JSON.parse(localStorage.getItem('muia-joystick')) || {}; } catch {}
+const salvaMappe = () => { try { localStorage.setItem('muia-joystick', JSON.stringify(mappe)); } catch {} };
+const joysticks = () => { try { return [...navigator.getGamepads()].filter(c => c?.connected); } catch { return []; } };
+const padUsato = () => { const g = joysticks(); return g.find(c => c.id === usato) || g[0]; };
+function mappaDi(c) {
+  const n = /057e|nintendo|joy-?con|switch/i.test(c.id), croce = c.mapping === 'standard';   // sui Nintendo A e B sono scambiati di posto: conta la scritta
+  const m = { a: [n ? 1 : 0], b: [n ? 0 : 1], x: [n ? 3 : 2], select: [8, n ? 2 : 3], start: [9], su: croce ? [12] : [], giu: croce ? [13] : [], sx: croce ? [14] : [], dx: croce ? [15] : [] }, s = mappe[c.id];
+  for (const k of COMANDI) if (Array.isArray(s?.[k])) m[k] = [...s[k]];
+  return m;
+}
+const tenuto = (c, v) => typeof v === 'number' ? !!c.buttons[v]?.pressed : c.axes[parseInt(v)] * (v.endsWith('-') ? -1 : 1) > .5;
+function disegnoTasto(c, v) {        // i quattro tasti a destra si disegnano per posto, perché ogni marca ci scrive lettere diverse
+  const j = T().joy;
+  if (typeof v !== 'number') return `${j.leva} ${v}`;
+  if (c.mapping !== 'standard') return `${j.tasto} ${v + 1}`;
+  if (v < 4) return `<i class="rombo" role="img" aria-label="${['▼', '▶', '◀', '▲'][v]}">${[3, 2, 1, 0].map(n => `<b class="${n === v ? 'si' : ''}"></b>`).join('')}</i>`;
+  return ['L1', 'R1', 'L2', 'R2', 'Select', 'Start', 'L3', 'R3', '▲', '▼', '◀', '▶', 'Home'][v - 4] || `${j.tasto} ${v + 1}`;
+}
+
 /* ---------- viste dentro lo schermo ---------- */
 let vista = null, cur = 0, dati = {}, timer = [];
 const dopo = (f, ms) => timer.push(setTimeout(f, ms));
@@ -371,7 +394,7 @@ const corri = d => $('.corre', lcd)?.scrollBy({ top: d * lcd.parentElement.clien
 const cima = i => `<div class="cima"><span>${T().menu[i]}</span><span>B ◀</span></div>`;
 const tornaMenu = i => () => { bip(330); mostra('menu', { cur: i }); };
 const scatole = (c, i) => `<button type="button" class="${c}" data-i="${i}"`;
-const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'sposta', 'azzera'];
+const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'joystick', 'sposta', 'azzera'];
 
 const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt=""></div>';
 const MINI = `<svg class="mini" viewBox="-2 -3 424 256" aria-hidden="true"><path d="${$('.corpo .plastica').getAttribute('d')}"/><image href="sito/img/etichetta.webp" x="53" y="51" width="314" height="164"/></svg>`;
@@ -451,10 +474,10 @@ const VISTE = {
       return `<div class="vista fondo">${cima(5)}<div class="corre">${RIGHE.map((r, i) => `<div class="riga" data-i="${i}">` + (i < 3
         ? `<div><span>${t[r]}</span>${r === 'schedina' ? MINI : ''}</div><div class="colori">${COLORI.map(c => palla(r, c)).join('')}<label class="${COLORI.includes(S[r]) ? '' : 'si'}"><span class="nascosto">${t.altro}</span><input type="color" id="col-${r}" data-r="${r}" value="${S[r]}"></label></div>`
         : i < 6 ? `<div><span>${t[r]}</span><span class="val"><button type="button" class="freccia" data-gira="-1" aria-label="◀">◀</button>${val[r]}<button type="button" class="freccia" data-gira="1" aria-label="▶">▶</button></span></div>`
-        : `<div><span>${t[r]}</span><button type="button" class="val" data-fa="riga">${i === 6 ? t.apri : t.ok} ▶</button></div>`) + '</div>').join('')}</div></div>`;
+        : `<div><span>${t[r]}</span><button type="button" class="val" data-fa="riga">${[t.cambia, t.apri, t.ok][i - 6]} ▶</button></div>`) + '</div>').join('')}</div></div>`;
     },
     pronto() { segna(); $$('input[type=color]', lcd).forEach(e => { e.oninput = () => { S[e.dataset.r] = e.value; vesti(); salva(); }; e.onchange = rifai; }); },
-    su: () => muovi(-1, 8), giu: () => muovi(1, 8), sx() { this.gira(-1); }, dx() { this.gira(1); }, b: tornaMenu(5),
+    su: () => muovi(-1, 9), giu: () => muovi(1, 9), sx() { this.gira(-1); }, dx() { this.gira(1); }, b: tornaMenu(5),
     gira(d) {
       const r = RIGHE[cur], ciclo = (l, v) => l[(l.indexOf(v) + d + l.length) % l.length];
       if (cur > 5) return;
@@ -467,8 +490,23 @@ const VISTE = {
     a() {
       if (cur < 6) return this.gira(1);
       bip(880);
-      if (cur === 6) return provaTasti();
-      S = { ...structuredClone(BASE), vista: S.vista, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
+      if (cur === 6) return mostra('comandi');
+      if (cur === 7) return provaTasti();
+      mappe = {}; salvaMappe(); S = { ...structuredClone(BASE), vista: S.vista, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
+    }
+  },
+  comandi: {                         // i tasti del joystick: si sceglie il comando, poi si preme il tasto da dargli
+    html() {
+      const j = T().joy, c = padUsato(), m = c && mappaDi(c), aiuto = !c ? j.nessuno : attesa ? j.premi : j.scegli;
+      return `<div class="vista fondo">${cima(5)}<div class="corre foglio">${COMANDI.map((k, i) => `${scatole('bottone comando' + (attesa?.k === k ? ' ascolta' : ''), i)}><span>${j[k]}</span><span class="val">${attesa?.k === k ? '…' : m ? m[k].map(v => disegnoTasto(c, v)).join(' ') || '-' : ''}</span></button>`).join('')}${scatole('bottone', COMANDI.length)}>${j.azzera}</button></div><div class="aiuto" role="status">${aiuto}</div></div>`;
+    },
+    pronto: segna, su() { if (!attesa) muovi(-1, COMANDI.length + 1); }, giu() { if (!attesa) muovi(1, COMANDI.length + 1); },
+    b() { if (attesa) { attesa = null; bip(330); return rifai(); } bip(330); mostra('impostazioni', { cur: 6 }); },
+    a() {
+      const c = padUsato();
+      if (cur === COMANDI.length) { attesa = null; if (c) delete mappe[c.id]; salvaMappe(); bip(740); return rifai(); }
+      if (!c) return bip(220);
+      bip(880); attesa = { k: COMANDI[cur], fino: performance.now() + 9000, libero: false }; rifai();
     }
   },
   prova: { html: () => '<div class="vista scena" style="background-image:url(sito/img/t2.webp)"></div>' },   // si spostano i tasti senza far partire il gioco
@@ -595,7 +633,7 @@ function gioca(pienoSubito) {
   bip(1047, .2);
   entra('gioco', async () => { if (!await isolata()) return; apriGioco(); if (pienoSubito === true) intero(true); });
 }
-function provaTasti() { dopoTasti = () => esci('impostazioni', { cur: 6 }); entra('prova', apriModifica); }
+function provaTasti() { dopoTasti = () => esci('impostazioni', { cur: 7 }); entra('prova', apriModifica); }
 function esci(dove = 'menu', d = { cur: 1 }) {
   if (anim) return;
   if (pieno) intero(false);
@@ -727,17 +765,37 @@ addEventListener('blur', molla);
 /* controller: A e B, SELECT, START, croce o levetta */
 const pad = new Set();
 function joystick() {
-  let g = []; try { g = [...navigator.getGamepads()].filter(Boolean); } catch {}
-  if (!g.length) { pad.forEach(lascia); pad.clear(); ascolta = 0; return; }
+  const g = joysticks();
+  if (!g.length) { pad.forEach(lascia); pad.clear(); ascolta = 0; if (attesa) attesa = null; if (vista === 'comandi') rifai(); return; }
   if (vista === 'gioco' && vivo) { pad.clear(); ascolta = requestAnimationFrame(joystick); return; }   // mentre si gioca il controller lo legge il gioco
-  const ora = new Set(), c = g[0], q = i => c.buttons[i]?.pressed, [x = 0, y = 0] = c.axes;
-  for (const [k, si] of [['a', q(0)], ['b', q(1)], ['select', q(8)], ['start', q(9)], ['su', q(12) || y < -.5], ['giu', q(13) || y > .5], ['sx', q(14) || x < -.5], ['dx', q(15) || x > .5]]) if (si) ora.add(k);
+  const attivo = g.find(c => c.buttons.some(b => b.pressed)); if (attivo && attivo.id !== usato) { usato = attivo.id; if (vista === 'comandi' && !attesa) rifai(); }
+  if (attesa && vista !== 'comandi') attesa = null;
+  if (attesa) { ascoltaTasto(padUsato()); ascolta = requestAnimationFrame(joystick); return; }
+  const ora = new Set();
+  for (const c of g) {
+    const m = mappaDi(c), [x = 0, y = 0] = c.axes;
+    for (const k of COMANDI) if (k !== 'x' && m[k].some(v => tenuto(c, v))) ora.add(k);
+    if (y < -.5) ora.add('su'); if (y > .5) ora.add('giu'); if (x < -.5) ora.add('sx'); if (x > .5) ora.add('dx');
+  }
+  if (zitto) { if (ora.size || g.some(c => c.buttons.some(b => b.pressed))) { ascolta = requestAnimationFrame(joystick); return; } zitto = false; }   // il tasto appena scelto non deve anche fare qualcosa
   for (const k of ora) if (!pad.has(k)) { pad.add(k); if (!acceso && modo === 'menu') { if (k === 'a') infila(1, qui < FERMO - .01 ? 2 : 1); } else premi(k); }
   for (const k of [...pad]) if (!ora.has(k)) { pad.delete(k); lascia(k); }
   ascolta = requestAnimationFrame(joystick);
 }
+function ascoltaTasto(c) {           // aspetta che si molli tutto, poi il primo tasto premuto diventa quello del comando
+  if (performance.now() > attesa.fino) { attesa = null; return rifai(); }
+  const premuto = c.buttons.findIndex(b => b.pressed), assi = [...c.axes];
+  if (!attesa.libero) { if (premuto < 0) { attesa.libero = true; attesa.assi = assi; } return; }
+  const n = assi.findIndex((v, i) => i > 1 && Math.abs(attesa.assi[i]) <= 1 && Math.abs(v) <= 1 && Math.abs(v) > .6 && Math.abs(v - attesa.assi[i]) > .6);
+  const v = premuto >= 0 ? premuto : n >= 0 ? n + (assi[n] > 0 ? '+' : '-') : null;
+  if (v === null) return;
+  const m = mappaDi(c), k = attesa.k, prima = m[k];
+  for (const q of COMANDI) if (q !== k && m[q].includes(v)) { m[q] = m[q].filter(z => z !== v); if (!m[q].length) m[q] = prima.filter(z => z !== v).slice(0, 1); }   // se era di un altro comando, i due si scambiano
+  m[k] = [v]; mappe[c.id] = m; salvaMappe();
+  attesa = null; zitto = true; bip(1319, .15); rifai();
+}
 let ascolta = 0;
-addEventListener('gamepadconnected', () => { ascolta ||= requestAnimationFrame(joystick); });
+addEventListener('gamepadconnected', () => { ascolta ||= requestAnimationFrame(joystick); if (vista === 'comandi') rifai(); });
 $('#invito').onclick = () => infila();
 for (const b of $$('#palco > button, #servizio button, #attrezzi button')) b.addEventListener('click', () => { b.blur(); fuoco(); });
 
