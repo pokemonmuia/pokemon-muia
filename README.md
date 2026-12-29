@@ -264,6 +264,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **28122026** **Cartel novo e console serada ben**: el cartel e la mapa disi Lungomare Venezia, ala piazeta in riva se riva solo per mar col Surf, e sul telefono la console del sito se verzi senza busi. Versione 2.54.
 - **29122026** **Muggia Vecia serada**: la strada in cima a Via D'Annunzio xe serada coi New Jersey. Chi che stava là su xe vignù zo tra Via D'Annunzio, el Castel e Piazza Santa Lucia, scout Aurora compresa, e i Pokémon de quela erba xe in Via Mazzarei. Versione 2.56.
 - **29122026** **Sito novo de zeca**: el sito se verzi col logo che riva a colpi e va a finir sula cassetta, e tuto va avanti de solo. Se te vol far più svelto, scori. El trailer lo te trovi in Info, insieme ala storia. Versione 2.57.
+- **29122026** **Schermo più grando sul telefono**: con la console in pie el zogo xe largo squasi come tuto el telefono, cussì le scrite se legi meo. El bordo nero xe un fil e la luceta rossa no xe più. Versione 2.58.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

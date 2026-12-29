@@ -77,7 +77,8 @@ const EL = { schermo: $('#schermo'), croce: $('#croce'), a: $('#tasto-a'), b: $(
 const FORI = ['griglia', 'griglia2'], SECONDE = ['marchio', ...FORI];   // la grafica che si sposta da sola se un tasto la copre
 const vive = o => o === 'v' ? PARTI.filter(p => p !== 'griglia2') : PARTI;   // un altoparlante in verticale, due in orizzontale
 let pieno = false, gira = 0, scalaGiro = 1;   // pieno: solo lo schermo; gira: gradi della console (90 sul telefono in piedi)
-const altezza = (p, w) => p === 'schermo' ? pieno ? w * .75 : w * .912 * .75 + w * .088 : p === 'select' || p === 'start' ? w * .36 : p === 'marchio' ? w * .86 : p.startsWith('griglia') ? w * (orient === 'v' ? .92 : .74) : w;
+const bordo = () => orient === 'v' ? .016 : .044;   // cornice nera attorno al gioco: in verticale è un filo, così il gioco è più grande
+const altezza = (p, w) => p === 'schermo' ? pieno ? w * .75 : w * (.75 + .5 * bordo()) : p === 'select' || p === 'start' ? w * .36 : p === 'marchio' ? w * .86 : p.startsWith('griglia') ? w * (orient === 'v' ? .92 : .74) : w;
 let W = 0, H = 0, orient = 'v', modo = 'menu', box = {}, parti = {}, scelta = 'schermo', anim = null;
 
 const dito = matchMedia('(pointer: coarse)');
@@ -88,7 +89,8 @@ function spazio(o) {                 // finestra vista dalla console, già girat
   const g = girata(o);
   return g ? { w: innerHeight, h: innerWidth, m: Math.max(tetto, 4) } : { w: innerWidth, h: innerHeight, m: 4 };
 }
-function posti(o, dove) {            // dove: 'menu' (tra le fasce della pagina) o 'gioca' (un po' più grande, stessa forma)
+function posti(o, dove) { const ora = orient; orient = o; try { return calcola(o, dove); } finally { orient = ora; } }
+function calcola(o, dove) {            // dove: 'menu' (tra le fasce della pagina) o 'gioca' (un po' più grande, stessa forma)
   const gioca = dove === 'gioca', P = {}, F = gioca ? spazio(o) : { w: W, h: H, m: 0 };
   let b;
   if (gioca && pieno) {
@@ -97,11 +99,13 @@ function posti(o, dove) {            // dove: 'menu' (tra le fasce della pagina)
     return { box: b, parti: P };
   }
   if (o === 'v') {
-    const menu = Math.min(W - 20, (H - 40) / 1.88, 620), bw = gioca ? Math.min(F.w - 8, (F.h - 24) / 1.88, menu * 1.12) : menu; b = { w: bw, h: bw * 1.88 };
+    // sul telefono, mentre si gioca, scocca e gioco prendono tutta la larghezza; se la finestra è bassa si stringono per lasciare posto ai tasti
+    const tel = gioca && dito.matches, menu = Math.min(W - 20, (H - 40) / 1.88, 620), bw = tel ? Math.min(F.w, (F.h - 12) / 1.5) : gioca ? Math.min(F.w - 8, (F.h - 24) / 1.88, menu * 1.12) : menu;
+    b = { w: bw, h: tel ? Math.min(F.h - 12, bw * 1.95) : bw * 1.88 };
     b.x = (F.w - b.w) / 2; b.y = (F.h - b.h) / 2 - (gioca ? 0 : 4);
-    const { w, h } = b, k = Math.min(w, h * .62), sw = w * .9, sh = altezza('schermo', sw);
-    P.schermo = { x: w / 2, y: w * .05 + sh / 2, w: sw };
-    const y0 = w * .05 + sh + w * .075 + k * .06, bh = h - y0, c = w / 2, m = Math.min(k, bh * 1.02);
+    const { w, h } = b, k = Math.min(w, h * .62), sw = tel ? w : w * .93, sh = altezza('schermo', sw), sotto = tel ? w * .045 + sh : w * .7448;
+    P.schermo = { x: w / 2, y: sotto - sh / 2, w: sw };
+    const y0 = sotto + w * .075 + k * .06, bh = h - y0, c = w / 2, m = Math.min(k, bh * 1.02);
     P.croce = { x: c - k * .26, y: y0 + bh * .37, w: m * .4 };
     P.a = { x: c + k * .36, y: y0 + bh * .28, w: m * .2 };
     P.b = { x: c + k * .15, y: y0 + bh * .44, w: m * .2 };
@@ -160,15 +164,15 @@ function faiPosto(P, b, o, casa, tranne) {
   }
 }
 function contieni(p, r, b) {
-  r.w = lim(r.w, p === 'schermo' ? 180 : p === 'select' || p === 'start' ? 40 : SECONDE.includes(p) ? 26 : 44, Math.min(b.w - 4, p === 'schermo' ? (b.h - 4) / .772 : Math.min(b.w, b.h) * .7));
-  const h = altezza(p, r.w);
-  r.x = lim(r.x, r.w / 2 + 2, b.w - r.w / 2 - 2); r.y = lim(r.y, h / 2 + 2, b.h - h / 2 - 2);
+  r.w = lim(r.w, p === 'schermo' ? 180 : p === 'select' || p === 'start' ? 40 : SECONDE.includes(p) ? 26 : 44, Math.min(p === 'schermo' ? b.w : b.w - 4, p === 'schermo' ? (b.h - 4) / .772 : Math.min(b.w, b.h) * .7));
+  const h = altezza(p, r.w), m = p === 'schermo' ? 0 : 2;
+  r.x = lim(r.x, r.w / 2 + m, b.w - r.w / 2 - m); r.y = lim(r.y, h / 2 + 2, b.h - h / 2 - 2);
 }
 const pos = (el, x, y, w, h) => { el.style.transform = `translate(${x}px, ${y}px)`; el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px'; };
 
 function disegna() {                 // mette giù la scocca attorno ai pezzi, ovunque siano
   const { w, h } = box, v = orient === 'v', s = parti.schermo, sh = altezza('schermo', s.w);
-  EL.schermo.style.padding = pieno ? 0 : s.w * .044 + 'px'; con.style.setProperty('--larga', w + 'px'); con.style.setProperty('--sx-schermo', (w - s.w) / 2 - w * .018 + 'px');
+  EL.schermo.style.padding = pieno ? 0 : s.w * bordo() + 'px'; con.style.setProperty('--larga', w + 'px'); con.style.setProperty('--sx-schermo', (w - s.w) / 2 - w * .018 + 'px');
   con.style.width = w + 'px'; con.style.height = h + 'px';
   con.style.setProperty('--r', lim(w * (v ? .06 : .02), 14, 34) + 'px');
   $('#tasti').style.width = w + 'px';
@@ -205,7 +209,7 @@ function misura() {
   $('#spazio').style.height = H * 6.75 + 'px';
   basi(); Console3D.carica?.(orient, () => scena());
   if (!anim) { const q = posti(orient, modo); box = q.box; parti = q.parti; gira = modo === 'gioca' && girata(orient) ? 90 : 0; scalaGiro = 1; disegna(); }
-  const s = parti.schermo, sw = s.w * .912; Object.assign($('#accendi').style, { width: sw + 'px', height: sw * .75 + 'px', fontSize: Math.max(15, sw * .075) + 'px' });
+  const s = parti.schermo, sw = s.w * (1 - 2 * bordo()); Object.assign($('#accendi').style, { width: sw + 'px', height: sw * .75 + 'px', fontSize: Math.max(15, sw * .075) + 'px' });
   scena();
 }
 
@@ -301,7 +305,7 @@ function scena() {
   // "Scorri per accendere", finché lo schermo si vede ed è spento
   const acc = $('#accendi'), luce = acceso || p > .965 ? 0 : v ? tratto(D, .86, 1) : tratto(p, .6, .66), sc = parti.schermo;
   acc.style.visibility = luce ? 'visible' : 'hidden'; acc.style.opacity = luce;
-  acc.style.transform = `translate(${M.x + sc.x - sc.w * .456}px, ${cy + sc.y - sc.w * .342}px)`;
+  acc.style.transform = `translate(${M.x + sc.x - sc.w * (.5 - bordo())}px, ${cy + sc.y - sc.w * (.5 - bordo()) * .75}px)`;
 
   if (p > .965 && !acceso) accendi(); else if (p < .9 && acceso) spegni();
 }
