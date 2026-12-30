@@ -266,7 +266,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **29122026** **Sito novo de zeca**: el sito se verzi col logo che riva a colpi e va a finir sula cassetta, e tuto va avanti de solo. Se te vol far più svelto, scori. El trailer lo te trovi in Info, insieme ala storia. Versione 2.57.
 - **29122026** **Schermo più grando sul telefono**: con la console in pie el zogo xe largo squasi come tuto el telefono, cussì le scrite se legi meo. El bordo nero xe un fil e la luceta rossa no xe più. Versione 2.58.
 - **29122026** **Joystick come te vol ti**: nele Impostazion del sito, soto Joystick, te scegli un comando e te frachi el tasto che te vol darghe. Se quel tasto iera za de un altro comando, i do se scambia. El val anca nel zogo. Versione 2.59.
+- **30122026** **Benvignui beta tester**: el sito ga el nastro BETA soto el logo e el parti dele Info, co do parole pei beta tester. Versione 2.61.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
-- **30122026** **Benvignui beta tester**: el sito ga el nastro BETA soto el logo e el parti dele Info, co do parole pei beta tester. In Dà na man (Supporta) se scrivi le segnalazion: cossa che no va, dove e quando. Versione 2.60.

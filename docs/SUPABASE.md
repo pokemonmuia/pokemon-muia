@@ -112,7 +112,7 @@ create trigger limite_richieste before insert on public.richieste
 
 # Segnalazioni dei beta tester
 
-Stesso progetto. Finché `BETA = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
+Stesso progetto. Per ora il modulo è spento: si accende con `SEGNALAZIONI = true`, dopo aver creato la tabella. Quando `SEGNALAZIONI = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
 
 ```sql
 -- Pokémon Muia: segnalazioni dei beta tester. Si incolla una volta sola nel SQL Editor.
@@ -170,7 +170,7 @@ Prima va creata la tabella `segnalazioni` (qui sopra). Il database manda ogni ri
 2. Su https://resend.com/api-keys premere **Create API Key**, permesso **Sending access**, e copiare la chiave (`re_...`): si vede una volta sola.
 3. Nel SQL Editor del progetto incollare il codice qui sotto con l'indirizzo e la chiave nelle due righe in alto, poi **Run**.
 4. Mandare una segnalazione di prova. Se non arriva (guardare anche lo spam), la risposta di Resend si legge entro 6 ore con `select status_code, content, error_msg from net._http_response order by created desc limit 5;`
-5. Finita la beta: mettere `RICHIESTE = true` in `docs/sito/sito.js` e pubblicare, così Supporta torna il modulo semplice.
+5. Finita la beta: mettere `BETA = false`, `SEGNALAZIONI = false` e `RICHIESTE = true` in `docs/sito/sito.js` e pubblicare, così Supporta torna il modulo semplice.
 
 ```sql
 -- Pokémon Muia: ogni richiesta e ogni segnalazione del sito arriva anche per email.

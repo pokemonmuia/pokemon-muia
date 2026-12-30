@@ -44,6 +44,6 @@ La pagina principale (`docs/index.html`, `docs/sito/`) è una console disegnata 
 
 Apertura: tutto dipende dalla posizione dello scroll (`scena()` in `docs/sito/sito.js`): prima il logo (`animaLogo`), poi cartuccia e console. `infila()` manda avanti lo scroll da sola fino a `FERMO`, dove la console è pronta ma spenta ("Scorri per accendere"); chi scorre comanda lui. Il trailer (`docs/sito/img/teaser-*`) si apre solo da Info.
 
-Beta: finché `BETA = true` in `docs/sito/sito.js` ci sono il nastro sotto al logo, l'introduzione per i beta tester (si apre da sola la prima volta, poi sta in Info), il menu che parte da Info e il modulo delle segnalazioni in Supporta (`docs/SUPABASE.md`). Si toglie mettendo `false`, solo quando lo dicono gli autori.
+Beta: finché `BETA = true` in `docs/sito/sito.js` ci sono il nastro sotto al logo, l'introduzione per i beta tester (si apre da sola la prima volta, poi sta in Info), e il menu che parte da Info. Il modulo delle segnalazioni in Supporta (`docs/SUPABASE.md`) si accende a parte, con `SEGNALAZIONI = true`. Si toglie mettendo `false`, solo quando lo dicono gli autori.
 
 Joystick: i tasti scelti in Impostazioni → Joystick stanno in localStorage `muia-joystick` (una mappa per modello). Li leggono sia `docs/sito/sito.js` (`mappaDi`) sia `web/gioca/controller.ts` (`tastiDe`): formato e tasti di partenza vanno tenuti uguali.

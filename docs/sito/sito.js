@@ -219,6 +219,7 @@ const palco = $('#palco'), quanto = () => lim(scrollY / Math.max(1, html.scrollH
 let qui = 0, base = {};
 /* anteprima per i beta tester: con false spariscono nastro, introduzione e modulo delle segnalazioni, e il menu riparte da Gioca */
 const BETA = true;
+const SEGNALAZIONI = false;          // true quando su Supabase c'è la tabella "segnalazioni" (docs/SUPABASE.md): accende il modulo in Supporta
 const NASTRO = '<svg class="nastro" viewBox="0 0 1100 844" aria-hidden="true"><g transform="translate(0 -14)"><path class="coda" d="M352 812h110v72H352l30-36zM748 812H638v72h110l-30-36z"/><path class="piega" d="M410 866v18l34-18zM690 866v18l-34-18z"/><path class="fascia" d="M410 794h280v72H410z"/><path class="filo" d="M410 801h280M410 859h280"/><text x="550" y="849" text-anchor="middle" textLength="196">BETA</text></g></svg>';
 if (BETA) $('.logo.sopra', film).innerHTML = NASTRO;
 const logo = $('.logo', film), logo2 = $('.logo.sopra', film), nastro = $('.nastro', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
@@ -450,7 +451,7 @@ const MINI = `<svg class="mini" viewBox="-2 -3 424 256" aria-hidden="true"><path
 const RICHIESTE = false;            // true quando le richieste arrivano anche per email (docs/SUPABASE.md): riaccende il modulo in Supporta
 const CARTE = BETA ? ['beta', 'trama', 'film'] : ['trama', 'film'];
 const pagine = (testi, foto, fine) => ({   // una scena per pagina, come i dialoghi del gioco; foto: i numeri di sito/img/t*.webp
-  html() { const n = dati.n || 0, l = T()[testi]; return `<div class="vista scena" style="background-image:url(sito/img/t${foto[n]}.webp)"><div class="quadro">${l[n]}<span class="giu">▼</span><span class="conto">${n + 1}/${l.length}</span></div></div>`; },
+  html() { const n = dati.n || 0, l = testi === 'beta' && !SEGNALAZIONI ? [...T().beta.slice(0, -1), T().betaPresto] : T()[testi]; return `<div class="vista scena" style="background-image:url(sito/img/t${foto[n]}.webp)"><div class="quadro">${l[n]}<span class="giu">▼</span><span class="conto">${n + 1}/${l.length}</span></div></div>`; },
   vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n >= foto.length) { bip(330); return fine(); } bip(600); mostra(testi, { ...dati, n }, false); },
   a() { this.vai(1); }, dx() { this.vai(1); }, giu() { this.vai(1); }, sx() { if (dati.n) this.vai(-1); }, su() { this.sx(); }, b() { this.vai(-1); }, tocca() { this.vai(1); }
 });
@@ -462,7 +463,7 @@ const VISTE = {
     a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); if (BETA && !S.beta) dopo(() => mostra('beta', { prima: true }), calmo ? 100 : 1300); }
   },
   menu: {
-    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !BETA ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
+    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !SEGNALAZIONI ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
     pronto: segna, su: () => muovi(-1, 6), giu: () => muovi(1, 6), start: () => VISTE.menu.a(),
     a() { bip(880, .09); [() => mostra('info'), gioca, () => mostra('news'), () => mostra('classifica'), () => mostra('supporta'), () => mostra('impostazioni')][cur](); }
   },
@@ -499,14 +500,14 @@ const VISTE = {
   supporta: {
     html() {
       const s = T().su;
-      if (BETA) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${T().rp.titolo}</h3><p>${T().rp.invito}</p><button type="button" class="bottone qui" data-fa="rapporto">${CAMPI.some(k => k !== 'chi' && S.bozza[k]) ? T().rp.riprendi : T().rp.scrivi}</button><p class="nota">${s.crediti}</p></div><div class="aiuto">${T().rp.aiuto}</div></div>`;
+      if (SEGNALAZIONI) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${T().rp.titolo}</h3><p>${T().rp.invito}</p><button type="button" class="bottone qui" data-fa="rapporto">${CAMPI.some(k => k !== 'chi' && S.bozza[k]) ? T().rp.riprendi : T().rp.scrivi}</button><p class="nota">${s.crediti}</p></div><div class="aiuto">${T().rp.aiuto}</div></div>`;
       if (!RICHIESTE) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${s.chiusoTitolo}</h3><p>${s.chiuso}</p><p class="nota">${s.crediti}</p></div></div>`;
       return `<div class="vista fondo">${cima(4)}<div class="corre"><p class="avviso" role="status" hidden></p><p>${s.intro}</p><label for="chi">${s.nome}</label><input type="text" id="chi" maxlength="40" value="${esc(S.bozza.chi || '')}"><label for="cosa">${s.testo}</label><textarea id="cosa" rows="3" maxlength="600">${esc(S.bozza.cosa || '')}</textarea><button type="button" class="bottone qui" data-fa="manda">${s.manda}</button><p class="nota">${s.crediti}</p></div></div>`;
     },
     pronto() { $$('input, textarea', lcd).forEach(e => e.oninput = () => { S.bozza[e.id] = e.value; salva(); }); },
     su: () => corri(-1), giu: () => corri(1), b: tornaMenu(4),
     async a() {
-      if (BETA) { bip(880, .09); return apriRapporto(); }
+      if (SEGNALAZIONI) { bip(880, .09); return apriRapporto(); }
       if (!RICHIESTE) return corri(1);
       const s = T().su, testo = $('#cosa').value.trim(), nome = $('#chi').value.trim(), b = $('[data-fa=manda]', lcd);
       if (b.disabled) return;
