@@ -5,7 +5,7 @@ const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const mix = (a, b, t) => a + (b - a) * t;
 const tratto = (p, a, b) => { const t = lim((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), video = $('#trailer video'), film = $('#apertura'), tela3d = $('#tela3d'), cart = $('#cartuccia');
+const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), video = $('#trailer video'), film = $('#apertura'), rapporto = $('#rapporto'), tela3d = $('#tela3d'), cart = $('#cartuccia');
 
 /* ---------- impostazioni salvate nel browser ---------- */
 const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#ee6fa6', '#c9ced8', '#262932'];
@@ -30,7 +30,7 @@ function scritte() {
   const t = T();
   html.lang = S.lingua === 'en' ? 'en' : 'it';
   $('#invito span').textContent = matchMedia('(pointer: coarse)').matches ? t.scorri : t.spazio;
-  $('#accendi span').textContent = t.accendi; $('#chiudi').title = t.chiudi; $('#chiudi').setAttribute('aria-label', t.chiudi);
+  $('#accendi span').textContent = t.accendi; for (const [e, x] of [[$('.via', rapporto), t.rp.chiudi], [rapporto, t.rp.titolo]]) e.setAttribute('aria-label', x); $('#chiudi').title = t.chiudi; $('#chiudi').setAttribute('aria-label', t.chiudi);
   servizio(); $('#fatto').textContent = t.fatto; $('#azzera').textContent = t.reset;
   $('#attrezzi output').textContent = t.parti[scelta];
   $$('#tasti button').forEach(b => b.setAttribute('aria-label', { su: '▲', giu: '▼', sx: '◀', dx: '▶' }[b.dataset.k] || b.textContent));
@@ -217,20 +217,24 @@ function misura() {
 let acceso = false, avviso = 0;
 const palco = $('#palco'), quanto = () => lim(scrollY / Math.max(1, html.scrollHeight - palco.offsetHeight), 0, 1);
 let qui = 0, base = {};
-const logo = $('.logo', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
+/* anteprima per i beta tester: con false spariscono nastro, introduzione e modulo delle segnalazioni, e il menu riparte da Gioca */
+const BETA = true;
+const NASTRO = '<svg class="nastro" viewBox="0 0 1100 844" aria-hidden="true"><g transform="translate(0 -14)"><path class="coda" d="M352 812h110v72H352l30-36zM748 812H638v72h110l-30-36z"/><path class="piega" d="M410 866v18l34-18zM690 866v18l-34-18z"/><path class="fascia" d="M410 794h280v72H410z"/><path class="filo" d="M410 801h280M410 859h280"/><text x="550" y="849" text-anchor="middle" textLength="196">BETA</text></g></svg>';
+if (BETA) $('.logo.sopra', film).innerHTML = NASTRO;
+const logo = $('.logo', film), logo2 = $('.logo.sopra', film), nastro = $('.nastro', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
 const ZL = .2, FERMO = .932;         // la prima parte dello scroll è il logo; a FERMO la console è pronta, spenta
 /* il logo: tre colpi (Pokémon, Muia, Caput Mundi), poi un riflesso. l va da 0 a 1 */
-const COLPI = [.2, .4, .6], VOLO = .15;
+const COLPI = BETA ? [.2, .4, .6, .78] : [.2, .4, .6], VOLO = .15;
 const scossa = q => q <= 0 ? 0 : Math.sin(q * 28) * Math.exp(-q * 17);   // il rimbalzo dopo un colpo
 function animaLogo(l) {
   const h = base.lw * 844 / 1100, pezzo = (e, n, da, y0, giro) => {
     const k = lim((l - COLPI[n] + VOLO) / VOLO, 0, 1), c = k * k * k;
     let s = mix(da, 1, c) - .07 * scossa(l - COLPI[n]), y = mix(y0 * h, 0, c);
-    for (let i = n + 1; i < 3; i++) { const q = scossa(l - COLPI[i]); s -= .022 * q; y += (n - i) * -.006 * h * q; }   // chi c'è già sente i colpi dopo
+    for (let i = n + 1; i < COLPI.length; i++) { const q = scossa(l - COLPI[i]); s -= .022 * q; y += (n - i) * -.006 * h * q; }   // chi c'è già sente i colpi dopo
     e.style.opacity = lim(k * 2.4, 0, 1);
     e.style.transform = `translate(0, ${y}px) rotate(${mix(giro, 0, c)}deg) scale(${s})`;
   };
-  pezzo(lPoke, 0, 2.3, -.5, -7); pezzo(lMuia, 1, 2.9, 0, 0); pezzo(lCaput, 2, 2.3, .5, 5);
+  pezzo(lPoke, 0, 2.3, -.5, -7); pezzo(lMuia, 1, 2.9, 0, 0); pezzo(lCaput, 2, 2.3, .5, 5); if (nastro) pezzo(nastro, 3, 2.6, 0, -4);
   const q = lim((l - COLPI[1]) / .3, 0, 1); alone.style.opacity = q > 0 ? (1 - q) ** 2 : 0; alone.style.transform = `scale(${.7 + .5 * q})`;
   const r = lim((l - .68) / .24, 0, 1), si = r > 0 && r < 1; lustro.style.display = si ? 'block' : 'none'; if (si) lustro.firstChild.style.transform = `translateX(${mix(-110, 300, r)}%) skewX(-16deg)`;
   return COLPI.reduce((a, c) => a + scossa(l - c), 0);
@@ -242,7 +246,7 @@ function basi() {                    // misure fisse: con lo scroll cambiano sol
   film.style.width = W + 'px'; film.style.height = HL + 'px';
   const metti = (e, w, h) => Object.assign(e.style, { width: w + 'px', height: h + 'px', left: (W - w) / 2 + 'px', top: (HL - h) / 2 + 'px' });
   const fw = base.fw = Math.max(W, HL * 1150 / 600), iw = base.iw = cw * 314 / 420;
-  metti(fondale, fw, fw * 600 / 1150); metti(logo, lw, lw * 844 / 1100); metti(etich, iw, iw * 600 / 1150);
+  metti(fondale, fw, fw * 600 / 1150); metti(logo, lw, lw * 844 / 1100); metti(logo2, lw, lw * 844 / 1100); metti(etich, iw, iw * 600 / 1150);
 }
 let aperto = -1;
 function sportello(d) {              // 0 chiuso, 1 aperto: si muove solo lui, la scocca resta ferma
@@ -297,7 +301,7 @@ function scena() {
   const copre = Math.max(fw, fh * 1150 / 600), colpo = A < 1 ? animaLogo(L) : 0;   // quanto è largo il fondo per coprire il riquadro
   fondale.style.transform = `scale(${copre / base.fw * (1.06 - .06 * A) - .012 * colpo})`; $('.ombre', film).style.opacity = 1 - A;
   const grande = mix(base.lw * (1 + .035 * lim((L - .6) / .4, 0, 1)), copre * 730 / 1150, A);
-  logo.style.transform = `scale(${Math.min(grande, fw * .96, fh * .9334 * 1100 / 844) / base.lw})`;   // sempre intero dentro al riquadro
+  logo2.style.transform = logo.style.transform = `scale(${Math.min(grande, fw * .96, fh * .9334 * 1100 / 844) / base.lw})`;   // sempre intero dentro al riquadro
   etich.style.opacity = tratto(A, .9, 1); etich.style.transform = `scale(${copre / base.iw})`;
   const inv = $('#invito'), mostraInvito = calmo ? p < .1 : partita && !corsa && verso < 0 && qui < ZL * 1.1;
   inv.style.visibility = mostraInvito ? 'visible' : 'hidden';
@@ -353,6 +357,51 @@ function trailer() {                 // in piedi sul telefono, largo sul compute
   video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
 }
 $('#chiudi').onclick = () => cinema.close(); video.onended = () => cinema.close();
+/* ---------- la segnalazione dei beta tester: un foglio grande quanto la finestra ---------- */
+const CAMPI = ['tipo', 'gravita', 'cosa', 'prima', 'momento', 'dopo', 'dove', 'frequenza', 'atteso', 'chi'], ALTI = { cosa: [5, 2000], prima: [3, 1000], atteso: [3, 1000] };
+function apriRapporto() {
+  if (rapporto.open) return;
+  molla(); foglioRapporto(); html.classList.add('fermo'); rapporto.showModal(); rapporto.scrollTop = 0; $('h2', rapporto).focus();
+}
+function foglioRapporto() {
+  const r = T().rp, b = S.bozza, campo = k => {
+    const [nome, nota] = r.campi[k], scelte = r.scelte[k], a = `id="r-${k}" name="${k}"${nota ? ` aria-describedby="n-${k}"` : ''}`;
+    return `<div class="campo ${ALTI[k] ? 'largo' : ''}"><label for="r-${k}">${nome}</label>${nota ? `<small id="n-${k}">${nota}</small>` : ''}${
+      scelte ? `<select ${a}><option value="">${r.scegli}</option>${scelte.map((x, i) => `<option value="${i}"${b[k] === String(i) ? ' selected' : ''}>${x}</option>`).join('')}</select>`
+      : ALTI[k] ? `<textarea ${a} rows="${ALTI[k][0]}" maxlength="${ALTI[k][1]}">${esc(b[k] || '')}</textarea>`
+      : `<input type="text" ${a} maxlength="${k === 'chi' ? 40 : 200}" autocomplete="${k === 'chi' ? 'nickname' : 'off'}" value="${esc(b[k] || '')}">`}</div>`;
+  };
+  $('.pagina', rapporto).innerHTML = `<form novalidate><h2 tabindex="-1">${r.titolo}</h2><p>${r.intro}</p>${r.parti.map(([t, l]) => `<fieldset><legend>${t}</legend>${l.map(campo).join('')}</fieldset>`).join('')}<p class="nota">${r.auto}</p><p class="avviso" role="status" hidden></p><button type="submit" class="bottone manda">${r.manda}</button></form>`;
+  const f = $('form', rapporto);
+  f.oninput = e => { S.bozza[e.target.name] = e.target.value; salva(); };
+  f.onsubmit = e => { e.preventDefault(); mandaRapporto(f); };
+}
+async function mandaRapporto(f) {
+  const r = T().rp, b = $('.manda', f), v = {}, di = (s, dove) => { const e = $('.avviso', f); e.textContent = s; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); dove?.focus(); };
+  if (b.disabled) return;
+  for (const k of CAMPI) { const x = f.elements[k].value.trim(), l = TESTI.it.rp.scelte[k]; v[k] = l ? l[x] || '' : x; }   // le scelte arrivano sempre in italiano
+  if (!v.cosa) return di(r.vuoto, f.elements.cosa);
+  if (Date.now() - (S.mandata || 0) < 20000) return di(T().su.aspetta);
+  const { chi, ...q } = v, riga = { ...q, nome: chi, versione: novita[0]?.v || '', lingua: S.lingua, apparecchio: `${dito.matches ? 'touch' : 'mouse'}, schermo ${screen.width}x${screen.height}, finestra ${innerWidth}x${innerHeight}, ${navigator.userAgent}`.slice(0, 400) };
+  b.disabled = true; di(r.invio);
+  let ok = false;
+  try { const e = await spedisci('segnalazioni', riga); ok = e.ok || (e.status === 404 && (await spedisci('richieste', aPezzi(riga))).ok); } catch {}
+  if (!ok) { b.disabled = false; return di(r.errore); }
+  S.mandata = Date.now(); S.bozza = { chi }; salva(); bip(1319, .2);
+  if (!f.isConnected) return;
+  $('.pagina', rapporto).innerHTML = `<div class="grazie"><h2 tabindex="-1">${r.fatta}</h2><p>${r.grazie}</p><button type="button" class="bottone" data-r="altra">${r.altra}</button><button type="button" class="bottone" data-r="chiudi">${r.torna}</button></div>`;
+  $('h2', rapporto).focus();
+  $('[data-r=altra]', rapporto).onclick = () => { foglioRapporto(); rapporto.scrollTop = 0; $('h2', rapporto).focus(); }; $('[data-r=chiudi]', rapporto).onclick = () => rapporto.close();
+}
+const spedisci = (tabella, corpo) => fetch(ARCHIVIO + tabella, { method: 'POST', headers: { apikey: CHIAVE, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(15000) });
+/* finché la tabella "segnalazioni" non esiste si usa quella vecchia, "richieste": 600 caratteri per riga, quindi il testo va diviso */
+function aPezzi({ nome, ...q }) {
+  const t = Object.entries(q).filter(([, x]) => x).map(([k, x]) => `${k.toUpperCase()}: ${x}`).join('\n'), l = t.match(/[^]{1,560}/g), id = Math.random().toString(36).slice(2, 6);
+  return l.map((x, i) => ({ nome, testo: `[BETA ${id} ${i + 1}/${l.length}]\n${x}` }));
+}
+$('.via', rapporto).onclick = () => rapporto.close();
+rapporto.addEventListener('close', () => { sblocca(); if (vista === 'supporta') rifai(); });
+
 cinema.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); sblocca(); });
 
 /* ---------- tasti del joystick ---------- */
@@ -396,18 +445,24 @@ const tornaMenu = i => () => { bip(330); mostra('menu', { cur: i }); };
 const scatole = (c, i) => `<button type="button" class="${c}" data-i="${i}"`;
 const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'joystick', 'sposta', 'azzera'];
 
-const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt=""></div>';
+const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt="">' + (BETA ? NASTRO : '') + '</div>';
 const MINI = `<svg class="mini" viewBox="-2 -3 424 256" aria-hidden="true"><path d="${$('.corpo .plastica').getAttribute('d')}"/><image href="sito/img/etichetta.webp" x="53" y="51" width="314" height="164"/></svg>`;
 const RICHIESTE = false;            // true quando le richieste arrivano anche per email (docs/SUPABASE.md): riaccende il modulo in Supporta
+const CARTE = BETA ? ['beta', 'trama', 'film'] : ['trama', 'film'];
+const pagine = (testi, foto, fine) => ({   // una scena per pagina, come i dialoghi del gioco; foto: i numeri di sito/img/t*.webp
+  html() { const n = dati.n || 0, l = T()[testi]; return `<div class="vista scena" style="background-image:url(sito/img/t${foto[n]}.webp)"><div class="quadro">${l[n]}<span class="giu">▼</span><span class="conto">${n + 1}/${l.length}</span></div></div>`; },
+  vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n >= foto.length) { bip(330); return fine(); } bip(600); mostra(testi, { ...dati, n }, false); },
+  a() { this.vai(1); }, dx() { this.vai(1); }, giu() { this.vai(1); }, sx() { if (dati.n) this.vai(-1); }, su() { this.sx(); }, b() { this.vai(-1); }, tocca() { this.vai(1); }
+});
 const VISTE = {
   spento: { html: () => '' },
   avvio: {                           // il logo al centro, poi va a destra mentre il menu entra da sinistra
     html: () => VISTE.menu.html().replace('vista menu', 'vista menu avvio'),
-    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1900); },
-    a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); }
+    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1900); },   // chi entra la prima volta trova l'introduzione per i beta tester
+    a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); if (BETA && !S.beta) dopo(() => mostra('beta', { prima: true }), calmo ? 100 : 1300); }
   },
   menu: {
-    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
+    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !BETA ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
     pronto: segna, su: () => muovi(-1, 6), giu: () => muovi(1, 6), start: () => VISTE.menu.a(),
     a() { bip(880, .09); [() => mostra('info'), gioca, () => mostra('news'), () => mostra('classifica'), () => mostra('supporta'), () => mostra('impostazioni')][cur](); }
   },
@@ -426,15 +481,12 @@ const VISTE = {
     su: () => corri(-1), giu: () => corri(1), sx() { this.vai(-1); }, dx() { this.vai(1); }, a() { this.vai(1); }, b() { bip(330); mostra('news', { cur: dati.n }); }
   },
   info: {                            // la storia o il trailer
-    html: () => `<div class="vista fondo">${cima(0)}<div class="carte">${T().info.map((x, i) => `${scatole(i ? 'carta film' : 'carta', i)}><span style="background-image:url(sito/img/${i ? 'teaser-o' : 't1'}.webp)"></span><b>${x}</b></button>`).join('')}</div></div>`,
-    pronto: segna, su: () => muovi(-1, 2), giu: () => muovi(1, 2), sx: () => muovi(-1, 2), dx: () => muovi(1, 2), start() { this.a(); }, b: tornaMenu(0),
-    a() { bip(880, .09); cur ? trailer() : mostra('trama'); }
+    html: () => `<div class="vista fondo">${cima(0)}<div class="carte c${CARTE.length}">${CARTE.map((k, i) => `${scatole('carta ' + k, i)}><span style="background-image:url(sito/img/${{ beta: 't2', trama: 't1', film: 'teaser-o' }[k]}.webp)">${k === 'beta' ? NASTRO : ''}</span><b>${T().info[k]}</b></button>`).join('')}</div></div>`,
+    pronto: segna, su: () => muovi(-1, CARTE.length), giu: () => muovi(1, CARTE.length), sx: () => muovi(-1, CARTE.length), dx: () => muovi(1, CARTE.length), start() { this.a(); }, b: tornaMenu(0),
+    a() { bip(880, .09); CARTE[cur] === 'film' ? trailer() : mostra(CARTE[cur]); }
   },
-  trama: {
-    html() { const n = dati.n || 0; return `<div class="vista scena" style="background-image:url(sito/img/t${n + 1}.webp)"><div class="quadro">${T().trama[n]}<span class="giu">▼</span><span class="conto">${n + 1}/5</span></div></div>`; },
-    vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n > 4) { bip(330); return mostra('info'); } bip(600); mostra('trama', { n }, false); },
-    a() { this.vai(1); }, dx() { this.vai(1); }, giu() { this.vai(1); }, sx() { if (dati.n) this.vai(-1); }, su() { this.sx(); }, b() { this.vai(-1); }, tocca() { this.vai(1); }
-  },
+  trama: pagine('trama', [1, 2, 3, 4, 5], () => mostra('info', { cur: CARTE.indexOf('trama') })),
+  beta: pagine('beta', [1, 5, 2, 4, 3], () => { const prima = dati.prima; S.beta = true; salva(); prima ? mostra('menu', { cur: 0 }) : mostra('info'); }),
   classifica: {
     html() {
       const c = T().cl, r = tempi, testa = c.testa.map(x => `<th scope="col">${x}</th>`).join('');
@@ -447,12 +499,14 @@ const VISTE = {
   supporta: {
     html() {
       const s = T().su;
+      if (BETA) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${T().rp.titolo}</h3><p>${T().rp.invito}</p><button type="button" class="bottone qui" data-fa="rapporto">${CAMPI.some(k => k !== 'chi' && S.bozza[k]) ? T().rp.riprendi : T().rp.scrivi}</button><p class="nota">${s.crediti}</p></div><div class="aiuto">${T().rp.aiuto}</div></div>`;
       if (!RICHIESTE) return `<div class="vista fondo">${cima(4)}<div class="corre foglio"><h3>${s.chiusoTitolo}</h3><p>${s.chiuso}</p><p class="nota">${s.crediti}</p></div></div>`;
       return `<div class="vista fondo">${cima(4)}<div class="corre"><p class="avviso" role="status" hidden></p><p>${s.intro}</p><label for="chi">${s.nome}</label><input type="text" id="chi" maxlength="40" value="${esc(S.bozza.chi || '')}"><label for="cosa">${s.testo}</label><textarea id="cosa" rows="3" maxlength="600">${esc(S.bozza.cosa || '')}</textarea><button type="button" class="bottone qui" data-fa="manda">${s.manda}</button><p class="nota">${s.crediti}</p></div></div>`;
     },
     pronto() { $$('input, textarea', lcd).forEach(e => e.oninput = () => { S.bozza[e.id] = e.value; salva(); }); },
     su: () => corri(-1), giu: () => corri(1), b: tornaMenu(4),
     async a() {
+      if (BETA) { bip(880, .09); return apriRapporto(); }
       if (!RICHIESTE) return corri(1);
       const s = T().su, testo = $('#cosa').value.trim(), nome = $('#chi').value.trim(), b = $('[data-fa=manda]', lcd);
       if (b.disabled) return;
@@ -492,7 +546,7 @@ const VISTE = {
       bip(880);
       if (cur === 6) return mostra('comandi');
       if (cur === 7) return provaTasti();
-      mappe = {}; salvaMappe(); S = { ...structuredClone(BASE), vista: S.vista, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
+      mappe = {}; salvaMappe(); S = { ...structuredClone(BASE), vista: S.vista, beta: S.beta, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
     }
   },
   comandi: {                         // i tasti del joystick: si sceglie il comando, poi si preme il tasto da dargli
@@ -525,7 +579,7 @@ lcd.addEventListener('click', e => {
   if (q && q.matches('button')) return V.a();
   if (V.tocca) V.tocca();
 });
-function accendi() { acceso = true; con.classList.add('acceso'); mostra('avvio', { cur: 1 }); }
+function accendi() { acceso = true; con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
 function spegni() { acceso = false; con.classList.remove('acceso'); mostra('spento'); }
 
 /* ---------- news, classifica e richieste ---------- */
@@ -722,6 +776,7 @@ const giu = new Set();
 function premi(k) {
   if (giu.has(k)) return; giu.add(k); abbassa(k);
   if (cinema.open) { if (k === 'b') cinema.close(); else if (k === 'a') video.paused ? video.play() : video.pause(); return; }
+  if (rapporto.open) { if (k === 'b') rapporto.close(); else if (k === 'su' || k === 'giu') rapporto.scrollBy({ top: (k === 'su' ? -.4 : .4) * innerHeight, behavior: calmo ? 'auto' : 'smooth' }); return; }
   if (html.classList.contains('modifica') || !vista || anim) return;
   if (vista === 'gioco') return motore()?.schicia(k);
   VISTE[vista][k]?.();
@@ -745,7 +800,7 @@ con.addEventListener('contextmenu', e => e.preventDefault());
 
 const TASTIERA = { ArrowUp: 'su', ArrowDown: 'giu', ArrowLeft: 'sx', ArrowRight: 'dx', Enter: 'a', ' ': 'a', z: 'a', x: 'b', Backspace: 'b', Escape: 'b', Shift: 'select', p: 'start' };
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || cinema.open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || cinema.open || rapporto.open) return;
   const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key], f = document.activeElement;
   if (pieno && e.key === 'Escape') { e.preventDefault(); return intero(false); }
   if (e.key.toLowerCase() === 'f' && modo === 'gioca' && !dito.matches && !f?.matches('input, textarea')) return intero(!pieno);

@@ -269,3 +269,4 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
+- **30122026** **Benvignui beta tester**: el sito ga el nastro BETA soto el logo e el parti dele Info, co do parole pei beta tester. In Dà na man (Supporta) se scrivi le segnalazion: cossa che no va, dove e quando. Versione 2.60.

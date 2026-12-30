@@ -1,4 +1,14 @@
 {
+  "2.60": {
+    "it": [
+      "Benvenuti beta tester",
+      "Il sito ha il nastro BETA sotto al logo e parte dalle Info, con due parole per i beta tester. In Supporta si scrivono le segnalazioni: cosa non va, dove e quando."
+    ],
+    "en": [
+      "Welcome, beta testers",
+      "The site has a BETA ribbon under the logo and starts from Info, with a few words for beta testers. Under Support you can send reports: what is wrong, where and when."
+    ]
+  },
   "2.59": {
     "it": [
       "Scegli i tasti del joystick",

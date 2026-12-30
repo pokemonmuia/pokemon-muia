@@ -110,18 +110,70 @@ create trigger limite_richieste before insert on public.richieste
   for each row execute function public.limite_richieste();
 ```
 
-## Richieste anche per email (da fare)
+# Segnalazioni dei beta tester
 
-Il database manda ogni richiesta nuova a [Resend](https://resend.com), che la spedisce. Gratis fino a 100 email al giorno; senza un dominio proprio Resend spedisce solo all'indirizzo con cui ci si iscrive. Indirizzo e chiave restano in Supabase (Vault): **non vanno mai scritti qui**, il repo è pubblico.
+Stesso progetto. Finché `BETA = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
+
+```sql
+-- Pokémon Muia: segnalazioni dei beta tester. Si incolla una volta sola nel SQL Editor.
+-- Non tocca diario, classifica e richieste. Si può rilanciare senza danni.
+create table if not exists public.segnalazioni (
+  id bigint generated always as identity primary key,
+  creato timestamptz not null default now(),
+  stato text not null default 'da vedere',   -- per noi: da vedere, in corso, sistemato...
+  tipo text not null default '' check (char_length(tipo) <= 80),
+  gravita text not null default '' check (char_length(gravita) <= 80),
+  cosa text not null check (char_length(btrim(cosa)) between 1 and 2000),
+  prima text not null default '' check (char_length(prima) <= 1000),
+  momento text not null default '' check (char_length(momento) <= 80),
+  dopo text not null default '' check (char_length(dopo) <= 200),
+  dove text not null default '' check (char_length(dove) <= 200),
+  frequenza text not null default '' check (char_length(frequenza) <= 80),
+  atteso text not null default '' check (char_length(atteso) <= 1000),
+  nome text not null default '' check (char_length(nome) <= 40),
+  versione text not null default '' check (char_length(versione) <= 12),
+  lingua text not null default '' check (char_length(lingua) <= 5),
+  apparecchio text not null default '' check (char_length(apparecchio) <= 400)
+);
+
+alter table public.segnalazioni enable row level security;
+drop policy if exists "scrivi" on public.segnalazioni;
+create policy "scrivi" on public.segnalazioni for insert to anon with check (true);
+
+-- Dal sito si scrive soltanto, e non si legge niente
+revoke all on public.segnalazioni from anon, authenticated;
+grant insert (tipo, gravita, cosa, prima, momento, dopo, dove, frequenza, atteso, nome, versione, lingua, apparecchio)
+  on public.segnalazioni to anon;
+
+-- Al massimo 60 segnalazioni all'ora, contro chi ne manda a raffica
+create or replace function public.limite_segnalazioni() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.segnalazioni where creato > now() - interval '1 hour') >= 60 then
+    raise exception 'troppe segnalazioni in un''ora, riprova dopo';
+  end if;
+  return new;
+end $$;
+revoke all on function public.limite_segnalazioni() from public, anon, authenticated;
+drop trigger if exists limite_segnalazioni on public.segnalazioni;
+create trigger limite_segnalazioni before insert on public.segnalazioni
+  for each row execute function public.limite_segnalazioni();
+
+notify pgrst, 'reload schema';
+```
+
+## Richieste e segnalazioni anche per email (da fare)
+
+Prima va creata la tabella `segnalazioni` (qui sopra). Il database manda ogni richiesta o segnalazione nuova a [Resend](https://resend.com), che la spedisce. Gratis fino a 100 email al giorno; senza un dominio proprio Resend spedisce solo all'indirizzo con cui ci si iscrive. Indirizzo e chiave restano in Supabase (Vault): **non vanno mai scritti qui**, il repo è pubblico.
 
 1. Iscriversi su https://resend.com/signup con l'indirizzo che deve ricevere le richieste.
 2. Su https://resend.com/api-keys premere **Create API Key**, permesso **Sending access**, e copiare la chiave (`re_...`): si vede una volta sola.
 3. Nel SQL Editor del progetto incollare il codice qui sotto con l'indirizzo e la chiave nelle due righe in alto, poi **Run**.
-4. Mandare una richiesta di prova. Se non arriva (guardare anche lo spam), la risposta di Resend si legge entro 6 ore con `select status_code, content, error_msg from net._http_response order by created desc limit 5;`
-5. Mettere `RICHIESTE = true` in `docs/sito/sito.js` e pubblicare.
+4. Mandare una segnalazione di prova. Se non arriva (guardare anche lo spam), la risposta di Resend si legge entro 6 ore con `select status_code, content, error_msg from net._http_response order by created desc limit 5;`
+5. Finita la beta: mettere `RICHIESTE = true` in `docs/sito/sito.js` e pubblicare, così Supporta torna il modulo semplice.
 
 ```sql
--- Pokémon Muia: ogni richiesta del sito arriva anche per email.
+-- Pokémon Muia: ogni richiesta e ogni segnalazione del sito arriva anche per email.
 -- Cambia solo le due righe qui sotto. Si può rilanciare senza danni.
 create extension if not exists pg_net with schema extensions;
 do $$
@@ -146,7 +198,18 @@ create or replace function public.email_richieste() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   chi text := coalesce(nullif(btrim(regexp_replace(new.nome, '\s+', ' ', 'g')), ''), 'senza nome');
+  r jsonb := to_jsonb(new);
+  cosa text := 'Richiesta';
+  corpo text;
 begin
+  if tg_table_name = 'segnalazioni' then   -- una riga per ogni campo riempito
+    cosa := 'Segnalazione beta';
+    select string_agg(upper(k) || ': ' || (r ->> k), E'\n' order by n) into corpo
+    from unnest(array['tipo','gravita','cosa','prima','momento','dopo','dove','frequenza','atteso','versione','apparecchio']) with ordinality x(k, n)
+    where r ->> k <> '';
+  else
+    corpo := r ->> 'testo';
+  end if;
   perform net.http_post(
     url := 'https://api.resend.com/emails',
     headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization',
@@ -154,8 +217,8 @@ begin
     body := jsonb_build_object(
       'from', 'Pokemon Muia <onboarding@resend.dev>',
       'to', jsonb_build_array((select decrypted_secret from vault.decrypted_secrets where name = 'richieste_indirizzo')),
-      'subject', 'Richiesta dal sito: ' || chi,
-      'text', new.testo || E'\n\nDa: ' || chi || E'\nRicevuta: ' || to_char(new.creato at time zone 'Europe/Rome', 'DD/MM/YYYY HH24:MI')),
+      'subject', cosa || ' dal sito: ' || chi,
+      'text', corpo || E'\n\nDa: ' || chi || E'\nRicevuta: ' || to_char(new.creato at time zone 'Europe/Rome', 'DD/MM/YYYY HH24:MI')),
     timeout_milliseconds := 10000);
   return null;
 exception when others then
@@ -165,5 +228,8 @@ end $$;
 revoke all on function public.email_richieste() from public, anon, authenticated;
 drop trigger if exists email_richieste on public.richieste;
 create trigger email_richieste after insert on public.richieste
+  for each row execute function public.email_richieste();
+drop trigger if exists email_segnalazioni on public.segnalazioni;
+create trigger email_segnalazioni after insert on public.segnalazioni
   for each row execute function public.email_richieste();
 ```
