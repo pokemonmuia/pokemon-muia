@@ -30,7 +30,7 @@ function scritte() {
   const t = T();
   html.lang = S.lingua === 'en' ? 'en' : 'it';
   $('#invito span').textContent = matchMedia('(pointer: coarse)').matches ? t.scorri : t.spazio;
-  $('#accendi span').textContent = t.accendi; for (const [e, x] of [[$('.via', rapporto), t.rp.chiudi], [rapporto, t.rp.titolo]]) e.setAttribute('aria-label', x); $('#chiudi').title = t.chiudi; $('#chiudi').setAttribute('aria-label', t.chiudi);
+  $('#accendi').innerHTML = t.accendi; for (const [e, x] of [[$('.via', rapporto), t.rp.chiudi], [rapporto, t.rp.titolo]]) e.setAttribute('aria-label', x); $('#chiudi').title = t.chiudi; $('#chiudi').setAttribute('aria-label', t.chiudi);
   servizio(); $('#fatto').textContent = t.fatto; $('#azzera').textContent = t.reset;
   $('#attrezzi output').textContent = t.parti[scelta];
   $$('#tasti button').forEach(b => b.setAttribute('aria-label', { su: '▲', giu: '▼', sx: '◀', dx: '▶' }[b.dataset.k] || b.textContent));
@@ -307,25 +307,26 @@ function scena() {
   const inv = $('#invito'), mostraInvito = calmo ? p < .1 : partita && !corsa && verso < 0 && qui < ZL * 1.1;
   inv.style.visibility = mostraInvito ? 'visible' : 'hidden';
 
-  // "Scorri per accendere", finché lo schermo si vede ed è spento
-  const acc = $('#accendi'), luce = acceso || p > .965 ? 0 : v ? tratto(D, .86, 1) : tratto(p, .6, .66), sc = parti.schermo;
+  // "Premi A per accendere", finché lo schermo si vede ed è spento
+  const acc = $('#accendi'), luce = acceso ? 0 : v ? tratto(D, .86, 1) : tratto(p, .6, .66), sc = parti.schermo;
   acc.style.visibility = luce ? 'visible' : 'hidden'; acc.style.opacity = luce;
   acc.style.transform = `translate(${M.x + sc.x - sc.w * (.5 - bordo())}px, ${cy + sc.y - sc.w * (.5 - bordo()) * .75}px)`;
 
-  if (p > .965 && !acceso) accendi(); else if (p < .9 && acceso) spegni();
+  con.classList.toggle('aspetta', luce > .9);   // il tasto A lampeggia
+  if (p < .9 && acceso) spegni();
 }
 /* ---------- va da sola ---------- */
 let corsa = 0, partita = false, verso = 1, segnata = -1, pausa = 0;
-function infila(fino = 1, svelta = 1) {   // porta avanti lo scroll da sola: il logo in 3,4 secondi, poi cartuccia e console
+function infila(fino = FERMO, svelta = 1, poi) {   // porta avanti lo scroll da sola: il logo in 3,4 secondi, poi cartuccia e console
   fermaCorsa();
   const alto = html.scrollHeight - palco.offsetHeight;
-  if (calmo) { scrollTo(0, alto * fino); return; }
+  if (calmo) { scrollTo(0, alto * fino); poi?.(); return; }
   let s = quanto(), n = 0; verso = 1;
   const passo = t => {
     if (n && Math.abs(scrollY - segnata) > 3) { corsa = 0; return muove(); }   // ha scorso chi guarda: comanda lui
     s = Math.min(fino, s + Math.min(50, n ? t - n : 0) * svelta * (s < ZL ? ZL / 3400 : (1 - ZL) / 4600)); n = t; qui = s;
     scrollTo(0, alto * s); segnata = scrollY; scena();
-    corsa = s < fino ? requestAnimationFrame(passo) : 0;
+    corsa = s < fino ? requestAnimationFrame(passo) : 0; if (!corsa) poi?.();
   };
   segnata = scrollY; corsa = requestAnimationFrame(passo);
 }
@@ -333,8 +334,7 @@ function fermaCorsa() { cancelAnimationFrame(corsa); corsa = 0; clearTimeout(pau
 function muove() {                   // chi guarda scorre: se poi si ferma a metà, dopo un attimo si va avanti da soli; non se è tornato indietro
   clearTimeout(pausa); atteso ||= requestAnimationFrame(insegue);
   if (!partita || calmo || tocco || acceso || modo !== 'menu' || verso < 0) return;
-  const s = quanto(), fino = s < FERMO ? FERMO : s > FERMO + .008 ? 1 : 0;   // oltre al punto di sosta basta poco: finisce lei e si accende
-  if (fino) pausa = setTimeout(() => { if (!acceso && modo === 'menu' && !tocco) infila(fino); }, fino === 1 ? 160 : 900);
+  if (quanto() < FERMO - .001) pausa = setTimeout(() => { if (!acceso && modo === 'menu' && !tocco) infila(); }, 900);
 }
 let tocco = false;
 addEventListener('wheel', e => { if (e.deltaY) verso = Math.sign(e.deltaY); if (corsa) { fermaCorsa(); muove(); } }, { passive: true });
@@ -346,7 +346,12 @@ async function apriDaSola() {        // appena il logo è pronto; se la pagina �
   if (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
   partita = true; if (!calmo && !acceso && modo === 'menu' && quanto() < ZL && !tocco) infila(FERMO);
 }
-$('#accendi').onclick = () => infila();
+function premiA() {                  // console spenta: A la accende; prima che sia aperta fa andare avanti più in fretta
+  if (acceso || modo !== 'menu' || anim) return;
+  const pronta = calmo || $('#accendi').style.visibility === 'visible';   // la scritta si vede già: vale come accensione
+  if (qui >= FERMO - .002) accendi(); else infila(FERMO, 2, pronta ? accendi : null);
+}
+$('#accendi').onclick = premiA;
 
 /* ---------- il trailer: da Info, grande quanto la finestra ---------- */
 const cinema = $('#trailer');
@@ -459,7 +464,7 @@ const VISTE = {
   spento: { html: () => '' },
   avvio: {                           // il logo al centro, poi va a destra mentre il menu entra da sinistra
     html: () => VISTE.menu.html().replace('vista menu', 'vista menu avvio'),
-    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1900); },   // chi entra la prima volta trova l'introduzione per i beta tester
+    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1500); },   // chi entra la prima volta trova l'introduzione per i beta tester
     a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); if (BETA && !S.beta) dopo(() => mostra('beta', { prima: true }), calmo ? 100 : 1300); }
   },
   menu: {
@@ -580,7 +585,7 @@ lcd.addEventListener('click', e => {
   if (q && q.matches('button')) return V.a();
   if (V.tocca) V.tocca();
 });
-function accendi() { acceso = true; con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
+function accendi() { if (acceso) return; fermaCorsa(); acceso = true; qui = 1; scrollTo(0, html.scrollHeight); scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
 function spegni() { acceso = false; con.classList.remove('acceso'); mostra('spento'); }
 
 /* ---------- news, classifica e richieste ---------- */
@@ -778,6 +783,7 @@ function premi(k) {
   if (giu.has(k)) return; giu.add(k); abbassa(k);
   if (cinema.open) { if (k === 'b') cinema.close(); else if (k === 'a') video.paused ? video.play() : video.pause(); return; }
   if (rapporto.open) { if (k === 'b') rapporto.close(); else if (k === 'su' || k === 'giu') rapporto.scrollBy({ top: (k === 'su' ? -.4 : .4) * innerHeight, behavior: calmo ? 'auto' : 'smooth' }); return; }
+  if (!acceso && modo === 'menu') { if (k === 'a') premiA(); return; }
   if (html.classList.contains('modifica') || !vista || anim) return;
   if (vista === 'gioco') return motore()?.schicia(k);
   VISTE[vista][k]?.();
@@ -799,7 +805,7 @@ EL.croce.addEventListener('pointermove', e => { if (dir) volta(versoDi(e)); });
 for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) EL.croce.addEventListener(n, () => volta(null));
 con.addEventListener('contextmenu', e => e.preventDefault());
 
-const TASTIERA = { ArrowUp: 'su', ArrowDown: 'giu', ArrowLeft: 'sx', ArrowRight: 'dx', Enter: 'a', ' ': 'a', z: 'a', x: 'b', Backspace: 'b', Escape: 'b', Shift: 'select', p: 'start' };
+const TASTIERA = { ArrowUp: 'su', ArrowDown: 'giu', ArrowLeft: 'sx', ArrowRight: 'dx', Enter: 'a', ' ': 'a', z: 'a', a: 'a', x: 'b', Backspace: 'b', Escape: 'b', Shift: 'select', p: 'start' };
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || cinema.open || rapporto.open) return;
   const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key], f = document.activeElement;
@@ -813,10 +819,10 @@ addEventListener('keydown', e => {
     return;
   }
   if (!k || (f?.matches('button') && f.matches(':focus-visible') && (e.key === 'Enter' || e.key === ' '))) return;
-  if (!acceso && modo === 'menu') { if (k === 'a') { e.preventDefault(); infila(1, qui < FERMO - .01 ? 2 : 1); } return; }
+  if (!acceso && modo === 'menu') { if (k === 'a') { e.preventDefault(); if (!e.repeat) { abbassa('a'); premiA(); } } return; }
   e.preventDefault(); if (!e.repeat || (vista !== 'gioco' && 'su giu'.includes(k))) { giu.delete(k); premi(k); }
 });
-addEventListener('keyup', e => { const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) lascia(k); if (!giu.size) fuoco(); });
+addEventListener('keyup', e => { const k = TASTIERA[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) { lascia(k); alza(k); } if (!giu.size) fuoco(); });
 addEventListener('blur', molla);
 /* controller: A e B, SELECT, START, croce o levetta */
 const pad = new Set();
@@ -834,7 +840,7 @@ function joystick() {
     if (y < -.5) ora.add('su'); if (y > .5) ora.add('giu'); if (x < -.5) ora.add('sx'); if (x > .5) ora.add('dx');
   }
   if (zitto) { if (ora.size || g.some(c => c.buttons.some(b => b.pressed))) { ascolta = requestAnimationFrame(joystick); return; } zitto = false; }   // il tasto appena scelto non deve anche fare qualcosa
-  for (const k of ora) if (!pad.has(k)) { pad.add(k); if (!acceso && modo === 'menu') { if (k === 'a') infila(1, qui < FERMO - .01 ? 2 : 1); } else premi(k); }
+  for (const k of ora) if (!pad.has(k)) { pad.add(k); if (!acceso && modo === 'menu') { if (k === 'a') premiA(); } else premi(k); }
   for (const k of [...pad]) if (!ora.has(k)) { pad.delete(k); lascia(k); }
   ascolta = requestAnimationFrame(joystick);
 }

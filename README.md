@@ -267,6 +267,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **29122026** **Schermo più grando sul telefono**: con la console in pie el zogo xe largo squasi come tuto el telefono, cussì le scrite se legi meo. El bordo nero xe un fil e la luceta rossa no xe più. Versione 2.58.
 - **29122026** **Joystick come te vol ti**: nele Impostazion del sito, soto Joystick, te scegli un comando e te frachi el tasto che te vol darghe. Se quel tasto iera za de un altro comando, i do se scambia. El val anca nel zogo. Versione 2.59.
 - **30122026** **Benvignui beta tester**: el sito ga el nastro BETA soto el logo e el parti dele Info, co do parole pei beta tester. Versione 2.61.
+- **31122026** **Fraca A per impizar**: verta la console, sul sito no se scori più per impizarla: se fraca el tasto A, che fa luce, e riva el logo e el menu. Versione 2.62.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

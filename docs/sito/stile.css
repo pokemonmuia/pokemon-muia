@@ -56,9 +56,12 @@ html.fermo, html.fermo body { overflow: hidden; }
 @keyframes rotella { 70%, 100% { transform: translateY(7px); opacity: 0; } }
 
 /* la scritta sullo schermo spento */
-#accendi { position: absolute; left: 0; top: 0; visibility: hidden; display: grid; place-content: center; justify-items: center; gap: .5em; padding: 0; border: 0; background: none; color: #e8eefc; font-family: "Power Green", monospace; font-weight: 400; line-height: 1; white-space: nowrap; }
-#accendi i { font-style: normal; font-size: .8em; color: #ffd54a; animation: giu-giu 1s steps(2) infinite; }
-@keyframes giu-giu { 50% { transform: translateY(.32em); } }
+#accendi { position: absolute; left: 0; top: 0; visibility: hidden; display: flex; align-items: center; justify-content: center; gap: .4em; padding: 0; border: 0; background: none; color: #e8eefc; font-family: "Power Green", monospace; font-weight: 400; line-height: 1; white-space: nowrap; }
+#accendi b { display: grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--tasti); color: var(--scritta-tasti); font: 900 1em/1 "Archivo", sans-serif; font-stretch: 125%; box-shadow: 0 .14em 0 color-mix(in srgb, var(--tasti), #000 48%); animation: schiccia 1.1s steps(2) infinite; }
+@keyframes schiccia { 50% { transform: translateY(.14em); box-shadow: 0 0 0 color-mix(in srgb, var(--tasti), #000 48%); } }
+/* e il tasto A vero manda un cerchio di luce */
+.aspetta #tasto-a::after { content: ""; position: absolute; inset: -4%; border-radius: 50%; border: 4px solid #fff; pointer-events: none; animation: chiama 1.4s ease-out infinite; }
+@keyframes chiama { from { transform: scale(1); opacity: .9; } 80%, to { transform: scale(1.55); opacity: 0; } }
 #accendi:focus-visible { outline-offset: -8px; }
 /* il trailer, grande quanto la finestra */
 #trailer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; overflow: hidden; }

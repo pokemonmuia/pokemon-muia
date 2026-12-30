@@ -1,4 +1,14 @@
 {
+  "2.62": {
+    "it": [
+      "Premi A per accendere",
+      "Aperta la console, sul sito non si scorre più per accenderla: si preme il tasto A, che si illumina, e arrivano il logo e il menu."
+    ],
+    "en": [
+      "Press A to turn on",
+      "Once the console is open you no longer scroll to turn it on: press the A button, which lights up, and the logo and menu appear."
+    ]
+  },
   "2.61": {
     "it": [
       "Benvenuti beta tester",
