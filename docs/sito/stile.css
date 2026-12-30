@@ -61,6 +61,9 @@ html.fermo, html.fermo body { overflow: hidden; }
 @keyframes schiccia { 50% { transform: translateY(.14em); box-shadow: 0 0 0 color-mix(in srgb, var(--tasti), #000 48%); } }
 /* e il tasto A vero manda un cerchio di luce */
 .aspetta #tasto-a::after { content: ""; position: absolute; inset: -4%; border-radius: 50%; border: 4px solid #fff; pointer-events: none; animation: chiama 1.4s ease-out infinite; }
+.addita::after { content: ""; position: absolute; z-index: 3; inset: -9%; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 14px 3px rgba(255, 255, 255, .75), inset 0 0 10px rgba(255, 255, 255, .5); pointer-events: none; animation: addita .8s ease-in-out infinite alternate; }
+#croce.addita::after { border-radius: 24%; } .lungo.addita::after { inset: -45% -14%; border-radius: 99px; } #servizio.addita::after { inset: -35% -5%; border-radius: 99px; }
+@keyframes addita { from { opacity: .45; } to { opacity: 1; } }
 @keyframes chiama { from { transform: scale(1); opacity: .9; } 80%, to { transform: scale(1.55); opacity: 0; } }
 #accendi:focus-visible { outline-offset: -8px; }
 /* il trailer, grande quanto la finestra */
@@ -70,10 +73,9 @@ html.fermo, html.fermo body { overflow: hidden; }
 #chiudi { position: absolute; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(12, 18, 44, .78); color: #fff; }
 #chiudi svg { position: absolute; inset: 30%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
-/* il nastro BETA sotto al logo */
-.nastro { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 7px 9px rgba(0, 0, 0, .5)); }
-.nastro .coda { fill: #a3261a; } .nastro .piega { fill: #5e120b; } .nastro .fascia { fill: #e3402b; } .nastro .filo { stroke: #ffd54a; stroke-width: 4; }
-.nastro text { fill: #fff; font: 900 53px/1 "Archivo", sans-serif; font-stretch: 125%; }
+/* la scritta BETA sotto al logo, solo in apertura */
+.scritta-beta { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .6)); }
+.scritta-beta text { fill: #ff3527; font: 900 78px/1 "Archivo", sans-serif; font-stretch: 125%; }
 /* la segnalazione dei beta tester, grande quanto la finestra */
 #rapporto { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; color: #2b3350; background: linear-gradient(#d6e8fa, #f0f6fc) fixed; font: 400 19px/1.25 "Power Green", monospace; }
 #rapporto .pagina { max-width: 780px; margin: 0 auto; padding: calc(22px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); }
@@ -258,8 +260,16 @@ html.fermo, html.fermo body { overflow: hidden; }
 .carta.film span::after { content: ""; position: absolute; inset: 0; margin: auto; width: 11cqw; height: 11cqw; border-radius: 50%; background: #d8432b; box-shadow: 0 0 0 max(2px, .6cqw) #fff; }
 .carta.film span::before { content: ""; position: absolute; z-index: 1; inset: 0; margin: auto; width: 4.4cqw; height: 5cqw; translate: .5cqw 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .c3 { gap: 2.2cqw; grid-template-columns: repeat(3, 1fr); padding: 0 3cqw; } .c3 .carta { font-size: 1em; }
-.carta .nastro { inset: auto; left: -45%; bottom: 0; width: 190%; height: auto; }
 .carta.qui { background: #ffe08a; border-color: #d8432b; }
+/* benvenuto e giro dei tasti: Muggia dall'alto e la battuta in mezzo */
+.muggia { background: url("img/avvio.webp") 50% 50% / cover; }
+.battuta { position: absolute; left: 7cqw; right: 7cqw; top: 44.5cqh; translate: 0 -50%; min-height: 40cqh; padding: 4cqh 4.6cqw 9cqh; font-size: 1.1em; animation: sbuca .22s ease-out; }
+.battuta p { margin: 0; } .battuta p i { font-style: normal; color: transparent; }
+.battuta .giu { position: absolute; left: 50%; bottom: 1.6cqh; font-weight: 400; color: #d8432b; visibility: hidden; animation: su-giu .7s steps(2) infinite; } .battuta.finita .giu { visibility: visible; }
+.battuta small { position: absolute; right: 3.4cqw; bottom: 2cqh; font-size: max(13px, .72em); color: #5a6485; }
+@keyframes sbuca { from { transform: scale(.94); opacity: 0; } }
+.guidato .battuta { left: 60cqw; right: 2cqw; top: 46cqh; min-height: 46cqh; padding-inline: 3cqw; font-size: 1em; }
+.guidato.entra ul { animation: da-sinistra .5s cubic-bezier(.2, .8, .2, 1); } @keyframes da-sinistra { from { translate: -64cqw 0; } }
 .scena { background-size: cover; background-position: center top; image-rendering: pixelated; }
 .scena .quadro { position: absolute; left: 2cqw; right: 2cqw; bottom: 2.6cqh; min-height: 37cqh; padding: 3cqh 4.4cqw 7cqh; }
 .scena .conto { position: absolute; right: 4cqw; bottom: 2.4cqh; font-size: max(13px, .8em); color: #5a6485; }

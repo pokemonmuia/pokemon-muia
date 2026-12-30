@@ -1,4 +1,14 @@
 {
+  "2.63": {
+    "it": [
+      "Nuovo benvenuto",
+      "La prima volta che apri il sito, sopra Muggia vista dall'alto compaiono le frasi di benvenuto e poi un giro veloce dei tasti della console e del menu. Dalla seconda volta si arriva subito al menu. La scritta BETA è rossa e si vede solo in apertura."
+    ],
+    "en": [
+      "A new welcome",
+      "The first time you open the site, the welcome messages appear over Muggia seen from above, followed by a quick tour of the console buttons and the menu. From the second visit you go straight to the menu. The BETA label is now red and only shows during the opening."
+    ]
+  },
   "2.62": {
     "it": [
       "Premi A per accendere",

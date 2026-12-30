@@ -217,15 +217,15 @@ function misura() {
 let acceso = false, avviso = 0;
 const palco = $('#palco'), quanto = () => lim(scrollY / Math.max(1, html.scrollHeight - palco.offsetHeight), 0, 1);
 let qui = 0, base = {};
-/* anteprima per i beta tester: con false spariscono nastro, introduzione e modulo delle segnalazioni, e il menu riparte da Gioca */
+/* anteprima per i beta tester: con false spariscono scritta, introduzione e modulo delle segnalazioni, e il menu riparte da Gioca */
 const BETA = true;
 const SEGNALAZIONI = false;          // true quando su Supabase c'è la tabella "segnalazioni" (docs/SUPABASE.md): accende il modulo in Supporta
-const NASTRO = '<svg class="nastro" viewBox="0 0 1100 844" aria-hidden="true"><g transform="translate(0 -14)"><path class="coda" d="M352 812h110v72H352l30-36zM748 812H638v72h110l-30-36z"/><path class="piega" d="M410 866v18l34-18zM690 866v18l-34-18z"/><path class="fascia" d="M410 794h280v72H410z"/><path class="filo" d="M410 801h280M410 859h280"/><text x="550" y="849" text-anchor="middle" textLength="196">BETA</text></g></svg>';
-if (BETA) $('.logo.sopra', film).innerHTML = NASTRO;
-const logo = $('.logo', film), logo2 = $('.logo.sopra', film), nastro = $('.nastro', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
+const SCRITTA = '<svg class="scritta-beta" viewBox="0 0 1100 844" aria-hidden="true"><text x="550" y="852" text-anchor="middle" textLength="290">BETA</text></svg>';
+if (BETA) $('.logo.sopra', film).innerHTML = SCRITTA;
+const logo = $('.logo', film), logo2 = $('.logo.sopra', film), scrittaBeta = $('.scritta-beta', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');
 const ZL = .2, FERMO = .932;         // la prima parte dello scroll è il logo; a FERMO la console è pronta, spenta
 /* il logo: tre colpi (Pokémon, Muia, Caput Mundi), poi un riflesso. l va da 0 a 1 */
-const COLPI = BETA ? [.2, .4, .6, .78] : [.2, .4, .6], VOLO = .15;
+const COLPI = BETA ? [.18, .35, .52, .66] : [.2, .4, .6], VOLO = .15;
 const scossa = q => q <= 0 ? 0 : Math.sin(q * 28) * Math.exp(-q * 17);   // il rimbalzo dopo un colpo
 function animaLogo(l) {
   const h = base.lw * 844 / 1100, pezzo = (e, n, da, y0, giro) => {
@@ -235,7 +235,7 @@ function animaLogo(l) {
     e.style.opacity = lim(k * 2.4, 0, 1);
     e.style.transform = `translate(0, ${y}px) rotate(${mix(giro, 0, c)}deg) scale(${s})`;
   };
-  pezzo(lPoke, 0, 2.3, -.5, -7); pezzo(lMuia, 1, 2.9, 0, 0); pezzo(lCaput, 2, 2.3, .5, 5); if (nastro) pezzo(nastro, 3, 2.6, 0, -4);
+  pezzo(lPoke, 0, 2.3, -.5, -7); pezzo(lMuia, 1, 2.9, 0, 0); pezzo(lCaput, 2, 2.3, .5, 5); if (scrittaBeta) pezzo(scrittaBeta, 3, 2.6, 0, 0);
   const q = lim((l - COLPI[1]) / .3, 0, 1); alone.style.opacity = q > 0 ? (1 - q) ** 2 : 0; alone.style.transform = `scale(${.7 + .5 * q})`;
   const r = lim((l - .68) / .24, 0, 1), si = r > 0 && r < 1; lustro.style.display = si ? 'block' : 'none'; if (si) lustro.firstChild.style.transform = `translateX(${mix(-110, 300, r)}%) skewX(-16deg)`;
   return COLPI.reduce((a, c) => a + scossa(l - c), 0);
@@ -303,6 +303,7 @@ function scena() {
   fondale.style.transform = `scale(${copre / base.fw * (1.06 - .06 * A) - .012 * colpo})`; $('.ombre', film).style.opacity = 1 - A;
   const grande = mix(base.lw * (1 + .035 * lim((L - .6) / .4, 0, 1)), copre * 730 / 1150, A);
   logo2.style.transform = logo.style.transform = `scale(${Math.min(grande, fw * .96, fh * .9334 * 1100 / 844) / base.lw})`;   // sempre intero dentro al riquadro
+  logo2.style.opacity = 1 - (calmo ? lim(p / .03, 0, 1) : lim((L - .93) / .07, 0, 1));   // BETA sparisce prima che il logo si rimpicciolisca
   etich.style.opacity = tratto(A, .9, 1); etich.style.transform = `scale(${copre / base.iw})`;
   const inv = $('#invito'), mostraInvito = calmo ? p < .1 : partita && !corsa && verso < 0 && qui < ZL * 1.1;
   inv.style.visibility = mostraInvito ? 'visible' : 'hidden';
@@ -317,14 +318,14 @@ function scena() {
 }
 /* ---------- va da sola ---------- */
 let corsa = 0, partita = false, verso = 1, segnata = -1, pausa = 0;
-function infila(fino = FERMO, svelta = 1, poi) {   // porta avanti lo scroll da sola: il logo in 3,4 secondi, poi cartuccia e console
+function infila(fino = FERMO, svelta = 1, poi) {   // porta avanti lo scroll da sola: il logo in 3,9 secondi, poi cartuccia e console
   fermaCorsa();
   const alto = html.scrollHeight - palco.offsetHeight;
   if (calmo) { scrollTo(0, alto * fino); poi?.(); return; }
   let s = quanto(), n = 0; verso = 1;
   const passo = t => {
     if (n && Math.abs(scrollY - segnata) > 3) { corsa = 0; return muove(); }   // ha scorso chi guarda: comanda lui
-    s = Math.min(fino, s + Math.min(50, n ? t - n : 0) * svelta * (s < ZL ? ZL / 3400 : (1 - ZL) / 4600)); n = t; qui = s;
+    s = Math.min(fino, s + Math.min(50, n ? t - n : 0) * svelta * (s < ZL ? ZL / 3900 : (1 - ZL) / 4600)); n = t; qui = s;
     scrollTo(0, alto * s); segnata = scrollY; scena();
     corsa = s < fino ? requestAnimationFrame(passo) : 0; if (!corsa) poi?.();
   };
@@ -438,7 +439,7 @@ let vista = null, cur = 0, dati = {}, timer = [];
 const dopo = (f, ms) => timer.push(setTimeout(f, ms));
 function mostra(nome, d = {}, animato = true) {
   timer.forEach(clearTimeout); timer = []; vista = nome; dati = d; cur = d.cur || 0;
-  con.classList.toggle('in-gioco', nome === 'gioco'); lcd.innerHTML = VISTE[nome].html();
+  $$('.addita', con).forEach(e => e.classList.remove('addita')); con.classList.toggle('in-gioco', nome === 'gioco'); lcd.innerHTML = VISTE[nome].html();
   if (!animato) $('.vista', lcd)?.style.setProperty('animation', 'none');
   VISTE[nome].pronto?.();
 }
@@ -451,21 +452,32 @@ const tornaMenu = i => () => { bip(330); mostra('menu', { cur: i }); };
 const scatole = (c, i) => `<button type="button" class="${c}" data-i="${i}"`;
 const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'joystick', 'sposta', 'azzera'];
 
-const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt="">' + (BETA ? NASTRO : '') + '</div>';
+const MARCA = '<div class="marca"><img src="sito/img/logo-muia.webp" alt=""><img src="sito/img/logo-pokemon.webp" alt=""><img src="sito/img/logo-caput.webp" alt=""></div>';
 const MINI = `<svg class="mini" viewBox="-2 -3 424 256" aria-hidden="true"><path d="${$('.corpo .plastica').getAttribute('d')}"/><image href="sito/img/etichetta.webp" x="53" y="51" width="314" height="164"/></svg>`;
 const RICHIESTE = false;            // true quando le richieste arrivano anche per email (docs/SUPABASE.md): riaccende il modulo in Supporta
 const CARTE = BETA ? ['beta', 'trama', 'film'] : ['trama', 'film'];
 const pagine = (testi, foto, fine) => ({   // una scena per pagina, come i dialoghi del gioco; foto: i numeri di sito/img/t*.webp
-  html() { const n = dati.n || 0, l = testi === 'beta' && !SEGNALAZIONI ? [...T().beta.slice(0, -1), T().betaPresto] : T()[testi]; return `<div class="vista scena" style="background-image:url(sito/img/t${foto[n]}.webp)"><div class="quadro">${l[n]}<span class="giu">▼</span><span class="conto">${n + 1}/${l.length}</span></div></div>`; },
-  vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n >= foto.length) { bip(330); return fine(); } bip(600); mostra(testi, { ...dati, n }, false); },
+  html() { const n = dati.n || 0, l = T()[testi]; return `<div class="vista scena" style="background-image:url(sito/img/t${foto[n]}.webp)"><div class="quadro">${l[n]}<span class="giu">▼</span><span class="conto">${n + 1}/${l.length}</span></div></div>`; },
+  vai(d) { const n = (dati.n || 0) + d; if (n < 0 || n >= foto.length) { bip(330); return fine(); } bip(600); mostra(testi, { n }, false); },
   a() { this.vai(1); }, dx() { this.vai(1); }, giu() { this.vai(1); }, sx() { if (dati.n) this.vai(-1); }, su() { this.sx(); }, b() { this.vai(-1); }, tocca() { this.vai(1); }
 });
+/* le battute che si scrivono da sole, una lettera alla volta, come i dialoghi del gioco; il testo intero c'è già, trasparente, così il riquadro non cambia misura */
+const DITA = [['#croce'], ['#tasto-a', '#tasto-b'], ['#tasto-start', '#tasto-select'], ['#servizio']];   // cosa si illumina nei primi passi del giro
+const battuta = (x, conto) => `<div class="quadro battuta"><p><span></span><i>${esc(x)}</i></p><b class="giu">▼</b><small>${conto}</small></div>`;
+function detto(n) { const [s, i] = $('.battuta p', lcd).children, x = s.textContent + i.textContent; s.textContent = x.slice(0, n); i.textContent = x.slice(n); if (n >= x.length) { dati.finita = true; $('.battuta', lcd).classList.add('finita'); } }
+function scandisci() { let n = calmo ? 1e3 : 0; const passo = () => { detto(n += 1); if (!dati.finita) dopo(passo, 24); }; passo(); }
+function avanti() { if (dati.finita) return this.vai(1); timer.forEach(clearTimeout); timer = []; detto(1e3); }   // A a metà battuta la finisce
+function dietro() { this.vai(-1); }
+const sfoglia = { a: avanti, dx: avanti, giu: avanti, tocca: avanti, b: dietro, sx: dietro, su: dietro };
 const VISTE = {
   spento: { html: () => '' },
   avvio: {                           // il logo al centro, poi va a destra mentre il menu entra da sinistra
     html: () => VISTE.menu.html().replace('vista menu', 'vista menu avvio'),
-    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1500); },   // chi entra la prima volta trova l'introduzione per i beta tester
-    a() { timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio'); if (BETA && !S.beta) dopo(() => mostra('beta', { prima: true }), calmo ? 100 : 1300); }
+    pronto() { segna(); dopo(() => { bip(988, .1); dopo(() => bip(1319, .35), 90); }, calmo ? 0 : 500); dopo(() => this.a(), calmo ? 100 : 1500); },
+    a() {                            // la prima volta, prima del menu, il benvenuto e il giro dei tasti
+      if (!S.visto) return mostra(BETA ? 'beta' : 'giro', { prima: true }, false);
+      timer.forEach(clearTimeout); timer = []; vista = 'menu'; $('.menu', lcd).classList.remove('avvio');
+    }
   },
   menu: {
     html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !SEGNALAZIONI ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
@@ -487,12 +499,30 @@ const VISTE = {
     su: () => corri(-1), giu: () => corri(1), sx() { this.vai(-1); }, dx() { this.vai(1); }, a() { this.vai(1); }, b() { bip(330); mostra('news', { cur: dati.n }); }
   },
   info: {                            // la storia o il trailer
-    html: () => `<div class="vista fondo">${cima(0)}<div class="carte c${CARTE.length}">${CARTE.map((k, i) => `${scatole('carta ' + k, i)}><span style="background-image:url(sito/img/${{ beta: 't2', trama: 't1', film: 'teaser-o' }[k]}.webp)">${k === 'beta' ? NASTRO : ''}</span><b>${T().info[k]}</b></button>`).join('')}</div></div>`,
+    html: () => `<div class="vista fondo">${cima(0)}<div class="carte c${CARTE.length}">${CARTE.map((k, i) => `${scatole('carta ' + k, i)}><span style="background-image:url(sito/img/${{ beta: 'avvio', trama: 't1', film: 'teaser-o' }[k]}.webp)"></span><b>${T().info[k]}</b></button>`).join('')}</div></div>`,
     pronto: segna, su: () => muovi(-1, CARTE.length), giu: () => muovi(1, CARTE.length), sx: () => muovi(-1, CARTE.length), dx: () => muovi(1, CARTE.length), start() { this.a(); }, b: tornaMenu(0),
     a() { bip(880, .09); CARTE[cur] === 'film' ? trailer() : mostra(CARTE[cur]); }
   },
   trama: pagine('trama', [1, 2, 3, 4, 5], () => mostra('info', { cur: CARTE.indexOf('trama') })),
-  beta: pagine('beta', [1, 5, 2, 4, 3], () => { const prima = dati.prima; S.beta = true; salva(); prima ? mostra('menu', { cur: 0 }) : mostra('info'); }),
+  beta: {                            // il benvenuto: la prima volta dopo il logo, poi si rilegge da Info
+    frasi: () => SEGNALAZIONI ? T().beta : [...T().beta.slice(0, -1), T().betaPresto],
+    html() { const l = this.frasi(), n = dati.n || 0; return `<div class="vista muggia">${battuta(l[n], `${n + 1}/${l.length}`)}<div class="aiuto">${dati.prima ? T().giro.aiuto : T().dialogo}</div></div>`; },
+    pronto: scandisci,
+    vai(d) { const n = (dati.n || 0) + d; if (n < 0 && dati.prima) return bip(220); if (n < 0 || n >= this.frasi().length) return this.fine(); bip(600); mostra('beta', { prima: dati.prima, n }, false); },
+    fine() { bip(330); dati.prima ? mostra('giro') : mostra('info'); }, start() { this.fine(); },
+    ...sfoglia
+  },
+  giro: {                            // il giro dei tasti e del menu, solo la prima volta
+    passi: () => { const g = T().giro; return [...g.tasti, g.schermo[+dito.matches], ...g.menu.map((x, i) => i === 4 && !SEGNALAZIONI ? g.presto : x)]; },
+    html() {
+      const n = dati.n || 0, l = this.passi(), voce = n - DITA.length, q = battuta(l[n], `${n + 1}/${l.length}`), aiuto = `<div class="aiuto">${T().giro.aiuto}</div>`;
+      return voce < 0 ? `<div class="vista muggia">${q}${aiuto}</div>` : `<div class="vista menu guidato${voce || dati.indietro ? '' : ' entra'}"><ul class="quadro" inert>${T().menu.map((m, i) => `<li><span class="voce${i === voce ? ' qui' : ''}">${m}</span></li>`).join('')}</ul>${q}${aiuto}</div>`;
+    },
+    pronto() { (DITA[dati.n || 0] || []).forEach(s => $(s).classList.add('addita')); scandisci(); },
+    vai(d) { const n = (dati.n || 0) + d; if (n < 0) return bip(220); if (n >= this.passi().length) return this.fine(); bip(600); mostra('giro', { n, indietro: d < 0 }, false); },
+    fine() { S.visto = true; salva(); bip(1047, .2); mostra('menu', { cur: 0 }, false); }, start() { this.fine(); },
+    ...sfoglia
+  },
   classifica: {
     html() {
       const c = T().cl, r = tempi, testa = c.testa.map(x => `<th scope="col">${x}</th>`).join('');
@@ -552,7 +582,7 @@ const VISTE = {
       bip(880);
       if (cur === 6) return mostra('comandi');
       if (cur === 7) return provaTasti();
-      mappe = {}; salvaMappe(); S = { ...structuredClone(BASE), vista: S.vista, beta: S.beta, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
+      mappe = {}; salvaMappe(); S = { ...structuredClone(BASE), vista: S.vista, visto: S.visto, bozza: S.bozza }; salva(); vesti(); scritte(); misura(); rifai();
     }
   },
   comandi: {                         // i tasti del joystick: si sceglie il comando, poi si preme il tasto da dargli
