@@ -266,7 +266,7 @@ function ferma() {                   // console nel gioco: al centro della fines
 }
 function scena() {
   if (modo === 'gioca' || anim) { ferma(); tela3d.style.visibility = 'hidden'; con.style.opacity = 1; sportello(1); $('#accendi').style.visibility = $('#invito').style.visibility = 'hidden'; return; }
-  const L = calmo ? 1 : lim(qui / ZL, 0, 1), p = Math.max(0, (qui - ZL) / (1 - ZL)), v = orient === 'v', A = tratto(p, .03, .3), B = tratto(p, .33, .52), C = tratto(p, .53, .66), D = tratto(p, .68, .88), M = box;
+  const L = calmo ? 1 : lim(qui / ZL, 0, 1), p = acceso && qui > .89 ? 1 : Math.max(0, (qui - ZL) / (1 - ZL)), v = orient === 'v', A = tratto(p, .03, .3), B = tratto(p, .33, .52), C = tratto(p, .53, .66), D = tratto(p, .68, .88), M = box;
   const HV = H, HL = base.HL, piega = $('#coperchio').offsetHeight;
 
   // console: arriva chiusa dall'alto (verticale) o da sotto (orizzontale), girando nello spazio; dal menu in poi resta ferma
@@ -316,6 +316,8 @@ function scena() {
   con.classList.toggle('aspetta', luce > .9);   // il tasto A lampeggia
   if (p < .9 && acceso) spegni();
 }
+/* mai portare lo scroll da programma fino in fondo: su Chrome per Android, con la barra dell'indirizzo aperta, in alto resta una banda nera */
+const sosta = () => (html.scrollHeight - palco.offsetHeight) * FERMO;
 /* ---------- va da sola ---------- */
 let corsa = 0, partita = false, verso = 1, segnata = -1, pausa = 0;
 function infila(fino = FERMO, svelta = 1, poi) {   // porta avanti lo scroll da sola: il logo in 3,9 secondi, poi cartuccia e console
@@ -615,7 +617,7 @@ lcd.addEventListener('click', e => {
   if (q && q.matches('button')) return V.a();
   if (V.tocca) V.tocca();
 });
-function accendi() { if (acceso) return; fermaCorsa(); acceso = true; qui = 1; scrollTo(0, html.scrollHeight); scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
+function accendi() { if (acceso) return; fermaCorsa(); acceso = true; scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
 function spegni() { acceso = false; con.classList.remove('acceso'); mostra('spento'); }
 
 /* ---------- news, classifica e richieste ---------- */
@@ -675,7 +677,7 @@ async function isolata() {
 }
 function riparti() {                 // dopo quella ricarica: dritti alla console, col gioco che parte
   if (!torna.si) return;
-  scrollTo(0, html.scrollHeight); qui = 1; scena(); accendi(); mostra('menu', { cur: 1 }, false); gioca();
+  scrollTo(0, sosta()); qui = FERMO; accendi(); mostra('menu', { cur: 1 }, false); gioca();
 }
 
 /* ---------- entrare e uscire dal gioco ---------- */
@@ -709,7 +711,7 @@ function passa(verso, poi) {         // la console cresce un pelo; sul telefono 
 }
 const M_y = () => new DOMMatrix(getComputedStyle(con).transform).m42;
 const blocca = () => { html.classList.add('fermo'); film.style.visibility = cart.style.visibility = 'hidden'; };
-const sblocca = () => { html.classList.remove('fermo'); scrollTo(0, html.scrollHeight); };
+const sblocca = () => { html.classList.remove('fermo'); scrollTo(0, sosta()); };
 function ruota() {                   // telefono: verticale o orizzontale, nel menu e nel gioco
   if (anim) return;
   chiudiModifica(); molla(); ruotata = !ruotata; bip(620); blocca();

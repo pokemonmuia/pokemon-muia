@@ -2,14 +2,14 @@
 const TESTI = {
   it: {
     nome: 'Italiano', scorri: 'Scorri per inserire la cartuccia', spazio: 'Scorri o premi Spazio', accendi: 'Premi <b>A</b> per accendere', info: {"beta": "Beta tester", "trama": "La trama", "film": "Il trailer"},
-    beta: ["Ciao, beta tester! Pokémon Muia non è ancora uscito: tu ci giochi in anteprima, prima di tutti gli altri.", "Prima di tutto divertiti. Gioca come ti viene e vai a curiosare in ogni angolo di Muia.", "Intanto tieni gli occhi aperti: buchi nella mappa, buchi di trama, bug, scritte sbagliate, qualsiasi cosa che non funziona.", "Se trovi qualcosa prendi nota: dove eri, cosa stavi facendo e cosa è successo.", "Poi raccontacelo nel menu, alla voce Supporta. Anche due righe ci aiutano a sistemare il gioco. Grazie!"],
+    beta: ["Ciao, beta tester! Pokémon Muia non è ancora uscito: tu ci giochi in anteprima, prima di tutti gli altri.", "Prima di tutto divertiti. Gioca come ti viene e vai a curiosare in ogni angolo di Muia.", "Intanto tieni gli occhi aperti: buchi nella mappa, buchi di trama, bug, scritte sbagliate, qualsiasi cosa che non funziona.", "Se trovi qualcosa prendi nota: dove eri, cosa stavi facendo e cosa è successo.", "Poi raccontacelo nel menu, alla voce Segnalazioni. Anche due righe ci aiutano a sistemare il gioco. Grazie!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Con la croce ti muovi tra le voci. Al computer vanno bene anche le frecce.", "A conferma e B torna indietro. Al computer ci sono Invio ed Esc.", "Quando giochi, START apre il menu e SELECT il menu rapido."],
       schermo: ["Con questi cambi il suono, la luminosità e lo schermo intero.", "Con questi cambi il suono, la luminosità e giri la console."],
       menu: ["Qui ritrovi il benvenuto, la trama e il trailer.", "Da qui parte il gioco.", "Le novità delle ultime versioni.", "I tempi di chi ha finito la storia.", "Qui ci racconti quello che non va.", "Colori, lingua, suoni e tasti. Adesso tocca a te!"],
       presto: "Presto da qui ci manderai le tue segnalazioni.",
       aiuto: "A avanti · B indietro · START salta" },
-    betaPresto: "Tieni da parte i tuoi appunti: presto potrai mandarceli dal menu, alla voce Supporta. Grazie!",
+    betaPresto: "Tieni da parte i tuoi appunti: presto potrai mandarceli dal menu, alla voce Segnalazioni. Grazie!",
     rp: {   // la segnalazione dei beta tester: le scelte vanno tenute nello stesso ordine nelle tre lingue
       titolo: "Segnalazione",
       invito: "Hai trovato un buco nella mappa, un bug o qualcosa che non torna? Raccontacelo qui.",
@@ -32,7 +32,7 @@ const TESTI = {
       altra: "Scrivine un'altra",
       torna: "Torna al menu" },
     chiudi: 'Chiudi il trailer',
-    menu: ['Info', 'Gioca', 'News', 'Classifica', 'Supporta', 'Impostazioni'], continua: 'Continua',
+    menu: ['Info', 'Gioca', 'News', 'Classifica', 'Segnalazioni', 'Impostazioni'], continua: 'Continua',
     aiuto: '▲▼ scegli · A apri', dialogo: 'A avanti · B indietro',
     trama: [
       'Arrivi a Muia col Delfino Verde. Al molo ti aspetta un ragazzo del Comune: il sindaco ti vuole vedere subito.',
@@ -55,14 +55,14 @@ const TESTI = {
   },
   vec: {
     nome: 'Triestin', scorri: 'Scori per infilar la cassetta', spazio: 'Scori o fraca Spazio', accendi: 'Fraca <b>A</b> per impizar', info: {"beta": "Beta tester", "trama": "La storia", "film": "El trailer"},
-    beta: ["Ciao, beta tester! Pokémon Muia no xe ancora fora: ti te lo zoghi in anteprima, prima de tuti i altri.", "Prima de tuto divertite. Zoga come che te vien e va a curiosar in ogni canton de Muia.", "Intanto tien i oci verti: busi nela mapa, busi nela storia, bug, scrite sbaliade, qualsiasi roba che no va.", "Se te trovi qualcossa ciapa nota: dove che te ieri, cossa che te fazevi e cossa che xe nato.", "Dopo contine tuto nel menu, soto Dà na man. Anca do righe ne iuta a sistemar el zogo. Grazie!"],
+    beta: ["Ciao, beta tester! Pokémon Muia no xe ancora fora: ti te lo zoghi in anteprima, prima de tuti i altri.", "Prima de tuto divertite. Zoga come che te vien e va a curiosar in ogni canton de Muia.", "Intanto tien i oci verti: busi nela mapa, busi nela storia, bug, scrite sbaliade, qualsiasi roba che no va.", "Se te trovi qualcossa ciapa nota: dove che te ieri, cossa che te fazevi e cossa che xe nato.", "Dopo contine tuto nel menu, soto Segnalazion. Anca do righe ne iuta a sistemar el zogo. Grazie!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Cola crose te se movi tra le voci. Sul computer va ben anca le frece.", "A conferma e B torna indrio. Sul computer xe Invio e Esc.", "Co te zoghi, START verzi el menu e SELECT el menu rapido."],
       schermo: ["Con questi te cambi el sono, la luminosità e el schermo intiero.", "Con questi te cambi el sono, la luminosità e te giri la console."],
       menu: ["Qua te ritrovi el benvignù, la storia e el trailer.", "De qua parti el zogo.", "Le novità dele ultime version.", "I tempi de chi ga finì la storia.", "Qua te ne conti quel che no va.", "Colori, lingua, soni e tasti. Desso toca a ti!"],
       presto: "Presto de qua te ne manderà le tue segnalazion.",
       aiuto: "A avanti · B indrio · START salta" },
-    betaPresto: "Tien de parte i tui apunti: presto te poderà mandarneli dal menu, soto Dà na man. Grazie!",
+    betaPresto: "Tien de parte i tui apunti: presto te poderà mandarneli dal menu, soto Segnalazion. Grazie!",
     rp: {   // la segnalazione dei beta tester: le scelte vanno tenute nello stesso ordine nelle tre lingue
       titolo: "Segnalazion",
       invito: "Te ga trovà un buso nela mapa, un bug o qualcossa che no torna? Contine tuto qua.",
@@ -85,7 +85,7 @@ const TESTI = {
       altra: "Scrivi un'altra",
       torna: "Torna al menu" },
     chiudi: 'Sera el trailer',
-    menu: ['Info', 'Zoga', 'Novità', 'Classifica', 'Dà na man', 'Impostazion'], continua: 'Va avanti',
+    menu: ['Info', 'Zoga', 'Novità', 'Classifica', 'Segnalazion', 'Impostazion'], continua: 'Va avanti',
     aiuto: '▲▼ scegli · A verzi', dialogo: 'A avanti · B indrio',
     trama: [
       'Te rivi a Muia col Delfin Verde. Sul molo te speta un mulo del Comun: el sindaco te vol veder subito.',
@@ -108,14 +108,14 @@ const TESTI = {
   },
   en: {
     nome: 'English', scorri: 'Scroll to insert the cartridge', spazio: 'Scroll or press Space', accendi: 'Press <b>A</b> to turn on', info: {"beta": "Beta testers", "trama": "The story", "film": "The trailer"},
-    beta: ["Hello, beta tester! Pokémon Muia isn't out yet: you get to play it before everyone else.", "First of all, have fun. Play it your way and poke around every corner of Muia.", "Meanwhile keep your eyes open: map holes, plot holes, bugs, wrong text, anything that doesn't work.", "If you find something, make a note: where you were, what you were doing and what happened.", "Then tell us from the menu, under Support. Even two lines help us fix the game. Thank you!"],
+    beta: ["Hello, beta tester! Pokémon Muia isn't out yet: you get to play it before everyone else.", "First of all, have fun. Play it your way and poke around every corner of Muia.", "Meanwhile keep your eyes open: map holes, plot holes, bugs, wrong text, anything that doesn't work.", "If you find something, make a note: where you were, what you were doing and what happened.", "Then tell us from the menu, under Reports. Even two lines help us fix the game. Thank you!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Use the D-pad to move around. On a computer the arrow keys work too.", "A confirms and B goes back. On a computer use Enter and Esc.", "While playing, START opens the menu and SELECT the quick menu."],
       schermo: ["These change the sound, the brightness and full screen.", "These change the sound and brightness, and rotate the console."],
       menu: ["The welcome, the story and the trailer are in here.", "This starts the game.", "What's new in the latest versions.", "Times of those who finished the story.", "Tell us here what isn't working.", "Colours, language, sounds and buttons. Now it's your turn!"],
       presto: "Soon you will send us your reports from here.",
       aiuto: "A next · B back · START skip" },
-    betaPresto: "Keep your notes: soon you will be able to send them to us from the menu, under Support. Thank you!",
+    betaPresto: "Keep your notes: soon you will be able to send them to us from the menu, under Reports. Thank you!",
     rp: {   // la segnalazione dei beta tester: le scelte vanno tenute nello stesso ordine nelle tre lingue
       titolo: "Report",
       invito: "Found a hole in the map, a bug or something that doesn't add up? Tell us here.",
@@ -138,7 +138,7 @@ const TESTI = {
       altra: "Write another one",
       torna: "Back to the menu" },
     chiudi: 'Close the trailer',
-    menu: ['Info', 'Play', 'News', 'Leaderboard', 'Support', 'Settings'], continua: 'Resume',
+    menu: ['Info', 'Play', 'News', 'Leaderboard', 'Reports', 'Settings'], continua: 'Resume',
     aiuto: '▲▼ choose · A open', dialogo: 'A next · B back',
     trama: [
       'You arrive in Muia on the Delfino Verde ferry. A lad from the town hall is waiting on the pier: the mayor wants to see you now.',

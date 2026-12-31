@@ -1,12 +1,22 @@
 {
+  "2.65": {
+    "it": [
+      "Via la banda nera",
+      "Sul telefono, con la console in verticale, non resta più una banda nera in alto dopo aver premuto A. E la voce del menu ora si chiama Segnalazioni."
+    ],
+    "en": [
+      "Black band removed",
+      "On phones, with the console upright, there is no longer a black band at the top after pressing A. And the menu entry is now called Reports."
+    ]
+  },
   "2.64": {
     "it": [
       "Segnalazioni aperte",
-      "In Supporta i beta tester possono raccontarci quello che non va: cosa, dove, quando e dopo che cosa. Basta scrivere cosa è successo, il resto è facoltativo."
+      "In Segnalazioni i beta tester possono raccontarci quello che non va: cosa, dove, quando e dopo che cosa. Basta scrivere cosa è successo, il resto è facoltativo."
     ],
     "en": [
       "Reports are open",
-      "Under Support, beta testers can tell us what isn't working: what, where, when and after what. Just say what happened, the rest is optional."
+      "Under Reports, beta testers can tell us what isn't working: what, where, when and after what. Just say what happened, the rest is optional."
     ]
   },
   "2.63": {

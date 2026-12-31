@@ -73,7 +73,7 @@ grant execute on function public.manda_tempo(text, text, integer, text, text) to
 
 # Richieste dal sito
 
-Stesso progetto. La voce "Supporta" del sito (`docs/sito/sito.js`) manda qui quello che scrivono i giocatori. Dal sito si può solo scrivere: le richieste si leggono in **Table Editor → richieste**.
+Stesso progetto. La voce "Supporta" del sito (durante la beta "Segnalazioni") (`docs/sito/sito.js`) manda qui quello che scrivono i giocatori. Dal sito si può solo scrivere: le richieste si leggono in **Table Editor → richieste**.
 
 Per ora la voce è segnata come non disponibile (`RICHIESTE = false` in `docs/sito/sito.js`): si riaccende mettendo `true`, quando le email qui sotto funzionano.
 
@@ -112,7 +112,7 @@ create trigger limite_richieste before insert on public.richieste
 
 # Segnalazioni dei beta tester
 
-Stesso progetto. Tabella creata il 31 dicembre 2026. Finché `SEGNALAZIONI = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
+Stesso progetto. Tabella creata il 31 dicembre 2026. Finché `SEGNALAZIONI = true` in `docs/sito/sito.js`, la voce "Segnalazioni" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
 
 ```sql
 -- Pokémon Muia: segnalazioni dei beta tester. Si incolla una volta sola nel SQL Editor.
