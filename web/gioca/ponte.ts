@@ -17,7 +17,8 @@
 //                                                 min \n max \n iniziale \n domanda
 //   muia_txtris_<sigla>_<n>.bin pagina -> zogo : "ok\n<testo>" o "anula"
 //   muia_esci_<sigla>_<n>.bin   zogo -> pagina : el zogador xe uscì dal zogo
-//   muia_tasti_<sigla>_<n>.bin  zogo -> pagina : verzi la finestra dei tasti
+//   muia_tasti_<sigla>_<n>.bin  zogo -> pagina : verzi la finestra dei tasti ("apri")
+//                                                 o quela del joystick ("joystick", 2.67)
 //   muia_tastiris_<sigla>_<n>.bin pagina -> zogo : "ok" o "telefono"
 //   muia_mappa_<sigla>_<n>.bin  zogo -> pagina : "1" libero sulla mapa, "0" no
 //
@@ -57,6 +58,8 @@ export interface OpzioniPonte {
   erore?: (e: { grave: boolean; tipo: string; versione: string; mapa: string; messagio: string }) => void;
   /** El zogo taca a caricar (fase) o el ga finì (null) (Muia Caricamento) */
   caricamento?: (fase: string | null) => void;
+  /** Finestra par cambiar i tasti del joystick (controller.ts) */
+  mostraJoystick?: () => Promise<string>;
   /** Manda el tempo finale ala classifica del sito e torna el posto (Muia Storia) */
   mandaTempo?: (json: string) => Promise<number>;
 }
@@ -140,6 +143,18 @@ const mettiStile = () => {
 .muia-tasti .muia-btn { width: 100%; font-size: 21px; padding: 1px 4px; white-space: nowrap; }
 .muia-box.muia-larga { max-width: 500px; }
 .muia-nota { font-size: 18px; margin: 8px 0 0; }
+.muia-joy { display: flex; flex-direction: column; gap: 5px; }
+.muia-joy .muia-btn { display: flex; align-items: center; min-height: 34px; font-size: 22px; padding: 1px 10px; text-align: left; }
+.muia-joy .muia-btn span { flex: 1; }
+.muia-joy .muia-btn b { display: flex; align-items: center; gap: 8px; font-weight: 400; color: #303038; text-shadow: none; }
+.muia-joy .muia-btn.speta { border-color: #e83820; background: #fff0c8; }
+.muia-pad .muia-btn:hover { border-color: #505058; } .muia-pad .muia-btn:hover::before { content: none; }
+.muia-pad .muia-btn:focus { border-color: #e83820; outline: none; } .muia-pad .muia-btn:focus::before { content: "▶ "; color: #e83820; white-space: pre; }
+.muia-rombo { position: relative; display: block; width: 27px; height: 27px; }
+.muia-rombo i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #b8b8c4; }
+.muia-rombo i.si { background: #e83820; box-shadow: 0 0 0 1px #7c1a0c; }
+.muia-rombo i:nth-child(1) { left: 9px; bottom: 0; } .muia-rombo i:nth-child(2) { right: 0; top: 9px; }
+.muia-rombo i:nth-child(3) { left: 0; top: 9px; } .muia-rombo i:nth-child(4) { left: 9px; top: 0; }
 `;
   document.head.appendChild(st);
 };
@@ -147,7 +162,16 @@ const mettiStile = () => {
 // Mentre una finestra xe verta, i tasti va solo a ela (no al zogo): se ferma
 // i eventi su window, prima che i rivi alla pagina o al motore.
 let finestraAperta = false;
-const bloccaTasti = (gestisci: (ev: KeyboardEvent) => void) => {
+/** Finestra che se move da sola col controller (quela del joystick) */
+let comandoFinestra: ((a: BotonPad | "menu") => void) | null = null;
+export const segnaFinestra = (
+  verta: boolean,
+  comando: ((a: BotonPad | "menu") => void) | null = null,
+) => {
+  finestraAperta = verta;
+  comandoFinestra = verta ? comando : null;
+};
+export const bloccaTasti = (gestisci: (ev: KeyboardEvent) => void) => {
   const tasto = (ev: KeyboardEvent) => {
     ev.stopImmediatePropagation();
     if (ev.type === "keydown") {
@@ -162,7 +186,7 @@ const bloccaTasti = (gestisci: (ev: KeyboardEvent) => void) => {
   };
 };
 
-const creaFinestra = (titolo: string) => {
+export const creaFinestra = (titolo: string) => {
   mettiStile();
   const fondo = document.createElement("div");
   fondo.className = "muia-fondo";
@@ -180,7 +204,7 @@ const creaFinestra = (titolo: string) => {
   return { fondo, panel };
 };
 
-const bottone = (testo: string, tipo: "button" | "submit" = "button") => {
+export const bottone = (testo: string, tipo: "button" | "submit" = "button") => {
   const b = document.createElement("button");
   b.type = tipo;
   b.className = "muia-btn";
@@ -390,6 +414,10 @@ export const bottoneMenu = (): BotonPad => (mappaLibera ? "x" : "b");
 export const finestraConController = (a: BotonPad | "menu"): boolean => {
   if (!finestraAperta) {
     return false;
+  }
+  if (comandoFinestra !== null) {
+    comandoFinestra(a);
+    return true;
   }
   if (a === "a") {
     const panel = document.querySelector<HTMLFormElement>(".muia-panel");
@@ -1175,7 +1203,10 @@ export const avviaPonte = (opz: OpzioniPonte) => {
         }
         await cartella.removeEntry(nome).catch(() => {});
         const dir = cartella;
-        void mostraTasti().then((esito) =>
+        const joystick =
+          opz.mostraJoystick !== undefined &&
+          new TextDecoder().decode(dati).startsWith("joystick");
+        void (joystick ? opz.mostraJoystick!() : mostraTasti()).then((esito) =>
           scriviIn(dir, `${PREFISSO}tastiris_${sigla}_${numero}.bin`, esito),
         );
         continue;

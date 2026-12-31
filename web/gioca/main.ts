@@ -3,7 +3,7 @@ import { Dexie, type EntityTable } from "dexie";
 import fetchProgress from "fetch-progress";
 import { toBase64 } from "js-base64";
 import { Nostalgist } from "nostalgist";
-import { avviaController, creaTasti } from "./controller";
+import { avviaController, creaTasti, mostraJoystick } from "./controller";
 import { avviaPonte, bottonePerTasto, finestraConClic, nomeTasto } from "./ponte";
 import {
   avviaSpecchio,
@@ -1861,6 +1861,7 @@ if (opfs !== null && opfs !== undefined) {
       return f;
     },
     leggiFileSalvataggio: leggiFileSalvataggio,
+    mostraJoystick,
     caricamento: caricamentoGioco,
     mandaTempo: async (json) => {
       const r = await fetch(CLASSIFICA_URL, {

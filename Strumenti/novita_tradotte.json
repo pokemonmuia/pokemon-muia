@@ -1,4 +1,14 @@
 {
+  "2.67": {
+    "it": [
+      "Il joystick si imposta anche nel gioco",
+      "Nelle opzioni del gioco c'è la voce Joystick, per scegliere il tasto di ogni comando. Sono gli stessi del sito: se li cambi da una parte, cambiano anche dall'altra. Sulla console i pulsantini ora restano sempre al centro."
+    ],
+    "en": [
+      "Set up your controller in the game too",
+      "The game options now have a Joystick entry, to choose the button for each command. They are the same as on the site: change them in one place and they change in the other. The small buttons on the console now always stay centred."
+    ]
+  },
   "2.66": {
     "it": [
       "I tasti dove vuoi tu",

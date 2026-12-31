@@ -20,6 +20,7 @@
 #   muia_txtris_<sigla>_1.bin  pagina -> zogo : "ok\n<testo>" o "anula"
 #   muia_esci_<sigla>_1.bin    zogo -> pagina : "esci"
 #   muia_tasti_<sigla>_1.bin   zogo -> pagina : "apri" (finestra par cambiar i tasti)
+#                                               o "joystick" (tasti del joystick)
 #   muia_tastiris_<sigla>_1.bin pagina -> zogo : "ok" o "telefono"
 #   muia_mappa_<sigla>_<n>.bin zogo -> pagina : "1" libero sulla mapa (Esc = menu),
 #                                               "0" no (Esc = indrio)
@@ -88,9 +89,9 @@ module MuiaWeb
   end
 
   # Finestra della pagina par cambiar i tasti (solo browser)
-  def self.apri_tasti
+  def self.apri_tasti(quai = "apri")
     sigla = nova_sigla
-    richiesta = scrivi("tasti", sigla, "apri")
+    richiesta = scrivi("tasti", sigla, quai)
     risposta = "muia_tastiris_#{sigla}_00000001.bin"
     t0 = Time.now
     frame = 0

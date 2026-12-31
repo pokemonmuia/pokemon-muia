@@ -272,6 +272,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **31122026** **Segnalazion verte**: sul sito, soto Segnalazion, i beta tester pol contarne cossa che no va: cossa, dove, quando e dopo de cossa. Basta scriver cossa che xe nato, el resto xe se te vol. Versione 2.64.
 - **31122026** **Via la banda nera**: sul telefono, con la console in pie, no resta più una banda nera in alto dopo che te frachi A. E la voce del menu desso se ciama Segnalazion. Versione 2.65.
 - **31122026** **I tasti dove che te vol**: el pulsante con le quatro frece, per spostar e ingrandir i tasti, desso xe sula console anche prima de zogar. I resta dove che te li ga messi, sia co te torni sul sito che co te zoghi. Versione 2.66.
+- **31122026** **El joystick se conza anche nel zogo**: in "Conza el zogo" xe la voce Joystick, per sceglier el tasto de ogni comando; xe i stessi del sito, cambiai de una parte cambia anche de l'altra. Sula console i pulsantini sta sempre in centro, e xe andade via le do righe bianche vizin al schermo. Versione 2.67.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

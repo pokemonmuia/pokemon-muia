@@ -173,7 +173,7 @@ const pos = (el, x, y, w, h) => { el.style.transform = `translate(${x}px, ${y}px
 
 function disegna() {                 // mette giù la scocca attorno ai pezzi, ovunque siano
   const { w, h } = box, v = orient === 'v', s = parti.schermo, sh = altezza('schermo', s.w);
-  EL.schermo.style.padding = pieno ? 0 : s.w * bordo() + 'px'; con.style.setProperty('--larga', w + 'px'); con.style.setProperty('--sx-schermo', (w - s.w) / 2 - w * .018 + 'px');
+  EL.schermo.style.padding = pieno ? 0 : s.w * bordo() + 'px'; con.style.setProperty('--larga', w + 'px');
   con.style.width = w + 'px'; con.style.height = h + 'px';
   con.style.setProperty('--r', lim(w * (v ? .06 : .02), 14, 34) + 'px');
   $('#tasti').style.width = w + 'px';
@@ -420,6 +420,11 @@ const COMANDI = ['a', 'b', 'x', 'select', 'start', 'su', 'giu', 'sx', 'dx'];
 let mappe = {}, usato = '', attesa = null, zitto = false;
 try { mappe = JSON.parse(localStorage.getItem('muia-joystick')) || {}; } catch {}
 const salvaMappe = () => { try { localStorage.setItem('muia-joystick', JSON.stringify(mappe)); } catch {} };
+addEventListener('storage', e => {   // cambiati dal gioco (Conza el zogo, Joystick)
+  if (e.key !== 'muia-joystick') return;
+  try { mappe = JSON.parse(e.newValue) || {}; } catch { mappe = {}; }
+  if (vista === 'comandi' && !attesa) rifai();
+});
 const joysticks = () => { try { return [...navigator.getGamepads()].filter(c => c?.connected); } catch { return []; } };
 const padUsato = () => { const g = joysticks(); return g.find(c => c.id === usato) || g[0]; };
 function mappaDi(c) {

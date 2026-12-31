@@ -390,6 +390,25 @@ MenuHandlers.add(:options_menu, :muia_tasti, {
   "muia_azione" => proc { |_scene| MuiaTasti.schermata }
 })
 
+# Joystick: nel browser i tasti se cambia in una finestra dela pagina, la stessa
+# mapa del sito (Impostazioni -> Joystick). Game.exe: ghe pensa mkxp-z (F1).
+MenuHandlers.add(:options_menu, :muia_joystick, {
+  "name"        => _INTL("Joystick"),
+  "order"       => 116,
+  "type"        => MuiaBotonOption,
+  "parameters"  => [_INTL("Schiza A")],
+  "description" => _INTL("Cambia i tasti del joystick."),
+  "get_proc"    => proc { next 0 },
+  "set_proc"    => proc { |_value, _scene| },
+  "muia_azione" => proc { |_scene|
+    if MuiaTasti.web?
+      MuiaWeb.apri_tasti("joystick")
+    else
+      pbMessage(_INTL("Schiza F1 sula tastiera: là te pol cambiar i tasti del joystick."))
+    end
+  }
+})
+
 #===============================================================================
 # Testo veloce de base (par chi verzi el zogo la prima volta)
 #===============================================================================

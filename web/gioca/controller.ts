@@ -10,12 +10,21 @@
 //   B (Cerchio)              -> indrio, corer X (Quadrato)               -> funzion
 //   Y (Triangolo) / SELECT   -> menu rapido   START                      -> menu / esci
 //
-// Sti tasti se cambia nel sito: Impostazioni -> Joystick (docs/sito/sito.js),
-// che scrivi in localStorage "muia-joystick" una mapa par ogni modelo.
+// Sti tasti se cambia nel sito (Impostazioni -> Joystick, docs/sito/sito.js) e
+// nel zogo ("Conza el zogo" -> Joystick, mostraJoystick qua soto): tuti do
+// scrivi in localStorage "muia-joystick" la stessa mapa, una par ogni modelo.
 //
 // El browser mostra el controller solo dopo che se schicia un boton.
 // ===========================================================================
-import { type BotonPad, bottoneMenu, finestraConController } from "./ponte";
+import {
+  type BotonPad,
+  bloccaTasti,
+  bottone,
+  bottoneMenu,
+  creaFinestra,
+  finestraConController,
+  segnaFinestra,
+} from "./ponte";
 
 type Azion = BotonPad | "menu";
 
@@ -73,7 +82,7 @@ window.addEventListener("storage", (ev) => {
   }
 });
 
-const tastiDe = (pad: Gamepad): [Tasto, Azion][] => {
+const mapaDe = (pad: Gamepad): Record<string, Tasto[]> => {
   const n = xeNintendo(pad.id);
   const base: Record<string, Tasto[]> = {
     a: [n ? 1 : 0], b: [n ? 0 : 1], x: [n ? 3 : 2], select: [8, n ? 2 : 3], start: [9],
@@ -82,11 +91,14 @@ const tastiDe = (pad: Gamepad): [Tasto, Azion][] => {
     Object.assign(base, { su: [12], giu: [13], sx: [14], dx: [15] });
   }
   const sue = mape[pad.id];
-  return Object.entries(AZION_DE).flatMap(([k, a]) => {
-    const tasti = Array.isArray(sue?.[k]) ? sue[k] : (base[k] ?? []);
-    return tasti.map((t): [Tasto, Azion] => [t, a]);
-  });
+  return Object.fromEntries(
+    Object.keys(AZION_DE).map((k) => [k, Array.isArray(sue?.[k]) ? [...sue[k]] : (base[k] ?? [])]),
+  );
 };
+const tastiDe = (pad: Gamepad): [Tasto, Azion][] =>
+  Object.entries(mapaDe(pad)).flatMap(([k, tasti]) =>
+    tasti.map((t): [Tasto, Azion] => [t, AZION_DE[k]]),
+  );
 const tignudo = (pad: Gamepad, t: Tasto) =>
   typeof t === "number"
     ? pad.buttons[t]?.pressed === true
@@ -126,6 +138,228 @@ type Botoni = {
   release: (b: BotonPad) => unknown;
 };
 
+// ---- finestra "Joystick" (dal zogo: "Conza el zogo" -> Joystick) --------
+// Se sceglie un comando, po' se schicia el tasto novo. Se el tasto iera za de
+// un altro comando, i do se scambia (come nel sito).
+const NOMI_COMANDI: [string, string][] = [
+  ["a", "Conferma (A)"], ["b", "Indrio / Corer (B)"], ["x", "Funzion"],
+  ["select", "Menu rapido"], ["start", "Menu / Esci"],
+  ["su", "Su"], ["giu", "Zo"], ["sx", "Sinistra"], ["dx", "Destra"],
+];
+const SPETA_MS = 9000;
+let ultimoPad = "";
+const padDoprado = (): Gamepad | undefined => {
+  const pads = [...leziControllerVeri()].filter((p): p is Gamepad => p?.connected === true);
+  return pads.find((p) => p.id === ultimoPad) ?? pads[0];
+};
+let scolta: { k: string; fin: number; libero: boolean; assi: number[] } | null = null;
+let zito = false; // el tasto apena sielto no ga de far anca qualcossa
+let ridisegna: (() => void) | null = null;
+
+const nomeTasto = (pad: Gamepad, t: Tasto): Node => {
+  if (typeof t === "number" && pad.mapping === "standard") {
+    if (t < 4) {
+      // ogni marca ghe scrivi letere diverse: se disegna el posto
+      const r = document.createElement("span");
+      r.className = "muia-rombo";
+      r.setAttribute("role", "img");
+      r.setAttribute("aria-label", ["zo", "destra", "sinistra", "su"][t]);
+      for (let i = 0; i < 4; i++) {
+        r.appendChild(document.createElement("i")).classList.toggle("si", i === t);
+      }
+      return r;
+    }
+    const nomi = ["L1", "R1", "L2", "R2", "Select", "Start", "L3", "R3",
+      "Crose su", "Crose zo", "Crose sx", "Crose dx", "Home"];
+    return new Text(nomi[t - 4] ?? `Tasto ${t + 1}`);
+  }
+  return new Text(typeof t === "number" ? `Tasto ${t + 1}` : `Leveta ${t}`);
+};
+
+/** Un giro de scolto: speta che se moli tuto, po' el primo tasto xe quel novo */
+const scoltaTasto = () => {
+  const pad = padDoprado();
+  if (scolta === null) {
+    return;
+  }
+  if (pad === undefined || performance.now() > scolta.fin) {
+    scolta = null;
+    ridisegna?.();
+    return;
+  }
+  const premudo = pad.buttons.findIndex((b) => b.pressed);
+  if (!scolta.libero) {
+    if (premudo < 0) {
+      scolta.libero = true;
+      scolta.assi = [...pad.axes];
+    }
+    return;
+  }
+  const prima = scolta.assi;
+  const n = pad.axes.findIndex(
+    (v, i) => i > 1 && Math.abs(prima[i]) <= 1 && Math.abs(v) <= 1 && Math.abs(v) > 0.6 && Math.abs(v - prima[i]) > 0.6,
+  );
+  const t: Tasto | null = premudo >= 0 ? premudo : n >= 0 ? `${n}${pad.axes[n] > 0 ? "+" : "-"}` : null;
+  if (t === null) {
+    return;
+  }
+  const m = mapaDe(pad);
+  const { k } = scolta;
+  const veci = m[k];
+  for (const q of Object.keys(m)) {
+    if (q !== k && m[q].includes(t)) {
+      m[q] = m[q].filter((z) => z !== t);
+      if (m[q].length === 0) {
+        m[q] = veci.filter((z) => z !== t).slice(0, 1);
+      }
+    }
+  }
+  m[k] = [t];
+  mape[pad.id] = m;
+  salvaMape();
+  scolta = null;
+  zito = true;
+  ridisegna?.();
+};
+const salvaMape = () => {
+  try {
+    localStorage.setItem("muia-joystick", JSON.stringify(mape));
+  } catch (err) {
+    // niente memoria del browser: val fin che la pagina xe verta
+  }
+};
+
+export const mostraJoystick = (): Promise<string> =>
+  new Promise((resolve) => {
+    leziMape();
+    const { fondo, panel } = creaFinestra("Tasti del joystick");
+    fondo.firstElementChild?.classList.add("muia-larga");
+    panel.classList.add("muia-pad");
+    const lista = document.createElement("div");
+    lista.className = "muia-joy";
+    const nota = document.createElement("p");
+    nota.className = "muia-nota";
+    const righe = document.createElement("div");
+    righe.className = "muia-righe";
+    const rimeti = bottone("Rimeti come prima");
+    const fato = bottone("Fato", "submit");
+    righe.append(rimeti, fato);
+    const comandi = NOMI_COMANDI.map(([k, nome]) => {
+      const b = bottone("");
+      const n = document.createElement("span");
+      n.textContent = nome;
+      const v = document.createElement("b");
+      b.append(n, v);
+      b.addEventListener("click", () => {
+        if (padDoprado() !== undefined) {
+          scolta = { k, fin: performance.now() + SPETA_MS, libero: false, assi: [] };
+          ridisegna?.();
+        }
+      });
+      lista.appendChild(b);
+      return { k, b, v };
+    });
+    panel.append(nota, lista, righe);
+    nota.style.margin = "0 0 8px";
+    const tuti = [...comandi.map((c) => c.b), rimeti, fato];
+    let qui = 0;
+    const va = (i: number) => {
+      qui = (i + tuti.length) % tuti.length;
+      tuti[qui].focus({ focusVisible: true } as FocusOptions);
+      tuti[qui].scrollIntoView({ block: "nearest" });
+    };
+    tuti.forEach((b, i) => {
+      b.addEventListener("focus", () => (qui = i));
+      // col mouse el cursor ghe va drio
+      b.addEventListener("pointermove", (ev) => {
+        if (ev.pointerType === "mouse" && scolta === null && qui !== i) {
+          b.focus();
+        }
+      });
+    });
+
+    ridisegna = () => {
+      const pad = padDoprado();
+      const m = pad === undefined ? null : mapaDe(pad);
+      nota.textContent =
+        pad === undefined
+          ? "No vedo nissun joystick: tàchilo e schicia un suo tasto."
+          : scolta !== null
+            ? "Schicia el tasto novo sul joystick."
+            : "Scegli un comando, po' schicia el tasto novo.";
+      for (const { k, b, v } of comandi) {
+        const speta = scolta?.k === k;
+        b.classList.toggle("speta", speta);
+        b.disabled = pad === undefined;
+        v.replaceChildren(
+          ...(speta
+            ? [new Text("...")]
+            : pad === undefined || m === null || m[k].length === 0
+              ? [new Text("-")]
+              : m[k].map((t) => nomeTasto(pad, t))),
+        );
+      }
+      lista.style.display = pad === undefined ? "none" : "";   // cussì se lexi el messagio anca sul telefono
+      rimeti.disabled = pad === undefined;
+      if (tuti[qui].disabled) {
+        va(tuti.length - 1);
+      }
+    };
+    const fine = () => {
+      scolta = null;
+      ridisegna = null;
+      sblocca();
+      fondo.remove();
+      segnaFinestra(false);
+      resolve("ok");
+    };
+    const comando = (a: Azion) => {
+      if (scolta !== null) {
+        // coi tasti dela console se pol lassar perder
+        if (a === "b" || a === "menu") {
+          scolta = null;
+          ridisegna?.();
+        }
+      } else if (a === "up" || a === "down") {
+        let i = qui;
+        do {
+          i = (i + (a === "up" ? -1 : 1) + tuti.length) % tuti.length;
+        } while (tuti[i].disabled && i !== qui);
+        va(i);
+      } else if (a === "a") {
+        tuti[qui].click();
+      } else if (a === "b" || a === "menu") {
+        fine();
+      }
+    };
+    segnaFinestra(true, comando);
+    const sblocca = bloccaTasti((ev) => {
+      const a = ({ ArrowUp: "up", ArrowDown: "down", Escape: "b" } as Record<string, Azion>)[ev.key];
+      if (a !== undefined) {
+        ev.preventDefault();
+        comando(a);
+      }
+    });
+    rimeti.addEventListener("click", () => {
+      const pad = padDoprado();
+      if (pad !== undefined) {
+        delete mape[pad.id];
+        salvaMape();
+        ridisegna?.();
+      }
+    });
+    panel.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      if (scolta === null) {
+        fine();
+      }
+    });
+    ridisegna();
+    if (!comandi[0].b.disabled) {
+      va(0);
+    }
+  });
+
 /** Tasti de un controller (vero, o quel dela console del sito) */
 export const creaTasti = (opz: Botoni) => {
   // Azion schiciada -> boton del zogo che la ga fato partir (el menu cambia
@@ -155,7 +389,7 @@ export const creaTasti = (opz: Botoni) => {
   return { tignudi, schicia, mola };
 };
 
-const CONESSO = "Controller conesso. I tasti se cambia nele Impostazioni del sito.";
+const CONESSO = "Controller conesso. I tasti se cambia in \"Conza el zogo\" → Joystick.";
 
 export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }) => {
   const { tignudi, schicia: schiciaTasto, mola } = creaTasti(opz);
@@ -196,6 +430,12 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
       if (!pad?.connected) {
         continue;
       }
+      if (pad.buttons.some((b) => b.pressed) && pad.id !== ultimoPad) {
+        ultimoPad = pad.id;
+        if (scolta === null) {
+          ridisegna?.();
+        }
+      }
       for (const [t, a] of tastiDe(pad)) {
         if (tignudo(pad, t)) {
           desso.add(a);
@@ -214,7 +454,16 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
   };
 
   const agiorna = () => {
+    if (scolta !== null) {
+      [...tignudi.keys()].forEach(mola);
+      scoltaTasto();
+      return;
+    }
     const desso = leziTuto();
+    if (zito) {
+      zito = desso.size > 0 || leziControllerVeri().some((p) => p?.buttons.some((b) => b.pressed));
+      return;
+    }
     for (const a of [...tignudi.keys()]) {
       if (!desso.has(a)) {
         mola(a);
@@ -252,8 +501,10 @@ export const avviaController = (opz: Botoni & { aviso: (testo: string) => void }
   cambiai = (ev) => {
     if (ev.type === "gamepadconnected") {
       opz.aviso(CONESSO);
+      ridisegna?.();
       return;
     }
+    ridisegna?.();
     levete.delete(ev.gamepad.index);
     agiorna();
     document.body.classList.remove("con-controller");
