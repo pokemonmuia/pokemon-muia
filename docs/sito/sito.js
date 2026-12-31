@@ -219,7 +219,7 @@ const palco = $('#palco'), quanto = () => lim(scrollY / Math.max(1, html.scrollH
 let qui = 0, base = {};
 /* anteprima per i beta tester: con false spariscono scritta, introduzione e modulo delle segnalazioni, e il menu riparte da Gioca */
 const BETA = true;
-const SEGNALAZIONI = false;          // true quando su Supabase c'è la tabella "segnalazioni" (docs/SUPABASE.md): accende il modulo in Supporta
+const SEGNALAZIONI = true;           // true quando su Supabase c'è la tabella "segnalazioni" (docs/SUPABASE.md): accende il modulo in Supporta
 const SCRITTA = '<svg class="scritta-beta" viewBox="0 0 1100 844" aria-hidden="true"><text x="550" y="852" text-anchor="middle" textLength="290">BETA</text></svg>';
 if (BETA) $('.logo.sopra', film).innerHTML = SCRITTA;
 const logo = $('.logo', film), logo2 = $('.logo.sopra', film), scrittaBeta = $('.scritta-beta', film), fondale = $('.fondale', film), etich = $('.etichetta', film), [lMuia, lPoke, lCaput] = $$('.logo > img', film), alone = $('.alone'), lustro = $('.lustro');

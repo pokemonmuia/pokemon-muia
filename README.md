@@ -269,6 +269,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **30122026** **Benvignui beta tester**: el sito ga el nastro BETA soto el logo e el parti dele Info, co do parole pei beta tester. Versione 2.61.
 - **31122026** **Fraca A per impizar**: verta la console, sul sito no se scori più per impizarla: se fraca el tasto A, che fa luce, e riva el logo e el menu. Versione 2.62.
 - **31122026** **Benvignù novo**: la prima volta che te verzi el sito, sora Muia vista dal'alto vien fora le frasi de benvignù e dopo un giro svelto dei tasti dela console e del menu. Dala seconda volta se riva subito al menu. La scrita BETA la xe rossa e la se vedi solo co se verzi el sito. Versione 2.63.
+- **31122026** **Segnalazion verte**: sul sito, soto Dà na man (Supporta), i beta tester pol contarne cossa che no va: cossa, dove, quando e dopo de cossa. Basta scriver cossa che xe nato, el resto xe se te vol. Versione 2.64.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.

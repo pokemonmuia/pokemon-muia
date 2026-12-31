@@ -112,7 +112,7 @@ create trigger limite_richieste before insert on public.richieste
 
 # Segnalazioni dei beta tester
 
-Stesso progetto. Per ora il modulo è spento: si accende con `SEGNALAZIONI = true`, dopo aver creato la tabella. Quando `SEGNALAZIONI = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
+Stesso progetto. Tabella creata il 31 dicembre 2026. Finché `SEGNALAZIONI = true` in `docs/sito/sito.js`, la voce "Supporta" apre il modulo delle segnalazioni, che scrive nella tabella `segnalazioni`. Si leggono in **Table Editor → segnalazioni**; la colonna `stato` è per noi, si cambia a mano. Finché la tabella non c'è, il sito ripiega su `richieste`: ogni segnalazione comincia con `[BETA codice 1/2]` e, se è lunga, è divisa in più righe con lo stesso codice.
 
 ```sql
 -- Pokémon Muia: segnalazioni dei beta tester. Si incolla una volta sola nel SQL Editor.
