@@ -142,7 +142,7 @@ html.fermo, html.fermo body { overflow: hidden; }
 #servizio .ruota { display: none; }
 @media (pointer: coarse) { #servizio .ruota { display: inline; } #servizio .lente { display: none; } }
 @media (pointer: coarse) and (orientation: landscape) { html #servizio #intero { visibility: hidden; } }   /* telefono già di traverso: non serve */
-#esci, #sposta { visibility: hidden; } .gioca #esci, .gioca #sposta { visibility: visible; } .modifica #servizio { opacity: .35; pointer-events: none; }
+#esci, #sposta { visibility: hidden; } .gioca #esci, .acceso #sposta { visibility: visible; } .modifica #servizio { opacity: .35; pointer-events: none; }
 #buio { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: #000; opacity: 0; transition: opacity .2s; }
 #tacche { position: absolute; z-index: 8; left: 50%; top: 7cqh; transform: translateX(-50%); padding: 1.6cqh 2cqw; text-align: center; color: #fff; white-space: nowrap; border-radius: 1.6cqw; background: rgba(8, 12, 30, .8); opacity: 0; transition: opacity .25s; pointer-events: none; }
 #tacche b { display: block; margin-bottom: 1.2cqh; font: 400 max(15px, 4.8cqw)/1 "Power Green", monospace; } #tacche span { display: flex; justify-content: center; gap: 1.2cqw; }

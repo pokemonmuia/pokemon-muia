@@ -5,7 +5,7 @@ const TESTI = {
     beta: ["Ciao, beta tester! Pokémon Muia non è ancora uscito: tu ci giochi in anteprima, prima di tutti gli altri.", "Prima di tutto divertiti. Gioca come ti viene e vai a curiosare in ogni angolo di Muia.", "Intanto tieni gli occhi aperti: buchi nella mappa, buchi di trama, bug, scritte sbagliate, qualsiasi cosa che non funziona.", "Se trovi qualcosa prendi nota: dove eri, cosa stavi facendo e cosa è successo.", "Poi raccontacelo nel menu, alla voce Segnalazioni. Anche due righe ci aiutano a sistemare il gioco. Grazie!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Con la croce ti muovi tra le voci. Al computer vanno bene anche le frecce.", "A conferma e B torna indietro. Al computer ci sono Invio ed Esc.", "Quando giochi, START apre il menu e SELECT il menu rapido."],
-      schermo: ["Con questi cambi il suono, la luminosità e lo schermo intero.", "Con questi cambi il suono, la luminosità e giri la console."],
+      schermo: ["Con questi cambi suono, luminosità e schermo intero. Con le quattro frecce sposti i tasti.", "Con questi cambi suono e luminosità e giri la console. Con le quattro frecce sposti i tasti."],
       menu: ["Qui ritrovi il benvenuto, la trama e il trailer.", "Da qui parte il gioco.", "Le novità delle ultime versioni.", "I tempi di chi ha finito la storia.", "Qui ci racconti quello che non va.", "Colori, lingua, suoni e tasti. Adesso tocca a te!"],
       presto: "Presto da qui ci manderai le tue segnalazioni.",
       aiuto: "A avanti · B indietro · START salta" },
@@ -58,7 +58,7 @@ const TESTI = {
     beta: ["Ciao, beta tester! Pokémon Muia no xe ancora fora: ti te lo zoghi in anteprima, prima de tuti i altri.", "Prima de tuto divertite. Zoga come che te vien e va a curiosar in ogni canton de Muia.", "Intanto tien i oci verti: busi nela mapa, busi nela storia, bug, scrite sbaliade, qualsiasi roba che no va.", "Se te trovi qualcossa ciapa nota: dove che te ieri, cossa che te fazevi e cossa che xe nato.", "Dopo contine tuto nel menu, soto Segnalazion. Anca do righe ne iuta a sistemar el zogo. Grazie!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Cola crose te se movi tra le voci. Sul computer va ben anca le frece.", "A conferma e B torna indrio. Sul computer xe Invio e Esc.", "Co te zoghi, START verzi el menu e SELECT el menu rapido."],
-      schermo: ["Con questi te cambi el sono, la luminosità e el schermo intiero.", "Con questi te cambi el sono, la luminosità e te giri la console."],
+      schermo: ["Con questi te cambi sono, luminosità e schermo intiero. Con le quatro frece te sposti i tasti.", "Con questi te cambi sono e luminosità e te giri la console. Con le quatro frece te sposti i tasti."],
       menu: ["Qua te ritrovi el benvignù, la storia e el trailer.", "De qua parti el zogo.", "Le novità dele ultime version.", "I tempi de chi ga finì la storia.", "Qua te ne conti quel che no va.", "Colori, lingua, soni e tasti. Desso toca a ti!"],
       presto: "Presto de qua te ne manderà le tue segnalazion.",
       aiuto: "A avanti · B indrio · START salta" },
@@ -111,7 +111,7 @@ const TESTI = {
     beta: ["Hello, beta tester! Pokémon Muia isn't out yet: you get to play it before everyone else.", "First of all, have fun. Play it your way and poke around every corner of Muia.", "Meanwhile keep your eyes open: map holes, plot holes, bugs, wrong text, anything that doesn't work.", "If you find something, make a note: where you were, what you were doing and what happened.", "Then tell us from the menu, under Reports. Even two lines help us fix the game. Thank you!"],
     giro: {   // il giro dei tasti e del menu, la prima volta
       tasti: ["Use the D-pad to move around. On a computer the arrow keys work too.", "A confirms and B goes back. On a computer use Enter and Esc.", "While playing, START opens the menu and SELECT the quick menu."],
-      schermo: ["These change the sound, the brightness and full screen.", "These change the sound and brightness, and rotate the console."],
+      schermo: ["These change sound, brightness and full screen. The four arrows let you move the buttons.", "These change sound and brightness and rotate the console. The four arrows let you move the buttons."],
       menu: ["The welcome, the story and the trailer are in here.", "This starts the game.", "What's new in the latest versions.", "Times of those who finished the story.", "Tell us here what isn't working.", "Colours, language, sounds and buttons. Now it's your turn!"],
       presto: "Soon you will send us your reports from here.",
       aiuto: "A next · B back · START skip" },

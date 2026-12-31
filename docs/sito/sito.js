@@ -130,11 +130,12 @@ function calcola(o, dove) {            // dove: 'menu' (tra le fasce della pagin
     P.marchio = { x: w - l / 2, y: h * .145, w: Math.min(h * .115, l * .3) };
     P.griglia = { x: w - l / 2, y: h * .845, w: Math.min(88 * lim(w / 1200, .7, 1.1), l * .5) }; P.griglia2 = { ...P.griglia, x: l / 2 };
   }
-  if (gioca) for (const p of vive(o)) {
+  const mio = gioca || acceso;          // da accesa la console tiene i tasti dove li ha messi chi gioca, anche nel menu
+  if (mio) for (const p of vive(o)) {
     const m = S.pezzi[o]?.[p];
     if (m) { P[p] = { x: m.x * b.w, y: m.y * b.h, w: P[p].w * m.s }; contieni(p, P[p], b); }
   }
-  if (gioca) faiPosto(P, b, o, structuredClone(P));
+  if (mio) faiPosto(P, b, o, structuredClone(P));
   return { box: b, parti: P };
 }
 function piegaDi(s, b) {             // la cerniera sta sotto allo schermo, o sopra se lo si porta in basso: [inizio, metà, altezza]
@@ -617,8 +618,14 @@ lcd.addEventListener('click', e => {
   if (q && q.matches('button')) return V.a();
   if (V.tocca) V.tocca();
 });
-function accendi() { if (acceso) return; fermaCorsa(); acceso = true; scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 }); }
-function spegni() { acceso = false; con.classList.remove('acceso'); mostra('spento'); }
+const spostati = () => Object.keys(S.pezzi[orient] || {}).length > 0;
+function accendi(subito) {
+  if (acceso) return;
+  fermaCorsa(); acceso = true; scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 });
+  if (!spostati()) return;           // la console 3D dell'apertura ha i tasti di partenza: qui vanno al posto scelto da chi gioca
+  if (subito === true) misura(); else { blocca(); passa('menu', sblocca); }
+}
+function spegni() { acceso = false; con.classList.remove('acceso'); mostra('spento'); if (spostati()) misura(); }
 
 /* ---------- news, classifica e richieste ---------- */
 const ARCHIVIO = 'https://ellahsesuazpqfjcwqyr.supabase.co/rest/v1/', CHIAVE = 'sb_publishable_BHeU64bQJB5X8jXLKALP7g_1elUDjR5';   // chiave pubblica: la sicurezza sta nel database (docs/SUPABASE.md)
@@ -677,7 +684,7 @@ async function isolata() {
 }
 function riparti() {                 // dopo quella ricarica: dritti alla console, col gioco che parte
   if (!torna.si) return;
-  scrollTo(0, sosta()); qui = FERMO; accendi(); mostra('menu', { cur: 1 }, false); gioca();
+  scrollTo(0, sosta()); qui = FERMO; accendi(true); mostra('menu', { cur: 1 }, false); gioca();
 }
 
 /* ---------- entrare e uscire dal gioco ---------- */
@@ -732,7 +739,13 @@ function esci(dove = 'menu', d = { cur: 1 }) {
   dopoTasti = null; chiudiModifica(); molla(); const g = vista === 'gioco' && motore();
   mostra(dove, d); bip(330); ruotata = false; passa('menu', sblocca); if (g) { g.volume(0); g.ferma(); }
 }
-$('#esci').onclick = () => esci(); $('#sposta').onclick = () => apriModifica();
+$('#esci').onclick = () => esci(); $('#sposta').onclick = () => html.classList.contains('gioca') ? apriModifica() : spostaQui();
+function spostaQui() {               // dal menu: si spostano i tasti con le misure del gioco, poi si torna dov'era
+  if (anim || !acceso || vista === 'avvio' || vista === 'spento') return;
+  const v = vista, d = { ...dati, cur }, girataPrima = modo === 'gioca';
+  bip(620); dopoTasti = () => { if (!girataPrima) return esci(v, d); html.classList.remove('gioca'); mostra(v, d); };
+  entra('prova', apriModifica);
+}
 /* schermo intero: prova quello vero del browser, altrimenti riempie la finestra */
 function intero(si) {
   if (si === pieno || anim) return;

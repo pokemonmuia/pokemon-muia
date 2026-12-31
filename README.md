@@ -271,6 +271,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **31122026** **Benvignù novo**: la prima volta che te verzi el sito, sora Muia vista dal'alto vien fora le frasi de benvignù e dopo un giro svelto dei tasti dela console e del menu. Dala seconda volta se riva subito al menu. La scrita BETA la xe rossa e la se vedi solo co se verzi el sito. Versione 2.63.
 - **31122026** **Segnalazion verte**: sul sito, soto Segnalazion, i beta tester pol contarne cossa che no va: cossa, dove, quando e dopo de cossa. Basta scriver cossa che xe nato, el resto xe se te vol. Versione 2.64.
 - **31122026** **Via la banda nera**: sul telefono, con la console in pie, no resta più una banda nera in alto dopo che te frachi A. E la voce del menu desso se ciama Segnalazion. Versione 2.65.
+- **31122026** **I tasti dove che te vol**: el pulsante con le quatro frece, per spostar e ingrandir i tasti, desso xe sula console anche prima de zogar. I resta dove che te li ga messi, sia co te torni sul sito che co te zoghi. Versione 2.66.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
