@@ -9,14 +9,18 @@ const html = document.documentElement, con = $('#console'), lcd = $('#dentro'), 
 
 /* ---------- impostazioni salvate nel browser ---------- */
 const COLORI = ['#2b4fb3', '#d8432b', '#f0b92f', '#3b9a4a', '#25a0c9', '#6b43b8', '#ee6fa6', '#c9ced8', '#262932'];
-const BASE = { lingua: 'it', scocca: COLORI[0], tasti: COLORI[2], schedina: COLORI[2], forma: 'auto', suono: 3, luce: 0, pezzi: { v: {}, o: {} }, bozza: {} };
+const BASE = { lingua: 'vec', triestino: 1, scocca: COLORI[0], tasti: COLORI[2], schedina: COLORI[2], forma: 'auto', suono: 3, luce: 0, pezzi: { v: {}, o: {} }, bozza: {} };
 let S = structuredClone(BASE);
-try { S = { ...S, ...JSON.parse(localStorage.getItem('muia-sito') || '{}') }; } catch {}
+try {
+  const prima = JSON.parse(localStorage.getItem('muia-sito') || '{}');
+  if (!prima.triestino && prima.lingua === 'it') delete prima.lingua;   // fino alla 2.67 si partiva in italiano: una volta sola si passa al triestino, poi vale la scelta
+  S = { ...S, ...prima, triestino: 1 };
+} catch {}
 if ('suoni' in S) { if (!S.suoni) S.suono = 0; delete S.suoni; }   // prima della 2.49 i suoni erano solo accesi o spenti
 if (![0, 1, 2, 3].includes(S.suono)) S.suono = 3;
 const chiesta = new URLSearchParams(location.search).get('lingua');
 if (TESTI[chiesta]) S.lingua = chiesta;
-if (!TESTI[S.lingua]) S.lingua = 'it';
+if (!TESTI[S.lingua]) S.lingua = BASE.lingua;
 const salva = () => { try { localStorage.setItem('muia-sito', JSON.stringify(S)); } catch {} };
 const T = () => TESTI[S.lingua];
 const chiaro = c => { const n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 140; };
@@ -580,7 +584,7 @@ const VISTE = {
       const r = RIGHE[cur], ciclo = (l, v) => l[(l.indexOf(v) + d + l.length) % l.length];
       if (cur > 5) return;
       if (cur < 3) S[r] = ciclo(COLORI, S[r]);
-      else if (r === 'lingua') S.lingua = ciclo(['it', 'vec', 'en'], S.lingua);
+      else if (r === 'lingua') S.lingua = ciclo(['vec', 'it', 'en'], S.lingua);
       else if (r === 'forma') S.forma = ciclo(['auto', 'v', 'o'], S.forma);
       else S.suono = ciclo([3, 2, 1, 0], S.suono);
       salva(); vesti(); scritte(); bip(740); if (r === 'forma') misura(); rifai();
