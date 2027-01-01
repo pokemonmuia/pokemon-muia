@@ -216,6 +216,8 @@ export const avviaSpecchio = async (
     const w = await fh.createWritable();
     await w.write(dati);
     await w.close();
+    // par chi ga l'account: main.ts manda la partida anca online
+    window.dispatchEvent(new CustomEvent("muia-salvato", { detail: rel }));
   };
 
   const togliDaOpfs = async (rel: string) => {

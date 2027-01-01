@@ -21,7 +21,8 @@ if (![0, 1, 2, 3].includes(S.suono)) S.suono = 3;
 const chiesta = new URLSearchParams(location.search).get('lingua');
 if (TESTI[chiesta]) S.lingua = chiesta;
 if (!TESTI[S.lingua]) S.lingua = BASE.lingua;
-const salva = () => { try { localStorage.setItem('muia-sito', JSON.stringify(S)); } catch {} };
+const conto = window.MuiaAccount;     // account e partita online (account.js)
+const salva = () => { try { localStorage.setItem('muia-sito', JSON.stringify(S)); } catch {} conto.cambiate(); };
 const T = () => TESTI[S.lingua];
 const chiaro = c => { const n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 140; };
 function vesti() {
@@ -414,7 +415,65 @@ function aPezzi({ nome, ...q }) {
   return l.map((x, i) => ({ nome, testo: `[BETA ${id} ${i + 1}/${l.length}]\n${x}` }));
 }
 $('.via', rapporto).onclick = () => rapporto.close();
-rapporto.addEventListener('close', () => { sblocca(); if (vista === 'supporta') rifai(); });
+rapporto.addEventListener('close', () => { sblocca(); rapporto.setAttribute('aria-label', T().rp.titolo); $('.via', rapporto).setAttribute('aria-label', T().rp.chiudi); const f = dopoFoglio; dopoFoglio = null; f?.(); if (vista === 'supporta' || vista === 'account') rifai(); });
+
+/* ---------- account: iscrizione, accesso e recupero, nello stesso foglio delle segnalazioni ---------- */
+const NOME = /^[A-Za-z0-9_]{3,16}$/;
+let dopoFoglio = null, scrittoConto = '', allineo = false;   // scrittoConto: l'ultima cosa successa, si legge nella vista account
+const guasto = e => { const a = T().ac.errori; return a[{ invalid_credentials: 'sbagliati', PT403: 'sbagliati', user_already_exists: 'preso', email_exists: 'preso', weak_password: 'debole', troppi: 'troppi', rete: 'rete', fuori: 'fuori' }[e.tipo]] || (console.warn('account:', e), a.altro); };
+function foglioConto(modo) {
+  const c = T().ac, m = c.fogli[modo], nome = modo !== 'codice' && modo !== 'cancella';
+  const campo = (k, tipo, extra) => `<div class="campo"><label for="c-${k}">${c.campi[k][0]}</label>${c.campi[k][1] ? `<small id="n-${k}">${c.campi[k][1]}</small>` : ''}<input id="c-${k}" name="${k}" type="${tipo}" ${c.campi[k][1] ? `aria-describedby="n-${k}"` : ''} autocapitalize="none" spellcheck="false" ${extra}></div>`;
+  const nuova = modo === 'crea' || modo === 'recupera';
+  if (!rapporto.open) { molla(); html.classList.add('fermo'); rapporto.showModal(); }
+  rapporto.setAttribute('aria-label', m.titolo); $('.via', rapporto).setAttribute('aria-label', c.chiudi);
+  $('.pagina', rapporto).innerHTML = `<form class="stretto" novalidate><h2 tabindex="-1">${m.titolo}</h2><p>${m.testo}</p><fieldset>${nome ? campo('nome', 'text', 'maxlength="16" autocomplete="username"') : ''}${modo === 'recupera' ? campo('codice', 'text', 'maxlength="24" autocomplete="off"') : ''}${campo(nuova ? 'nuova' : 'password', 'password', `maxlength="72" autocomplete="${nuova ? 'new' : 'current'}-password"`)}<label class="spunta"><input type="checkbox">${c.vedi}</label></fieldset><p class="avviso" role="status" hidden></p><button type="submit" class="bottone manda">${m.fai}</button>${modo === 'entra' ? `<button type="button" class="scritta" data-c="recupera">${c.dimenticata}</button><br><button type="button" class="scritta" data-c="crea">${c.nonHo}</button>` : modo === 'crea' ? `<button type="button" class="scritta" data-c="entra">${c.hoGia}</button>` : ''}</form>`;
+  rapporto.scrollTop = 0; const f = $('form', rapporto), v = f.elements, pw = v.nuova || v.password;
+  (v.nome || pw).focus();
+  $('.spunta input', f).onchange = e => { pw.type = e.target.checked ? 'text' : 'password'; };
+  $$('[data-c]', f).forEach(b => b.onclick = () => { const n = v.nome.value; foglioConto(b.dataset.c); $('#c-nome').value = n; });
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = $('.manda', f), a = $('.avviso', f), di = (s, dove) => { a.textContent = s; a.hidden = false; a.scrollIntoView({ block: 'nearest' }); dove?.focus(); };
+    if (b.disabled) return;
+    const n = v.nome?.value.trim();
+    if (nome && !NOME.test(n)) return di(c.errori.nome, v.nome);
+    if (modo === 'recupera' && v.codice.value.replace(/[^a-z0-9]/gi, '').length !== 16) return di(c.errori.codice, v.codice);
+    if (nuova ? pw.value.length < 8 || new TextEncoder().encode(pw.value).length > 72 : !pw.value) return di(nuova ? c.errori.corta : c.errori.vuota, pw);
+    b.disabled = true; di(c.attesa);
+    try {
+      let codice = null;
+      if (modo === 'crea') codice = await conto.iscrivi(n, pw.value);
+      else if (modo === 'entra') codice = await conto.entra(n, pw.value);
+      else if (modo === 'recupera') codice = await conto.recupera(n, v.codice.value, pw.value);
+      else if (modo === 'codice') codice = await conto.nuovoCodice(pw.value);
+      else { await conto.cancella(pw.value); scrittoConto = c.cancellato; }
+      bip(1319, .2); if (nome) dopoFoglio = allineaConto;
+      if (!f.isConnected) return;
+      codice ? mostraCodice(codice) : rapporto.close();
+    } catch (x) { b.disabled = false; di(modo === 'recupera' && x.tipo === 'PT403' ? c.errori.recupero : guasto(x)); }
+  };
+}
+function mostraCodice(codice) {      // si vede una volta sola: chi perde password e codice perde l'account
+  const c = T().ac;
+  $('.pagina', rapporto).innerHTML = `<div class="stretto"><h2 tabindex="-1">${c.codice.titolo}</h2><p>${c.codice.testo}</p><p class="codice">${codice}</p><button type="button" class="bottone" data-c="copia">${c.codice.copia}</button><button type="button" class="bottone manda" data-c="fatto">${c.codice.fatto}</button></div>`;
+  $('h2', rapporto).focus(); rapporto.scrollTop = 0;
+  $('[data-c=copia]', rapporto).onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(codice); b.textContent = c.codice.copiato; } catch { getSelection().selectAllChildren($('.codice', rapporto)); } };
+  $('[data-c=fatto]', rapporto).onclick = () => rapporto.close();
+}
+async function allineaConto() {      // appena entrati: partita e impostazioni dell'account arrivano qui, o viceversa
+  const c = T().ac;
+  if (!conto.chi()) return;
+  if (riquadro) { scrittoConto = c.aperto; return; }   // il gioco è aperto: si fa alla prossima partenza
+  allineo = true; scrittoConto = c.attesa; if (vista === 'account') rifai();
+  const e = await conto.allinea(document); allineo = false; scrittoConto = T().ac.esiti[e] || '';
+  if (vista === 'account') mostra('account', {}, false);
+}
+conto.cambiato = () => { if (vista === 'account' && !rapporto.open) mostra('account', {}, false); };
+conto.cambiateOnline = () => {       // sono arrivati colori e comandi dall'account
+  try { S = { ...S, ...JSON.parse(localStorage.getItem('muia-sito')) }; if (!TESTI[S.lingua]) S.lingua = BASE.lingua; mappe = JSON.parse(localStorage.getItem('muia-joystick')) || {}; } catch {}
+  vesti(); scritte(); if (!anim) misura(); if (vista === 'impostazioni' || vista === 'comandi' || vista === 'menu') rifai();
+};
+
 
 cinema.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); sblocca(); });
 
@@ -423,7 +482,7 @@ cinema.addEventListener('close', () => { video.pause(); video.removeAttribute('s
 const COMANDI = ['a', 'b', 'x', 'select', 'start', 'su', 'giu', 'sx', 'dx'];
 let mappe = {}, usato = '', attesa = null, zitto = false;
 try { mappe = JSON.parse(localStorage.getItem('muia-joystick')) || {}; } catch {}
-const salvaMappe = () => { try { localStorage.setItem('muia-joystick', JSON.stringify(mappe)); } catch {} };
+const salvaMappe = () => { try { localStorage.setItem('muia-joystick', JSON.stringify(mappe)); } catch {} conto.cambiate(); };
 addEventListener('storage', e => {   // cambiati dal gioco (Conza el zogo, Joystick)
   if (e.key !== 'muia-joystick') return;
   try { mappe = JSON.parse(e.newValue) || {}; } catch { mappe = {}; }
@@ -459,7 +518,9 @@ function rifai() { const y = $('.corre', lcd)?.scrollTop || 0, c = cur; mostra(v
 function segna() { $$('[data-i]', lcd).forEach(e => { const q = +e.dataset.i === cur; e.classList.toggle('qui', q); if (q && dati.mosso) e.scrollIntoView({ block: 'nearest' }); }); }
 const muovi = (d, n) => { cur = (cur + d + n) % n; dati.mosso = 1; segna(); bip(520); };
 const corri = d => $('.corre', lcd)?.scrollBy({ top: d * lcd.parentElement.clientHeight * .38, behavior: calmo ? 'auto' : 'smooth' });
-const cima = i => `<div class="cima"><span>${T().menu[i]}</span><span>B ◀</span></div>`;
+const voci = () => conto.attivo ? [...T().menu.slice(0, 5), T().ac.voce, T().menu[5]] : T().menu;   // l'account c'è solo se è acceso in account.js
+const IMP = conto.attivo ? 6 : 5;    // il posto di Impostazioni, sempre l'ultimo
+const cima = i => `<div class="cima"><span>${voci()[i]}</span><span>B ◀</span></div>`;
 const tornaMenu = i => () => { bip(330); mostra('menu', { cur: i }); };
 const scatole = (c, i) => `<button type="button" class="${c}" data-i="${i}"`;
 const RIGHE = ['scocca', 'tasti', 'schedina', 'lingua', 'forma', 'suoni', 'joystick', 'sposta', 'azzera'];
@@ -492,9 +553,9 @@ const VISTE = {
     }
   },
   menu: {
-    html: () => `<div class="vista menu"><ul class="quadro">${T().menu.map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !SEGNALAZIONI ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
-    pronto: segna, su: () => muovi(-1, 6), giu: () => muovi(1, 6), start: () => VISTE.menu.a(),
-    a() { bip(880, .09); [() => mostra('info'), gioca, () => mostra('news'), () => mostra('classifica'), () => mostra('supporta'), () => mostra('impostazioni')][cur](); }
+    html: () => `<div class="vista menu"><ul class="quadro">${voci().map((m, i) => `<li>${scatole('voce', i)}>${i === 1 && riquadro ? T().continua : m}${i === 2 && daVedere() ? `<i class="pallino" role="img" aria-label="${T().nw.nuova}"></i>` : ''}${i === 4 && !RICHIESTE && !SEGNALAZIONI ? `<i class="presto">${T().su.presto}</i>` : ''}</button></li>`).join('')}</ul>${MARCA}<div class="aiuto">${T().aiuto}</div></div>`,
+    pronto: segna, su: () => muovi(-1, IMP + 1), giu: () => muovi(1, IMP + 1), start: () => VISTE.menu.a(),
+    a() { bip(880, .09); [() => mostra('info'), gioca, () => mostra('news'), () => mostra('classifica'), () => mostra('supporta'), ...(conto.attivo ? [() => { scrittoConto = ''; mostra('account'); }] : []), () => mostra('impostazioni')][cur](); }
   },
   news: {                            // l'elenco delle ultime versioni, poi una alla volta
     html() {
@@ -525,10 +586,10 @@ const VISTE = {
     ...sfoglia
   },
   giro: {                            // il giro dei tasti e del menu, solo la prima volta
-    passi: () => { const g = T().giro; return [...g.tasti, g.schermo[+dito.matches], ...g.menu.map((x, i) => i === 4 && !SEGNALAZIONI ? g.presto : x)]; },
+    passi: () => { const g = T().giro; return [...g.tasti, g.schermo[+dito.matches], ...g.menu.slice(0, 5).map((x, i) => i === 4 && !SEGNALAZIONI ? g.presto : x), ...(conto.attivo ? [T().ac.giro] : []), g.menu[5]]; },
     html() {
       const n = dati.n || 0, l = this.passi(), voce = n - DITA.length, q = battuta(l[n], `${n + 1}/${l.length}`), aiuto = `<div class="aiuto">${T().giro.aiuto}</div>`;
-      return voce < 0 ? `<div class="vista muggia">${q}${aiuto}</div>` : `<div class="vista menu guidato${voce || dati.indietro ? '' : ' entra'}"><ul class="quadro" inert>${T().menu.map((m, i) => `<li><span class="voce${i === voce ? ' qui' : ''}">${m}</span></li>`).join('')}</ul>${q}${aiuto}</div>`;
+      return voce < 0 ? `<div class="vista muggia">${q}${aiuto}</div>` : `<div class="vista menu guidato${voce || dati.indietro ? '' : ' entra'}"><ul class="quadro" inert>${voci().map((m, i) => `<li><span class="voce${i === voce ? ' qui' : ''}">${m}</span></li>`).join('')}</ul>${q}${aiuto}</div>`;
     },
     pronto() { (DITA[dati.n || 0] || []).forEach(s => $(s).classList.add('addita')); scandisci(); },
     vai(d) { const n = (dati.n || 0) + d; if (n < 0) return bip(220); if (n >= this.passi().length) return this.fine(); bip(600); mostra('giro', { n, indietro: d < 0 }, false); },
@@ -569,17 +630,34 @@ const VISTE = {
       b.disabled = false; if (ok) { $('#cosa').value = ''; bip(1319, .2); } dici(ok ? s.fatta : s.errore);
     }
   },
+  account: {
+    fai: () => conto.chi() ? ['esci', 'codice', 'cancella'] : ['crea', 'entra'],
+    html() {
+      const c = T().ac, chi = conto.chi(), p = dati.p, r = p?.partita && conto.riga(p.dettagli, p.salvata);
+      const online = !chi ? '' : r ? `<p>${c.online}<br>${esc(r.uno)}<br><small>${esc(r.due)}</small></p>` : p ? `<p>${c.niente}</p>` : '';
+      return `<div class="vista fondo">${cima(5)}<div class="corre foglio"><h3>${chi ? `${c.ciao} ${esc(chi)}` : c.titolo}</h3>${scrittoConto ? `<p class="avviso" role="status">${scrittoConto}</p>` : ''}${chi ? online : `<p>${c.testo}</p>`}${allineo ? '' : this.fai().map((k, i) => `${scatole('bottone', i)}>${c.bottoni[k]}</button>`).join('')}${chi ? `<p class="nota">${c.resta}</p>` : ''}</div><div class="aiuto">${c.aiuto}</div></div>`;
+    },
+    pronto() { segna(); if (!conto.chi() || dati.p || dati.presa || allineo) return; const io = dati; io.presa = true; conto.profilo().then(p => { if (dati === io && !rapporto.open) { io.p = p; rifai(); } }).catch(() => {}); },
+    su() { muovi(-1, this.fai().length); }, giu() { muovi(1, this.fai().length); }, b: tornaMenu(5),
+    a() {
+      if (allineo) return;
+      bip(880, .09); const k = this.fai()[cur];
+      if (k !== 'esci') return foglioConto(k);
+      allineo = true; scrittoConto = T().ac.attesa; rifai();
+      conto.esci().finally(() => { allineo = false; scrittoConto = T().ac.uscito; if (vista === 'account') mostra('account', {}, false); });
+    }
+  },
   impostazioni: {
     html() {
       const t = T().im, val = { lingua: T().nome, forma: t.forme[S.forma], suoni: T().servizio.livelli[S.suono] };
       const palla = (k, c) => `<button type="button" data-col="${k}" data-v="${c}" style="background:${c}" class="${S[k] === c ? 'si' : ''}" aria-label="${c}"></button>`;
-      return `<div class="vista fondo">${cima(5)}<div class="corre">${RIGHE.map((r, i) => `<div class="riga" data-i="${i}">` + (i < 3
+      return `<div class="vista fondo">${cima(IMP)}<div class="corre">${RIGHE.map((r, i) => `<div class="riga" data-i="${i}">` + (i < 3
         ? `<div><span>${t[r]}</span>${r === 'schedina' ? MINI : ''}</div><div class="colori">${COLORI.map(c => palla(r, c)).join('')}<label class="${COLORI.includes(S[r]) ? '' : 'si'}"><span class="nascosto">${t.altro}</span><input type="color" id="col-${r}" data-r="${r}" value="${S[r]}"></label></div>`
         : i < 6 ? `<div><span>${t[r]}</span><span class="val"><button type="button" class="freccia" data-gira="-1" aria-label="◀">◀</button>${val[r]}<button type="button" class="freccia" data-gira="1" aria-label="▶">▶</button></span></div>`
         : `<div><span>${t[r]}</span><button type="button" class="val" data-fa="riga">${[t.cambia, t.apri, t.ok][i - 6]} ▶</button></div>`) + '</div>').join('')}</div></div>`;
     },
     pronto() { segna(); $$('input[type=color]', lcd).forEach(e => { e.oninput = () => { S[e.dataset.r] = e.value; vesti(); salva(); }; e.onchange = rifai; }); },
-    su: () => muovi(-1, 9), giu: () => muovi(1, 9), sx() { this.gira(-1); }, dx() { this.gira(1); }, b: tornaMenu(5),
+    su: () => muovi(-1, 9), giu: () => muovi(1, 9), sx() { this.gira(-1); }, dx() { this.gira(1); }, b: tornaMenu(IMP),
     gira(d) {
       const r = RIGHE[cur], ciclo = (l, v) => l[(l.indexOf(v) + d + l.length) % l.length];
       if (cur > 5) return;
@@ -600,7 +678,7 @@ const VISTE = {
   comandi: {                         // i tasti del joystick: si sceglie il comando, poi si preme il tasto da dargli
     html() {
       const j = T().joy, c = padUsato(), m = c && mappaDi(c), aiuto = !c ? j.nessuno : attesa ? j.premi : j.scegli;
-      return `<div class="vista fondo">${cima(5)}<div class="corre foglio">${COMANDI.map((k, i) => `${scatole('bottone comando' + (attesa?.k === k ? ' ascolta' : ''), i)}><span>${j[k]}</span><span class="val">${attesa?.k === k ? '…' : m ? m[k].map(v => disegnoTasto(c, v)).join(' ') || '-' : ''}</span></button>`).join('')}${scatole('bottone', COMANDI.length)}>${j.azzera}</button></div><div class="aiuto" role="status">${aiuto}</div></div>`;
+      return `<div class="vista fondo">${cima(IMP)}<div class="corre foglio">${COMANDI.map((k, i) => `${scatole('bottone comando' + (attesa?.k === k ? ' ascolta' : ''), i)}><span>${j[k]}</span><span class="val">${attesa?.k === k ? '…' : m ? m[k].map(v => disegnoTasto(c, v)).join(' ') || '-' : ''}</span></button>`).join('')}${scatole('bottone', COMANDI.length)}>${j.azzera}</button></div><div class="aiuto" role="status">${aiuto}</div></div>`;
     },
     pronto: segna, su() { if (!attesa) muovi(-1, COMANDI.length + 1); }, giu() { if (!attesa) muovi(1, COMANDI.length + 1); },
     b() { if (attesa) { attesa = null; bip(330); return rifai(); } bip(330); mostra('impostazioni', { cur: 6 }); },
@@ -739,7 +817,7 @@ function entra(nome, poi) {
 }
 function gioca(pienoSubito) {
   bip(1047, .2);
-  entra('gioco', async () => { if (!await isolata()) return; apriGioco(); if (pienoSubito === true) intero(true); });
+  entra('gioco', async () => { if (!await isolata()) return; if (!riquadro && conto.chi()) { await conto.allinea(document); if (vista !== 'gioco') return; } apriGioco(); if (pienoSubito === true) intero(true); });
 }
 function provaTasti() { dopoTasti = () => esci('impostazioni', { cur: 7 }); entra('prova', apriModifica); }
 function esci(dove = 'menu', d = { cur: 1 }) {
@@ -835,6 +913,7 @@ for (const n of ['pointerup', 'pointercancel']) con.addEventListener(n, e => { i
 const giu = new Set();
 function premi(k) {
   if (giu.has(k)) return; giu.add(k); abbassa(k);
+  if (conto.tasto(k)) return;
   if (cinema.open) { if (k === 'b') cinema.close(); else if (k === 'a') video.paused ? video.play() : video.pause(); return; }
   if (rapporto.open) { if (k === 'b') rapporto.close(); else if (k === 'su' || k === 'giu') rapporto.scrollBy({ top: (k === 'su' ? -.4 : .4) * innerHeight, behavior: calmo ? 'auto' : 'smooth' }); return; }
   if (!acceso && modo === 'menu') { if (k === 'a') premiA(); return; }
@@ -939,4 +1018,5 @@ addEventListener('resize', () => {
   larga = innerWidth; alta = innerHeight; misura();
 });
 riparti(); apriDaSola();
+if (conto.chi() && !torna.si) conto.profilo().then(p => p && conto.impostazioni(p)).catch(() => {});   // colori e comandi cambiati da un altro dispositivo
 }

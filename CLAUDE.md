@@ -50,4 +50,6 @@ Beta: finché `BETA = true` in `docs/sito/sito.js` ci sono la scritta BETA sotto
 
 Joystick: i tasti scelti in Impostazioni → Joystick stanno in localStorage `muia-joystick` (una mappa per modello). Li leggono sia `docs/sito/sito.js` (`mappaDi`) sia `web/gioca/controller.ts` (`tastiDe`): formato e tasti di partenza vanno tenuti uguali. Dal gioco si cambiano in "Conza el zogo" → Joystick (`mostraJoystick` in `controller.ts`, aperta dal plugin `Muia Tasti` col file `muia_tasti_`).
 
+Account: `docs/sito/account.js` tiene accesso, partita online, impostazioni e conteggio dei giocatori, per la pagina principale e per `/gioca/` (che da sola carica lo stesso file). Spento finché `ATTIVO = false`; passaggi e SQL in `docs/SUPABASE.md`. Se cambiano le chiavi di localStorage delle impostazioni o la cartella del salvataggio, va aggiornato anche lì. Prova in casa: `?conto=indirizzo,chiave` su localhost.
+
 Tasti spostati: stanno in `S.pezzi` (localStorage `muia-sito`), uno schema per la console verticale e uno per l'orizzontale, misurati nel formato del gioco. Il pulsante con le quattro frecce c'è da quando la console è accesa. Il menu usa gli stessi posti; da spenta la console ha i tasti di partenza, perché le facce 3D dell'apertura sono disegnate così.

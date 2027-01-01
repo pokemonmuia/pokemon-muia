@@ -233,3 +233,238 @@ drop trigger if exists email_segnalazioni on public.segnalazioni;
 create trigger email_segnalazioni after insert on public.segnalazioni
   for each row execute function public.email_richieste();
 ```
+
+# Account, partita online e numeri dei giocatori
+
+Stesso progetto. Codice: `docs/sito/account.js` (usato dalla pagina principale e da `/gioca/`). Finché `ATTIVO = false` in quel file non si vede e non parte niente, nemmeno il conteggio. Per accenderlo:
+
+1. **SQL Editor**: incollare il codice qui sotto e premere **Run**.
+2. **Authentication → Sign In / Providers → Email**: spegnere **Confirm email** e salvare. Gli account hanno un nome e non un'email: dietro c'è un indirizzo finto (`nome@giocatori.pokemonmuia.github.io`) a cui non arriva niente.
+3. Provare un account vero, poi mettere `ATTIVO = true` e pubblicare, con la riga nel README.
+
+Come funziona:
+
+- Nome e password li tiene Supabase. Chi dimentica la password usa il codice di recupero di 16 segni, che si vede solo all'iscrizione (qui ne resta solo l'impronta).
+- La partita è `Game.rxdata` compresso, nello spazio file privato `salvataggi`. La tabella `giocatori` dice qual è il file buono, con un numero che cresce: se due dispositivi hanno partite diverse, il sito chiede quale tenere e mette da parte l'altra (`riserva`, e sul dispositivo `Game.rxdata.prima.bak`).
+- Colori, lingua, tasti spostati, joystick e tastiera seguono l'account. Suono, luminosità e forma della console restano del dispositivo.
+- Limiti: 512 KB per file, 4 file a testa, ci si ferma a 950 MB in tutto. Il salvataggio più pesante misurato è circa 230 KB.
+
+Quanti giocano: **Table Editor → numeri** (chi gioca adesso, oggi, nel mese, da sempre, account, spazio usato) e **numeri_per_giorno**. Dal sito non si leggono. È una stima: conta i dispositivi, non le persone, e non manda nomi o codici.
+
+Se un giocatore ha perso sia la password sia il codice, e si è sicuri che l'account è suo, questo gli dà un codice nuovo da usare in "Ho dimenticato la password":
+
+```sql
+with c as materialized (select public.muia_codice() as k)
+update public.giocatori g set codice = public.muia_impronta(c.k) from c where lower(g.nome) = lower('NOME') returning g.nome, c.k;
+```
+
+```sql
+-- Pokémon Muia: account, salvataggi online e numeri dei giocatori.
+-- Si incolla tutto nel SQL Editor e si preme Run. Non tocca diario, classifica,
+-- richieste e segnalazioni. Si può rilanciare senza danni.
+create extension if not exists pgcrypto with schema extensions;
+
+-- ---------- account ----------
+-- Nome e password li tiene Supabase (auth.users, con un indirizzo finto fatto
+-- col nome). Qui ci sono l'impronta del codice di recupero, le impostazioni del
+-- sito e quale file dello spazio "salvataggi" è la partita buona.
+create table if not exists public.giocatori (
+  id uuid primary key references auth.users (id) on delete cascade,
+  nome text not null check (nome ~ '^[A-Za-z0-9_]{3,16}$'),
+  creato timestamptz not null default now(),
+  codice text not null,
+  impostazioni jsonb,
+  impostazioni_n integer not null default 0,
+  partita text,
+  partita_n integer not null default 0,
+  impronta text,
+  dettagli jsonb,
+  salvata timestamptz,
+  riserva text                     -- la partita scartata quando due dispositivi ne avevano due diverse
+);
+alter table public.giocatori enable row level security;
+drop policy if exists "la mia riga" on public.giocatori;
+create policy "la mia riga" on public.giocatori for select to authenticated using (id = (select auth.uid()));
+-- Ognuno legge solo la sua riga, senza il codice. Si scrive solo con le funzioni qui sotto.
+revoke all on public.giocatori from anon, authenticated;
+grant select (id, nome, creato, impostazioni, impostazioni_n, partita, partita_n, impronta, dettagli, salvata, riserva)
+  on public.giocatori to authenticated;
+
+-- Codice di recupero: 16 segni senza quelli che si confondono (0 O 1 I L)
+create or replace function public.muia_codice() returns text
+language sql volatile set search_path = '' as $$
+  select string_agg(substr('ABCDEFGHJKMNPQRSTUVWXYZ23456789', 1 + get_byte(b, i) % 31, 1)
+    || case when i in (3, 7, 11) then '-' else '' end, '' order by i)
+  from (select extensions.gen_random_bytes(16) b) x, generate_series(0, 15) i
+$$;
+create or replace function public.muia_impronta(p text) returns text
+language sql immutable set search_path = '' as $$
+  select encode(extensions.digest(regexp_replace(upper(coalesce(p, '')), '[^A-Z0-9]', '', 'g'), 'sha256'), 'hex')
+$$;
+create or replace function public.muia_password(p_id uuid, p_password text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from auth.users where id = p_id and encrypted_password <> ''
+    and encrypted_password = extensions.crypt(p_password, encrypted_password))
+$$;
+
+-- Dopo l'iscrizione, o quando si vuole un codice nuovo: torna il codice, che si vede solo adesso
+create or replace function public.nuovo_codice(p_password text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  io uuid := auth.uid();
+  v_codice text := public.muia_codice();
+  v_nome text;
+begin
+  select coalesce(raw_user_meta_data ->> 'nome', '') into v_nome from auth.users
+    where id = io and email like '%@giocatori.pokemonmuia.github.io';
+  if not found or not public.muia_password(io, p_password) then
+    raise exception 'password sbagliata' using errcode = 'PT403';
+  end if;
+  -- il nome mostrato deve essere quello con cui si entra
+  if lower(v_nome) is distinct from (select split_part(email, '@', 1) from auth.users where id = io) then
+    select split_part(email, '@', 1) into v_nome from auth.users where id = io;
+  end if;
+  insert into public.giocatori (id, nome, codice) values (io, v_nome, public.muia_impronta(v_codice))
+  on conflict (id) do update set codice = excluded.codice;
+  return v_codice;
+end $$;
+
+-- Password dimenticata: nome + codice. Chiude tutti i dispositivi e torna un codice nuovo.
+create or replace function public.recupera_account(p_nome text, p_codice text, p_password text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  chi uuid;
+  v_codice text := public.muia_codice();
+begin
+  if char_length(coalesce(p_password, '')) < 8 or octet_length(p_password) > 72 then
+    raise exception 'password troppo corta' using errcode = 'PT400';
+  end if;
+  select g.id into chi from public.giocatori g join auth.users u on u.id = g.id
+    where u.email = lower(btrim(p_nome)) || '@giocatori.pokemonmuia.github.io' and g.codice = public.muia_impronta(p_codice)
+    for update of g;
+  if chi is null then
+    raise exception 'nome o codice sbagliati' using errcode = 'PT403';
+  end if;
+  update auth.users set encrypted_password = extensions.crypt(p_password, extensions.gen_salt('bf', 10)), updated_at = now() where id = chi;
+  delete from auth.sessions where user_id = chi;
+  update public.giocatori set codice = public.muia_impronta(v_codice) where id = chi;
+  return v_codice;
+end $$;
+
+-- Cancella l'account. I file li toglie prima il sito.
+create or replace function public.cancella_account(p_password text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not public.muia_password(auth.uid(), p_password) then
+    raise exception 'password sbagliata' using errcode = 'PT403';
+  end if;
+  delete from auth.users where id = auth.uid();
+end $$;
+
+-- ---------- salvataggi ----------
+-- Spazio file privato: ogni giocatore vede solo la sua cartella
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('salvataggi', 'salvataggi', false, 524288, array['application/gzip'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- Al massimo 4 file a testa, e ci si ferma a 950 MB (il piano gratuito ne dà 1000)
+create or replace function public.muia_posto() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.giocatori where id = auth.uid())
+    and (select count(*) from storage.objects where bucket_id = 'salvataggi' and name like auth.uid()::text || '/%') < 4
+    and (select coalesce(sum((metadata ->> 'size')::bigint), 0) from storage.objects where bucket_id = 'salvataggi') < 950000000
+$$;
+drop policy if exists "muia leggi" on storage.objects;
+create policy "muia leggi" on storage.objects for select to authenticated
+  using (bucket_id = 'salvataggi' and (storage.foldername(name))[1] = (select auth.uid())::text);
+drop policy if exists "muia togli" on storage.objects;
+create policy "muia togli" on storage.objects for delete to authenticated
+  using (bucket_id = 'salvataggi' and (storage.foldername(name))[1] = (select auth.uid())::text);
+drop policy if exists "muia scrivi" on storage.objects;
+create policy "muia scrivi" on storage.objects for insert to authenticated
+  with check (bucket_id = 'salvataggi' and name ~ ('^' || (select auth.uid())::text || '/[a-z0-9]{8,40}\.gz$') and public.muia_posto());
+
+-- Il file appena caricato diventa la partita buona, solo se nel frattempo non ne è
+-- arrivata un'altra da un altro dispositivo (p_base = il numero che conosceva chi salva).
+-- Torna il numero nuovo, o niente se bisogna scegliere.
+create or replace function public.salva_partita(p_base integer, p_file text, p_impronta text, p_dettagli jsonb, p_scelta boolean default false)
+returns integer language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  if p_file !~ '^[a-z0-9]{8,40}\.gz$' or p_impronta !~ '^[a-f0-9]{64}$' or pg_column_size(p_dettagli) > 2000
+    or not exists (select 1 from storage.objects where bucket_id = 'salvataggi' and name = auth.uid()::text || '/' || p_file) then
+    raise exception 'salvataggio non valido' using errcode = 'PT400';
+  end if;
+  update public.giocatori set partita_n = partita_n + 1, riserva = case when p_scelta then partita else riserva end,
+    partita = p_file, impronta = p_impronta, dettagli = p_dettagli, salvata = now()
+    where id = auth.uid() and partita_n = p_base returning partita_n into n;
+  return n;
+end $$;
+
+create or replace function public.salva_impostazioni(p jsonb) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+  if jsonb_typeof(p) is distinct from 'object' or char_length(p::text) > 20000 then
+    raise exception 'impostazioni non valide' using errcode = 'PT400';
+  end if;
+  update public.giocatori set impostazioni = p, impostazioni_n = impostazioni_n + 1 where id = auth.uid() returning impostazioni_n into n;
+  return n;
+end $$;
+
+-- ---------- quanti giocano ----------
+-- Solo conteggi: nessun nome, codice o indirizzo. Il dispositivo si ricorda da solo
+-- se oggi, questo mese o da sempre è già stato contato.
+create table if not exists public.presenze (
+  giorno date primary key,
+  giocatori integer not null default 0,
+  nuovi integer not null default 0,
+  primi_del_mese integer not null default 0,
+  battiti integer not null default 0          -- uno ogni 5 minuti di gioco
+);
+create table if not exists public.adesso (fascia timestamptz primary key, quanti integer not null default 0);
+alter table public.presenze enable row level security;
+alter table public.adesso enable row level security;
+revoke all on public.presenze, public.adesso from anon, authenticated;
+
+create or replace function public.conta(p_giorno boolean, p_mese boolean, p_nuovo boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  oggi date := (now() at time zone 'Europe/Rome')::date;
+begin
+  insert into public.presenze as p (giorno, giocatori, nuovi, primi_del_mese, battiti)
+  values (oggi, coalesce(p_giorno, false)::int, coalesce(p_nuovo, false)::int, coalesce(p_mese, false)::int, 1)
+  on conflict (giorno) do update set giocatori = p.giocatori + excluded.giocatori, nuovi = p.nuovi + excluded.nuovi,
+    primi_del_mese = p.primi_del_mese + excluded.primi_del_mese, battiti = p.battiti + 1;
+  insert into public.adesso as a values (to_timestamp(floor(extract(epoch from now()) / 300) * 300), 1)
+  on conflict (fascia) do update set quanti = a.quanti + 1;
+end $$;
+
+-- Da guardare in Table Editor: "numeri" (adesso) e "numeri_per_giorno"
+create or replace view public.numeri with (security_invoker = on) as
+select
+  coalesce((select max(quanti) from public.adesso where fascia > now() - interval '10 minutes'), 0) as stanno_giocando,
+  coalesce((select giocatori from public.presenze where giorno = (now() at time zone 'Europe/Rome')::date), 0) as giocatori_oggi,
+  coalesce((select sum(primi_del_mese) from public.presenze where giorno >= date_trunc('month', now() at time zone 'Europe/Rome')), 0) as giocatori_questo_mese,
+  coalesce((select sum(nuovi) from public.presenze), 0) as giocatori_da_sempre,
+  (select count(*) from public.giocatori) as account,
+  (select count(*) from public.giocatori where partita is not null) as account_con_partita,
+  (select round(coalesce(sum((metadata ->> 'size')::bigint), 0) / 1000000.0, 1) from storage.objects where bucket_id = 'salvataggi') as mb_usati_su_1000;
+create or replace view public.numeri_per_giorno with (security_invoker = on) as
+select p.giorno, p.giocatori, p.nuovi, round(p.battiti / 12.0, 1) as ore_giocate,
+  coalesce((select max(quanti) from public.adesso a where (a.fascia at time zone 'Europe/Rome')::date = p.giorno), 0) as massimo_insieme,
+  (select count(*) from public.giocatori g where (g.creato at time zone 'Europe/Rome')::date = p.giorno) as account_nuovi
+from public.presenze p order by p.giorno desc;
+revoke all on public.numeri, public.numeri_per_giorno from anon, authenticated;
+
+-- ---------- chi può chiamare che cosa ----------
+revoke all on function public.muia_codice(), public.muia_impronta(text), public.muia_password(uuid, text), public.muia_posto(),
+  public.nuovo_codice(text), public.recupera_account(text, text, text), public.cancella_account(text),
+  public.salva_partita(integer, text, text, jsonb, boolean), public.salva_impostazioni(jsonb), public.conta(boolean, boolean, boolean)
+  from public, anon, authenticated;
+grant execute on function public.muia_posto(), public.nuovo_codice(text), public.cancella_account(text),
+  public.salva_partita(integer, text, text, jsonb, boolean), public.salva_impostazioni(jsonb) to authenticated;
+grant execute on function public.recupera_account(text, text, text), public.conta(boolean, boolean, boolean) to anon, authenticated;
+
+notify pgrst, 'reload schema';
+```

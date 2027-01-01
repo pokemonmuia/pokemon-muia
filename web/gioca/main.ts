@@ -1777,6 +1777,63 @@ avviaController({
 // Vedi ponte.ts. Se la pagina xe verta da localhost se pol dar un server de
 // prova con ?server=localhost:8088 (senza https).
 // ---------------------------------------------------------------------------
+// Account del sito (docs/sito/account.js): drento la console se dopra quel dela
+// pagina, che ga za meso a posto la partida prima de verzer el zogo; verti da
+// soli se carga el stesso file. Se no'l xe impizà o no ghe xe rete, gnente.
+interface Conto {
+  attivo: boolean;
+  allinea(doc: Document): Promise<string>;
+  salvata(): Promise<string | null>;
+  gioca(): void;
+  smetti(): void;
+}
+const contoDe = (w: Window) => (w as unknown as { MuiaAccount?: Conto }).MuiaAccount;
+const cargaConto = async (): Promise<Conto | null> => {
+  if (SUFFISSO_PROVA !== "") {
+    return null; // le version de prova ga i sui salvataggi
+  }
+  if (cornice === null) {
+    await new Promise<void>((resolve) => {
+      const s = document.createElement("script");
+      s.src = new URL("../sito/account.js", location.href).href;
+      s.onload = s.onerror = () => resolve();
+      setTimeout(resolve, 4000);
+      document.head.append(s);
+    });
+  }
+  const c = contoDe(cornice === null ? window : window.parent);
+  return c?.attivo ? c : null;
+};
+const conto = await cargaConto().catch(() => null);
+if (conto !== null && cornice === null) {
+  await conto.allinea(document);
+}
+if (conto !== null) {
+  let contoDetto = "";
+  const mandaPartida = async () => {
+    const esito = await conto.salvata();
+    if (esito === "mandata") {
+      mostraAviso("Partida salvada anca sul tuo account.");
+    } else if ((esito === "altrove" || esito === "fuori") && contoDetto !== esito) {
+      contoDetto = esito;
+      mostraAviso(
+        esito === "fuori"
+          ? "Te son fora del tuo account: la partida resta solo su sto dispositivo. Torna entrar dal menu Account."
+          : "Sul tuo account xe una partida più nova, de un altro dispositivo. Quala tignir te lo sceglierà la prossima volta che te verzi el zogo.",
+      );
+    }
+  };
+  let fraPoco: ReturnType<typeof setTimeout> | undefined;
+  window.addEventListener("muia-salvato", (ev) => {
+    if (/(^|\/)Game\.rxdata$/.test((ev as CustomEvent<string>).detail)) {
+      clearTimeout(fraPoco);
+      fraPoco = setTimeout(() => void mandaPartida(), 800);
+    }
+  });
+  // in modo sicuro el motor scrive per conto suo: se controla ogni tanto
+  setInterval(() => void mandaPartida(), 60_000);
+}
+
 // 2.00: salvataggi in memoria. Se fa adesso (dopo "Gioca"), cussì un
 // salvataggio caricà dala pagina iniziale xe za in OPFS.
 let specchio: Specchio | null = null;
@@ -1888,6 +1945,7 @@ if (opfs !== null && opfs !== undefined) {
 }
 
 await nostalgist.start();
+conto?.gioca(); // quanti che zoga: solo un numero, senza nomi
 
 // Dal menu dela console el zogo resta verto ma fermo, e dopo el va avanti de
 // dove che el iera. Se ferma col tasto Pause (vedi input_pause_toggle), che el
@@ -1919,5 +1977,11 @@ const cambiaPausa = async (fermo: boolean) => {
   }
   drioCambiar = false;
 };
-muiaGioco.ferma = () => void cambiaPausa(true);
-muiaGioco.riprendi = () => void cambiaPausa(false);
+muiaGioco.ferma = () => {
+  conto?.smetti();
+  void cambiaPausa(true);
+};
+muiaGioco.riprendi = () => {
+  conto?.gioca();
+  void cambiaPausa(false);
+};

@@ -91,6 +91,10 @@ html.fermo, html.fermo body { overflow: hidden; }
 #rapporto .manda { background: #ffd54a; } #rapporto .manda:disabled { opacity: .6; }
 #rapporto .avviso { max-width: none; padding: 10px 14px; border-radius: 8px; }
 #rapporto :focus-visible { outline-color: #d8432b; }
+#rapporto .spunta { display: flex; align-items: center; gap: 8px; } #rapporto .spunta input { width: 22px; min-height: 22px; height: 22px; }
+#rapporto .codice { padding: 16px 10px; border: 3px dashed #2c4687; border-radius: 12px; background: #fff; text-align: center; font-size: clamp(20px, 6vw, 32px); user-select: all; -webkit-user-select: all; }
+#rapporto .stretto { max-width: 520px; margin: 0 auto; } #rapporto .stretto fieldset { grid-template-columns: 1fr; padding-top: 14px; }
+#rapporto .scritta { border: 0; background: none; padding: 8px 0; color: #2c4687; text-decoration: underline; }
 #rapporto .grazie { padding-top: 14vh; max-width: 460px; margin: 0 auto; }
 .via { position: fixed; z-index: 1; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #2c4687; color: #fff; }
 .via svg { position: absolute; inset: 30%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
