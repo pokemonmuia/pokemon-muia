@@ -276,6 +276,7 @@ Formato: data (GGMMAAAA) e cosa xe sta fatto, le robe più nove in fondo.
 - **01012027** **El sito parla triestin**: chi che riva sul sito lo trova subito in triestin. Chi che vol l'italian o l'inglese lo cambia nele Impostazion. Versione 2.68.
 - **02012027** **La tua partida dapertuto**: nel menu del sito xe la voce Account. Con un nome e una password te ritrovi partida, colori e comandi su ogni dispositivo, senza più passarse el file; el zogo la manda online da solo ogni volta che te salvi. Salva el codice de recupero, che servi se te se dismentighi la password. Chi che no vol l'account zoga come prima. Versione 2.70.
 - **02012027** **Sito più leger**: co' se impiza la console e vien fora el menu, le nuvole drio sparissi. Cussì el telefono lavora de meno intanto che te zoghi. Versione 2.71.
+- **02012027** **El zogo xe più leger**: el ciol un tre decimi de memoria de meno e el fa molto meno lavor per disegnar le strade, cussì el telefono se scalda de meno e la bateria dura de più. In piaza el va anca più fluido. Se vedi tuto come prima. Versione 2.72.
 
 # IDEE
 - **02032026** La centrale elettrica de Grignan con Zapdos dentro.
