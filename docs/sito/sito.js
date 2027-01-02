@@ -708,6 +708,8 @@ lcd.addEventListener('click', e => {
 const spostati = () => Object.keys(S.pezzi[orient] || {}).length > 0;
 function accendi(subito) {
   if (acceso) return;
+  const nuvole = $('#nuvole');         // col menu acceso le nuvole non servono: ferme o no, consumano batteria
+  if (nuvole) { nuvole.style.cssText = 'transition:opacity .6s;opacity:0'; setTimeout(() => nuvole.remove(), 700); }
   fermaCorsa(); acceso = true; scena(); con.classList.add('acceso'); mostra('avvio', { cur: BETA ? 0 : 1 });
   if (!spostati()) return;           // la console 3D dell'apertura ha i tasti di partenza: qui vanno al posto scelto da chi gioca
   if (subito === true) misura(); else { blocca(); passa('menu', sblocca); }
