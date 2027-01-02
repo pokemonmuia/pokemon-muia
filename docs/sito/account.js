@@ -13,7 +13,7 @@
  * Game.rxdata.prima.bak, online nella colonna "riserva".
  */
 {
-const ATTIVO = false;                // true quando su Supabase sono stati fatti i passaggi di docs/SUPABASE.md ("Account")
+const ATTIVO = true;                 // false spegne account, partita online e conteggio (docs/SUPABASE.md, "Account")
 const locale = ['localhost', '127.0.0.1'].includes(location.hostname), prova = locale && new URLSearchParams(location.search).get('conto');   // prove in casa: ?conto=indirizzo,chiave
 const [BASE, CHIAVE] = prova ? prova.split(',') : ['https://ellahsesuazpqfjcwqyr.supabase.co', 'sb_publishable_BHeU64bQJB5X8jXLKALP7g_1elUDjR5'];   // chiave pubblica
 const DOMINIO = '@giocatori.pokemonmuia.github.io';   // Supabase vuole un'email: è finta, non ci arriva niente

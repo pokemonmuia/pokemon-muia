@@ -1,4 +1,14 @@
 {
+  "2.70": {
+    "it": [
+      "La tua partita ovunque",
+      "Nel menu del sito c'è la voce Account. Con un nome e una password ritrovi partita, colori e comandi su ogni dispositivo, senza più passarti il file: il gioco la manda online da solo ogni volta che salvi. Salva il codice di recupero, serve se dimentichi la password. Chi non vuole l'account gioca come prima."
+    ],
+    "en": [
+      "Your game everywhere",
+      "The site menu now has an Account entry. With a name and a password you find your game, colours and controls on every device, with no file to move around: the game goes online by itself every time you save. Keep your recovery code, you need it if you forget your password. If you do not want an account, you play as before."
+    ]
+  },
   "2.68": {
     "it": [
       "Il sito parla triestino",

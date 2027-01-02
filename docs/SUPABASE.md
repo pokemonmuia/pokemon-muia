@@ -236,7 +236,7 @@ create trigger email_segnalazioni after insert on public.segnalazioni
 
 # Account, partita online e numeri dei giocatori
 
-Stesso progetto. Codice: `docs/sito/account.js` (usato dalla pagina principale e da `/gioca/`). Finché `ATTIVO = false` in quel file non si vede e non parte niente, nemmeno il conteggio. Per accenderlo:
+Stesso progetto. Codice: `docs/sito/account.js` (usato dalla pagina principale e da `/gioca/`). Acceso dal 2 gennaio 2027 (2.70): con `ATTIVO = false` in quel file non si vede e non parte niente, nemmeno il conteggio. Per rifarlo da capo:
 
 1. **SQL Editor**: incollare il codice qui sotto e premere **Run**.
 2. **Authentication → Sign In / Providers → Email**: spegnere **Confirm email** e salvare. Gli account hanno un nome e non un'email: dietro c'è un indirizzo finto (`nome@giocatori.pokemonmuia.github.io`) a cui non arriva niente.
