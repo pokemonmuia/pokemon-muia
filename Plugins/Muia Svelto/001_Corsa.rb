@@ -181,7 +181,7 @@ class TilemapRenderer
     end
     @tilesets.update
     @autotiles.update
-    full = @need_refresh
+    full = @need_refresh || @terra_da_far   # terra_da_far: vedi 003_Terra
     if @viewport.ox != @old_viewport_ox || @viewport.oy != @old_viewport_oy
       @old_viewport_ox = @viewport.ox
       @old_viewport_oy = @viewport.oy
@@ -246,7 +246,7 @@ class TilemapRenderer
           l = 0
           while l < 3
             tile = coord[l]
-            refresh_tile_z(tile, nil, j, l, tile.tile_id) if tile.muia_pien
+            refresh_tile_z(tile, nil, j, l, tile.tile_id) if tile.muia_vivo
             l += 1
           end
           j += 1
@@ -273,14 +273,14 @@ class TilemapRenderer
         a, b, c = col[j]
         if my
           y = (j * DISPLAY_TILE_HEIGHT) - @pixel_offset_y
-          a.y = y if a.muia_pien
-          b.y = y if b.muia_pien
-          c.y = y if c.muia_pien
+          a.y = y if a.muia_vivo
+          b.y = y if b.muia_vivo
+          c.y = y if c.muia_vivo
         end
         if mx
-          a.x = x if a.muia_pien
-          b.x = x if b.muia_pien
-          c.x = x if c.muia_pien
+          a.x = x if a.muia_vivo
+          b.x = x if b.muia_vivo
+          c.x = x if c.muia_vivo
         end
         j += 1
       end

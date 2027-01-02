@@ -73,6 +73,18 @@ puts "Plugin: #{fati} script pronti su #{tuti}"
 
 CARICA = <<'RUBY'
 # Fato de web/gioca/script_pronti.rb
+# Memoria: el zogo ga bisogno de 160 MB par i script. Se la cressi a tochi, el
+# motor ogni volta la copia in un posto novo e quel vecio resta svodo (200 MB
+# butai). Domandandola tuta subito la cressi una volta sola.
+begin
+  GC.disable
+  riserva = String.new(capacity: 100 * 1024 * 1024)
+  riserva.clear
+rescue NoMemoryError, StandardError
+ensure
+  GC.enable
+end
+riserva = nil
 module MuiaPronti
   @roba = begin
     r = Marshal.load(Zlib::Inflate.inflate(load_data("Data/ScriptPronti.dat")))
